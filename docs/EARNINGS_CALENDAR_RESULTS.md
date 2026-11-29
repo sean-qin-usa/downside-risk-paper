@@ -1520,8 +1520,8 @@ What the pass shows. Given the calendar, the best flexible models keep an advant
 days, significant against one model per panel, and lose 6% to 11% on reaction days, where a firm's own announcement
 history does better than a pooled model. Over all days the two cancel to within 0.2% to 0.4%, and no test separates
 the combined classical model from the best flexible ones. The classical model has the GARCH-t parameters of each
-name and eleven numbers per panel (two multipliers, three for the announcement variance, six and a constant for the
-rescaling, of which the reaction-day multiplier is no longer used).
+name and eleven numbers per panel: the day-after multiplier, three for the announcement variance, and six with a
+constant for the rescaling.
 
 | | Prediction | Result |
 |---|---|---|
