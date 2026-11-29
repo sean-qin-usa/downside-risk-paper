@@ -14,6 +14,11 @@ The five claims checked are those of `docs/EARNINGS_CALENDAR_RESULTS.md` (Sectio
 
 Open: the full text of Deng (2008, chapter 3), which is restricted to its university and is the closest precedent for C1.
 
+Two later findings were checked on 29 November 2026 (Section 5):
+
+- **Drift in the announcement effect (C6).** That the market response to earnings announcements has risen since about 2001 is established: Beaver, McNichols and Wang (2018, 2020) for US firms to 2016, and a 2025 working paper (Cai, Fu, Lau and Zhang) for a global panel to 2023, with dips after volatility spikes. The rise is not ours to claim. What was not found is a one-day series for large US stocks through 2024, or its consequence for a risk model fitted on earlier years.
+- **The largest firms and the rest of the index (C7).** That reports by large firms move the index beyond their own weight is known (Ogneva, Xia and Ye, working paper 2022; Christensen, Timmermann and Veliyev 2025, who remove the announcer from the index and find jumps when Apple, Amazon or Microsoft report). The daily variance of the index without reporters against a GARCH forecast, and the 20% figure, were not found. The statement that other firms' reports show nothing is in tension with two papers that find effects growing with the number of announcers (Christensen et al. 2025; Kim, Schonberger, Wasley and Yang 2024) and should not be made without that qualification.
+
 ## 1. Verdict by claim
 
 | Claim | Verdict | Closest papers | What they do and do not do |
@@ -212,3 +217,35 @@ No paper was found that reports VaR or ES breach rates of standard models on ear
 - Connolly and Stivers (2005), Kim et al. (2024), Peng and Yao (2022), Xiao and Zhou (2018), Hizmeri et al. (2022), Branco et al. (2024), Bekaert and Wu (2000), Gaglianone et al. (2011), Bégin, Dorion and Gauthier (2020), Jeon, McCurdy and Zhao (2022): abstracts only; the last four were located as background and are not relied on above.
 - Two non-academic items appeared only as search-engine summaries and could not be opened: a practitioner blog post describing an "event-aware" GARCH with a release-day variance multiplier for economic announcements (simulation only, per the summary), and a university course exercise that pairs single-stock VaR hit ratios with an earnings-day flag. Neither could be verified.
 - Vendor risk-model documentation (Barra, Axioma, Northfield, Bloomberg) on earnings-date adjustments was searched for and not found.
+
+## 5. Two later findings: the drift in the announcement effect, and the largest firms (search date 29 November 2026)
+
+Checked after Sections 15 and 16 of the results note. Several publishers refused automated access; neither Beaver, McNichols and Wang paper was read in full. Read levels are given per source.
+
+| Claim | Verdict | Closest papers |
+|---|---|---|
+| C6. The reaction to earnings announcements, as reaction-day variance relative to ordinary days, has grown for large US stocks (a multiple of about 6 in 2008-2013, 10 to 13 in 2016-2024), lowest in crisis years and highest in calm years | PARTLY ANTICIPATED: the rise and its dips after volatility spikes are known; the one-day series for large US stocks to 2024 was not found | Beaver, McNichols and Wang (2020); Thomas, Zhang and Zhu (2022); Cai, Fu, Lau and Zhang (working paper, 2025) |
+| C7. On reaction days of the ten largest S&P 500 firms the index without that day's reporters is about 20% more variable than a GARCH model expects; other firms' reports show nothing | PARTLY ANTICIPATED: large firms move the index beyond their weight, the index without the announcer included; the daily variance against a volatility model and the top-ten contrast were not found | Patton and Verardo (2012); Ogneva, Xia and Ye (working paper, 2022); Christensen, Timmermann and Veliyev (2025) |
+
+### Sources for C6
+
+- Beaver, W. H., McNichols, M. F. and Wang, Z. Z. (2018), Review of Accounting Studies 23(1), 95-135. Read: abstract and the authors' school summary. US-listed firms, 1971 to 2011, three-day windows: the volatility ratio at announcements is 2.54 against 1.18 otherwise, 3.51 on average in 2002 to 2011 and 4.15 in 2011; larger for big firms.
+- Beaver, W. H., McNichols, M. F. and Wang, Z. Z. (2020), Journal of Accounting and Economics 69(1), 101244. Read: abstracts of the published article and the 2017 working paper. A marked increase from 2001 to 2016 in return variability and volume at announcements; bundled guidance, analyst forecasts and reported line items explain a large part and an increase remains; one-day windows show about twice the three-day response. Yearly values not verified.
+- Landsman, W. R. and Maydew, E. L. (2002), Journal of Accounting Research 40(3), 797-808. Abstract only. No decline over three decades; if anything an increase.
+- Ball, R. and Shivakumar, L. (2008), Journal of Accounting Research 46(5), 975-1016. Abstract only. The four announcement windows explain 5% to 9% of annual return variation; a recent increase is only partly due to concurrent management forecasts.
+- Shao, S., Stoumbos, R. and Zhang, X. F. (2021), Review of Accounting Studies 26(4). Read: the April 2019 working paper. 1973 to 2015: announcement returns explain about 10% of annual returns to 2003 and about 20% after.
+- Thomas, J., Zhang, F. and Zhu, W. (2022), The Accounting Review 97(6), 417-443. Abstract, and the description in Cai et al. The ratio of event to non-event volatility is distorted by noise in the denominator; they recommend the difference. This is the published basis for the dips in crisis years.
+- Cai, Fu, Lau and Zhang (working paper, July 2025), "Is there a global upward trend in the information content of earnings announcements?" Read in full. 58 countries with the US, 2000 to 2023, three-day abnormal variance ratio: about 1.9 in 2000 and 3.3 in 2023, with troughs in 2009 and 2021 attributed to market volatility after the crisis and COVID; concurrent disclosures explain 28% of the trend. The closest source: it extends past 2016 and shows the dependence on volatility, for pooled global firms.
+- Sammon, M. (2025), Management Science 71(6), 4582-4598. Read: 2022 slides and the abstract. The share of annual volatility on earnings days rose from the 1990s to the 2010s, partly with passive ownership.
+- Andrei, D., Friedman, H. and Ozel, N. B. (2023), Journal of Financial Economics 149(2), 179-217. Read: the 2021 working paper. Earnings response coefficients are higher on days of high VIX, which suggests the crisis-year dip in a variance ratio comes from its denominator.
+
+### Sources for C7
+
+- Patton, A. J. and Verardo, M. (2012), Review of Financial Studies 25(9), 2789-2839. Read: the 2009 working paper. S&P 500 constituents, 1995 to 2006: the announcer's realized beta rises on the announcement day (by 0.13 for good news, 0.08 for bad), about four fifths of it from higher covariance with other stocks; little variation by market value; the effect on market variance is assumed negligible. The mechanism only.
+- Savor, P. and Wilson, M. (2016), Journal of Finance 71(1), 83-138. Read: the December 2011 working paper. A portfolio of announcers earns 9.9% a year and predicts aggregate earnings growth. The mechanism only.
+- Chan, K. F. and Marsh, T. (2022), Journal of Financial Economics 144(3), 1022-1042. Abstract only. Beta is priced only on days when influential S&P 500 firms report early in the season.
+- Ogneva, M., Xia, J. and Ye, T. (working paper, August 2022), "What moves the market? Individual firms' earnings announcements as drivers of index returns." Read in full (archived copy). The 100 largest firms, 2004 to 2021, index futures in 15-minute windows: the absolute index return is 0.5 basis points higher, a quarter of the effect of a macroeconomic announcement and above the 0.14 basis points the firm's own weight accounts for; declining over time. No split of the ten largest, no daily index without reporters, no volatility-model benchmark.
+- Christensen, K., Timmermann, A. and Veliyev, B. (2025), Journal of Financial Economics 167, 104010. Read: the arXiv version. The 50 most liquid S&P 500 names after hours, 2008 to 2020, the index fund with the announcer's weighted price removed: an after-hours jump on 3.6% of days with no announcer, 30% when Apple reports, high for Amazon, Microsoft and Facebook, low for Tesla and Salesforce; 21% with seven to nine announcers. The closest source; jumps, not daily variance.
+- Kim, Schonberger, Wasley and Yang (2024), The Accounting Review 99(4), 251-279 (also Section 3). Abstract only. Aggregated earnings information forecasts index volatility in an EGARCH with macroeconomic controls, most when more firms announce. In tension with "other firms show nothing".
+- Barth and So (2014), also Section 3: option-implied announcement risk premia are larger for bellwether firms. Bonsall, Bozanic and Fischer (2013), Anilowski, Feng and Skinner (2007), Foster (1981): citations confirmed, abstracts only or not read.
+

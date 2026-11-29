@@ -1237,9 +1237,10 @@ breach rate on those 266 days from 2.6% to 0.8%. The gain is not significant.
    from 0.2% in 2016. A book needs the calendar when it has fewer than about ten effective names.
 3. The law's one assumption, that the news is the firm's own, holds for ordinary firms and is doubtful for the ten
    largest: on their reaction days the rest of the index is about 20% more variable (t about 3 over twenty years,
-   clean placebo, not stable by period). That reports by large firms carry market-wide news is in the literature
-   (Patton and Verardo 2012; Savor and Wilson 2016; neither read for this note yet, see `docs/WORKLIST.md` 7.9), so
-   the contribution here would be its size in VaR terms, which is small and not significant for the index.
+   clean placebo, not stable by period). That reports by large firms move the index beyond their own weight, the index without the announcer included,
+   is in the literature (`docs/PRIOR_WORK.md`, Section 5: Ogneva, Xia and Ye 2022; Christensen, Timmermann and
+   Veliyev 2025), and two papers find effects that grow with the number of announcers, against the null found here
+   for the other firms. The contribution would be its size in VaR terms, which is small and not significant.
 
 | | Prediction | Result |
 |---|---|---|
@@ -1353,7 +1354,10 @@ the loss sum weights each day by its volatility. The expression against the gain
 Fitting each type's tail on the loss side with sigma weights cuts the largest error from 1.4 to 0.5 points. No
 variant is exact on both panels.
 
-What this does to Sections 9.1 and 14. The value of the calendar is not a constant: the same multipliers gain 6.8%
+What this does to Sections 9.1 and 14. That the response to earnings announcements has risen since about 2001 and
+dips after volatility spikes is established in the accounting literature (`docs/PRIOR_WORK.md`, Section 5: Beaver,
+McNichols and Wang 2020; Cai, Fu, Lau and Zhang 2025); the consequence for an equation fitted on earlier years is
+what is shown here. The value of the calendar is not a constant: the same multipliers gain 6.8%
 before the test period and 7.7% in it on the CRSP panel, 3.8% and 5.7% on US large caps, and the reaction-day gap
 in mean log|z| moves between 0.8 (2008, 2020) and 1.5 (2017, 2024) by year. The equation of 9.1 forecast the test
 period within about half a point at 2.5% (0.6 and 0.2 in 9.1; 0.3 and 0.5 with the multipliers of 16.3) because it runs 0.6 and 1.4 points high on its own sample and the effect
