@@ -1476,3 +1476,57 @@ within 0.3 points everywhere.
 | D3 | With r83's fitting the largest gap is under 0.7 points | Fails (1.3 on each panel) |
 | D4 | As a forecast, within 1.0 point of the test rows' gain at 2.5% | Holds (-0.6; -0.3); at 1% the CRSP gap is -2.8 |
 | D5 | Portfolios: realized 0.85 to 1.15 of V for single names, within 0.3 points for 5 to 20 names | Fails (0.81 to 1.44; gaps up to 0.9 points) |
+
+## 19. The three fixes in one classical model, against the flexible models (`tools/r100_combined_classical.py`)
+
+Each fix to GARCH-t had been tested alone or in pairs: the earnings calendar (the masked filter, Section 5), the
+firm's own announcement variance on the reaction day (9.3), and a six-number rescaling on ordinary days (Section
+11). This pass puts them in one model and scores it against the four flexible quantile models that were given the
+calendar. Every parameter is chosen before the test period; the same test rows for every model (206,088 on the CRSP
+panel, 543,867 on US large caps). Predictions P1 to P5 were written before the run.
+
+Gain in pinball loss over GARCH-t:
+
+| Model | CRSP 2.5% | CRSP 1% | US 2.5% | US 1% |
+|---|---|---|---|---|
+| Masked calendar GARCH-t | 9.2% | 15.8% | 6.5% | 10.6% |
+| with the firm's announcement variance | 9.6% | 16.2% | 7.0% | 11.2% |
+| with the six-number rescaling | 9.9% | 16.7% | 7.1% | 11.2% |
+| with both: the combined classical model | 10.3% | 17.1% | 7.5% | 11.9% |
+| Trees, calendar inputs | 9.3% | 16.0% | 7.0% | 10.6% |
+| Trees on the robust scale, calendar inputs | 10.6% | 17.4% | 7.7% | 11.5% |
+| Trees on the masked scale, calendar inputs | 10.2% | 17.4% | 7.6% | 11.4% |
+| Neural network, calendar inputs | 10.7% | 17.2% | 7.6% | 12.0% |
+
+The combined classical model against the best flexible model of each column (loss difference as a share of the
+flexible model's loss, DM in brackets; negative means the flexible model is ahead): -0.4% (-1.2), -0.4% (-0.7),
+-0.2% (-0.7), -0.2% (-0.3). It is in the 90% model confidence set at both levels on both panels, with the flexible
+models. GARCH-t, the calendar-only model and the calendar with the announcement variance alone are outside it
+everywhere; the calendar with the rescaling alone is inside in one case of four (CRSP, 1%). The two additions are
+worth the same with or without the other: the announcement variance 0.4 to 0.6 points, the rescaling 0.5 to 0.9
+points. Breach rates of the combined model: 2.72% and 0.99% (CRSP), 2.95% and 1.31% (US large caps), against 2.71%
+to 3.37% and 1.04% to 1.41% for the flexible models.
+
+Where each side is ahead, 2.5%:
+
+| Combined classical model against | CRSP reaction days | CRSP ordinary days | US reaction days | US ordinary days |
+|---|---|---|---|---|
+| Trees, calendar inputs | +11.0% (2.5) | +0.6% (1.2) | +8.6% (4.3) | +0.3% (0.6) |
+| Trees on the robust scale | +6.4% (1.7) | -0.7% (-1.8) | +8.6% (4.1) | -0.6% (-2.2) |
+| Trees on the masked scale | +6.8% (1.5) | -0.3% (-0.7) | +9.6% (4.6) | -0.6% (-1.3) |
+| Neural network | +8.6% (2.1) | -1.0% (-2.7) | +7.5% (4.8) | -0.4% (-1.4) |
+
+What the pass shows. Given the calendar, the best flexible models keep an advantage of 0.6% to 1.0% on ordinary
+days, significant against one model per panel, and lose 6% to 11% on reaction days, where a firm's own announcement
+history does better than a pooled model. Over all days the two cancel to within 0.2% to 0.4%, and no test separates
+the combined classical model from the best flexible ones. The classical model has the GARCH-t parameters of each
+name and eleven numbers per panel (two multipliers, three for the announcement variance, six and a constant for the
+rescaling, of which the reaction-day multiplier is no longer used).
+
+| | Prediction | Result |
+|---|---|---|
+| P1 | The combined model gains 10.0% to 10.8% (CRSP) and 7.1% to 7.8% (US) at 2.5% | Holds (10.3; 7.5) |
+| P2 | Within 0.6% of the best flexible model's loss at 2.5% and 1.2% at 1%, DM above -2 | Holds (-0.4, -0.4, -0.2, -0.2; DM -1.2 to -0.3) |
+| P3 | In the 90% model confidence set at 2.5% on both panels | Holds, at 1% as well |
+| P4 | Announcement variance worth 0.3 to 0.7 points, rescaling 0.3 to 1.0, with or without the other | Holds (0.42 and 0.49; 0.72 and 0.51) |
+| P5 | Ahead of every flexible model on reaction days; 0.5% to 1.1% behind the best on ordinary days | Holds (+6.4% to +11.0%; -1.0% and -0.6%) |
