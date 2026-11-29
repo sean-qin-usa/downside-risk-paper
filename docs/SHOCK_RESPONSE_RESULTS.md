@@ -15,6 +15,10 @@ printed by `tools/make_r71_summary.py` from the committed result files.
 Universes: the canonical CRSP panel (200 stocks, 221,600 test rows, frozen fits) and the six panels of
 `docs/PANELS_PRECOMMIT.md`, each with its own models and a strict calendar split.
 
+The canonical panel's earnings figures (the earnings paragraph of Section 2, predictions P8 to P11, Table 8) are on
+the I/B/E/S calendar, 186 names, regenerated on 29 November 2026. The first version used calendars for 151 names
+looked up under old tickers; `docs/EARNINGS_CALENDAR_RESULTS.md`, Section 12.1, compares the two.
+
 ## 1. The identity
 
 GARCH(1,1) sets `s2[t+1] = omega + alpha * e[t]^2 + beta * s2[t]`. Hold every return fixed except the one on day `s`,
@@ -74,11 +78,12 @@ canonical panel (+1.5%) and does not on US large caps (-0.1%), where shocks that
 
 **Three quarters of the shocks are earnings announcements.** A shock is an earnings shock if it falls on an
 announcement date or the next trading day; about 3% of days do. Of top-decile rows, 75.5% on US large caps (201 of 201
-names with dates) and 71.7% on the canonical panel (151 of 200) have an earnings shock as their largest (Table 8).
-Lambda is 0.10 after earnings shocks on both panels, and 0.35 and 0.20 after other shocks. Among all rows with D above
+names with dates) and 73.6% on the canonical panel (186 of 200) have an earnings shock as their largest (Table 8).
+Lambda is 0.10 after earnings shocks on both panels; after other shocks it is 0.35 on US large caps and 0.10 on the
+canonical panel. Among all rows with D above
 0.10 on US large caps it is 0.10 after earnings shocks and 1.2 after others. A correction applied only after earnings
 shocks, which needs no parameter and nothing that is not on a calendar, beats GARCH-t over all days on both panels
-(+0.6%, DM 4.2 and 4.0) and recovers about four fifths of the pooled trees' top-decile gain on US large caps and
+(+0.6%, DM 4.2 on US large caps; +0.8%, DM 5.7 on the canonical panel) and recovers about four fifths of the pooled trees' top-decile gain on US large caps and
 about half on the canonical panel.
 
 **Across asset classes lambda orders the results.** Lambda is 0.20 on international large caps (Section 5), 0.05 on crypto, 0.40 on currencies, 0.85 on equity
@@ -127,10 +132,10 @@ international panel; the international entries are in Section 5.
 | P5 | at ages 22 to 42 the high-beta tercile has the lower breach rate | holds (2.00 against 2.40) | holds (1.56 against 2.33) |
 | P6 | canonical subgroups: lambda below 0.5 and breach at ages 6 to 15 below 1.5% in each | holds | n/a |
 | P7 | D locates the gain at least as well as the kurtosis score | holds (+12.9% against +8.2%) | **fails** (+4.8% against +5.1%) |
-| P8 | at least half of top-decile rows have an earnings shock | holds (71.7%) | holds (75.5%) |
-| P9 | lambda lower after earnings shocks; above 0.3 after others | first part holds; second **fails** (0.20) | holds (0.10, 0.35) |
+| P8 | at least half of top-decile rows have an earnings shock | holds (73.6%) | holds (75.5%) |
+| P9 | lambda lower after earnings shocks; above 0.3 after others | both parts **fail** (0.10 after both kinds; on the old calendar 0.10 and 0.20) | holds (0.10, 0.35) |
 | P10 | correction and trees gain more after earnings shocks | holds | holds |
-| P11 | earnings-only correction beats GARCH-t over all days; top-decile edge at least the all-shock correction's | first part holds; second **fails** (3.8% against 4.5%) | holds (4.2% against 4.2%) |
+| P11 | earnings-only correction beats GARCH-t over all days; top-decile edge at least the all-shock correction's | first part holds; second **fails** (4.4% against 6.3%) | holds (4.2% against 4.2%) |
 | S1 | SPA rejects GARCH-t against the flexible set in the top decile at all three levels | holds | holds |
 | S2 | SPA does not reject GARCH-t in deciles 1 to 8 at 2.5% | **fails** (p < 0.001; the neural network gains 1.3%) | holds (p = 0.053) |
 | S3 | flexible set does not reject Beta-t-EGARCH in the top decile; learned tail on it does | holds | holds |
@@ -317,7 +322,7 @@ All days:
 
 | universe | names with dates | days in an earnings window | top-decile rows whose largest shock is an earnings shock | lambda, earnings shocks | lambda, other shocks | corrected GARCH-t edge: earnings / other | pooled trees edge: earnings / other |
 |---|---|---|---|---|---|---|---|
-| CRSP stocks (canonical, 200) | 151 | 3.1% | 71.7% | 0.10 [0.05, 0.15] | 0.20 [0.05, 0.25] | +5.7% (3.97) / +2.2% (0.68) | +7.7% (6.25) / +6.1% (2.13) |
+| CRSP stocks (canonical, 200) | 186 | 3.2% | 73.6% | 0.10 [0.05, 0.10] | 0.10 [0.05, 0.20] | +6.8% (5.35) / +5.4% (1.84) | +8.2% (7.48) / +7.9% (3.6) |
 | US large caps (201) | 201 | 3.2% | 75.5% | 0.10 [0.05, 0.15] | 0.35 [0.17, 0.70] | +5.8% (6.19) / -0.1% (0.29) | +5.3% (8.07) / +4.7% (4.57) |
 
 ### Table 9. Subgroups: lambda (2.5% pinball, top decile) and GARCH-t's 2.5% breach rate at shock ages 1-10 and 6-15
@@ -325,16 +330,16 @@ All days:
 | universe | grouping | group | names | lambda [95%] | breach, ages 1-10 | breach, ages 6-15 | pooled trees' top-decile edge |
 |---|---|---|---|---|---|---|---|
 | CRSP stocks (canonical, 200) | sic | business services | 25 | 0.15 [0.05, 0.25] | 0.58 | 0.57 | +6.5% (2.42) |
-| CRSP stocks (canonical, 200) | sic | finance, insurance, real estate | 44 | 0.20 [0.00, 0.75] | 0.34 | 0.32 | +6.8% (2.36) |
+| CRSP stocks (canonical, 200) | sic | finance, insurance, real estate | 44 | 0.20 [0.00, 0.80] | 0.34 | 0.32 | +6.8% (2.36) |
 | CRSP stocks (canonical, 200) | sic | manufacturing, durable | 36 | 0.05 [0.00, 0.10] | 0.54 | 0.99 | +8.5% (3.73) |
 | CRSP stocks (canonical, 200) | sic | manufacturing, nondurable | 30 | 0.05 [-0.05, 0.10] | 0.43 | 0.80 | +12.0% (4.4) |
 | CRSP stocks (canonical, 200) | sic | other divisions | 24 | 0.10 [0.05, 0.15] | 0.89 | 1.06 | +4.9% (3.12) |
 | CRSP stocks (canonical, 200) | sic | trade | 22 | 0.15 [0.00, 0.20] | 0.00 | 0.75 | +10.6% (5.75) |
 | CRSP stocks (canonical, 200) | sic | transport, communications, utilities | 15 | 0.15 [-0.05, 0.15] | 0.47 | 0.90 | +8.2% (4.5) |
-| CRSP stocks (canonical, 200) | cohort | largecap | 74 | 0.05 [0.05, 0.20] | 0.30 | 0.96 | +7.0% (5.46) |
+| CRSP stocks (canonical, 200) | cohort | largecap | 74 | 0.05 [0.05, 0.15] | 0.30 | 0.96 | +7.0% (5.46) |
 | CRSP stocks (canonical, 200) | cohort | smallcap | 126 | 0.10 [0.05, 0.15] | 0.49 | 0.63 | +8.5% (8.91) |
 | CRSP stocks (canonical, 200) | vol | high volatility tercile | 67 | 0.10 [0.05, 0.15] | 0.71 | 0.82 | +8.2% (6.98) |
-| CRSP stocks (canonical, 200) | vol | low volatility tercile | 67 | 0.20 [0.05, 0.63] | 0.47 | 1.11 | +4.8% (1.63) |
+| CRSP stocks (canonical, 200) | vol | low volatility tercile | 67 | 0.20 [0.05, 0.60] | 0.47 | 1.11 | +4.8% (1.63) |
 | CRSP stocks (canonical, 200) | vol | mid volatility tercile | 66 | 0.10 [0.05, 0.20] | 0.09 | 0.33 | +9.9% (6.28) |
 | US large caps (201) | vol | high volatility tercile | 67 | 0.15 [0.10, 0.30] | 0.85 | 0.63 | +5.4% (4.66) |
 | US large caps (201) | vol | low volatility tercile | 67 | 0.15 [0.10, 0.20] | 0.95 | 0.74 | +4.8% (5.89) |
