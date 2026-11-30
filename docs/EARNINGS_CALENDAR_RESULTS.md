@@ -2292,3 +2292,57 @@ stricter of the two.
 | X3 | At three quarters, under 0.25% | Holds |
 | Y1 | (third follow-up) Bottom-up: 0.35% to 1.0% at a quarter, positive for 70% of books; 0.1% to 0.6% at a half | Quarter holds (0.40%, 70%); half **fails** (-0.08%) |
 | Y2 | Bottom-up at zero within 0.5 points of the top-down gain | Holds (1.32% against 1.26%) |
+
+## 28. Two attempts to make the equation right for books: both fail (`tools/r109_filter_echo.py`, `tools/r110_calibrated_equation.py`)
+
+The equation of Section 9.1 is within about half a point for single stocks (16.4) and two to three times too high
+for hedged books of fifty names or more (Sections 23 and 25). An equation that is wrong by that much where it
+matters cannot carry weight, so two explanations were tested, each with predictions and a reading written before
+its run.
+
+The filter's echo (r109, S&P 500 books of Section 25). A GARCH forecast is a weighted sum of past squared returns,
+each of which carried its day's scheduled variance, so the forecast already holds an echo of the schedule,
+`A_t = beta A_{t-1} + alpha e_{t-1}`, and adding the day's full scheduled variance on top might count the reporting
+season twice. Removing the echo in closed form, with nothing fitted, gives a VaR that is worse than the old informed
+VaR in nearly every cell (by 0.2 to 1.0 points of loss; better in 25% to 45% of books) and an equation that
+overstates more, not less (2.9% to 3.4% predicted against 0.7% to 1.7% realized from two hundred names). The echo
+is 15% of a hedged book's variance, about the size of the scheduled share itself, but removing it does not help.
+All four predictions fail.
+
+The calibration slope (follow-up of r109, then r110 on the three panels of Section 23). On the S&P 500 books the
+squared standardized return rises with the scheduled share of variance with a slope of 0.69 to 0.83, not 1, before
+the test period as in it. The equation takes the forecaster's scale as the truth; if the truth is `1 + b x` where
+the forecaster says `1 + x`, then to second order the forecast earns `(2b - 1)` times what the equation says, so a
+quarter too much scheduled variance halves the gain. Tested where no slope had been looked at, with the slope taken
+from each book's pre-test days:
+
+| | Cells within the larger of 0.4 points and 30% of the realized gain |
+|---|---|
+| The equation as it was | 5 of 24 |
+| The equation with the pre-test slope | 10 of 24 (US large caps 6 of 8, CRSP 3 of 8, holdout 1 of 8) |
+| Predicted (at least) | 18 of 24 |
+
+It helps on US large caps and fails overall. On the holdout the slope before the test period (0.85 to 1.21) is not
+the slope in it (0.63 to 0.86), and on the CRSP panel the correction is too strong in small books, where the
+change of scale on a heavy day is not small and the second-order argument does not apply. Shrinking the forecast
+by the pre-test slope does not improve it (better in 8 of 24 cells). By the reading fixed beforehand the equation
+is not claimed for books in any form.
+
+What stands. The slope below one in the test period on every panel and book size (0.44 to 0.91) is a fact worth
+keeping: scheduled variance per reporter is lower on days when many firms report, which fits the muted reaction to
+announcements on crowded days documented in the accounting literature (Hirshleifer, Lim and Teoh 2009; not read
+for this check). The equation remains what 16.4 said it is: a conversion from scale ratios to a loss gain that is
+accurate when the ratios are right, and no better than the ratios when they are not. Four attempts to make it a
+forecast of the calendar's value (16.1, 18, and the two here) have failed, and the paper should not present it as
+one.
+
+| | Prediction | Result |
+|---|---|---|
+| E1 | Echo-corrected VaR better than the old informed VaR from 20 names, by 0.1 to 1.0 points | **Fails**: worse by 0.0 to 0.8 points |
+| E2 | Equation with the echo-corrected scale within the larger of 0.4 points and 30% of the realized gain | **Fails**: about twice to four times too high |
+| E3 | The same truth explains the old VaR's shortfall | **Fails** |
+| E4 | Single names: echo-corrected VaR gains 0.5 to 2.5 points more than the old | **Fails**: 0.6 to 1.0 points less |
+| E5 | Long-only books of 50 names or more: everything within 0.2 points of zero | Holds |
+| C1 | Pre-test slope 0.5 to 0.95 for books of 20 to 100 names on each panel | Holds on US large caps and CRSP; **fails** on the holdout (up to 1.21) |
+| C2 | Calibrated prediction within tolerance in 18 of 24 cells; the equation as it was in at most 10 | **Fails**: 10; the second part holds (5) |
+| C3 | Shrunk forecast at least as good in 16 of 24 cells, its prediction within tolerance in 18 | **Fails**: 8 and 14 |

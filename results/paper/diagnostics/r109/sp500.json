@@ -1,0 +1,986 @@
+{
+ "universe": "S&P 500 members with a return on every day 2005-2024",
+ "predictions_written_before_run": "see the script header (E1-E5)",
+ "firms": 478,
+ "variance_ratio_pre_test": {
+  "reaction day": 9.41,
+  "day after": 1.68
+ },
+ "books": {
+  "long": {
+   "1": {
+    "books": 478,
+    "alpha": 0.0633,
+    "beta": 0.9229,
+    "echo_share_of_variance_test": 0.1075,
+    "scheduled_share_of_variance_test": 0.1262,
+    "0.01": {
+     "gain_old": 9.1,
+     "gain_new": 8.33,
+     "new_over_old_points": -0.77,
+     "V_old_as_r106": 10.01,
+     "predicted_gain_new": 10.73,
+     "predicted_gain_old": 9.85,
+     "breach_plain": 1.27,
+     "breach_old": 1.28,
+     "breach_new": 1.41,
+     "new_over_old_se": 0.09,
+     "new_over_old_share_of_books": 0.44,
+     "gain_new_se": 0.44
+    },
+    "0.025": {
+     "gain_old": 5.39,
+     "gain_new": 4.76,
+     "new_over_old_points": -0.63,
+     "V_old_as_r106": 6.17,
+     "predicted_gain_new": 6.85,
+     "predicted_gain_old": 6.05,
+     "breach_plain": 2.82,
+     "breach_old": 3.06,
+     "breach_new": 3.24,
+     "new_over_old_se": 0.06,
+     "new_over_old_share_of_books": 0.38,
+     "gain_new_se": 0.26
+    },
+    "follow_up": {
+     "slope_test": 1.12,
+     "slope_test_se": 0.04,
+     "slope_pre_test": 0.88,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.07,
+     "heaviest_days_scheduled": 1.01,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 3.65,
+      "0.5": 4.86,
+      "0.75": 5.32,
+      "1.0": 5.39,
+      "1.25": 5.22,
+      "1.5": 4.86
+     }
+    }
+   },
+   "10": {
+    "books": 40,
+    "alpha": 0.0885,
+    "beta": 0.9014,
+    "echo_share_of_variance_test": 0.0301,
+    "scheduled_share_of_variance_test": 0.0336,
+    "0.01": {
+     "gain_old": 0.24,
+     "gain_new": 0.13,
+     "new_over_old_points": -0.11,
+     "V_old_as_r106": 0.94,
+     "predicted_gain_new": 0.99,
+     "predicted_gain_old": 0.87,
+     "breach_plain": 1.53,
+     "breach_old": 1.47,
+     "breach_new": 1.53,
+     "new_over_old_se": 0.06,
+     "new_over_old_share_of_books": 0.3,
+     "gain_new_se": 0.12
+    },
+    "0.025": {
+     "gain_old": 0.45,
+     "gain_new": 0.39,
+     "new_over_old_points": -0.07,
+     "V_old_as_r106": 0.62,
+     "predicted_gain_new": 0.67,
+     "predicted_gain_old": 0.58,
+     "breach_plain": 3.22,
+     "breach_old": 3.13,
+     "breach_new": 3.19,
+     "new_over_old_se": 0.03,
+     "new_over_old_share_of_books": 0.38,
+     "gain_new_se": 0.09
+    },
+    "follow_up": {
+     "slope_test": 0.94,
+     "slope_test_se": 0.07,
+     "slope_pre_test": 0.9,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.59,
+     "heaviest_days_scheduled": 1.56,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 0.29,
+      "0.5": 0.41,
+      "0.75": 0.46,
+      "1.0": 0.45,
+      "1.25": 0.4,
+      "1.5": 0.33
+     }
+    }
+   },
+   "50": {
+    "books": 40,
+    "alpha": 0.0965,
+    "beta": 0.8932,
+    "echo_share_of_variance_test": 0.0072,
+    "scheduled_share_of_variance_test": 0.0079,
+    "0.01": {
+     "gain_old": -0.08,
+     "gain_new": -0.16,
+     "new_over_old_points": -0.09,
+     "V_old_as_r106": 0.05,
+     "predicted_gain_new": 0.05,
+     "predicted_gain_old": 0.04,
+     "breach_plain": 1.52,
+     "breach_old": 1.5,
+     "breach_new": 1.52,
+     "new_over_old_se": 0.01,
+     "new_over_old_share_of_books": 0.1,
+     "gain_new_se": 0.02
+    },
+    "0.025": {
+     "gain_old": -0.02,
+     "gain_new": -0.04,
+     "new_over_old_points": -0.03,
+     "V_old_as_r106": 0.03,
+     "predicted_gain_new": 0.03,
+     "predicted_gain_old": 0.03,
+     "breach_plain": 3.29,
+     "breach_old": 3.27,
+     "breach_new": 3.29,
+     "new_over_old_se": 0.01,
+     "new_over_old_share_of_books": 0.15,
+     "gain_new_se": 0.01
+    },
+    "follow_up": {
+     "slope_test": 1.68,
+     "slope_test_se": 0.37,
+     "slope_pre_test": 3.18,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.1,
+     "heaviest_days_scheduled": 1.1,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": -0.0,
+      "0.5": -0.0,
+      "0.75": -0.01,
+      "1.0": -0.02,
+      "1.25": -0.02,
+      "1.5": -0.03
+     }
+    }
+   },
+   "200": {
+    "books": 40,
+    "alpha": 0.0987,
+    "beta": 0.8918,
+    "echo_share_of_variance_test": 0.0018,
+    "scheduled_share_of_variance_test": 0.002,
+    "0.01": {
+     "gain_old": -0.01,
+     "gain_new": -0.04,
+     "new_over_old_points": -0.03,
+     "V_old_as_r106": 0.0,
+     "predicted_gain_new": 0.0,
+     "predicted_gain_old": 0.0,
+     "breach_plain": 1.5,
+     "breach_old": 1.49,
+     "breach_new": 1.5,
+     "new_over_old_se": 0.0,
+     "new_over_old_share_of_books": 0.0,
+     "gain_new_se": 0.0
+    },
+    "0.025": {
+     "gain_old": -0.0,
+     "gain_new": -0.01,
+     "new_over_old_points": -0.01,
+     "V_old_as_r106": 0.0,
+     "predicted_gain_new": 0.0,
+     "predicted_gain_old": 0.0,
+     "breach_plain": 3.35,
+     "breach_old": 3.34,
+     "breach_new": 3.35,
+     "new_over_old_se": 0.0,
+     "new_over_old_share_of_books": 0.0,
+     "gain_new_se": 0.0
+    },
+    "follow_up": {
+     "slope_test": 1.07,
+     "slope_test_se": 0.73,
+     "slope_pre_test": 16.11,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.01,
+     "heaviest_days_scheduled": 1.02,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": -0.0,
+      "0.5": -0.0,
+      "0.75": -0.0,
+      "1.0": -0.0,
+      "1.25": -0.01,
+      "1.5": -0.01
+     }
+    }
+   }
+  },
+  "hedged": {
+   "1": {
+    "books": 478,
+    "alpha": 0.0619,
+    "beta": 0.9019,
+    "echo_share_of_variance_test": 0.1603,
+    "scheduled_share_of_variance_test": 0.2068,
+    "0.01": {
+     "gain_old": 12.51,
+     "gain_new": 11.43,
+     "new_over_old_points": -1.07,
+     "V_old_as_r106": 14.6,
+     "predicted_gain_new": 14.69,
+     "predicted_gain_old": 13.46,
+     "breach_plain": 1.14,
+     "breach_old": 1.32,
+     "breach_new": 1.39,
+     "new_over_old_se": 0.12,
+     "new_over_old_share_of_books": 0.37,
+     "gain_new_se": 0.54
+    },
+    "0.025": {
+     "gain_old": 7.53,
+     "gain_new": 6.55,
+     "new_over_old_points": -0.98,
+     "V_old_as_r106": 9.6,
+     "predicted_gain_new": 9.77,
+     "predicted_gain_old": 8.64,
+     "breach_plain": 2.58,
+     "breach_old": 3.29,
+     "breach_new": 3.36,
+     "new_over_old_se": 0.08,
+     "new_over_old_share_of_books": 0.27,
+     "gain_new_se": 0.35
+    },
+    "follow_up": {
+     "slope_test": 0.88,
+     "slope_test_se": 0.03,
+     "slope_pre_test": 0.7,
+     "heaviest_days_mean_squared_standardized_return_realized": 5.62,
+     "heaviest_days_scheduled": 4.96,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 5.61,
+      "0.5": 7.26,
+      "0.75": 7.77,
+      "1.0": 7.53,
+      "1.25": 6.63,
+      "1.5": 4.98
+     }
+    }
+   },
+   "10": {
+    "books": 40,
+    "alpha": 0.0356,
+    "beta": 0.9546,
+    "echo_share_of_variance_test": 0.1613,
+    "scheduled_share_of_variance_test": 0.2018,
+    "0.01": {
+     "gain_old": 7.04,
+     "gain_new": 6.5,
+     "new_over_old_points": -0.55,
+     "V_old_as_r106": 9.39,
+     "predicted_gain_new": 9.37,
+     "predicted_gain_old": 8.63,
+     "breach_plain": 1.1,
+     "breach_old": 1.07,
+     "breach_new": 1.1,
+     "new_over_old_se": 0.29,
+     "new_over_old_share_of_books": 0.47,
+     "gain_new_se": 0.7
+    },
+    "0.025": {
+     "gain_old": 5.42,
+     "gain_new": 4.73,
+     "new_over_old_points": -0.69,
+     "V_old_as_r106": 6.51,
+     "predicted_gain_new": 6.55,
+     "predicted_gain_old": 5.92,
+     "breach_plain": 2.53,
+     "breach_old": 2.82,
+     "breach_new": 2.82,
+     "new_over_old_se": 0.21,
+     "new_over_old_share_of_books": 0.33,
+     "gain_new_se": 0.45
+    },
+    "follow_up": {
+     "slope_test": 0.73,
+     "slope_test_se": 0.05,
+     "slope_pre_test": 0.64,
+     "heaviest_days_mean_squared_standardized_return_realized": 3.03,
+     "heaviest_days_scheduled": 3.31,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 3.08,
+      "0.5": 4.57,
+      "0.75": 5.28,
+      "1.0": 5.42,
+      "1.25": 5.04,
+      "1.5": 4.16
+     }
+    }
+   },
+   "20": {
+    "books": 40,
+    "alpha": 0.0374,
+    "beta": 0.9518,
+    "echo_share_of_variance_test": 0.1584,
+    "scheduled_share_of_variance_test": 0.2015,
+    "0.01": {
+     "gain_old": 5.58,
+     "gain_new": 5.24,
+     "new_over_old_points": -0.34,
+     "V_old_as_r106": 7.53,
+     "predicted_gain_new": 7.38,
+     "predicted_gain_old": 6.69,
+     "breach_plain": 1.13,
+     "breach_old": 1.11,
+     "breach_new": 1.1,
+     "new_over_old_se": 0.25,
+     "new_over_old_share_of_books": 0.47,
+     "gain_new_se": 0.6
+    },
+    "0.025": {
+     "gain_old": 4.08,
+     "gain_new": 3.63,
+     "new_over_old_points": -0.45,
+     "V_old_as_r106": 5.29,
+     "predicted_gain_new": 5.23,
+     "predicted_gain_old": 4.65,
+     "breach_plain": 2.64,
+     "breach_old": 2.88,
+     "breach_new": 2.89,
+     "new_over_old_se": 0.15,
+     "new_over_old_share_of_books": 0.4,
+     "gain_new_se": 0.38
+    },
+    "follow_up": {
+     "slope_test": 0.83,
+     "slope_test_se": 0.06,
+     "slope_pre_test": 0.74,
+     "heaviest_days_mean_squared_standardized_return_realized": 2.69,
+     "heaviest_days_scheduled": 2.77,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 2.24,
+      "0.5": 3.46,
+      "0.75": 4.02,
+      "1.0": 4.08,
+      "1.25": 3.7,
+      "1.5": 2.84
+     }
+    }
+   },
+   "50": {
+    "books": 40,
+    "alpha": 0.0435,
+    "beta": 0.9432,
+    "echo_share_of_variance_test": 0.1552,
+    "scheduled_share_of_variance_test": 0.1999,
+    "0.01": {
+     "gain_old": 3.05,
+     "gain_new": 1.97,
+     "new_over_old_points": -1.08,
+     "V_old_as_r106": 6.48,
+     "predicted_gain_new": 6.12,
+     "predicted_gain_old": 5.34,
+     "breach_plain": 1.09,
+     "breach_old": 1.14,
+     "breach_new": 1.15,
+     "new_over_old_se": 0.3,
+     "new_over_old_share_of_books": 0.38,
+     "gain_new_se": 0.48
+    },
+    "0.025": {
+     "gain_old": 2.33,
+     "gain_new": 1.5,
+     "new_over_old_points": -0.83,
+     "V_old_as_r106": 4.46,
+     "predicted_gain_new": 4.27,
+     "predicted_gain_old": 3.63,
+     "breach_plain": 2.63,
+     "breach_old": 2.85,
+     "breach_new": 2.83,
+     "new_over_old_se": 0.16,
+     "new_over_old_share_of_books": 0.25,
+     "gain_new_se": 0.29
+    },
+    "follow_up": {
+     "slope_test": 0.7,
+     "slope_test_se": 0.04,
+     "slope_pre_test": 0.68,
+     "heaviest_days_mean_squared_standardized_return_realized": 2.12,
+     "heaviest_days_scheduled": 2.37,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 1.46,
+      "0.5": 2.14,
+      "0.75": 2.42,
+      "1.0": 2.33,
+      "1.25": 1.87,
+      "1.5": 1.02
+     }
+    }
+   },
+   "100": {
+    "books": 40,
+    "alpha": 0.0399,
+    "beta": 0.9498,
+    "echo_share_of_variance_test": 0.1543,
+    "scheduled_share_of_variance_test": 0.1925,
+    "0.01": {
+     "gain_old": 2.3,
+     "gain_new": 1.84,
+     "new_over_old_points": -0.46,
+     "V_old_as_r106": 5.2,
+     "predicted_gain_new": 4.81,
+     "predicted_gain_old": 4.08,
+     "breach_plain": 1.2,
+     "breach_old": 1.25,
+     "breach_new": 1.19,
+     "new_over_old_se": 0.23,
+     "new_over_old_share_of_books": 0.35,
+     "gain_new_se": 0.43
+    },
+    "0.025": {
+     "gain_old": 2.0,
+     "gain_new": 1.67,
+     "new_over_old_points": -0.33,
+     "V_old_as_r106": 3.6,
+     "predicted_gain_new": 3.36,
+     "predicted_gain_old": 2.78,
+     "breach_plain": 2.77,
+     "breach_old": 2.98,
+     "breach_new": 2.88,
+     "new_over_old_se": 0.11,
+     "new_over_old_share_of_books": 0.3,
+     "gain_new_se": 0.25
+    },
+    "follow_up": {
+     "slope_test": 0.78,
+     "slope_test_se": 0.04,
+     "slope_pre_test": 0.68,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.97,
+     "heaviest_days_scheduled": 2.09,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 1.13,
+      "0.5": 1.78,
+      "0.75": 2.04,
+      "1.0": 2.0,
+      "1.25": 1.65,
+      "1.5": 0.96
+     }
+    }
+   },
+   "200": {
+    "books": 40,
+    "alpha": 0.0464,
+    "beta": 0.94,
+    "echo_share_of_variance_test": 0.15,
+    "scheduled_share_of_variance_test": 0.1922,
+    "0.01": {
+     "gain_old": 1.7,
+     "gain_new": 1.3,
+     "new_over_old_points": -0.41,
+     "V_old_as_r106": 4.78,
+     "predicted_gain_new": 4.18,
+     "predicted_gain_old": 3.38,
+     "breach_plain": 1.16,
+     "breach_old": 1.29,
+     "breach_new": 1.23,
+     "new_over_old_se": 0.2,
+     "new_over_old_share_of_books": 0.42,
+     "gain_new_se": 0.34
+    },
+    "0.025": {
+     "gain_old": 1.16,
+     "gain_new": 0.83,
+     "new_over_old_points": -0.34,
+     "V_old_as_r106": 3.33,
+     "predicted_gain_new": 2.93,
+     "predicted_gain_old": 2.3,
+     "breach_plain": 2.67,
+     "breach_old": 3.04,
+     "breach_new": 2.91,
+     "new_over_old_se": 0.1,
+     "new_over_old_share_of_books": 0.35,
+     "gain_new_se": 0.21
+    },
+    "follow_up": {
+     "slope_test": 0.73,
+     "slope_test_se": 0.03,
+     "slope_pre_test": 0.72,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.78,
+     "heaviest_days_scheduled": 2.01,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 0.87,
+      "0.5": 1.3,
+      "0.75": 1.39,
+      "1.0": 1.16,
+      "1.25": 0.63,
+      "1.5": -0.24
+     }
+    }
+   },
+   "300": {
+    "books": 40,
+    "alpha": 0.0422,
+    "beta": 0.9471,
+    "echo_share_of_variance_test": 0.1513,
+    "scheduled_share_of_variance_test": 0.1883,
+    "0.01": {
+     "gain_old": 1.95,
+     "gain_new": 1.33,
+     "new_over_old_points": -0.62,
+     "V_old_as_r106": 4.63,
+     "predicted_gain_new": 4.16,
+     "predicted_gain_old": 3.42,
+     "breach_plain": 1.19,
+     "breach_old": 1.27,
+     "breach_new": 1.27,
+     "new_over_old_se": 0.22,
+     "new_over_old_share_of_books": 0.35,
+     "gain_new_se": 0.36
+    },
+    "0.025": {
+     "gain_old": 1.2,
+     "gain_new": 0.7,
+     "new_over_old_points": -0.5,
+     "V_old_as_r106": 3.21,
+     "predicted_gain_new": 2.91,
+     "predicted_gain_old": 2.33,
+     "breach_plain": 2.69,
+     "breach_old": 2.98,
+     "breach_new": 2.9,
+     "new_over_old_se": 0.14,
+     "new_over_old_share_of_books": 0.33,
+     "gain_new_se": 0.22
+    },
+    "follow_up": {
+     "slope_test": 0.81,
+     "slope_test_se": 0.04,
+     "slope_pre_test": 0.74,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.84,
+     "heaviest_days_scheduled": 2.01,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 0.83,
+      "0.5": 1.27,
+      "0.75": 1.37,
+      "1.0": 1.2,
+      "1.25": 0.78,
+      "1.5": 0.08
+     }
+    }
+   },
+   "400": {
+    "books": 40,
+    "alpha": 0.0415,
+    "beta": 0.9467,
+    "echo_share_of_variance_test": 0.1496,
+    "scheduled_share_of_variance_test": 0.1903,
+    "0.01": {
+     "gain_old": 2.62,
+     "gain_new": 2.41,
+     "new_over_old_points": -0.22,
+     "V_old_as_r106": 5.25,
+     "predicted_gain_new": 4.87,
+     "predicted_gain_old": 4.15,
+     "breach_plain": 1.2,
+     "breach_old": 1.28,
+     "breach_new": 1.23,
+     "new_over_old_se": 0.29,
+     "new_over_old_share_of_books": 0.42,
+     "gain_new_se": 0.36
+    },
+    "0.025": {
+     "gain_old": 1.84,
+     "gain_new": 1.67,
+     "new_over_old_points": -0.17,
+     "V_old_as_r106": 3.65,
+     "predicted_gain_new": 3.42,
+     "predicted_gain_old": 2.84,
+     "breach_plain": 2.79,
+     "breach_old": 3.02,
+     "breach_new": 2.93,
+     "new_over_old_se": 0.15,
+     "new_over_old_share_of_books": 0.45,
+     "gain_new_se": 0.25
+    },
+    "follow_up": {
+     "slope_test": 0.78,
+     "slope_test_se": 0.03,
+     "slope_pre_test": 0.77,
+     "heaviest_days_mean_squared_standardized_return_realized": 2.04,
+     "heaviest_days_scheduled": 2.14,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 1.18,
+      "0.5": 1.77,
+      "0.75": 1.96,
+      "1.0": 1.84,
+      "1.25": 1.42,
+      "1.5": 0.67
+     }
+    }
+   }
+  },
+  "long-short": {
+   "10": {
+    "books": 40,
+    "alpha": 0.04,
+    "beta": 0.9519,
+    "echo_share_of_variance_test": 0.1579,
+    "scheduled_share_of_variance_test": 0.1899,
+    "0.01": {
+     "gain_old": 6.91,
+     "gain_new": 6.31,
+     "new_over_old_points": -0.6,
+     "V_old_as_r106": 8.57,
+     "predicted_gain_new": 8.69,
+     "predicted_gain_old": 8.0,
+     "breach_plain": 1.13,
+     "breach_old": 1.06,
+     "breach_new": 1.1,
+     "new_over_old_se": 0.27,
+     "new_over_old_share_of_books": 0.4,
+     "gain_new_se": 0.68
+    },
+    "0.025": {
+     "gain_old": 5.0,
+     "gain_new": 4.48,
+     "new_over_old_points": -0.52,
+     "V_old_as_r106": 5.92,
+     "predicted_gain_new": 6.08,
+     "predicted_gain_old": 5.49,
+     "breach_plain": 2.55,
+     "breach_old": 2.76,
+     "breach_new": 2.76,
+     "new_over_old_se": 0.16,
+     "new_over_old_share_of_books": 0.33,
+     "gain_new_se": 0.42
+    },
+    "follow_up": {
+     "slope_test": 0.82,
+     "slope_test_se": 0.05,
+     "slope_pre_test": 0.73,
+     "heaviest_days_mean_squared_standardized_return_realized": 3.17,
+     "heaviest_days_scheduled": 3.22,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 2.87,
+      "0.5": 4.25,
+      "0.75": 4.88,
+      "1.0": 5.0,
+      "1.25": 4.7,
+      "1.5": 3.98
+     }
+    }
+   },
+   "20": {
+    "books": 40,
+    "alpha": 0.0405,
+    "beta": 0.9484,
+    "echo_share_of_variance_test": 0.1578,
+    "scheduled_share_of_variance_test": 0.1985,
+    "0.01": {
+     "gain_old": 4.35,
+     "gain_new": 3.71,
+     "new_over_old_points": -0.65,
+     "V_old_as_r106": 7.73,
+     "predicted_gain_new": 7.67,
+     "predicted_gain_old": 6.93,
+     "breach_plain": 1.12,
+     "breach_old": 1.15,
+     "breach_new": 1.15,
+     "new_over_old_se": 0.31,
+     "new_over_old_share_of_books": 0.47,
+     "gain_new_se": 0.6
+    },
+    "0.025": {
+     "gain_old": 3.14,
+     "gain_new": 2.69,
+     "new_over_old_points": -0.45,
+     "V_old_as_r106": 5.38,
+     "predicted_gain_new": 5.41,
+     "predicted_gain_old": 4.79,
+     "breach_plain": 2.64,
+     "breach_old": 2.9,
+     "breach_new": 2.89,
+     "new_over_old_se": 0.18,
+     "new_over_old_share_of_books": 0.38,
+     "gain_new_se": 0.36
+    },
+    "follow_up": {
+     "slope_test": 0.74,
+     "slope_test_se": 0.05,
+     "slope_pre_test": 0.7,
+     "heaviest_days_mean_squared_standardized_return_realized": 2.5,
+     "heaviest_days_scheduled": 2.83,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 2.0,
+      "0.5": 2.93,
+      "0.75": 3.27,
+      "1.0": 3.14,
+      "1.25": 2.62,
+      "1.5": 1.7
+     }
+    }
+   },
+   "50": {
+    "books": 40,
+    "alpha": 0.0409,
+    "beta": 0.9484,
+    "echo_share_of_variance_test": 0.1559,
+    "scheduled_share_of_variance_test": 0.195,
+    "0.01": {
+     "gain_old": 3.93,
+     "gain_new": 3.47,
+     "new_over_old_points": -0.46,
+     "V_old_as_r106": 6.26,
+     "predicted_gain_new": 6.07,
+     "predicted_gain_old": 5.38,
+     "breach_plain": 1.1,
+     "breach_old": 1.13,
+     "breach_new": 1.11,
+     "new_over_old_se": 0.26,
+     "new_over_old_share_of_books": 0.38,
+     "gain_new_se": 0.48
+    },
+    "0.025": {
+     "gain_old": 2.82,
+     "gain_new": 2.22,
+     "new_over_old_points": -0.61,
+     "V_old_as_r106": 4.35,
+     "predicted_gain_new": 4.28,
+     "predicted_gain_old": 3.7,
+     "breach_plain": 2.64,
+     "breach_old": 2.89,
+     "breach_new": 2.9,
+     "new_over_old_se": 0.16,
+     "new_over_old_share_of_books": 0.28,
+     "gain_new_se": 0.29
+    },
+    "follow_up": {
+     "slope_test": 0.69,
+     "slope_test_se": 0.03,
+     "slope_pre_test": 0.78,
+     "heaviest_days_mean_squared_standardized_return_realized": 2.18,
+     "heaviest_days_scheduled": 2.41,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 1.6,
+      "0.5": 2.46,
+      "0.75": 2.82,
+      "1.0": 2.82,
+      "1.25": 2.49,
+      "1.5": 1.77
+     }
+    }
+   },
+   "100": {
+    "books": 40,
+    "alpha": 0.0428,
+    "beta": 0.9461,
+    "echo_share_of_variance_test": 0.1523,
+    "scheduled_share_of_variance_test": 0.1906,
+    "0.01": {
+     "gain_old": 1.59,
+     "gain_new": 0.95,
+     "new_over_old_points": -0.64,
+     "V_old_as_r106": 5.41,
+     "predicted_gain_new": 5.1,
+     "predicted_gain_old": 4.38,
+     "breach_plain": 1.15,
+     "breach_old": 1.2,
+     "breach_new": 1.25,
+     "new_over_old_se": 0.27,
+     "new_over_old_share_of_books": 0.45,
+     "gain_new_se": 0.35
+    },
+    "0.025": {
+     "gain_old": 1.15,
+     "gain_new": 0.65,
+     "new_over_old_points": -0.51,
+     "V_old_as_r106": 3.74,
+     "predicted_gain_new": 3.59,
+     "predicted_gain_old": 3.01,
+     "breach_plain": 2.69,
+     "breach_old": 2.89,
+     "breach_new": 2.86,
+     "new_over_old_se": 0.15,
+     "new_over_old_share_of_books": 0.33,
+     "gain_new_se": 0.21
+    },
+    "follow_up": {
+     "slope_test": 0.72,
+     "slope_test_se": 0.03,
+     "slope_pre_test": 0.77,
+     "heaviest_days_mean_squared_standardized_return_realized": 2.03,
+     "heaviest_days_scheduled": 2.21,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 0.92,
+      "0.5": 1.3,
+      "0.75": 1.36,
+      "1.0": 1.15,
+      "1.25": 0.66,
+      "1.5": -0.12
+     }
+    }
+   },
+   "200": {
+    "books": 40,
+    "alpha": 0.0436,
+    "beta": 0.9457,
+    "echo_share_of_variance_test": 0.1539,
+    "scheduled_share_of_variance_test": 0.1906,
+    "0.01": {
+     "gain_old": 1.62,
+     "gain_new": 1.17,
+     "new_over_old_points": -0.46,
+     "V_old_as_r106": 4.85,
+     "predicted_gain_new": 4.48,
+     "predicted_gain_old": 3.78,
+     "breach_plain": 1.15,
+     "breach_old": 1.23,
+     "breach_new": 1.23,
+     "new_over_old_se": 0.24,
+     "new_over_old_share_of_books": 0.33,
+     "gain_new_se": 0.39
+    },
+    "0.025": {
+     "gain_old": 1.25,
+     "gain_new": 0.96,
+     "new_over_old_points": -0.29,
+     "V_old_as_r106": 3.36,
+     "predicted_gain_new": 3.15,
+     "predicted_gain_old": 2.59,
+     "breach_plain": 2.72,
+     "breach_old": 2.95,
+     "breach_new": 2.87,
+     "new_over_old_se": 0.14,
+     "new_over_old_share_of_books": 0.4,
+     "gain_new_se": 0.23
+    },
+    "follow_up": {
+     "slope_test": 0.76,
+     "slope_test_se": 0.03,
+     "slope_pre_test": 0.81,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.83,
+     "heaviest_days_scheduled": 2.08,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 0.96,
+      "0.5": 1.36,
+      "0.75": 1.46,
+      "1.0": 1.25,
+      "1.25": 0.76,
+      "1.5": -0.04
+     }
+    }
+   },
+   "300": {
+    "books": 40,
+    "alpha": 0.0464,
+    "beta": 0.9413,
+    "echo_share_of_variance_test": 0.1481,
+    "scheduled_share_of_variance_test": 0.1858,
+    "0.01": {
+     "gain_old": 1.48,
+     "gain_new": 1.13,
+     "new_over_old_points": -0.34,
+     "V_old_as_r106": 4.59,
+     "predicted_gain_new": 4.11,
+     "predicted_gain_old": 3.36,
+     "breach_plain": 1.19,
+     "breach_old": 1.25,
+     "breach_new": 1.23,
+     "new_over_old_se": 0.19,
+     "new_over_old_share_of_books": 0.4,
+     "gain_new_se": 0.39
+    },
+    "0.025": {
+     "gain_old": 1.22,
+     "gain_new": 0.96,
+     "new_over_old_points": -0.26,
+     "V_old_as_r106": 3.18,
+     "predicted_gain_new": 2.88,
+     "predicted_gain_old": 2.29,
+     "breach_plain": 2.76,
+     "breach_old": 3.0,
+     "breach_new": 2.93,
+     "new_over_old_se": 0.13,
+     "new_over_old_share_of_books": 0.35,
+     "gain_new_se": 0.23
+    },
+    "follow_up": {
+     "slope_test": 0.76,
+     "slope_test_se": 0.03,
+     "slope_pre_test": 0.79,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.81,
+     "heaviest_days_scheduled": 2.02,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 0.86,
+      "0.5": 1.28,
+      "0.75": 1.39,
+      "1.0": 1.22,
+      "1.25": 0.77,
+      "1.5": 0.0
+     }
+    }
+   },
+   "400": {
+    "books": 40,
+    "alpha": 0.044,
+    "beta": 0.945,
+    "echo_share_of_variance_test": 0.1557,
+    "scheduled_share_of_variance_test": 0.1936,
+    "0.01": {
+     "gain_old": 2.27,
+     "gain_new": 1.97,
+     "new_over_old_points": -0.3,
+     "V_old_as_r106": 4.66,
+     "predicted_gain_new": 4.23,
+     "predicted_gain_old": 3.49,
+     "breach_plain": 1.17,
+     "breach_old": 1.25,
+     "breach_new": 1.2,
+     "new_over_old_se": 0.2,
+     "new_over_old_share_of_books": 0.47,
+     "gain_new_se": 0.37
+    },
+    "0.025": {
+     "gain_old": 1.5,
+     "gain_new": 1.48,
+     "new_over_old_points": -0.02,
+     "V_old_as_r106": 3.24,
+     "predicted_gain_new": 2.98,
+     "predicted_gain_old": 2.4,
+     "breach_plain": 2.8,
+     "breach_old": 3.04,
+     "breach_new": 2.95,
+     "new_over_old_se": 0.15,
+     "new_over_old_share_of_books": 0.6,
+     "gain_new_se": 0.24
+    },
+    "follow_up": {
+     "slope_test": 0.77,
+     "slope_test_se": 0.03,
+     "slope_pre_test": 0.78,
+     "heaviest_days_mean_squared_standardized_return_realized": 1.8,
+     "heaviest_days_scheduled": 2.02,
+     "gain_by_theta_2.5pct": {
+      "0.0": 0.0,
+      "0.25": 1.0,
+      "0.5": 1.5,
+      "0.75": 1.64,
+      "1.0": 1.5,
+      "1.25": 1.07,
+      "1.5": 0.32
+     }
+    }
+   }
+  }
+ }
+}
