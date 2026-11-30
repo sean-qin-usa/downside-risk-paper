@@ -788,7 +788,8 @@ fitted at the portfolio level. Gain of the informed VaR over the portfolio's own
 
 At N = 10 the portfolio GARCH-t's 2.5% VaR is breached on 8.0% (CRSP) and 5.7% (US large caps) of the days in the
 top 5% by earnings share of variance; the informed VaR on 3.5% and 3.0%. The calendar matters for a single name and
-for a concentrated portfolio, and stops mattering at about 20 names (CRSP) or 10 (US large caps).
+for a concentrated portfolio, and stops mattering at about 20 names (CRSP) or 10 (US large caps). Read with Section 23:
+that holds for long-only portfolios; in hedged and long-short books the calendar does not diversify away.
 
 The closed form for the earnings share of portfolio variance, `x / (1 + rho (N - 1) + x)`, is within 30% of the test
 period on US large caps up to N = 50 but too low by 40% to 64% on the CRSP panel from N = 10. It assumes equal
@@ -1969,3 +1970,89 @@ rescaling was one, and it did not hold up out of the panels it was built on (Sec
 | K4 | Combined classical model against the best flexible model with the history at 2.5%: DM below -2 on the CRSP panel, between -3 and -1 on US large caps, above -2 on the holdout | CRSP **fails** (-1.6, still within -2); US holds (-1.1); holdout holds (-0.2) |
 | K5 | Best hybrid has the lowest 2.5% loss of the seventeen on both later panels; combined model outside the 90% set on the CRSP panel at 2.5%, inside on the holdout; no hybrid worse than its flexible model with the history (DM above -2 in 24 cells) | Holds (p = 0.05 and 0.82; lowest DM -1.8), with the caution on the holdout trees in 22.2 |
 | K6 | Combined model at least 90%, calendar with announcement variance at least 83%, of the best model's gain on the later panels | Holds (92% to 95%; 86% to 90%) |
+
+## 23. Does the calendar diversify away? Long-only, hedged and long-short books (`tools/r104_hedged_books.py`)
+
+Sections 9.1 and 14 found that the calendar's value to a VaR falls with the number of names in an equal-weighted
+portfolio and is gone by ten to twenty, and read it as "single names and concentrated portfolios only". The
+expression behind that result says something narrower. With pairwise correlation rho and x the day's announcement
+variance relative to an average name's ordinary variance, the earnings share of a portfolio's variance is
+`x / (1 + rho (N - 1) + x)`. The number of names enters only through rho: a reporter's extra variance is diversified
+at the rate 1/N, as every name's ordinary idiosyncratic variance is, and it is the common factor, which is not
+diversified, that drowns it. In a book with the common factor taken out the share should be `x / (1 + x)` at any N.
+Every portfolio in Sections 9, 14 and 15 was long-only, so this had not been tested.
+
+Three kinds of book on each panel's balanced matrix of names (184 to 192 names), weights fixed in advance, 40
+random draws per size: long-only (the portfolios of Section 9.1, same draws); hedged (the same names less the
+book's pre-test beta times the equal-weighted return of the panel); long-short (half the names long, half short).
+Each book has its own GARCH-t, and an informed VaR that adds the day's announcement variance from the single-name
+variance ratios measured before the test period; nothing is fitted at the book level. Predictions M1 to M6 and the
+reading of each outcome were written before any run. The long-only rows reproduce Section 9.1.
+
+After the hedge the mean pairwise correlation is -0.001, 0.003 and -0.001 (0.47, 0.32 and 0.26 before). On an
+average test day 1.6% of names report; on one day in ten more than 5%, on one in a hundred more than 10%, and on
+36% to 41% of days none.
+
+Earnings share of the book's variance in the test period:
+
+| | N = 1 | N = 10 | N = 50 | N = 100 |
+|---|---|---|---|---|
+| US large caps, long-only | 11.1% | 3.1% | 0.7% | 0.4% |
+| US large caps, hedged | 17.0% | 17.2% | 17.8% | 16.3% |
+| CRSP panel, long-only | 19.8% | 8.0% | 2.2% | 1.2% |
+| CRSP panel, hedged | 26.1% | 23.1% | 21.8% | 22.6% |
+| Holdout, long-only | 9.3% | 1.8% | 0.4% | 0.2% |
+| Holdout, hedged | 17.4% | 16.6% | 16.9% | 16.9% |
+
+Gain of the informed VaR over the book's own GARCH-t in 2.5% quantile loss:
+
+| | N = 1 | N = 2 | N = 5 | N = 10 | N = 20 | N = 50 | N = 100 |
+|---|---|---|---|---|---|---|---|
+| US large caps, long-only | 5.3% | 4.0% | 1.2% | 0.4% | 0.0% | 0.0% | 0.0% |
+| US large caps, hedged | 7.3% | 7.5% | 5.9% | 4.3% | 3.0% | 1.8% | 1.3% |
+| US large caps, long-short | | 8.5% | | 4.9% | 4.0% | 2.0% | 1.6% |
+| CRSP panel, long-only | 7.2% | 5.0% | 3.6% | 1.6% | 0.8% | 0.4% | 0.2% |
+| CRSP panel, hedged | 6.6% | 6.6% | 8.6% | 6.7% | 4.3% | 2.9% | 2.2% |
+| CRSP panel, long-short | | 9.7% | | 6.3% | 4.6% | 2.4% | 2.0% |
+| Holdout, long-only | 2.9% | 1.5% | 0.3% | -0.1% | 0.0% | 0.0% | 0.0% |
+| Holdout, hedged | 5.9% | 6.1% | 4.0% | 2.3% | 2.0% | 1.6% | 1.3% |
+| Holdout, long-short | | 4.4% | | 2.6% | 1.1% | 1.7% | 1.2% |
+
+In a long-only book the earnings share of variance falls to under 1% by fifty names and the calendar is worth
+nothing. In a hedged or long-short book the share is the same at every size, 16% to 26%, and the calendar is still
+worth 1.2% to 2.2% of tail loss at a hundred names on all three panels (standard error across books 0.2 to 0.4;
+positive for 78% to 85% of the draws; 1.1% to 3.2% at the 1% level). On the 5% of days with the largest earnings
+share, the plain GARCH-t's 2.5% VaR of a hedged book of fifty names is breached on 6.9%, 9.2% and 7.0% of days;
+the informed VaR on 2.5%, 2.1% and 2.1%. At a hundred names: 6.4%, 7.9% and 6.0% against 2.0%, 2.0% and 1.9%.
+
+Two things the run does not show. The gain has not levelled off: it falls by 35% to 57% between twenty and a
+hundred names (the prediction was a third at most), because the count of reporters in a small book is noisy and a
+date tells more there; where the floor is cannot be read from panels of under two hundred names. And the equation
+overstates for these books: at fifty and a hundred names V is about twice the realized gain (the prediction of a
+factor 1.5 fails), which is the direction of the error of Section 16.4 and is expected where the book's own GARCH
+already follows part of the reporting season.
+
+What it changes. "The calendar stops mattering at ten names" is a statement about long-only books. For any book
+whose risk is mostly idiosyncratic (hedged and long-short equity, pairs, the specific-risk part of a factor model)
+the announcement dates stay a first-order input at a hundred names, and a risk model without them is breached two
+to three times too often in the weeks when many holdings report. The baseline here is each book's own GARCH-t on
+its returns. Not tested: a risk model built bottom-up from name-level variances, books chosen by a signal and not
+at random, weights that are not equal, and more than two hundred names.
+
+Prior work, three searches on 29 November 2026 (a general web search, sources not read in full): that
+announcement-period volatility is largely idiosyncratic and diversifies away in portfolios is the standard reading
+(a seminar deck of Frazzini and Lamont's announcement-premium paper says so in those words), and Savor and Wilson
+(2016) argue part of it is systematic. Vendor documents acknowledge the problem without a method: the Barra USE4
+notes say earnings announcements produce jumps in specific returns that make time-series specific-risk forecasts
+unreliable, and Axioma's short-horizon model is advertised as addressing event risk from earnings announcements.
+No source was found that measures the calendar's value to the VaR of a hedged or long-short book or shows that it
+does not fall with the number of names. This is a statement about three searches, not a literature review.
+
+| | Prediction | Result |
+|---|---|---|
+| M1 | (check) long-only rows reproduce Section 9.1 | Reproduced |
+| M2 | Earnings share of variance at N = 50: under 15% of its N = 1 value for long-only books; at least 60% of its smallest-N value for hedged and long-short | Holds (5% to 11%; about 100%) |
+| M3 | Hedged and long-short at N = 50: gain 0.3% to 1.5% on the later panels, 0.1% to 0.8% on the holdout, positive for 80% of draws; at least 0.3 points above long-only at N = 20 and 50 | Direction holds and the size is above the bands (1.8% to 2.9%; 1.6% and 1.7%); 80% or more of draws in five of six cells (70% for long-short on the holdout) |
+| M4 | Hedged: gain at N = 100 at least two thirds of the gain at N = 20; long-only under one third | Hedged **fails** (43%, 51%, 65%): still falling. Long-only holds |
+| M5 | Hedged, N = 50, heaviest 5% of days: plain VaR breached on at least 4%, informed on at most 3.5% | Holds (6.9% to 9.2%; 2.1% to 2.5%) |
+| M6 | V within 0.5 points or a factor 1.5 of the realized gain at every N for hedged and long-short books | **Fails** from N = 20 (about twice the gain at N = 50 and 100) |
