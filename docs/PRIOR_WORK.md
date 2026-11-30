@@ -279,7 +279,8 @@ What this changes in how the results are stated.
   ask for is against an option-implied adjustment of specific risk, which is what the MSCI and Axioma short-horizon
   models use. Section 9.3 of the results note already has the single-name version of that comparison on the CRSP
   panel (the firm's announcement history against the option-implied announcement variance); the book-level version
-  has not been run. Do not claim that practice ignores earnings in specific risk: say that the published methods
+  is Section 26 of the results note: the implied-volatility ratio leaves 93% of the excess breaches on heavy
+  reporting days and the calendar adds 84% to 97% of its own value on top of it. Do not claim that practice ignores earnings in specific risk: say that the published methods
   found use implied volatility or news flow, and that none found publishes the failure by announcement day or a
   calendar-driven forecast.
 - **Not read and must be before C10 is claimed:** Paleologo (2025), The Elements of Quantitative Investing, section

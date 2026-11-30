@@ -2158,3 +2158,70 @@ a fitted model; one test period.
 | S4 | a + b / N fitted to N = 20 and 100 gives the gains at 50, 200, 300 and 400 to within 0.3 points, with a between 0.5% and 1.5% | **Fails**: within 0.3 in two of four sizes for hedged books and none of four for long-short; a is 1.48% and 0.66% |
 | S5 | The gain at 400 names is at least 60% of the gain at 100, positive for 80% of draws | Holds (92% and 130%; 82% and 85%) |
 | S6 | Hedged, 300 names, heaviest 5% of days: plain VaR breached on at least 4%, informed on at most 3.3% | Holds (5.9%; 2.2%) |
+
+## 26. The calendar against the vendors' method: specific risk scaled by option-implied volatility (`tools/r107_implied_vol_books.py`)
+
+The prior-work check (`docs/PRIOR_WORK.md`, Section 6) found that risk-model vendors adjust specific risk around
+events not with the calendar but by scaling a stock's specific-risk forecast by its implied-to-model volatility
+ratio. The question a reader from that side will ask is whether that adjustment already does what the dates do.
+There is an arithmetic reason to doubt it: a 30-day implied volatility spreads one announcement's variance over
+about 21 trading days, so it can say that a report is coming and not which day.
+
+The universe and the books are Section 25's (478 S&P 500 firms, hedged and long-short books of 1 to 400 names, test
+period 2016 to 2024). The model is bottom-up as in Section 24, with five versions of a name's specific variance:
+plain (an exponentially weighted average of squared specific returns, half-life 42 days); the plain one times the
+squared implied-to-model ratio (the 30-day at-the-money implied volatility at the previous close over the model's
+total volatility, relative to the day's cross-sectional median and to the firm's own median over the previous 252
+days, kept between 0.5 and 3; this is our reading of the published description, not a vendor's code); the calendar
+(the average with the reaction day and the day after left out, times two pre-test variance ratios); both together;
+and the calendar with the size of the reaction day's variance taken from options (the 30- against 60-day formula of
+Dubinsky, Johannes, Kaeck and Seeger, times one pre-test number). Daily implied volatilities are OptionMetrics
+standardized options (`code/panels/download_optionm_sp500.py`), available on 98.6% of firm-days. Predictions V1 to
+V6 and the reading were written before the run.
+
+What the ratio does: its median squared value is 1.00 on days with no report within a month, 1.10 in the 21 trading
+days before a report, and 1.25 on the reaction day itself, where the specific return's variance is 14.5 times its
+ordinary level.
+
+Hedged books, 2.5% level (long-short books are within a point of these):
+
+| | N = 1 | N = 20 | N = 100 | N = 200 | N = 400 |
+|---|---|---|---|---|---|
+| Implied-volatility ratio over plain: gain | 1.1% | 1.1% | 0.3% | 0.5% | 0.4% |
+| Calendar over plain: gain | 8.9% | 4.5% | 2.1% | 1.3% | 2.1% |
+| Calendar on top of the ratio (both over the ratio alone): gain | 7.1% | 4.2% | 2.0% | 1.1% | 2.1% |
+| Option-implied size on the date over the constant ratio: gain | -0.2% | 0.4% | 1.0% | 1.1% | 0.9% |
+| Breach on the heaviest 5% of days: plain | 11.6% | 9.7% | 7.0% | 5.6% | 7.0% |
+| the same: with the implied-volatility ratio | 11.1% | 9.0% | 6.6% | 5.3% | 6.6% |
+| the same: with the calendar | 3.5% | 3.1% | 2.5% | 2.1% | 2.5% |
+| the same: with both | 3.2% | 1.7% | 2.2% | 2.0% | 2.3% |
+
+The implied-volatility ratio does not repair the heavy days. In a hedged book of a hundred names the plain model's
+2.5% VaR is breached on 7.0% of them and the ratio-adjusted model's on 6.6%: 93% of the excess over 2.5% is left.
+Over all days the ratio is worth 0.3% to 0.5% of tail loss in books of a hundred names or more (standard error
+about 0.1), less than the 0.5% to 4% predicted. The calendar is worth 1.3% to 2.1% there, and added to the ratio it
+is worth 1.1% to 2.1%, which is 84% to 97% of what it is worth alone: the two carry different information, and
+nearly all of what the dates carry is absent from the ratio. At the 1% level the same holds (at a hundred names:
+ratio 0.5%, calendar 2.6%, calendar on top of the ratio 2.3%; breaches on the heavy days 4.0%, 3.6% and 0.8%).
+
+Options do help once the date is known. With the reaction day's variance taken from the option-implied
+announcement variance, the book's loss is about 1% lower than with the constant ratio at a hundred names or more
+(standard error 0.15; lower in 82% to 88% of hedged books), where no difference was predicted. For single names
+it is the other way on the reaction day itself, 2.4% worse pooled over firms, where an advantage was predicted:
+the constant ratio is a mean over rare large moves, which suits one name's tail on its own day, while a book that
+adds up many reporters is better served by each firm's own implied size. That reading is after the fact.
+
+So the published vendor method and the calendar are complements, and the method without dates does not deliver
+what the dates deliver in a hedged book. The order of use the evidence supports: the date first, then the size of
+the day's variance from options where they exist. Limits: one implementation of the vendors' description; the
+30-day maturity only (the 10-day standardized option exists for under half of the firm-days, so a shorter-dated
+ratio could not be tested on this universe); large and liquid firms, where options are at their best.
+
+| | Prediction | Result |
+|---|---|---|
+| V1 | Plain model, hedged books of 100 names: breached on 5% to 9% of the heaviest 5% of days | Holds (7.0%) |
+| V2 | The ratio lowers loss by 0.5% to 4% in books of 100 or more; still breached on at least 4.5% of heavy days at 100 names, two thirds of the excess left | Gain **fails** low (0.3% to 0.5%); the heavy days hold (6.6%; 93% left) |
+| V3 | Calendar over plain: 0.8% to 2.5% at 100, 200 and 400 names; at most 3.3% on heavy days | Holds (2.1%, 1.3%, 2.1%; 2.1% to 2.5%) |
+| V4 | Calendar on top of the ratio: at least 0.7% at 100, 200 and 400 names and at least 60% of the calendar's gain over plain | Holds (2.0%, 1.1%, 2.1%; 84% to 97%) |
+| V5 | Ratio against calendar over all days at 100 names or more: within 1.5% either way | **Fails** at 100 and 400 names: the calendar is 1.8% better (0.8% at 200) |
+| V6 | Option-implied size against the constant ratio: 1% to 6% better on reaction days for single names; within 0.3% in books of 100 or more | **Fails** both ways: 2.4% worse for single names; about 1% better in books |
