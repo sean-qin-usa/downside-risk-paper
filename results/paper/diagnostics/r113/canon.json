@@ -1,0 +1,162 @@
+{
+ "universe": "canon",
+ "predictions_written_before_run": "see the script header (D1-D4)",
+ "sequences_train": 210157,
+ "sequences_validation": 71231,
+ "0.025": {
+  "rows": 206088,
+  "gain_over_garch_t_pct": {
+   "calendar GARCH-t (C1)": 9.18,
+   "with the firm's announcement variance (C2)": 9.6,
+   "GARCH-LSTM hybrid, no calendar": 0.9,
+   "GARCH-LSTM hybrid, calendar inputs": 8.9,
+   "neural network, calendar inputs": 10.71,
+   "neural network, no calendar": 2.39,
+   "trees on robust scale, calendar inputs": 10.6
+  },
+  "date_worth_to_the_hybrid": {
+   "edge_pct": 8.07,
+   "DM": 8.26
+  },
+  "date_worth_to_the_feed_forward_network": {
+   "edge_pct": 8.52,
+   "DM": 9.1
+  },
+  "C2_against_hybrid_with_date": {
+   "edge_pct": 0.77,
+   "DM": 2.32
+  },
+  "C1_against_hybrid_with_date": {
+   "edge_pct": 0.31,
+   "DM": 0.98
+  },
+  "C2_against_hybrid_with_date_reaction_days": {
+   "edge_pct": 8.84,
+   "DM": 2.02
+  },
+  "C2_against_hybrid_with_date_ordinary_days": {
+   "edge_pct": 0.15,
+   "DM": 0.51
+  },
+  "hybrid_with_date_against_feed_forward_with_date": {
+   "edge_pct": -2.03,
+   "DM": -5.98
+  },
+  "share_of_hybrid_gain_pct": {
+   "C2": 107.9,
+   "C1": 103.1
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.76,
+    "reaction days": 24.55
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 2.86,
+    "reaction days": 2.98
+   },
+   "with the firm's announcement variance (C2)": {
+    "all days": 2.88,
+    "reaction days": 3.81
+   },
+   "GARCH-LSTM hybrid, no calendar": {
+    "all days": 3.1,
+    "reaction days": 25.26
+   },
+   "GARCH-LSTM hybrid, calendar inputs": {
+    "all days": 3.07,
+    "reaction days": 4.34
+   },
+   "neural network, calendar inputs": {
+    "all days": 2.71,
+    "reaction days": 4.68
+   },
+   "neural network, no calendar": {
+    "all days": 2.68,
+    "reaction days": 24.15
+   },
+   "trees on robust scale, calendar inputs": {
+    "all days": 3.06,
+    "reaction days": 4.49
+   }
+  }
+ },
+ "0.01": {
+  "rows": 206088,
+  "gain_over_garch_t_pct": {
+   "calendar GARCH-t (C1)": 15.79,
+   "with the firm's announcement variance (C2)": 16.22,
+   "GARCH-LSTM hybrid, no calendar": 1.46,
+   "GARCH-LSTM hybrid, calendar inputs": 14.83,
+   "neural network, calendar inputs": 17.22,
+   "neural network, no calendar": 2.66,
+   "trees on robust scale, calendar inputs": 17.44
+  },
+  "date_worth_to_the_hybrid": {
+   "edge_pct": 13.57,
+   "DM": 8.14
+  },
+  "date_worth_to_the_feed_forward_network": {
+   "edge_pct": 14.96,
+   "DM": 9.29
+  },
+  "C2_against_hybrid_with_date": {
+   "edge_pct": 1.63,
+   "DM": 3.0
+  },
+  "C1_against_hybrid_with_date": {
+   "edge_pct": 1.13,
+   "DM": 2.25
+  },
+  "C2_against_hybrid_with_date_reaction_days": {
+   "edge_pct": 17.75,
+   "DM": 3.1
+  },
+  "C2_against_hybrid_with_date_ordinary_days": {
+   "edge_pct": 0.42,
+   "DM": 1.05
+  },
+  "hybrid_with_date_against_feed_forward_with_date": {
+   "edge_pct": -2.89,
+   "DM": -6.12
+  },
+  "share_of_hybrid_gain_pct": {
+   "C2": 109.4,
+   "C1": 106.5
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.06,
+    "reaction days": 18.75
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 1.09,
+    "reaction days": 1.46
+   },
+   "with the firm's announcement variance (C2)": {
+    "all days": 1.09,
+    "reaction days": 1.39
+   },
+   "GARCH-LSTM hybrid, no calendar": {
+    "all days": 1.36,
+    "reaction days": 19.9
+   },
+   "GARCH-LSTM hybrid, calendar inputs": {
+    "all days": 1.25,
+    "reaction days": 3.1
+   },
+   "neural network, calendar inputs": {
+    "all days": 1.04,
+    "reaction days": 2.7
+   },
+   "neural network, no calendar": {
+    "all days": 0.99,
+    "reaction days": 18.32
+   },
+   "trees on robust scale, calendar inputs": {
+    "all days": 1.26,
+    "reaction days": 2.23
+   }
+  }
+ }
+}
