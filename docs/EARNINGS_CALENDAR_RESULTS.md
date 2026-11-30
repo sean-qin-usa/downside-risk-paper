@@ -2036,8 +2036,8 @@ What it changes. "The calendar stops mattering at ten names" is a statement abou
 whose risk is mostly idiosyncratic (hedged and long-short equity, pairs, the specific-risk part of a factor model)
 the announcement dates stay a first-order input at a hundred names, and a risk model without them is breached two
 to three times too often in the weeks when many holdings report. The baseline here is each book's own GARCH-t on
-its returns. Not tested: a risk model built bottom-up from name-level variances, books chosen by a signal and not
-at random, weights that are not equal, and more than two hundred names.
+its returns. A risk model built bottom-up from name-level variances is in Section 24 and has the same failure. Not tested:
+books chosen by a signal and not at random, weights that are not equal, and more than two hundred names.
 
 Prior work, three searches on 29 November 2026 (a general web search, sources not read in full): that
 announcement-period volatility is largely idiosyncratic and diversifies away in portfolios is the standard reading
@@ -2056,3 +2056,50 @@ does not fall with the number of names. This is a statement about three searches
 | M4 | Hedged: gain at N = 100 at least two thirds of the gain at N = 20; long-only under one third | Hedged **fails** (43%, 51%, 65%): still falling. Long-only holds |
 | M5 | Hedged, N = 50, heaviest 5% of days: plain VaR breached on at least 4%, informed on at most 3.5% | Holds (6.9% to 9.2%; 2.1% to 2.5%) |
 | M6 | V within 0.5 points or a factor 1.5 of the realized gain at every N for hedged and long-short books | **Fails** from N = 20 (about twice the gain at N = 50 and 100) |
+
+## 24. The same books under a bottom-up risk model (`tools/r105_bottom_up_books.py`)
+
+Section 23's baseline was each book's own GARCH-t on the book's return. A desk more often forecasts bottom-up: the
+book's factor exposure squared times the factor's variance, plus the sum over names of squared weight times the
+name's specific variance. The first objection to Section 23 is that a name-level model may not have the failure.
+Here the books of Section 23 are forecast bottom-up, with one factor (the equal-weighted return of the panel) and a
+GARCH-t on each name's specific return, in three versions: plain; plain with the day's announcement variance added
+at the book level; and calendar-aware at the name level, which is the masked filter of Section 5 fitted to the
+specific return with two variance ratios per panel for the reaction day and the day after. The VaR is the model's
+volatility times the empirical quantile of the book's own pre-test standardized returns. Predictions B1 to B6 and
+the reading were written before any run. The variance ratio of the specific return on the reaction day is 8.6
+(holdout), 18.5 (CRSP) and 13.7 (US large caps), against 6.4, 14.4 and 8.5 for the total return.
+
+Hedged books, 2.5% level (long-short books are within a point of these at every size):
+
+| | N = 1 | N = 10 | N = 20 | N = 50 | N = 100 |
+|---|---|---|---|---|---|
+| Holdout: gain of the calendar-aware over the plain bottom-up model | 7.2% | 3.0% | 2.4% | 1.6% | 0.9% |
+| CRSP panel: the same | 10.4% | 6.3% | 3.7% | 2.4% | 2.0% |
+| US large caps: the same | 9.4% | 4.9% | 3.6% | 1.9% | 1.4% |
+| Holdout: breach on the heaviest 5% of days, plain / calendar-aware | 10.2% / 3.3% | 7.8% / 2.4% | 6.9% / 1.9% | 6.0% / 2.9% | 4.8% / 2.0% |
+| CRSP panel: the same | 11.6% / 3.5% | 12.3% / 2.5% | 9.9% / 2.1% | 8.7% / 2.3% | 7.6% / 2.2% |
+| US large caps: the same | 11.8% / 3.9% | 10.8% / 3.2% | 9.5% / 2.9% | 6.7% / 2.2% | 6.1% / 2.0% |
+
+The bottom-up model without the dates fails as the top-down model does: in hedged and long-short books of fifty
+names its 2.5% VaR is breached on 6.0% to 8.7% of the days when most of the book reports, and still on 4.8% to 7.6%
+at a hundred names. With the dates at the name level it is breached on 1.6% to 2.9%. The gain in loss is positive
+at every size on every panel for both kinds of book, 1.6% to 2.4% at fifty names and 0.9% to 2.0% at a hundred
+(standard error across books 0.2 to 0.4), and under 0.4% in long-only books of twenty names or more. So Section 23
+is not an artefact of forecasting the book top-down.
+
+What did not hold. The repair fades with size as Section 23's does: the gain at a hundred names is 30% to 53% of
+the gain at twenty in five of six cases (the prediction was 40% to 80%). The calendar-aware bottom-up model is not
+better than Section 23's top-down informed VaR on the two later panels (within 0.5% either way from twenty names
+up; on the holdout it is 1.3% to 2.0% better). And most of the repair is the day itself: adding the announcement
+variance without the masked filter gets 73% to 88% of the gain at fifty names, where a third to two thirds was
+predicted, so the weeks after a report matter less in a book than in a single name.
+
+| | Prediction | Result |
+|---|---|---|
+| B1 | Plain bottom-up, hedged and long-short books of fifty names: breached on 4.5% to 9% of the heaviest days | Holds (6.0% to 8.7%) |
+| B2 | Calendar-aware against plain: lower loss at every size; 1.5% to 5% at fifty names, 1% to 4% at a hundred; gain at a hundred 40% to 80% of the gain at twenty; positive for 80% of draws at fifty | Lower at every size; fifty holds (1.6% to 2.4%); a hundred holds in five of six (0.9% on the holdout); the ratio **fails** in four of six (30% to 38%); draws hold in five of six |
+| B3 | Calendar-aware model breached on at most 3.5% of the heaviest days at fifty names | Holds (1.6% to 2.9%) |
+| B4 | Long-only books of twenty names or more: gain under 0.5% | Holds (-0.04% to 0.37%) |
+| B5 | Calendar-aware bottom-up has the lowest loss of the five models for hedged books in seven of nine cells, and is 0.5% better than the top-down informed model at fifty names on each panel | **Fails**: six of nine; ahead of the top-down informed model on the holdout (1.9%) and US large caps (0.5%), behind on the CRSP panel (-0.5%) |
+| B6 | The announcement variance alone gets a third to two thirds of the calendar-aware model's gain at fifty names | **Fails**: 73% to 88% |
