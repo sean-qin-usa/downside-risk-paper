@@ -1549,7 +1549,9 @@ constant for the rescaling.
 | P5 | Ahead of every flexible model on reaction days; 0.5% to 1.1% behind the best on ordinary days | Holds (+6.4% to +11.0%; -1.0% and -0.6%) |
 
 Read with Section 20: on the joint VaR and expected shortfall loss the combined model is level with the flexible
-models on US large caps and behind the neural network on the CRSP panel at 2.5%.
+models on US large caps and behind the neural network on the CRSP panel at 2.5%. Read also with Section 21: on a
+panel the combined model was not built on it is again level with the flexible models, but the rescaling adds
+nothing there.
 
 ## 20. The combined classical model on the joint VaR and expected shortfall loss (`tools/r101_combined_joint_loss.py`)
 
@@ -1639,8 +1641,9 @@ at 2.5% on the CRSP panel the neural network is ahead and the combined model has
 The combined model's lead is on reaction days and its deficit is on ordinary days on both scores; which of the two
 matters more over all days depends on the score. So the statement the results support is that the three fixes
 close 92% to 99% of the gap between GARCH-t and the best model on either score (96% to 99% on quantile loss, 92% to
-96% on FZ0), and that the remainder is on ordinary days, mostly on the CRSP panel. Not done: an ES of their own for the flexible models with calendar inputs, which needs them
-retrained.
+96% on FZ0), and that the remainder is on ordinary days, mostly on the CRSP panel. An ES of their own for the
+flexible models with calendar inputs is in Section 21, with the same comparison on a panel that played no part in
+building the combined model.
 
 | | Prediction | Result |
 |---|---|---|
@@ -1649,3 +1652,199 @@ retrained.
 | Q3 | Against the stored trees on the robust scale with their own ES: closes at least half of the calendar-only model's gap in every column, stays behind in at least three, DM between -3 and +1 | First two hold (62%, all of it, 62%, 55%; behind in three); the DM bound **fails narrowly** in one (-1.9, +1.1, -2.0, -2.2) |
 | Q4 | Reaction days: lower FZ0 than each flexible model, DM above 2. Ordinary days: behind the best, DM between -4 and -1 | Reaction days: lower in all sixteen comparisons, DM above 2 in fourteen (1.96 and 1.99 on the CRSP panel at 1%). Ordinary days: holds on the CRSP panel (-3.2, -2.3), **fails** on US large caps, where the two are level (-0.7, -0.2) |
 | Q5 | Fitted multiples between 1.2 and 1.6 at 2.5% and 1.2 and 1.7 at 1%; second half, DM above -2 against the best flexible model in all four columns | Multiples hold. DM **fails** on the CRSP panel (-2.3, -2.4), holds on US large caps (+0.5, +1.4) |
+
+## 21. The same comparison on a sample the combined model was not built on, and the flexible models with an ES of their own (`tools/r102_frozen_test.py`)
+
+Sections 19 and 20 left two weaknesses. The combined classical model was assembled on the two panels it is tested
+on: the six rescaling variables of Section 11 were chosen after studying the flexible models' forecasts on those
+panels' test dates, and only the coefficients come from earlier rows. And the flexible models retrained with the
+calendar forecast no expected shortfall, so Section 20 gave them one from their VaR. One script answers both, one
+panel per call.
+
+The untouched sample is the holdout panel of Section 14: 199 CRSP stocks, 2000 to 2013, test period 25 January 2008
+to 31 December 2013 (279,199 rows), the financial crisis included. Section 14 used it for the calendar and the
+equation only; no flexible model and no part of the combined model beyond two multipliers had been fitted to it. The
+whole comparison of Section 19 is run on it with nothing changed: the same variables and functional forms, the same
+fitting rules, the same flexible models with the same settings, and every number chosen on that panel's own
+pre-test rows. The pass rule was fixed before any run: on quantile loss the combined model's Diebold-Mariano
+statistic against the best of the four flexible models with calendar inputs is above -2 at 2.5% and at 1%, and the
+combined model is in the 90% confidence set at 2.5%. Predictions H1 to H8 (holdout) and G1 to G5 (own ES) were
+written before any run; a trial run on 30 names of the holdout, made to test the code, was seen after the
+predictions were written and before the full run.
+
+The code is the same on all three panels. On the two development panels it rebuilds every forecast and every
+parameter of Sections 5 to 19 from the returns and the calendar and reproduces them exactly: the largest difference
+from the stored VaR forecasts is zero for all four flexible models and for GARCH-t, the rows are the same (206,088
+and 543,867), and the combined model's eleven numbers per panel, with the reaction-day multiplier of the
+calendar-only model, equal those of Section 19.
+
+### 21.1 The holdout panel: the pass rule holds
+
+Gain over GARCH-t in quantile loss, and breach rates:
+
+| Model | Gain, 2.5% | Gain, 1% | Breach, 2.5% | Breach, 1% |
+|---|---|---|---|---|
+| GARCH-t | | | 2.49% | 1.06% |
+| Masked calendar GARCH-t | 5.11% | 7.87% | 2.45% | 0.98% |
+| with the firm's announcement variance | 5.39% | 8.33% | 2.44% | 0.98% |
+| with the six-number rescaling | 4.97% | 7.70% | 2.63% | 1.07% |
+| with both: the combined classical model | 5.24% | 8.16% | 2.62% | 1.06% |
+| Trees, calendar inputs | 3.92% | 6.20% | 2.87% | 1.28% |
+| Trees on the robust scale, calendar inputs | 3.77% | 6.53% | 3.02% | 1.35% |
+| Trees on the masked scale, calendar inputs | 4.93% | 8.12% | 2.84% | 1.27% |
+| Neural network, calendar inputs | 4.99% | 8.86% | 2.79% | 1.22% |
+| Trees, no calendar | 0.58% | 0.79% | 2.88% | 1.26% |
+| Trees on the robust scale, no calendar | 0.52% | 1.40% | 3.04% | 1.33% |
+| Neural network, no calendar | 1.94% | 3.19% | 2.82% | 1.21% |
+
+The combined classical model against each flexible model with calendar inputs (difference in percent of the
+flexible model's loss, DM in brackets; positive means the combined model has the lower loss):
+
+| Against | 2.5% | 1% |
+|---|---|---|
+| Trees | +1.38 (1.0) | +2.08 (2.1) |
+| Trees on the robust scale | +1.53 (0.6) | +1.75 (1.4) |
+| Trees on the masked scale | +0.33 (-0.4) | +0.05 (-0.2) |
+| Neural network (the best of the four at both levels) | +0.27 (0.4) | -0.77 (0.0) |
+| In the 90% model confidence set | yes (p = 0.92) | yes (p = 0.99) |
+
+The rule holds: against the neural network the DM is +0.4 at 2.5% and 0.0 at 1%, and the combined model is in the
+confidence set at both levels. Its gain over GARCH-t is 105% of the best flexible model's at 2.5% and 92% at 1%. On
+reaction days it has the lower loss against each of the four (2.4% to 4.4% at 2.5%, DM above 2 for three; 1.9% to
+7.8% at 1%); on ordinary days it is 0.2% ahead of the best of them at 2.5% and 0.9% behind at 1% (DM -0.1 and
+-0.8).
+
+One statistic in the table has the opposite sign to the pooled difference beside it. Each name's test period
+starts at its own 60% point, so 86 early dates of 1,495 hold a few names each (184 rows of 279,199), and the
+statistic gives every date the same weight. On the dates that hold at least half of the names the signs agree and
+no verdict changes: against the four flexible models the DM is 2.7, 2.2, 0.9 and 0.4 at 2.5% and 2.2, 1.8, 0.1 and
+-0.8 at 1% (follow-up C, written after the first results). The development panels have no such dates.
+
+### 21.2 The three fixes, panel by panel: two repeat and one does not
+
+What each piece adds, in points of GARCH-t's loss, with the DM of the model with the piece against the model
+without it:
+
+| | Holdout 2.5% | Holdout 1% | CRSP 2.5% | CRSP 1% | US 2.5% | US 1% |
+|---|---|---|---|---|---|---|
+| The calendar (masked filter, two multipliers) | 5.11 (9.1) | 7.87 (10.7) | 9.18 (8.8) | 15.79 (9.1) | 6.54 (12.9) | 10.55 (13.1) |
+| The firm's announcement variance | +0.28 (2.8) | +0.46 (3.1) | +0.42 (3.2) | +0.43 (2.3) | +0.49 (5.7) | +0.63 (5.1) |
+| The six-number rescaling | -0.14 (-0.2) | -0.17 (0.3) | +0.72 (5.2) | +0.89 (4.8) | +0.51 (4.0) | +0.66 (3.7) |
+
+The calendar repeats: 5.1% and 7.9% over GARCH-t, with calendar inputs worth 3.1% to 3.4% at 2.5% and 5.2% to 5.9%
+at 1% to each flexible model, and the calendar-only GARCH-t 3.2% to 4.6% ahead of every flexible model without a
+calendar at 2.5%. The firm's announcement variance repeats, with about the size it has on the later panels. The
+rescaling does not. Fitted on the holdout's pre-test rows it has the signs it has elsewhere but other sizes (firm
+part of the shock share -0.36, market part +0.23 against +1.12 and +0.54, constant -0.08 against +0.07 and +0.01),
+and it takes 0.14 to 0.17 points away. By year its contribution changes sign: -1.2% of the loss in 2008, +0.8% in
+2009, -0.5% and -0.8% in 2010 and 2011, +0.5% and +0.7% in 2012 and 2013 (follow-up B expected the loss to sit in
+2008 and 2009 and the later years to be within 0.3%; it does not).
+
+The combined model passes the rule on the holdout because the calendar and the announcement variance are enough
+there, not because the rescaling helps. The model without the rescaling has the lowest quantile loss and the lowest
+FZ0 of all models on the holdout at 2.5%.
+
+### 21.3 Which classical model is level with the flexible models
+
+Each classical model against the best flexible model with calendar inputs on quantile loss (percent of the flexible
+model's loss, DM in brackets; negative means the flexible model is ahead), and membership of the 90% confidence
+set:
+
+| | Holdout 2.5% | Holdout 1% | CRSP 2.5% | CRSP 1% | US 2.5% | US 1% |
+|---|---|---|---|---|---|---|
+| Calendar only | +0.13 (0.0) | -1.09 (-0.7) | -1.72 (-4.8) | -2.00 (-3.9) | -1.25 (-3.7) | -1.65 (-2.4) |
+| with the announcement variance | +0.43 (0.5) | -0.59 (-0.2) | -1.25 (-3.6) | -1.48 (-2.6) | -0.72 (-2.2) | -0.93 (-1.4) |
+| with the rescaling as well (combined) | +0.27 (0.4) | -0.77 (0.0) | -0.44 (-1.2) | -0.40 (-0.7) | -0.18 (-0.7) | -0.17 (-0.3) |
+| In the set: calendar only / with the variance / combined | no / yes / yes | no / yes / yes | no / no / yes | no / no / yes | no / no / yes | no / no / yes |
+
+The same on FZ0, against the best flexible model with either ES (difference in mean FZ0, DM in brackets):
+
+| | Holdout 2.5% | Holdout 1% | CRSP 2.5% | CRSP 1% | US 2.5% | US 1% |
+|---|---|---|---|---|---|---|
+| Calendar only | +0.0008 (-0.3) | -0.0066 (-0.6) | -0.0218 (-5.4) | -0.0207 (-4.2) | -0.0122 (-3.0) | -0.0145 (-2.5) |
+| with the announcement variance | +0.0026 (0.0) | -0.0036 (-0.3) | -0.0202 (-5.0) | -0.0187 (-3.7) | -0.0092 (-2.2) | -0.0105 (-1.8) |
+| with the rescaling as well (combined) | -0.0016 (-0.3) | -0.0087 (-0.3) | -0.0119 (-2.8) | -0.0105 (-1.9) | -0.0012 (-0.4) | +0.0007 (0.2) |
+| In the set: calendar only / with the variance / combined | no / yes / yes | no / yes / yes | no / no / no | no / no / yes | no / no / yes | no / no / yes |
+
+On the holdout no flexible model is ahead of even the calendar-only GARCH-t by a DM below -2, on either score; with
+the announcement variance the classical model is in the confidence set at both levels on both scores. On the two
+later panels the flexible models are ahead of that model by 0.7% to 1.5% of quantile loss (DM -1.4 to -3.6), and
+the rescaling is what closes it. So the flexible models' margin on ordinary days and the rescaling that imitates it
+are both features of the two later panels: neither is there in 2008 to 2013. By year, the flexible model's margin
+over the model without the rescaling (at 2.5%) is positive in two of six holdout years (2009, DM 2.1, and 2013), in four of
+five on the CRSP panel, and in six of eleven on US large caps, where it is largest in 2020 (+4.2%, DM 2.8) and
+negative in 2021 and 2024 (DM -2.4 and -3.2). Over the 22 panel-years the rescaling's contribution has the sign of
+that margin in 14 (follow-up B expected two thirds; one short).
+
+Two cautions on the holdout. Its pooled models are trained on rows that end around 2006 and are tested through the
+crisis, so the flexible models' showing there may reflect that break; the protocol is the same as on the CRSP
+panel, and a GARCH recursion adapts to the level of volatility in a way a pooled model on fixed inputs need not.
+And the comparison there is level, not a win: at 1% the neural network has the lower pooled loss against every
+classical model (by 0.6% to 1.1%), without significance.
+
+With every number carried over from the CRSP panel of 2014 to 2024 and nothing re-estimated (reaction-day
+multiplier 3.9 against the holdout's own 2.5), the combined model gains 5.21% and 8.01% on the holdout, 0.03 and
+0.15 points less than with its own numbers (DM -0.6 and 0.1), with breach rates of 2.08% and 0.78%.
+
+### 21.4 The flexible models with an ES of their own
+
+The trees with calendar inputs get the ES the paper's stored trees have: the mean of twenty further quantile models
+at the levels a(j+0.5)/20, capped at the VaR. The network cannot be given one that way without retraining, because
+it forecasts all its levels at once; a second network with the same inputs, layers, seeds and stopping rule and 51
+outputs (the eleven levels and the forty below) supplies a VaR and an ES of its own. Mean FZ0:
+
+| Model | Holdout 2.5% | Holdout 1% | CRSP 2.5% | CRSP 1% | US 2.5% | US 1% |
+|---|---|---|---|---|---|---|
+| GARCH-t | 1.5812 | 1.8360 | 1.8506 | 2.1543 | 1.5892 | 1.8869 |
+| Calendar with the announcement variance | 1.4986 | 1.7151 | 1.7166 | 1.9385 | 1.4853 | 1.7295 |
+| Combined classical model | 1.5028 | 1.7202 | 1.7083 | 1.9302 | 1.4773 | 1.7182 |
+| Trees, ES assumed / own | 1.5235 / 1.5228 | 1.7538 / 1.7487 | 1.7211 / 1.7229 | 1.9431 / 1.9456 | 1.4847 / 1.4853 | 1.7336 / 1.7335 |
+| Trees on the robust scale, ES assumed / own | 1.5192 / 1.5170 | 1.7394 / 1.7351 | 1.7044 / 1.7050 | 1.9260 / 1.9279 | 1.4785 / 1.4790 | 1.7266 / 1.7261 |
+| Trees on the masked scale, ES assumed / own | 1.5047 / 1.5035 | 1.7250 / 1.7212 | 1.7071 / 1.7082 | 1.9239 / 1.9251 | 1.4776 / 1.4786 | 1.7261 / 1.7249 |
+| Neural network, ES assumed | 1.5012 | 1.7114 | 1.6964 | 1.9197 | 1.4761 | 1.7190 |
+| Neural network with tail levels, own ES | 1.5080 | 1.7168 | 1.7040 | 1.9288 | 1.4823 | 1.7360 |
+| Combined model against the best with its own ES (DM) | +0.0007 (-0.4) | -0.0034 (0.2) | -0.0043 (-0.9) | -0.0051 (-0.8) | +0.0013 (0.4) | +0.0067 (1.5) |
+| Combined model against the best with either ES (DM) | -0.0016 (-0.3) | -0.0087 (-0.3) | -0.0119 (-2.8) | -0.0105 (-1.9) | -0.0012 (-0.4) | +0.0007 (0.2) |
+
+An ES of their own does not improve the flexible models. For the trees it moves FZ0 by about 0.005 at most either way
+(lower on the holdout, higher on the CRSP panel, mixed on US large caps), and the network trained on the tail
+levels is a weaker model than the eleven-level network on both its VaR and the joint score. The best flexible
+model on FZ0 is, in all six columns, the eleven-level network with the ES of Section 20. Section 20's verdicts are
+therefore unchanged by this run: the neural network is ahead of the combined model at 2.5% on the CRSP panel (DM
+-2.8) and nowhere else by a DM below -2. Among models that forecast their own ES none is ahead of the combined
+model by a DM below -1 in any column. The stored trees on the robust scale of Section 20, which have their own ES
+and the calendar as multipliers, are not part of this run and remain ahead on US large caps (DM -2.0 and -2.2).
+
+### 21.5 What this does to the claim
+
+Three statements hold on all three panels, the untouched one included, at both levels (figures on quantile loss).
+The calendar is most of the gap: the calendar-only GARCH-t has 85% to 91% of the best flexible model's gain over
+GARCH-t on the two later panels and all of it on the holdout at 2.5% (89% at 1%). The firm's own announcement
+variance adds 0.3 to 0.6 points on the reaction day (DM 2.3 to 5.7). And with those two a GARCH-t has 90% to 93%
+of the best flexible model's gain on the two later panels and 94% or more on the holdout.
+
+One statement holds on the two later panels only: the flexible models keep a margin of about 1% on ordinary days,
+and six numbers that rescale GARCH volatility recover most of it. On the holdout the margin is absent and the
+rescaling does nothing. The rescaling should be presented as a description of what the flexible models learned on
+those two panels, not as a third general fix, and the combined model's parity with the flexible models as a result
+that needs the rescaling on the later panels and does not need it on the earlier one.
+
+| | Prediction | Result |
+|---|---|---|
+| Rule | DM against the best flexible model above -2 at 2.5% and 1%; in the 90% set at 2.5% | **Holds** (+0.4, 0.0; p = 0.92) |
+| H1 | Calendar-only model gains 3% to 5% at 2.5% and 5% to 9% at 1% (DM above 5); calendar inputs worth at least 1.5% to each flexible model (DM above 3) | 5.11% is just above the band; 7.87% holds; DM 9.1 and 10.7; inputs worth 3.1% to 3.4% (DM 3.9 to 5.9) |
+| H2 | Announcement variance adds 0.1 to 0.5 points, the rescaling 0.2 to 1.2; combined gain 3.6% to 6.2% | Variance holds (0.28); rescaling **fails** (-0.14); combined gain holds (5.24%) |
+| H3 | The rule holds; lower 2.5% loss than the neural network | Holds (+0.27%, DM 0.4) |
+| H4 | At least 85% of the best flexible model's gain at both levels | Holds (105%, 92%) |
+| H5 | Reaction days: lower loss against each flexible model, DM above 2 for two at least; ordinary days between 1.2% behind and 0.5% ahead of the best | Holds (2.4% to 4.4%, three above 2; +0.2% and -0.9%) |
+| H6 | Rescaling coefficients: firm part -0.7 to -0.2, market part +0.3 to +1.5, level today -0.15 to 0 | Firm part (-0.36) and level (-0.04) hold; market part has the sign and is below the band (+0.23) |
+| H7 | With the CRSP panel's numbers 0.2 to 1.5 points worse, still at least 2% over GARCH-t | **Fails** on the first part: 0.03 and 0.15 points worse; 5.21% over GARCH-t |
+| H8 | FZ0 against the best flexible model: DM above -2 and in the set at 1%; DM between -3.5 and +1 at 2.5% | Holds (-0.3, in the set; -0.3) |
+| G1 | (check) stored VaR and parameters reproduced on the development panels | Reproduced exactly |
+| G2 | US large caps: the best flexible model with its own ES ahead of the combined model, DM below -2 at one level at least | **Fails**: the combined model has the lower FZ0 against all four at both levels (DM 0.4 to 2.5) |
+| G3 | CRSP panel: best flexible model ahead at 2.5% (DM below -2); DM above -2 at 1% | Holds (-2.8, -1.9); the model ahead is the network with the assumed ES |
+| G4 | The combined model has at least 88% of the best model's FZ0 reduction in all four cells | Holds (92%, 96%, 99%, 100%) |
+| G5 | Trees' own ES gives a lower FZ0 than the assumed ES on US large caps at both levels, a higher one on the CRSP panel at 1% | US at 2.5% **fails** (higher by 0.0004 to 0.0009); US at 1% holds (lower by up to 0.0012); CRSP at 1% holds |
+| A | (follow-up) Without the rescaling: DM against the best flexible model above 0 on the holdout at 2.5% and below -2 on the CRSP panel at 2.5%, on both scores | Holds (+0.5 and 0.0; -3.6 and -5.0) |
+| B | (follow-up) Holdout: the rescaling's loss sits in 2008 and 2009 and is within 0.3% in 2010 to 2013; its sign matches the flexible margin in two thirds of panel-years | **Fails**: +0.8% in 2009 and -0.8% to +0.7% later; 14 of 22 |
+| C | (follow-up) On dates with at least half of the names no verdict changes | Holds |

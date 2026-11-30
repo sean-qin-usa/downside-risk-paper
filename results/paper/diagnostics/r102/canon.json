@@ -1,0 +1,1585 @@
+{
+ "universe": "canon",
+ "names": 186,
+ "left_out": {},
+ "predictions_written_before_run": "see the script header (the pass rule, H1-H8, G1-G5)",
+ "own_ES_rule": "mean of the quantile forecasts at the levels a(j+0.5)/20, j = 0..19, capped at the VaR",
+ "assumed_ES_rule": "m + (VaR - m) * ES_t(nu) / VaR_t(nu), m and nu of the name's masked fit (r101)",
+ "check_against_stored_cache_2.5pct": {
+  "rows_in_cache_U": 206088,
+  "of_which_scored_here": 206088,
+  "trees, calendar inputs": {
+   "max_abs_diff": 0.0,
+   "median_abs_diff": 0.0,
+   "mean_abs_VaR": 4.182
+  },
+  "trees on robust scale, calendar inputs": {
+   "max_abs_diff": 0.0,
+   "median_abs_diff": 0.0,
+   "mean_abs_VaR": 4.271
+  },
+  "trees on masked scale, calendar inputs": {
+   "max_abs_diff": 0.0,
+   "median_abs_diff": 0.0,
+   "mean_abs_VaR": 4.253
+  },
+  "neural network, calendar inputs": {
+   "max_abs_diff": 0.0,
+   "median_abs_diff": 0.0,
+   "mean_abs_VaR": 4.491
+  },
+  "GARCH-t": {
+   "max_abs_diff": 0.0,
+   "median_abs_diff": 0.0,
+   "mean_abs_VaR": 4.672
+  },
+  "msig": 0.0,
+  "Dm": 0.0,
+  "wm": 0.0,
+  "logsig": 0.0
+ },
+ "parameters_pre_test": {
+  "c0": 3.9,
+  "c1": 1.6,
+  "theta_no_history": 10.5,
+  "theta": 11.5,
+  "w": 0.7,
+  "rescaling": {
+   "constant": 0.067,
+   "level today less panel level": -0.08,
+   "usual level less panel level": -0.03,
+   "log recent residual scale": 0.065,
+   "shock share, firm part": -0.529,
+   "shock share, market part": 1.117,
+   "days since the last reaction day / 63": -0.063
+  }
+ },
+ "parameters_r100": {
+  "c0": 3.9,
+  "c1": 1.6,
+  "theta_no_history": 10.5,
+  "theta": 11.5,
+  "w": 0.7,
+  "rescaling": {
+   "constant": 0.067,
+   "level today less panel level": -0.08,
+   "usual level less panel level": -0.03,
+   "log recent residual scale": 0.065,
+   "shock share, firm part": -0.529,
+   "shock share, market part": 1.117,
+   "days since the last reaction day / 63": -0.063
+  }
+ },
+ "test_from_to": [
+  "2020-08-06",
+  "2024-12-31"
+ ],
+ "mean_squared_garch_residual_test": {
+  "reaction day": 13.35,
+  "day after": 1.33,
+  "other days": 0.99
+ },
+ "share_of_days_test": {
+  "reaction day": 0.0157,
+  "day after": 0.0157
+ },
+ "0.025": {
+  "rows": 206088,
+  "gain_over_garch_t_pct": {
+   "C1 masked calendar GARCH-t": 9.18,
+   "C2 with the second clock": 9.6,
+   "C1b with the rescaling": 9.9,
+   "C3 combined classical": 10.32,
+   "trees, calendar inputs": 9.25,
+   "trees on robust scale, calendar inputs": 10.6,
+   "trees on masked scale, calendar inputs": 10.24,
+   "neural network, calendar inputs": 10.71,
+   "neural network with tail levels, calendar inputs": 10.13,
+   "trees, retrained": 1.45,
+   "trees on robust scale, retrained": 2.53,
+   "neural network, retrained": 2.39
+  },
+  "breach_pct": {
+   "C0 GARCH-t": 2.76,
+   "C1 masked calendar GARCH-t": 2.86,
+   "C2 with the second clock": 2.88,
+   "C1b with the rescaling": 2.7,
+   "C3 combined classical": 2.72,
+   "trees, calendar inputs": 3.37,
+   "trees on robust scale, calendar inputs": 3.06,
+   "trees on masked scale, calendar inputs": 3.21,
+   "neural network, calendar inputs": 2.71,
+   "neural network with tail levels, calendar inputs": 2.77,
+   "trees, retrained": 3.22,
+   "trees on robust scale, retrained": 2.97,
+   "neural network, retrained": 2.68
+  },
+  "breach_pct_reaction_days": {
+   "C0 GARCH-t": 24.55,
+   "C1 masked calendar GARCH-t": 2.98,
+   "C2 with the second clock": 3.81,
+   "C1b with the rescaling": 2.98,
+   "C3 combined classical": 3.81,
+   "trees, calendar inputs": 5.36,
+   "trees on robust scale, calendar inputs": 4.49,
+   "trees on masked scale, calendar inputs": 4.15,
+   "neural network, calendar inputs": 4.68
+  },
+  "pieces_points": {
+   "clock, without the rescaling": 0.42,
+   "clock, with the rescaling": 0.42,
+   "rescaling, without the clock": 0.72,
+   "rescaling, with the clock": 0.72
+  },
+  "C1_against_garch_t": {
+   "edge_pct": 9.18,
+   "DM": 8.84
+  },
+  "C3_against_C1": {
+   "edge_pct": 1.25,
+   "DM": 5.85
+  },
+  "best_flexible": "neural network, calendar inputs",
+  "C3_against_flexible": {
+   "trees, calendar inputs": {
+    "edge_pct": 1.18,
+    "DM": 2.41
+   },
+   "trees on robust scale, calendar inputs": {
+    "edge_pct": -0.31,
+    "DM": -0.79
+   },
+   "trees on masked scale, calendar inputs": {
+    "edge_pct": 0.09,
+    "DM": 0.22
+   },
+   "neural network, calendar inputs": {
+    "edge_pct": -0.44,
+    "DM": -1.2
+   },
+   "neural network with tail levels, calendar inputs": {
+    "edge_pct": 0.21,
+    "DM": 0.54
+   }
+  },
+  "C1_against_flexible": {
+   "trees, calendar inputs": {
+    "edge_pct": -0.08,
+    "DM": -0.17
+   },
+   "trees on robust scale, calendar inputs": {
+    "edge_pct": -1.58,
+    "DM": -4.68
+   },
+   "trees on masked scale, calendar inputs": {
+    "edge_pct": -1.18,
+    "DM": -3.58
+   },
+   "neural network, calendar inputs": {
+    "edge_pct": -1.72,
+    "DM": -4.82
+   }
+  },
+  "C1_against_flexible_without_calendar": {
+   "trees, retrained": {
+    "edge_pct": 7.85,
+    "DM": 7.24
+   },
+   "trees on robust scale, retrained": {
+    "edge_pct": 6.83,
+    "DM": 6.48
+   },
+   "neural network, retrained": {
+    "edge_pct": 6.95,
+    "DM": 6.7
+   }
+  },
+  "calendar_inputs_against_own_retrain_without": {
+   "trees, retrained": {
+    "edge_pct": 7.92,
+    "DM": 7.98
+   },
+   "trees on robust scale, retrained": {
+    "edge_pct": 8.28,
+    "DM": 7.95
+   },
+   "neural network, retrained": {
+    "edge_pct": 8.52,
+    "DM": 9.1
+   }
+  },
+  "share_of_best_flexible_gain_pct": 96.4,
+  "reaction_days": {
+   "rows": 3226,
+   "C3_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": 11.01,
+     "DM": 2.52
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 6.37,
+     "DM": 1.74
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 6.79,
+     "DM": 1.53
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 8.6,
+     "DM": 2.13
+    }
+   }
+  },
+  "ordinary_days": {
+   "rows": 199628,
+   "best_flexible": "neural network, calendar inputs",
+   "C3_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.55,
+     "DM": 1.18
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -0.7,
+     "DM": -1.77
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -0.28,
+     "DM": -0.68
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -0.96,
+     "DM": -2.74
+    }
+   },
+   "C3_against_C1": {
+    "edge_pct": 0.86,
+    "DM": 5.2
+   }
+  },
+  "share_of_C1_loss_on_reaction_days_pct": 6.0,
+  "mcs_90pct": {
+   "included": [
+    "C3 combined classical",
+    "neural network, calendar inputs",
+    "trees on masked scale, calendar inputs",
+    "trees on robust scale, calendar inputs"
+   ],
+   "pvalues": {
+    "C0 GARCH-t": 0.0,
+    "C1 masked calendar GARCH-t": 0.0,
+    "C2 with the second clock": 0.0,
+    "trees, calendar inputs": 0.0,
+    "C1b with the rescaling": 0.009,
+    "trees on masked scale, calendar inputs": 0.333,
+    "C3 combined classical": 0.441,
+    "trees on robust scale, calendar inputs": 0.748,
+    "neural network, calendar inputs": 1.0
+   }
+  },
+  "pass_rule_part": {
+   "DM_against_best_flexible": -1.2,
+   "C3_in_90pct_set": true
+  },
+  "fz0": {
+   "mean": {
+    "C0 GARCH-t": 1.8506,
+    "C1 masked calendar GARCH-t": 1.7182,
+    "C2 with the second clock": 1.7166,
+    "C1b with the rescaling": 1.71,
+    "C3 combined classical": 1.7083,
+    "trees, calendar inputs, assumed ES": 1.7211,
+    "trees on robust scale, calendar inputs, assumed ES": 1.7044,
+    "trees on masked scale, calendar inputs, assumed ES": 1.7071,
+    "neural network, calendar inputs, assumed ES": 1.6964,
+    "trees, calendar inputs, own ES": 1.7229,
+    "trees on robust scale, calendar inputs, own ES": 1.705,
+    "trees on masked scale, calendar inputs, own ES": 1.7082,
+    "neural network with tail levels, calendar inputs, own ES": 1.704
+   },
+   "reduction_against_garch_t": {
+    "C1 masked calendar GARCH-t": 0.1323,
+    "C2 with the second clock": 0.134,
+    "C1b with the rescaling": 0.1406,
+    "C3 combined classical": 0.1422,
+    "trees, calendar inputs, assumed ES": 0.1295,
+    "trees on robust scale, calendar inputs, assumed ES": 0.1462,
+    "trees on masked scale, calendar inputs, assumed ES": 0.1434,
+    "neural network, calendar inputs, assumed ES": 0.1541,
+    "trees, calendar inputs, own ES": 0.1277,
+    "trees on robust scale, calendar inputs, own ES": 0.1456,
+    "trees on masked scale, calendar inputs, own ES": 0.1424,
+    "neural network with tail levels, calendar inputs, own ES": 0.1466
+   },
+   "best_flexible_either_ES": "neural network, calendar inputs, assumed ES",
+   "best_flexible_own_ES": "neural network with tail levels, calendar inputs, own ES",
+   "C3_against_C1": {
+    "mean_fz0_difference": 0.0099,
+    "DM": 3.58
+   },
+   "C3_against_flexible": {
+    "trees, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.0127,
+     "DM": 2.01
+    },
+    "trees on robust scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0039,
+     "DM": -0.83
+    },
+    "trees on masked scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0012,
+     "DM": -0.24
+    },
+    "neural network, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0119,
+     "DM": -2.77
+    },
+    "trees, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.0145,
+     "DM": 2.18
+    },
+    "trees on robust scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0033,
+     "DM": -0.66
+    },
+    "trees on masked scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0002,
+     "DM": -0.03
+    },
+    "neural network with tail levels, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0043,
+     "DM": -0.92
+    }
+   },
+   "share_of_best_model_reduction_pct": 92.3,
+   "own_ES_against_assumed_ES": {
+    "trees, calendar inputs": {
+     "mean_fz0_own_less_assumed": 0.0018,
+     "DM": 3.17
+    },
+    "trees on robust scale, calendar inputs": {
+     "mean_fz0_own_less_assumed": 0.0006,
+     "DM": 1.13
+    },
+    "trees on masked scale, calendar inputs": {
+     "mean_fz0_own_less_assumed": 0.001,
+     "DM": 1.99
+    }
+   },
+   "ES_over_VaR_distance_from_centre_median": {
+    "trees, calendar inputs, assumed ES": 1.365,
+    "trees on robust scale, calendar inputs, assumed ES": 1.365,
+    "trees on masked scale, calendar inputs, assumed ES": 1.365,
+    "neural network, calendar inputs, assumed ES": 1.365,
+    "trees, calendar inputs, own ES": 1.345,
+    "trees on robust scale, calendar inputs, own ES": 1.341,
+    "trees on masked scale, calendar inputs, own ES": 1.341,
+    "neural network with tail levels, calendar inputs, own ES": 1.348,
+    "C3 combined classical": 1.365
+   },
+   "reaction_days": {
+    "trees, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.2367,
+     "DM": 2.89
+    },
+    "trees on robust scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.1467,
+     "DM": 2.42
+    },
+    "trees on masked scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.1344,
+     "DM": 2.05
+    },
+    "neural network, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.1422,
+     "DM": 2.63
+    },
+    "trees, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.2501,
+     "DM": 2.93
+    },
+    "trees on robust scale, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.1506,
+     "DM": 2.41
+    },
+    "trees on masked scale, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.1461,
+     "DM": 2.12
+    },
+    "neural network with tail levels, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.1943,
+     "DM": 2.86
+    }
+   },
+   "ordinary_days": {
+    "best_flexible": "neural network, calendar inputs, assumed ES",
+    "C3_against_flexible": {
+     "trees, calendar inputs, assumed ES": {
+      "mean_fz0_difference": 0.0091,
+      "DM": 1.46
+     },
+     "trees on robust scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0064,
+      "DM": -1.33
+     },
+     "trees on masked scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0029,
+      "DM": -0.52
+     },
+     "neural network, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0139,
+      "DM": -3.21
+     },
+     "trees, calendar inputs, own ES": {
+      "mean_fz0_difference": 0.0107,
+      "DM": 1.62
+     },
+     "trees on robust scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0057,
+      "DM": -1.13
+     },
+     "trees on masked scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.002,
+      "DM": -0.33
+     },
+     "neural network with tail levels, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0072,
+      "DM": -1.52
+     }
+    }
+   },
+   "mcs_90pct": {
+    "included": [
+     "neural network, calendar inputs, assumed ES",
+     "trees on masked scale, calendar inputs, assumed ES",
+     "trees on masked scale, calendar inputs, own ES",
+     "trees on robust scale, calendar inputs, assumed ES",
+     "trees on robust scale, calendar inputs, own ES"
+    ],
+    "pvalues": {
+     "C0 GARCH-t": 0.0,
+     "trees, calendar inputs, own ES": 0.0,
+     "trees, calendar inputs, assumed ES": 0.0,
+     "C1 masked calendar GARCH-t": 0.0,
+     "neural network with tail levels, calendar inputs, own ES": 0.0,
+     "C2 with the second clock": 0.0,
+     "C1b with the rescaling": 0.014,
+     "C3 combined classical": 0.033,
+     "trees on masked scale, calendar inputs, own ES": 0.113,
+     "trees on masked scale, calendar inputs, assumed ES": 0.122,
+     "trees on robust scale, calendar inputs, own ES": 0.152,
+     "trees on robust scale, calendar inputs, assumed ES": 0.152,
+     "neural network, calendar inputs, assumed ES": 1.0
+    }
+   }
+  },
+  "follow_up_C1_and_C2_against_flexible": {
+   "quantile_loss": {
+    "C1 masked calendar GARCH-t": {
+     "trees, calendar inputs": {
+      "edge_pct": -0.08,
+      "DM": -0.17
+     },
+     "trees on robust scale, calendar inputs": {
+      "edge_pct": -1.58,
+      "DM": -4.68
+     },
+     "trees on masked scale, calendar inputs": {
+      "edge_pct": -1.18,
+      "DM": -3.58
+     },
+     "neural network, calendar inputs": {
+      "edge_pct": -1.72,
+      "DM": -4.82
+     }
+    },
+    "C2 with the second clock": {
+     "trees, calendar inputs": {
+      "edge_pct": 0.38,
+      "DM": 0.85
+     },
+     "trees on robust scale, calendar inputs": {
+      "edge_pct": -1.11,
+      "DM": -3.22
+     },
+     "trees on masked scale, calendar inputs": {
+      "edge_pct": -0.71,
+      "DM": -2.06
+     },
+     "neural network, calendar inputs": {
+      "edge_pct": -1.25,
+      "DM": -3.55
+     }
+    }
+   },
+   "fz0": {
+    "C1 masked calendar GARCH-t": {
+     "trees, calendar inputs, assumed ES": {
+      "mean_fz0_difference": 0.0028,
+      "DM": 0.57
+     },
+     "trees on robust scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0138,
+      "DM": -3.84
+     },
+     "trees on masked scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0111,
+      "DM": -3.18
+     },
+     "neural network, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0218,
+      "DM": -5.37
+     },
+     "trees, calendar inputs, own ES": {
+      "mean_fz0_difference": 0.0046,
+      "DM": 0.88
+     },
+     "trees on robust scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0132,
+      "DM": -3.45
+     },
+     "trees on masked scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0101,
+      "DM": -2.7
+     },
+     "neural network with tail levels, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0142,
+      "DM": -3.36
+     }
+    },
+    "C2 with the second clock": {
+     "trees, calendar inputs, assumed ES": {
+      "mean_fz0_difference": 0.0044,
+      "DM": 0.91
+     },
+     "trees on robust scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0122,
+      "DM": -3.37
+     },
+     "trees on masked scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0095,
+      "DM": -2.71
+     },
+     "neural network, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0202,
+      "DM": -4.97
+     },
+     "trees, calendar inputs, own ES": {
+      "mean_fz0_difference": 0.0062,
+      "DM": 1.2
+     },
+     "trees on robust scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0116,
+      "DM": -3.01
+     },
+     "trees on masked scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0085,
+      "DM": -2.26
+     },
+     "neural network with tail levels, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0126,
+      "DM": -2.97
+     }
+    }
+   }
+  },
+  "follow_up_pieces": {
+   "announcement variance (C2 against C1)": {
+    "edge_pct": 0.46,
+    "DM": 3.21
+   },
+   "rescaling alone (C1b against C1)": {
+    "edge_pct": 0.79,
+    "DM": 5.19
+   },
+   "rescaling on top of the announcement variance (C3 against C2)": {
+    "edge_pct": 0.79,
+    "DM": 5.19
+   }
+  },
+  "follow_up_dates_with_at_least_half_the_names": {
+   "rows": 206088,
+   "dates": 1108,
+   "dates_left_out": 0,
+   "C3_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": 1.18,
+     "DM": 2.41
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -0.31,
+     "DM": -0.79
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.09,
+     "DM": 0.22
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -0.44,
+     "DM": -1.2
+    }
+   },
+   "C2_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.38,
+     "DM": 0.85
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -1.11,
+     "DM": -3.22
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -0.71,
+     "DM": -2.06
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -1.25,
+     "DM": -3.55
+    }
+   },
+   "C1_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": -0.08,
+     "DM": -0.17
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -1.58,
+     "DM": -4.68
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -1.18,
+     "DM": -3.58
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -1.72,
+     "DM": -4.82
+    }
+   },
+   "announcement variance (C2 against C1)": {
+    "edge_pct": 0.46,
+    "DM": 3.21
+   },
+   "rescaling on top of the announcement variance (C3 against C2)": {
+    "edge_pct": 0.79,
+    "DM": 5.19
+   },
+   "fz0_C3_against_flexible": {
+    "trees, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.0127,
+     "DM": 2.01
+    },
+    "trees on robust scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0039,
+     "DM": -0.83
+    },
+    "trees on masked scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0012,
+     "DM": -0.24
+    },
+    "neural network, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0119,
+     "DM": -2.77
+    },
+    "trees, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.0145,
+     "DM": 2.18
+    },
+    "trees on robust scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0033,
+     "DM": -0.66
+    },
+    "trees on masked scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0002,
+     "DM": -0.03
+    },
+    "neural network with tail levels, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0043,
+     "DM": -0.92
+    }
+   },
+   "fz0_C2_against_flexible": {
+    "trees, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.0044,
+     "DM": 0.91
+    },
+    "trees on robust scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0122,
+     "DM": -3.37
+    },
+    "trees on masked scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0095,
+     "DM": -2.71
+    },
+    "neural network, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0202,
+     "DM": -4.97
+    },
+    "trees, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.0062,
+     "DM": 1.2
+    },
+    "trees on robust scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0116,
+     "DM": -3.01
+    },
+    "trees on masked scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0085,
+     "DM": -2.26
+    },
+    "neural network with tail levels, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0126,
+     "DM": -2.97
+    }
+   }
+  },
+  "follow_up_by_year": {
+   "2020": {
+    "rows": 19158,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 0.78,
+     "DM": 1.99
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.67,
+     "DM": 2.19
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 2.63,
+     "DM": 2.11
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": -1.9,
+     "DM": -1.26
+    }
+   },
+   "2021": {
+    "rows": 46872,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 1.19,
+     "DM": 4.49
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.57,
+     "DM": 3.17
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 2.15,
+     "DM": 3.3
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": -0.98,
+     "DM": -1.42
+    }
+   },
+   "2022": {
+    "rows": 46686,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 0.82,
+     "DM": 2.7
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.31,
+     "DM": 1.19
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 1.2,
+     "DM": 1.83
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": -0.39,
+     "DM": -0.62
+    }
+   },
+   "2023": {
+    "rows": 46500,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 0.68,
+     "DM": 1.92
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.51,
+     "DM": 1.5
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 1.29,
+     "DM": 2.26
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": -0.62,
+     "DM": -1.02
+    }
+   },
+   "2024": {
+    "rows": 46872,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 0.51,
+     "DM": 1.42
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.38,
+     "DM": 0.92
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": -0.32,
+     "DM": -0.39
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": 0.83,
+     "DM": 0.91
+    }
+   }
+  }
+ },
+ "0.01": {
+  "rows": 206088,
+  "gain_over_garch_t_pct": {
+   "C1 masked calendar GARCH-t": 15.79,
+   "C2 with the second clock": 16.22,
+   "C1b with the rescaling": 16.68,
+   "C3 combined classical": 17.11,
+   "trees, calendar inputs": 15.99,
+   "trees on robust scale, calendar inputs": 17.44,
+   "trees on masked scale, calendar inputs": 17.43,
+   "neural network, calendar inputs": 17.22,
+   "neural network with tail levels, calendar inputs": 16.6,
+   "trees, retrained": 2.09,
+   "trees on robust scale, retrained": 3.33,
+   "neural network, retrained": 2.66
+  },
+  "breach_pct": {
+   "C0 GARCH-t": 1.06,
+   "C1 masked calendar GARCH-t": 1.09,
+   "C2 with the second clock": 1.09,
+   "C1b with the rescaling": 0.99,
+   "C3 combined classical": 0.99,
+   "trees, calendar inputs": 1.37,
+   "trees on robust scale, calendar inputs": 1.26,
+   "trees on masked scale, calendar inputs": 1.29,
+   "neural network, calendar inputs": 1.04,
+   "neural network with tail levels, calendar inputs": 1.04,
+   "trees, retrained": 1.3,
+   "trees on robust scale, retrained": 1.17,
+   "neural network, retrained": 0.99
+  },
+  "breach_pct_reaction_days": {
+   "C0 GARCH-t": 18.75,
+   "C1 masked calendar GARCH-t": 1.46,
+   "C2 with the second clock": 1.39,
+   "C1b with the rescaling": 1.46,
+   "C3 combined classical": 1.39,
+   "trees, calendar inputs": 2.76,
+   "trees on robust scale, calendar inputs": 2.23,
+   "trees on masked scale, calendar inputs": 2.17,
+   "neural network, calendar inputs": 2.7
+  },
+  "pieces_points": {
+   "clock, without the rescaling": 0.43,
+   "clock, with the rescaling": 0.43,
+   "rescaling, without the clock": 0.89,
+   "rescaling, with the clock": 0.89
+  },
+  "C1_against_garch_t": {
+   "edge_pct": 15.79,
+   "DM": 9.08
+  },
+  "C3_against_C1": {
+   "edge_pct": 1.57,
+   "DM": 5.24
+  },
+  "best_flexible": "trees on robust scale, calendar inputs",
+  "C3_against_flexible": {
+   "trees, calendar inputs": {
+    "edge_pct": 1.33,
+    "DM": 2.04
+   },
+   "trees on robust scale, calendar inputs": {
+    "edge_pct": -0.4,
+    "DM": -0.71
+   },
+   "trees on masked scale, calendar inputs": {
+    "edge_pct": -0.39,
+    "DM": -0.75
+   },
+   "neural network, calendar inputs": {
+    "edge_pct": -0.13,
+    "DM": -0.27
+   },
+   "neural network with tail levels, calendar inputs": {
+    "edge_pct": 0.61,
+    "DM": 1.16
+   }
+  },
+  "C1_against_flexible": {
+   "trees, calendar inputs": {
+    "edge_pct": -0.24,
+    "DM": -0.4
+   },
+   "trees on robust scale, calendar inputs": {
+    "edge_pct": -2.0,
+    "DM": -3.93
+   },
+   "trees on masked scale, calendar inputs": {
+    "edge_pct": -1.99,
+    "DM": -4.75
+   },
+   "neural network, calendar inputs": {
+    "edge_pct": -1.73,
+    "DM": -3.66
+   }
+  },
+  "C1_against_flexible_without_calendar": {
+   "trees, retrained": {
+    "edge_pct": 13.99,
+    "DM": 7.5
+   },
+   "trees on robust scale, retrained": {
+    "edge_pct": 12.89,
+    "DM": 7.03
+   },
+   "neural network, retrained": {
+    "edge_pct": 13.49,
+    "DM": 7.67
+   }
+  },
+  "calendar_inputs_against_own_retrain_without": {
+   "trees, retrained": {
+    "edge_pct": 14.2,
+    "DM": 8.2
+   },
+   "trees on robust scale, retrained": {
+    "edge_pct": 14.59,
+    "DM": 8.36
+   },
+   "neural network, retrained": {
+    "edge_pct": 14.96,
+    "DM": 9.29
+   }
+  },
+  "share_of_best_flexible_gain_pct": 98.1,
+  "reaction_days": {
+   "rows": 3226,
+   "C3_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": 13.21,
+     "DM": 2.54
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 7.53,
+     "DM": 1.51
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 9.1,
+     "DM": 1.5
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 11.39,
+     "DM": 2.23
+    }
+   }
+  },
+  "ordinary_days": {
+   "rows": 199628,
+   "best_flexible": "trees on masked scale, calendar inputs",
+   "C3_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.58,
+     "DM": 0.98
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -0.8,
+     "DM": -1.4
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -0.89,
+     "DM": -1.73
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -0.77,
+     "DM": -1.75
+    }
+   },
+   "C3_against_C1": {
+    "edge_pct": 1.15,
+    "DM": 4.85
+   }
+  },
+  "share_of_C1_loss_on_reaction_days_pct": 6.0,
+  "mcs_90pct": {
+   "included": [
+    "C1b with the rescaling",
+    "C3 combined classical",
+    "neural network, calendar inputs",
+    "trees on masked scale, calendar inputs",
+    "trees on robust scale, calendar inputs"
+   ],
+   "pvalues": {
+    "C0 GARCH-t": 0.0,
+    "C1 masked calendar GARCH-t": 0.0,
+    "trees, calendar inputs": 0.0,
+    "C2 with the second clock": 0.0,
+    "C1b with the rescaling": 0.129,
+    "C3 combined classical": 0.865,
+    "neural network, calendar inputs": 0.884,
+    "trees on masked scale, calendar inputs": 0.979,
+    "trees on robust scale, calendar inputs": 1.0
+   }
+  },
+  "pass_rule_part": {
+   "DM_against_best_flexible": -0.71,
+   "C3_in_90pct_set": true
+  },
+  "fz0": {
+   "mean": {
+    "C0 GARCH-t": 2.1543,
+    "C1 masked calendar GARCH-t": 1.9404,
+    "C2 with the second clock": 1.9385,
+    "C1b with the rescaling": 1.9322,
+    "C3 combined classical": 1.9302,
+    "trees, calendar inputs, assumed ES": 1.9431,
+    "trees on robust scale, calendar inputs, assumed ES": 1.926,
+    "trees on masked scale, calendar inputs, assumed ES": 1.9239,
+    "neural network, calendar inputs, assumed ES": 1.9197,
+    "trees, calendar inputs, own ES": 1.9456,
+    "trees on robust scale, calendar inputs, own ES": 1.9279,
+    "trees on masked scale, calendar inputs, own ES": 1.9251,
+    "neural network with tail levels, calendar inputs, own ES": 1.9288
+   },
+   "reduction_against_garch_t": {
+    "C1 masked calendar GARCH-t": 0.2139,
+    "C2 with the second clock": 0.2158,
+    "C1b with the rescaling": 0.2221,
+    "C3 combined classical": 0.224,
+    "trees, calendar inputs, assumed ES": 0.2112,
+    "trees on robust scale, calendar inputs, assumed ES": 0.2283,
+    "trees on masked scale, calendar inputs, assumed ES": 0.2304,
+    "neural network, calendar inputs, assumed ES": 0.2345,
+    "trees, calendar inputs, own ES": 0.2087,
+    "trees on robust scale, calendar inputs, own ES": 0.2263,
+    "trees on masked scale, calendar inputs, own ES": 0.2291,
+    "neural network with tail levels, calendar inputs, own ES": 0.2255
+   },
+   "best_flexible_either_ES": "neural network, calendar inputs, assumed ES",
+   "best_flexible_own_ES": "trees on masked scale, calendar inputs, own ES",
+   "C3_against_C1": {
+    "mean_fz0_difference": 0.0102,
+    "DM": 2.78
+   },
+   "C3_against_flexible": {
+    "trees, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.0129,
+     "DM": 1.65
+    },
+    "trees on robust scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0043,
+     "DM": -0.65
+    },
+    "trees on masked scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0064,
+     "DM": -1.02
+    },
+    "neural network, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0105,
+     "DM": -1.94
+    },
+    "trees, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.0153,
+     "DM": 1.87
+    },
+    "trees on robust scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0023,
+     "DM": -0.34
+    },
+    "trees on masked scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0051,
+     "DM": -0.79
+    },
+    "neural network with tail levels, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0014,
+     "DM": -0.24
+    }
+   },
+   "share_of_best_model_reduction_pct": 95.5,
+   "own_ES_against_assumed_ES": {
+    "trees, calendar inputs": {
+     "mean_fz0_own_less_assumed": 0.0025,
+     "DM": 3.1
+    },
+    "trees on robust scale, calendar inputs": {
+     "mean_fz0_own_less_assumed": 0.002,
+     "DM": 2.25
+    },
+    "trees on masked scale, calendar inputs": {
+     "mean_fz0_own_less_assumed": 0.0013,
+     "DM": 1.72
+    }
+   },
+   "ES_over_VaR_distance_from_centre_median": {
+    "trees, calendar inputs, assumed ES": 1.318,
+    "trees on robust scale, calendar inputs, assumed ES": 1.318,
+    "trees on masked scale, calendar inputs, assumed ES": 1.318,
+    "neural network, calendar inputs, assumed ES": 1.318,
+    "trees, calendar inputs, own ES": 1.301,
+    "trees on robust scale, calendar inputs, own ES": 1.31,
+    "trees on masked scale, calendar inputs, own ES": 1.297,
+    "neural network with tail levels, calendar inputs, own ES": 1.274,
+    "C3 combined classical": 1.318
+   },
+   "reaction_days": {
+    "trees, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.29,
+     "DM": 2.67
+    },
+    "trees on robust scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.1725,
+     "DM": 1.96
+    },
+    "trees on masked scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.1982,
+     "DM": 1.99
+    },
+    "neural network, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.1795,
+     "DM": 2.28
+    },
+    "trees, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.3158,
+     "DM": 2.8
+    },
+    "trees on robust scale, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.1905,
+     "DM": 2.08
+    },
+    "trees on masked scale, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.2084,
+     "DM": 2.04
+    },
+    "neural network with tail levels, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.2048,
+     "DM": 2.34
+    }
+   },
+   "ordinary_days": {
+    "best_flexible": "neural network, calendar inputs, assumed ES",
+    "C3_against_flexible": {
+     "trees, calendar inputs, assumed ES": {
+      "mean_fz0_difference": 0.0085,
+      "DM": 1.15
+     },
+     "trees on robust scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0065,
+      "DM": -0.97
+     },
+     "trees on masked scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0088,
+      "DM": -1.33
+     },
+     "neural network, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0124,
+      "DM": -2.33
+     },
+     "trees, calendar inputs, own ES": {
+      "mean_fz0_difference": 0.0107,
+      "DM": 1.36
+     },
+     "trees on robust scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.005,
+      "DM": -0.71
+     },
+     "trees on masked scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0076,
+      "DM": -1.1
+     },
+     "neural network with tail levels, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0039,
+      "DM": -0.63
+     }
+    }
+   },
+   "mcs_90pct": {
+    "included": [
+     "C1b with the rescaling",
+     "C3 combined classical",
+     "neural network, calendar inputs, assumed ES",
+     "trees on masked scale, calendar inputs, assumed ES",
+     "trees on masked scale, calendar inputs, own ES",
+     "trees on robust scale, calendar inputs, assumed ES",
+     "trees on robust scale, calendar inputs, own ES"
+    ],
+    "pvalues": {
+     "C0 GARCH-t": 0.0,
+     "trees, calendar inputs, own ES": 0.0,
+     "trees, calendar inputs, assumed ES": 0.0,
+     "neural network with tail levels, calendar inputs, own ES": 0.0,
+     "C1 masked calendar GARCH-t": 0.0,
+     "C2 with the second clock": 0.006,
+     "C1b with the rescaling": 0.126,
+     "trees on robust scale, calendar inputs, own ES": 0.151,
+     "C3 combined classical": 0.189,
+     "trees on masked scale, calendar inputs, own ES": 0.3,
+     "trees on robust scale, calendar inputs, assumed ES": 0.569,
+     "trees on masked scale, calendar inputs, assumed ES": 0.569,
+     "neural network, calendar inputs, assumed ES": 1.0
+    }
+   }
+  },
+  "follow_up_C1_and_C2_against_flexible": {
+   "quantile_loss": {
+    "C1 masked calendar GARCH-t": {
+     "trees, calendar inputs": {
+      "edge_pct": -0.24,
+      "DM": -0.4
+     },
+     "trees on robust scale, calendar inputs": {
+      "edge_pct": -2.0,
+      "DM": -3.93
+     },
+     "trees on masked scale, calendar inputs": {
+      "edge_pct": -1.99,
+      "DM": -4.75
+     },
+     "neural network, calendar inputs": {
+      "edge_pct": -1.73,
+      "DM": -3.66
+     }
+    },
+    "C2 with the second clock": {
+     "trees, calendar inputs": {
+      "edge_pct": 0.27,
+      "DM": 0.43
+     },
+     "trees on robust scale, calendar inputs": {
+      "edge_pct": -1.48,
+      "DM": -2.61
+     },
+     "trees on masked scale, calendar inputs": {
+      "edge_pct": -1.47,
+      "DM": -3.0
+     },
+     "neural network, calendar inputs": {
+      "edge_pct": -1.21,
+      "DM": -2.46
+     }
+    }
+   },
+   "fz0": {
+    "C1 masked calendar GARCH-t": {
+     "trees, calendar inputs, assumed ES": {
+      "mean_fz0_difference": 0.0027,
+      "DM": 0.43
+     },
+     "trees on robust scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0144,
+      "DM": -2.48
+     },
+     "trees on masked scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0165,
+      "DM": -3.63
+     },
+     "neural network, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0207,
+      "DM": -4.15
+     },
+     "trees, calendar inputs, own ES": {
+      "mean_fz0_difference": 0.0052,
+      "DM": 0.78
+     },
+     "trees on robust scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0125,
+      "DM": -2.04
+     },
+     "trees on masked scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0153,
+      "DM": -3.17
+     },
+     "neural network with tail levels, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0116,
+      "DM": -2.16
+     }
+    },
+    "C2 with the second clock": {
+     "trees, calendar inputs, assumed ES": {
+      "mean_fz0_difference": 0.0046,
+      "DM": 0.72
+     },
+     "trees on robust scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0125,
+      "DM": -2.08
+     },
+     "trees on masked scale, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0146,
+      "DM": -3.09
+     },
+     "neural network, calendar inputs, assumed ES": {
+      "mean_fz0_difference": -0.0187,
+      "DM": -3.7
+     },
+     "trees, calendar inputs, own ES": {
+      "mean_fz0_difference": 0.0071,
+      "DM": 1.05
+     },
+     "trees on robust scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0105,
+      "DM": -1.68
+     },
+     "trees on masked scale, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0134,
+      "DM": -2.68
+     },
+     "neural network with tail levels, calendar inputs, own ES": {
+      "mean_fz0_difference": -0.0097,
+      "DM": -1.77
+     }
+    }
+   }
+  },
+  "follow_up_pieces": {
+   "announcement variance (C2 against C1)": {
+    "edge_pct": 0.51,
+    "DM": 2.27
+   },
+   "rescaling alone (C1b against C1)": {
+    "edge_pct": 1.06,
+    "DM": 4.81
+   },
+   "rescaling on top of the announcement variance (C3 against C2)": {
+    "edge_pct": 1.06,
+    "DM": 4.81
+   }
+  },
+  "follow_up_dates_with_at_least_half_the_names": {
+   "rows": 206088,
+   "dates": 1108,
+   "dates_left_out": 0,
+   "C3_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": 1.33,
+     "DM": 2.04
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -0.4,
+     "DM": -0.71
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -0.39,
+     "DM": -0.75
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -0.13,
+     "DM": -0.27
+    }
+   },
+   "C2_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.27,
+     "DM": 0.43
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -1.48,
+     "DM": -2.61
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -1.47,
+     "DM": -3.0
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -1.21,
+     "DM": -2.46
+    }
+   },
+   "C1_against_flexible": {
+    "trees, calendar inputs": {
+     "edge_pct": -0.24,
+     "DM": -0.4
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -2.0,
+     "DM": -3.93
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -1.99,
+     "DM": -4.75
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -1.73,
+     "DM": -3.66
+    }
+   },
+   "announcement variance (C2 against C1)": {
+    "edge_pct": 0.51,
+    "DM": 2.27
+   },
+   "rescaling on top of the announcement variance (C3 against C2)": {
+    "edge_pct": 1.06,
+    "DM": 4.81
+   },
+   "fz0_C3_against_flexible": {
+    "trees, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.0129,
+     "DM": 1.65
+    },
+    "trees on robust scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0043,
+     "DM": -0.65
+    },
+    "trees on masked scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0064,
+     "DM": -1.02
+    },
+    "neural network, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0105,
+     "DM": -1.94
+    },
+    "trees, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.0153,
+     "DM": 1.87
+    },
+    "trees on robust scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0023,
+     "DM": -0.34
+    },
+    "trees on masked scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0051,
+     "DM": -0.79
+    },
+    "neural network with tail levels, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0014,
+     "DM": -0.24
+    }
+   },
+   "fz0_C2_against_flexible": {
+    "trees, calendar inputs, assumed ES": {
+     "mean_fz0_difference": 0.0046,
+     "DM": 0.72
+    },
+    "trees on robust scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0125,
+     "DM": -2.08
+    },
+    "trees on masked scale, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0146,
+     "DM": -3.09
+    },
+    "neural network, calendar inputs, assumed ES": {
+     "mean_fz0_difference": -0.0187,
+     "DM": -3.7
+    },
+    "trees, calendar inputs, own ES": {
+     "mean_fz0_difference": 0.0071,
+     "DM": 1.05
+    },
+    "trees on robust scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0105,
+     "DM": -1.68
+    },
+    "trees on masked scale, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0134,
+     "DM": -2.68
+    },
+    "neural network with tail levels, calendar inputs, own ES": {
+     "mean_fz0_difference": -0.0097,
+     "DM": -1.77
+    }
+   }
+  },
+  "follow_up_by_year": {
+   "2020": {
+    "rows": 19158,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 1.49,
+     "DM": 2.49
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.8,
+     "DM": 2.11
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 3.66,
+     "DM": 2.0
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": -2.25,
+     "DM": -1.01
+    }
+   },
+   "2021": {
+    "rows": 46872,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 1.56,
+     "DM": 3.99
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.63,
+     "DM": 4.03
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 2.79,
+     "DM": 3.5
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": -1.27,
+     "DM": -1.39
+    }
+   },
+   "2022": {
+    "rows": 46686,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 1.15,
+     "DM": 2.48
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.4,
+     "DM": 0.89
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 0.99,
+     "DM": 0.88
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": 0.16,
+     "DM": 0.13
+    }
+   },
+   "2023": {
+    "rows": 46500,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 0.51,
+     "DM": 1.0
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.08,
+     "DM": 0.19
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 0.5,
+     "DM": 0.41
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": 0.01,
+     "DM": 0.01
+    }
+   },
+   "2024": {
+    "rows": 46872,
+    "rescaling_C3_against_C2": {
+     "edge_pct": 0.88,
+     "DM": 1.89
+    },
+    "announcement_variance_C2_against_C1": {
+     "edge_pct": 0.82,
+     "DM": 1.16
+    },
+    "best_flexible_against_C2": {
+     "edge_pct": 0.7,
+     "DM": 0.55
+    },
+    "C3_against_best_flexible": {
+     "edge_pct": 0.18,
+     "DM": 0.14
+    }
+   }
+  }
+ },
+ "pass_rule": {
+  "holds": true,
+  "rule": "DM of C3 against the best flexible model with calendar inputs above -2 at 2.5% and at 1%, and C3 in the 90% set at 2.5% (quantile loss)"
+ }
+}
