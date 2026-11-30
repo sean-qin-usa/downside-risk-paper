@@ -1,0 +1,489 @@
+{
+ "universe": "S&P 500 members with a return on every day 2005-2024",
+ "predictions_written_before_run": "see the script header (W1-W5)",
+ "firms": 478,
+ "test_days": 2264,
+ "variance_ratio_pre_test": {
+  "reaction day": 9.41,
+  "day after": 1.68
+ },
+ "books": {
+  "momentum, quintiles": {
+   "names_a_side": 96,
+   "mean_beta_test": -0.114,
+   "as it is": {
+    "earnings_share_of_variance_test_pct": 1.0,
+    "firm_specific_share_of_variance_test_pct": 7.9,
+    "earnings_share_of_the_firm_specific_part_pct": 12.4,
+    "0.01": {
+     "gain_pct": 0.06,
+     "DM": 0.36,
+     "breach_plain_pct": 1.94,
+     "breach_informed_pct": 1.94,
+     "breach_top5_plain_pct": 4.39,
+     "breach_top5_informed_pct": 4.39
+    },
+    "0.025": {
+     "gain_pct": -0.02,
+     "DM": -0.24,
+     "breach_plain_pct": 3.49,
+     "breach_informed_pct": 3.45,
+     "breach_top5_plain_pct": 6.14,
+     "breach_top5_informed_pct": 6.14
+    }
+   },
+   "beta-hedged": {
+    "earnings_share_of_variance_test_pct": 1.0,
+    "firm_specific_share_of_variance_test_pct": 8.4,
+    "earnings_share_of_the_firm_specific_part_pct": 12.5,
+    "0.01": {
+     "gain_pct": -0.04,
+     "DM": -0.27,
+     "breach_plain_pct": 1.5,
+     "breach_informed_pct": 1.5,
+     "breach_top5_plain_pct": 2.63,
+     "breach_top5_informed_pct": 1.75
+    },
+    "0.025": {
+     "gain_pct": 0.01,
+     "DM": 0.15,
+     "breach_plain_pct": 3.36,
+     "breach_informed_pct": 3.27,
+     "breach_top5_plain_pct": 4.39,
+     "breach_top5_informed_pct": 3.51
+    }
+   }
+  },
+  "momentum, deciles": {
+   "names_a_side": 48,
+   "mean_beta_test": -0.144,
+   "as it is": {
+    "earnings_share_of_variance_test_pct": 1.6,
+    "firm_specific_share_of_variance_test_pct": 12.8,
+    "earnings_share_of_the_firm_specific_part_pct": 12.4,
+    "0.01": {
+     "gain_pct": 0.23,
+     "DM": 0.8,
+     "breach_plain_pct": 1.81,
+     "breach_informed_pct": 1.81,
+     "breach_top5_plain_pct": 4.39,
+     "breach_top5_informed_pct": 3.51
+    },
+    "0.025": {
+     "gain_pct": 0.03,
+     "DM": 0.16,
+     "breach_plain_pct": 3.71,
+     "breach_informed_pct": 3.75,
+     "breach_top5_plain_pct": 7.02,
+     "breach_top5_informed_pct": 7.02
+    }
+   },
+   "beta-hedged": {
+    "earnings_share_of_variance_test_pct": 1.7,
+    "firm_specific_share_of_variance_test_pct": 13.5,
+    "earnings_share_of_the_firm_specific_part_pct": 12.4,
+    "0.01": {
+     "gain_pct": 0.16,
+     "DM": 0.52,
+     "breach_plain_pct": 1.81,
+     "breach_informed_pct": 1.72,
+     "breach_top5_plain_pct": 6.14,
+     "breach_top5_informed_pct": 4.39
+    },
+    "0.025": {
+     "gain_pct": 0.18,
+     "DM": 0.92,
+     "breach_plain_pct": 3.31,
+     "breach_informed_pct": 3.36,
+     "breach_top5_plain_pct": 8.77,
+     "breach_top5_informed_pct": 8.77
+    }
+   }
+  },
+  "reversal, quintiles": {
+   "names_a_side": 96,
+   "mean_beta_test": 0.083,
+   "as it is": {
+    "earnings_share_of_variance_test_pct": 1.7,
+    "firm_specific_share_of_variance_test_pct": 14.1,
+    "earnings_share_of_the_firm_specific_part_pct": 11.9,
+    "0.01": {
+     "gain_pct": -0.08,
+     "DM": -0.39,
+     "breach_plain_pct": 1.02,
+     "breach_informed_pct": 1.06,
+     "breach_top5_plain_pct": 0.88,
+     "breach_top5_informed_pct": 0.88
+    },
+    "0.025": {
+     "gain_pct": 0.13,
+     "DM": 0.67,
+     "breach_plain_pct": 2.3,
+     "breach_informed_pct": 2.16,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 0.88
+    }
+   },
+   "beta-hedged": {
+    "earnings_share_of_variance_test_pct": 1.8,
+    "firm_specific_share_of_variance_test_pct": 15.3,
+    "earnings_share_of_the_firm_specific_part_pct": 11.9,
+    "0.01": {
+     "gain_pct": 0.05,
+     "DM": 0.23,
+     "breach_plain_pct": 0.93,
+     "breach_informed_pct": 0.97,
+     "breach_top5_plain_pct": 0.88,
+     "breach_top5_informed_pct": 0.88
+    },
+    "0.025": {
+     "gain_pct": 0.09,
+     "DM": 0.46,
+     "breach_plain_pct": 2.92,
+     "breach_informed_pct": 2.83,
+     "breach_top5_plain_pct": 4.39,
+     "breach_top5_informed_pct": 2.63
+    }
+   }
+  },
+  "reversal, deciles": {
+   "names_a_side": 48,
+   "mean_beta_test": 0.109,
+   "as it is": {
+    "earnings_share_of_variance_test_pct": 2.7,
+    "firm_specific_share_of_variance_test_pct": 22.8,
+    "earnings_share_of_the_firm_specific_part_pct": 11.7,
+    "0.01": {
+     "gain_pct": -0.53,
+     "DM": -2.37,
+     "breach_plain_pct": 0.97,
+     "breach_informed_pct": 0.93,
+     "breach_top5_plain_pct": 0.0,
+     "breach_top5_informed_pct": 0.0
+    },
+    "0.025": {
+     "gain_pct": 0.2,
+     "DM": 0.54,
+     "breach_plain_pct": 2.39,
+     "breach_informed_pct": 2.39,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 1.75
+    }
+   },
+   "beta-hedged": {
+    "earnings_share_of_variance_test_pct": 2.9,
+    "firm_specific_share_of_variance_test_pct": 24.9,
+    "earnings_share_of_the_firm_specific_part_pct": 11.7,
+    "0.01": {
+     "gain_pct": 0.05,
+     "DM": 0.1,
+     "breach_plain_pct": 0.97,
+     "breach_informed_pct": 0.88,
+     "breach_top5_plain_pct": 0.88,
+     "breach_top5_informed_pct": 0.0
+    },
+    "0.025": {
+     "gain_pct": -0.03,
+     "DM": -0.1,
+     "breach_plain_pct": 2.83,
+     "breach_informed_pct": 2.92,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 1.75
+    }
+   }
+  },
+  "size, quintiles": {
+   "names_a_side": 96,
+   "mean_beta_test": 0.246,
+   "as it is": {
+    "earnings_share_of_variance_test_pct": 1.5,
+    "firm_specific_share_of_variance_test_pct": 11.6,
+    "earnings_share_of_the_firm_specific_part_pct": 12.6,
+    "0.01": {
+     "gain_pct": -0.03,
+     "DM": -0.07,
+     "breach_plain_pct": 1.41,
+     "breach_informed_pct": 1.41,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 2.63
+    },
+    "0.025": {
+     "gain_pct": 0.17,
+     "DM": 0.99,
+     "breach_plain_pct": 2.39,
+     "breach_informed_pct": 2.34,
+     "breach_top5_plain_pct": 4.39,
+     "breach_top5_informed_pct": 3.51
+    }
+   },
+   "beta-hedged": {
+    "earnings_share_of_variance_test_pct": 2.0,
+    "firm_specific_share_of_variance_test_pct": 15.7,
+    "earnings_share_of_the_firm_specific_part_pct": 12.5,
+    "0.01": {
+     "gain_pct": -0.2,
+     "DM": -0.48,
+     "breach_plain_pct": 1.15,
+     "breach_informed_pct": 1.1,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 1.75
+    },
+    "0.025": {
+     "gain_pct": 0.09,
+     "DM": 0.32,
+     "breach_plain_pct": 2.87,
+     "breach_informed_pct": 3.18,
+     "breach_top5_plain_pct": 5.26,
+     "breach_top5_informed_pct": 5.26
+    }
+   }
+  },
+  "size, deciles": {
+   "names_a_side": 48,
+   "mean_beta_test": 0.311,
+   "as it is": {
+    "earnings_share_of_variance_test_pct": 1.9,
+    "firm_specific_share_of_variance_test_pct": 16.0,
+    "earnings_share_of_the_firm_specific_part_pct": 12.1,
+    "0.01": {
+     "gain_pct": 0.44,
+     "DM": 0.95,
+     "breach_plain_pct": 1.15,
+     "breach_informed_pct": 1.1,
+     "breach_top5_plain_pct": 2.63,
+     "breach_top5_informed_pct": 2.63
+    },
+    "0.025": {
+     "gain_pct": 0.52,
+     "DM": 2.22,
+     "breach_plain_pct": 2.21,
+     "breach_informed_pct": 2.3,
+     "breach_top5_plain_pct": 4.39,
+     "breach_top5_informed_pct": 3.51
+    }
+   },
+   "beta-hedged": {
+    "earnings_share_of_variance_test_pct": 2.6,
+    "firm_specific_share_of_variance_test_pct": 21.6,
+    "earnings_share_of_the_firm_specific_part_pct": 12.2,
+    "0.01": {
+     "gain_pct": 0.21,
+     "DM": 0.32,
+     "breach_plain_pct": 0.93,
+     "breach_informed_pct": 0.84,
+     "breach_top5_plain_pct": 2.63,
+     "breach_top5_informed_pct": 0.88
+    },
+    "0.025": {
+     "gain_pct": 0.59,
+     "DM": 1.53,
+     "breach_plain_pct": 2.83,
+     "breach_informed_pct": 2.78,
+     "breach_top5_plain_pct": 7.89,
+     "breach_top5_informed_pct": 6.14
+    }
+   }
+  },
+  "low volatility, quintiles": {
+   "names_a_side": 96,
+   "mean_beta_test": -0.431,
+   "as it is": {
+    "earnings_share_of_variance_test_pct": 0.7,
+    "firm_specific_share_of_variance_test_pct": 6.1,
+    "earnings_share_of_the_firm_specific_part_pct": 12.3,
+    "0.01": {
+     "gain_pct": 0.26,
+     "DM": 1.04,
+     "breach_plain_pct": 1.1,
+     "breach_informed_pct": 1.06,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 2.63
+    },
+    "0.025": {
+     "gain_pct": 0.09,
+     "DM": 0.84,
+     "breach_plain_pct": 2.69,
+     "breach_informed_pct": 2.65,
+     "breach_top5_plain_pct": 4.39,
+     "breach_top5_informed_pct": 3.51
+    }
+   },
+   "beta-hedged": {
+    "earnings_share_of_variance_test_pct": 1.1,
+    "firm_specific_share_of_variance_test_pct": 8.6,
+    "earnings_share_of_the_firm_specific_part_pct": 12.3,
+    "0.01": {
+     "gain_pct": 0.03,
+     "DM": 0.15,
+     "breach_plain_pct": 1.5,
+     "breach_informed_pct": 1.46,
+     "breach_top5_plain_pct": 2.63,
+     "breach_top5_informed_pct": 1.75
+    },
+    "0.025": {
+     "gain_pct": -0.04,
+     "DM": -0.34,
+     "breach_plain_pct": 3.0,
+     "breach_informed_pct": 3.05,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 3.51
+    }
+   }
+  },
+  "low volatility, deciles": {
+   "names_a_side": 48,
+   "mean_beta_test": -0.539,
+   "as it is": {
+    "earnings_share_of_variance_test_pct": 1.2,
+    "firm_specific_share_of_variance_test_pct": 9.9,
+    "earnings_share_of_the_firm_specific_part_pct": 12.2,
+    "0.01": {
+     "gain_pct": 0.17,
+     "DM": 0.68,
+     "breach_plain_pct": 1.33,
+     "breach_informed_pct": 1.24,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 2.63
+    },
+    "0.025": {
+     "gain_pct": 0.23,
+     "DM": 1.43,
+     "breach_plain_pct": 2.96,
+     "breach_informed_pct": 2.78,
+     "breach_top5_plain_pct": 5.26,
+     "breach_top5_informed_pct": 3.51
+    }
+   },
+   "beta-hedged": {
+    "earnings_share_of_variance_test_pct": 1.8,
+    "firm_specific_share_of_variance_test_pct": 14.6,
+    "earnings_share_of_the_firm_specific_part_pct": 12.2,
+    "0.01": {
+     "gain_pct": 0.41,
+     "DM": 0.97,
+     "breach_plain_pct": 1.46,
+     "breach_informed_pct": 1.41,
+     "breach_top5_plain_pct": 3.51,
+     "breach_top5_informed_pct": 3.51
+    },
+    "0.025": {
+     "gain_pct": -0.14,
+     "DM": -0.6,
+     "breach_plain_pct": 3.8,
+     "breach_informed_pct": 3.75,
+     "breach_top5_plain_pct": 4.39,
+     "breach_top5_informed_pct": 4.39
+    }
+   }
+  }
+ },
+ "hedged_quintile_books_mean": {
+  "gain_2.5pct": 0.04,
+  "gain_1pct": -0.04,
+  "earnings_share_pct": 1.5,
+  "breach_top5_plain_pct": 4.39,
+  "breach_top5_informed_pct": 3.73
+ },
+ "random_long_short_books_96_a_side_mean": {
+  "earnings_share_of_variance_test_pct": 18.7,
+  "firm_specific_share_of_variance_test_pct": 150.4,
+  "earnings_share_of_the_firm_specific_part_pct": 12.4,
+  "gain_2.5pct": 1.26
+ },
+ "mixtures_of_a_random_book_and_the_momentum_book": {
+  "0.0": {
+   "earnings_share_of_variance_test_pct": 18.7,
+   "firm_specific_share_of_variance_test_pct": 150.4,
+   "gain_2.5pct": 1.26,
+   "se_across_books": 0.2,
+   "share_of_books_with_gain": 0.85,
+   "gain_1pct": 1.32,
+   "breach_top5_plain_pct": 6.58,
+   "breach_top5_informed_pct": 2.32
+  },
+  "0.25": {
+   "earnings_share_of_variance_test_pct": 13.6,
+   "firm_specific_share_of_variance_test_pct": 109.6,
+   "gain_2.5pct": 0.22,
+   "se_across_books": 0.18,
+   "share_of_books_with_gain": 0.5,
+   "gain_1pct": 0.14,
+   "breach_top5_plain_pct": 6.4,
+   "breach_top5_informed_pct": 2.46
+  },
+  "0.5": {
+   "earnings_share_of_variance_test_pct": 9.0,
+   "firm_specific_share_of_variance_test_pct": 73.0,
+   "gain_2.5pct": -0.03,
+   "se_across_books": 0.11,
+   "share_of_books_with_gain": 0.47,
+   "gain_1pct": -0.25,
+   "breach_top5_plain_pct": 5.92,
+   "breach_top5_informed_pct": 2.7
+  },
+  "0.75": {
+   "earnings_share_of_variance_test_pct": 4.8,
+   "firm_specific_share_of_variance_test_pct": 39.0,
+   "gain_2.5pct": -0.1,
+   "se_across_books": 0.06,
+   "share_of_books_with_gain": 0.4,
+   "gain_1pct": -0.15,
+   "breach_top5_plain_pct": 5.0,
+   "breach_top5_informed_pct": 2.83
+  },
+  "0.9": {
+   "earnings_share_of_variance_test_pct": 2.5,
+   "firm_specific_share_of_variance_test_pct": 20.0,
+   "gain_2.5pct": -0.07,
+   "se_across_books": 0.03,
+   "share_of_books_with_gain": 0.3,
+   "gain_1pct": -0.1,
+   "breach_top5_plain_pct": 4.78,
+   "breach_top5_informed_pct": 3.73
+  },
+  "1.0": {
+   "earnings_share_of_variance_test_pct": 1.0,
+   "firm_specific_share_of_variance_test_pct": 7.9,
+   "gain_2.5pct": -0.02,
+   "se_across_books": 0.0,
+   "share_of_books_with_gain": 0.0,
+   "gain_1pct": 0.06,
+   "breach_top5_plain_pct": 6.14,
+   "breach_top5_informed_pct": 6.14
+  }
+ },
+ "mixtures_bottom_up": {
+  "0.0": {
+   "gain_2.5pct": 1.32,
+   "se_across_books": 0.2,
+   "share_of_books_with_gain": 0.9,
+   "gain_1pct": 1.36,
+   "breach_top5_plain_pct": 5.92,
+   "breach_top5_calendar_pct": 2.02
+  },
+  "0.25": {
+   "gain_2.5pct": 0.4,
+   "se_across_books": 0.17,
+   "share_of_books_with_gain": 0.7,
+   "gain_1pct": 0.45,
+   "breach_top5_plain_pct": 5.53,
+   "breach_top5_calendar_pct": 2.15
+  },
+  "0.5": {
+   "gain_2.5pct": -0.08,
+   "se_across_books": 0.12,
+   "share_of_books_with_gain": 0.53,
+   "gain_1pct": -0.51,
+   "breach_top5_plain_pct": 4.76,
+   "breach_top5_calendar_pct": 2.32
+  },
+  "0.75": {
+   "gain_2.5pct": -0.31,
+   "se_across_books": 0.08,
+   "share_of_books_with_gain": 0.25,
+   "gain_1pct": -0.7,
+   "breach_top5_plain_pct": 4.06,
+   "breach_top5_calendar_pct": 2.76
+  }
+ }
+}

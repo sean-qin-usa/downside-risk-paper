@@ -2033,7 +2033,8 @@ overstates for these books: at fifty and a hundred names V is about twice the re
 factor 1.5 fails), which is the direction of the error of Section 16.4 and is expected where the book's own GARCH
 already follows part of the reporting season.
 
-What it changes. "The calendar stops mattering at ten names" is a statement about long-only books. For any book
+What it changes (read with Section 27, which narrows this: a market hedge is not enough, and the result needs a
+book with three quarters or more of its variance firm-specific). "The calendar stops mattering at ten names" is a statement about long-only books. For any book
 whose risk is mostly idiosyncratic (hedged and long-short equity, pairs, the specific-risk part of a factor model)
 the announcement dates stay a first-order input at a hundred names, and a risk model without them is breached two
 to three times too often in the weeks when many holdings report. The baseline here is each book's own GARCH-t on
@@ -2225,3 +2226,69 @@ ratio could not be tested on this universe); large and liquid firms, where optio
 | V4 | Calendar on top of the ratio: at least 0.7% at 100, 200 and 400 names and at least 60% of the calendar's gain over plain | Holds (2.0%, 1.1%, 2.1%; 84% to 97%) |
 | V5 | Ratio against calendar over all days at 100 names or more: within 1.5% either way | **Fails** at 100 and 400 names: the calendar is 1.8% better (0.8% at 200) |
 | V6 | Option-implied size against the constant ratio: 1% to 6% better on reaction days for single names; within 0.3% in books of 100 or more | **Fails** both ways: 2.4% worse for single names; about 1% better in books |
+
+## 27. Books chosen by a signal, and how much factor risk the result survives (`tools/r108_signal_books.py`)
+
+Sections 23 to 26 used books drawn at random. A long-short book is chosen by a signal, so the claim has to be tried
+on the portfolios people run. Four textbook sorts on the 478 firms of Section 25, rebuilt each month from what was
+known the day before, equal weights, long the top fifth (or tenth) and short the bottom: momentum, short-term
+reversal, size and low volatility, each as it is and hedged against its beta on the equal-weighted universe. Each
+of the sixteen series has its own GARCH-t and the informed VaR of Section 25. Predictions W1 to W5 were written
+before the run; three follow-ups were written after results were seen and are marked.
+
+The prediction was that these books would behave like the random ones. They do not:
+
+| Quintile books, beta-hedged, 2.5% | Momentum | Reversal | Size | Low volatility | Random long-short, 96 a side |
+|---|---|---|---|---|---|
+| Gain from the calendar (DM, or standard error across books) | 0.01% (0.2) | 0.09% (0.5) | 0.09% (0.3) | -0.04% (-0.3) | 1.26% (0.20) |
+| Earnings share of the book's variance | 1.0% | 1.8% | 2.0% | 1.1% | 18.7% |
+| Firm-specific part of the book's variance | 8% | 15% | 16% | 9% | about all of it |
+| Earnings share of the firm-specific part | 12.5% | 11.9% | 12.5% | 12.3% | 12.4% |
+
+The reason is the law of Section 23 and not an exception to it (first follow-up). Announcements are 11.7% to 12.6%
+of the firm-specific part of the variance in every one of the sixteen signal books and 12.4% in random books: that
+share is a constant. What differs is how much of the book's variance is firm-specific. A book sorted on a
+characteristic holds that characteristic's common factor, a hedge against the market does not remove it, and the
+factor is 75% to 94% of the book's variance; it drowns the announcements as the market does in a long-only book.
+(The firm-specific part is measured as the sum of squared weight times each firm's own variance over the book's
+realized variance; for random long-short books the firms' common parts cancel and the measure is above 100%.)
+
+How much factor risk the result survives (second and third follow-ups, each with predictions written before its
+run). Mixtures of a random long-short book and the momentum book, with a share q of the mixture's variance from the
+momentum book; 40 random books per q; the top-down informed VaR, and a bottom-up model that keeps the factor's
+GARCH variance apart from the specific variance:
+
+| Share of variance from the factor | 0 | a quarter | a half | three quarters |
+|---|---|---|---|---|
+| Earnings share of the book's variance | 18.7% | 13.6% | 9.0% | 4.8% |
+| Gain at 2.5%, top-down (standard error) | 1.26% (0.20) | 0.22% (0.18) | -0.03% (0.11) | -0.10% (0.06) |
+| Gain at 2.5%, bottom-up (standard error) | 1.32% (0.20) | 0.40% (0.17) | -0.08% (0.12) | -0.31% (0.08) |
+| Breach on the heaviest 5% of days, bottom-up: plain / calendar | 5.9% / 2.0% | 5.5% / 2.2% | 4.8% / 2.3% | 4.1% / 2.8% |
+
+The value of the dates to a book's total VaR falls much faster than the firm-specific share: a quarter of the
+variance in a common factor takes the gain from 1.3% to 0.2% to 0.4%, and at a half there is none, under either
+model. The square of the firm-specific share, which is what a second-order argument gives, would leave 0.7% and
+0.3%. The breach rates on the heaviest reporting days are still repaired (5.5% to 2.2% at a quarter, 4.8% to 2.3%
+at a half), so the dates still matter for when the breaches happen, but not for the average loss.
+
+What this does to the claim. Sections 23 to 26 stand for the books they tested, which carry no factor risk. The
+statement that the calendar matters for "hedged and long-short equity" is too wide: hedging the market is not
+enough. The calendar matters for the total VaR of a book only when three quarters or more of its variance is
+firm-specific: single names, pairs, small or concentrated books, and books neutralised against the factors they
+would otherwise hold. For any other book it matters for the specific-risk component and for the timing of
+breaches, and not for the total. The reading fixed before the run said a null here would limit the claim to books
+whose holdings are unrelated to the calendar; the limit turned out to be about factor risk instead, which is the
+stricter of the two.
+
+| | Prediction | Result |
+|---|---|---|
+| W1 | Beta-hedged quintile books: gain 0.5% to 2.5% each, mean 0.8% to 1.8%, DM above 1.5 for three | **Fails**: -0.04% to 0.09%, mean 0.04%, no DM above 0.5 |
+| W2 | Not hedged: momentum, reversal and size gain 0.3% to 2%; low volatility under 1% with less than half the earnings share of its hedged version | **Fails**: -0.02%, 0.13%, 0.17%; low volatility 0.09%, with 64% of the hedged share |
+| W3 | Earnings share of variance of the hedged quintile books 12% to 25% | **Fails**: 1.0% to 2.0% |
+| W4 | Heaviest days, mean over the four hedged quintile books: plain VaR breached on at least 4.5%, informed on at most 3.3% | **Fails** narrowly on both: 4.4% and 3.7% |
+| W5 | Decile books gain at least as much as quintile books for three of the four signals | Two of four hedged, four of four not hedged; every difference is within noise |
+| X1 | (second follow-up) The gain falls monotonically in the factor's share | Holds to zero, then flat within noise |
+| X2 | At a half, 15% to 45% of the gain at zero | **Fails**: nothing left |
+| X3 | At three quarters, under 0.25% | Holds |
+| Y1 | (third follow-up) Bottom-up: 0.35% to 1.0% at a quarter, positive for 70% of books; 0.1% to 0.6% at a half | Quarter holds (0.40%, 70%); half **fails** (-0.08%) |
+| Y2 | Bottom-up at zero within 0.5 points of the top-down gain | Holds (1.32% against 1.26%) |
