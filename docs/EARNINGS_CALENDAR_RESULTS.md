@@ -2426,3 +2426,44 @@ as the number to compute.
 | N2 | Random signal, neutralised: gain 0.8% to 2.0%, positive for 75% of seeds; heaviest days plain at least 5%, informed at most 3.3% | Gain above the band (2.53%), all 40 seeds; breach rates hold (8.0%, 2.9%) |
 | N3 | Residual reversal, neutralised: gain 0.5% to 2.5%, DM at least 1.5 | **Fails**: -0.38% (DM -1.2) |
 | N4 | Effective names between 80 and 250 | Holds (219 to 246) |
+
+## 31. A recurrent design from the literature, with and without the date (`tools/r113_lstm_hybrid.py`)
+
+The flexible models of Sections 6 to 22 are ours (pooled trees on summaries of the GARCH residual, a feed-forward
+network on lagged returns). The design most used in recent single-stock VaR papers is the GARCH-LSTM hybrid, a
+recurrent network that reads the recent path of returns with a GARCH volatility (Léber and Egyed 2025 is the
+closest published use, at the 2.5% level on S&P 500 constituents). This pass is our implementation of that form,
+not their code: one LSTM layer of 32 units over the last 21 days of the GARCH-t standardized return and log
+volatility, joined with today's volatility and, in the second version, the three calendar inputs; eleven
+quantiles; pooled over names; three seeds; trained on each panel's pre-test rows. Scored on the rows of Section 21.
+Predictions D1 to D4 and the reading were written before any run.
+
+| 2.5% level | Holdout | CRSP | US large caps |
+|---|---|---|---|
+| Hybrid without the date: gain over GARCH-t | 2.60% | 0.90% | 1.37% |
+| Hybrid without the date: breach on reaction days | 19.8% | 25.3% | 23.4% |
+| What the date is worth to the hybrid (DM) | 2.81% (4.6) | 8.07% (8.3) | 5.88% (10.7) |
+| What it is worth to the feed-forward network (DM) | 3.11% (5.2) | 8.52% (9.1) | 5.65% (11.5) |
+| Hybrid with the date: gain over GARCH-t | 5.34% | 8.90% | 7.17% |
+| Calendar GARCH-t with the firm's announcement variance: gain | 5.39% | 9.60% | 7.03% |
+| That model against the hybrid with the date, all days (DM) | +0.06% (-0.3) | +0.77% (2.3) | -0.15% (-0.3) |
+| The same on reaction days (DM) | +3.6% (2.3) | +8.8% (2.0) | +7.4% (3.1) |
+| Its gain as a share of the hybrid's | 101% | 108% | 98% |
+
+The recurrent design behaves as the other two did. Without the date it gains 0.9% to 2.6% over GARCH-t and is
+breached on a fifth to a quarter of reaction days; the date is worth to it what it is worth to the feed-forward
+network, to within half a point; and with the date it is level with the calendar GARCH-t that has the firm's
+announcement variance on two panels and behind it on the CRSP panel, where it is also behind the feed-forward
+network (DM -6.0). On reaction days the classical model has the lower loss on all three panels. At 1% the classical
+model's gain is 86%, 109% and 99% of the hybrid's. All four predictions hold.
+
+With Section 22 this makes three flexible designs (trees, a feed-forward network, a recurrent hybrid) and one
+semi-parametric one (SAV-CAViaR with calendar multipliers, Section 8) for which the same statement holds: most of
+what the model gains over GARCH-t is the date.
+
+| | Prediction | Result |
+|---|---|---|
+| D1 | Without the date: gain 0% to 3% at 2.5%; breached on at least 15% of reaction days | Holds (2.60%, 0.90%, 1.37%; 19.8%, 25.3%, 23.4%) |
+| D2 | The date is worth to the hybrid within 1.5 points of what it is worth to the feed-forward network, DM above 4 | Holds (2.81 against 3.11; 8.07 against 8.52; 5.88 against 5.65) |
+| D3 | With the date, the classical model within 1.5% of the hybrid either way; lower loss on reaction days on each panel | Holds (+0.06%, +0.77%, -0.15%; +3.6%, +8.8%, +7.4%) |
+| D4 | The classical model's gain at least 85% of the hybrid's on each panel at 2.5% | Holds (101%, 108%, 98%) |
