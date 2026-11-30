@@ -2346,3 +2346,45 @@ one.
 | C1 | Pre-test slope 0.5 to 0.95 for books of 20 to 100 names on each panel | Holds on US large caps and CRSP; **fails** on the holdout (up to 1.21) |
 | C2 | Calibrated prediction within tolerance in 18 of 24 cells; the equation as it was in at most 10 | **Fails**: 10; the second part holds (5) |
 | C3 | Shrunk forecast at least as good in 16 of 24 cells, its prediction within tolerance in 18 | **Fails**: 8 and 14 |
+
+## 29. The standard backtests on single stocks: they do not see the failure (`tools/r111_coverage_tests.py`)
+
+Everything so far is scored by loss. The literature's other standard is the coverage backtest. Per name, on the
+test rows of Section 21, at 2.5% and 1%: unconditional coverage (Kupiec), conditional coverage (Christoffersen),
+the dynamic quantile test with four lagged breaches and the VaR (Engle and Manganelli), and two tests that use
+what a risk manager knows in advance: the dynamic quantile test on a constant, the reaction-day flag and the
+day-after flag, and (a follow-up, written after the first results) a Wald test of the two date coefficients alone,
+with the breach rate left free. Share of names rejected at 5%, 2.5% level (a correct model gives 5%):
+
+| | Holdout | CRSP | US large caps |
+|---|---|---|---|
+| Unconditional coverage: GARCH-t / with the calendar and the firm's announcement variance | 8% / 6% | 27% / 27% | 29% / 46% |
+| Conditional coverage: the same two models | 8% / 6% | 24% / 23% | 35% / 44% |
+| Dynamic quantile, lagged breaches and the VaR: the same two | 43% / 44% | 34% / 27% | 57% / 60% |
+| Date terms only: GARCH-t | 82% | 89% | 95% |
+| Date terms only: neural network without the calendar | 82% | 86% | 95% |
+| Date terms only: calendar GARCH-t | 15% | 8% | 25% |
+| Date terms only: with the firm's announcement variance | 12% | 10% | 20% |
+| Date terms only: neural network with calendar inputs | 11% | 17% | 14% |
+
+GARCH-t's 2.5% VaR is breached on 18%, 25% and 23% of reaction days, and the three standard tests reject it for no
+more names than they reject the models that know the date; on US large caps they reject it for fewer. Its coverage
+over all days is close to nominal and reaction days are not adjacent, so a test of the level, or of whether
+breaches follow breaches, has nothing to find. A test on the date rejects it for 82% to 95% of names, and the
+neural network without the calendar for the same share. At 1% the picture is the same (date terms only: GARCH-t
+75%, 84% and 93%; with the announcement variance 11%, 12% and 15%).
+
+Two things to carry into the paper. A backtest of a single-stock VaR should include the announcement flags among
+its regressors: they are known in advance, and the standard battery passes a model that is breached seven to ten
+times too often on those days. And the calendar models are not clean on US large caps: every model there is
+breached on about 3.0% of all days against 2.5% (parameters are fitted once before 2016 and the test period is
+eleven years), and the calendar GARCH-t is still breached on 5.3% of reaction days and rejected by the date test
+for a quarter of the names, which is the drift in the announcement effect of Section 16.4.
+
+| | Prediction | Result |
+|---|---|---|
+| T1 | The date test rejects GARCH-t for at least 60% of names at 2.5%, the network without the calendar for at least 50% | Holds (81% to 98%; 83% to 98%) |
+| T2 | It rejects the two calendar models for at most 15% of names on each panel | Holds on the holdout (14%, 11%); **fails** on CRSP (25%) and US large caps (47%, 45%), where the test's constant picks up the level; with the date terms alone: 8% to 15% on the two CRSP panels, 20% to 25% on US large caps |
+| T3 | Unconditional and conditional coverage: GARCH-t's rejection rate within 10 points of the calendar model's | Holds in five of six; on US large caps unconditional coverage rejects GARCH-t for 17 points fewer names |
+| T4 | Dynamic quantile test: every model rejected for 5% to 40% of names | **Fails**: 16% to 62%; no gap between GARCH-t and the calendar models |
+| T5 | At 1% the date test rejects GARCH-t for at least 40% of names | Holds (72%, 83%, 96%) |

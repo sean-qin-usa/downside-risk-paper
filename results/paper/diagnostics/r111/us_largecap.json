@@ -1,0 +1,286 @@
+{
+ "universe": "us_largecap",
+ "predictions_written_before_run": "see the script header (T1-T5)",
+ "names": 199,
+ "test_rows": 543867,
+ "0.025": {
+  "GARCH-t": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.291,
+    "CC": 0.352,
+    "DQ": 0.573,
+    "DQ-date": 0.975,
+    "date terms only": 0.95
+   },
+   "median_p": {
+    "UC": 0.202,
+    "CC": 0.142,
+    "DQ": 0.028,
+    "DQ-date": 0.0,
+    "date terms only": 0.0
+   },
+   "breach_pct": {
+    "all days": 2.85,
+    "reaction days": 22.96,
+    "day after": 3.94,
+    "other days": 2.5
+   }
+  },
+  "calendar GARCH-t (C1)": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.462,
+    "CC": 0.472,
+    "DQ": 0.618,
+    "DQ-date": 0.472,
+    "date terms only": 0.251
+   },
+   "median_p": {
+    "UC": 0.064,
+    "CC": 0.069,
+    "DQ": 0.017,
+    "DQ-date": 0.065,
+    "date terms only": 0.293
+   },
+   "breach_pct": {
+    "all days": 3.04,
+    "reaction days": 5.34,
+    "day after": 3.89,
+    "other days": 2.99
+   }
+  },
+  "with the firm's announcement variance (C2)": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.457,
+    "CC": 0.442,
+    "DQ": 0.603,
+    "DQ-date": 0.447,
+    "date terms only": 0.201
+   },
+   "median_p": {
+    "UC": 0.082,
+    "CC": 0.069,
+    "DQ": 0.019,
+    "DQ-date": 0.098,
+    "date terms only": 0.325
+   },
+   "breach_pct": {
+    "all days": 3.02,
+    "reaction days": 4.27,
+    "day after": 3.89,
+    "other days": 2.99
+   }
+  },
+  "neural network, no calendar": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.462,
+    "CC": 0.472,
+    "DQ": 0.437,
+    "DQ-date": 0.975,
+    "date terms only": 0.945
+   },
+   "median_p": {
+    "UC": 0.082,
+    "CC": 0.068,
+    "DQ": 0.078,
+    "DQ-date": 0.0,
+    "date terms only": 0.0
+   },
+   "breach_pct": {
+    "all days": 2.95,
+    "reaction days": 23.02,
+    "day after": 4.21,
+    "other days": 2.6
+   }
+  },
+  "neural network, calendar inputs": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.392,
+    "CC": 0.382,
+    "DQ": 0.382,
+    "DQ-date": 0.392,
+    "date terms only": 0.141
+   },
+   "median_p": {
+    "UC": 0.131,
+    "CC": 0.136,
+    "DQ": 0.099,
+    "DQ-date": 0.155,
+    "date terms only": 0.4
+   },
+   "breach_pct": {
+    "all days": 2.84,
+    "reaction days": 4.12,
+    "day after": 2.52,
+    "other days": 2.83
+   }
+  },
+  "trees on robust scale, calendar inputs": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.457,
+    "CC": 0.462,
+    "DQ": 0.533,
+    "DQ-date": 0.543,
+    "date terms only": 0.276
+   },
+   "median_p": {
+    "UC": 0.082,
+    "CC": 0.069,
+    "DQ": 0.039,
+    "DQ-date": 0.03,
+    "date terms only": 0.296
+   },
+   "breach_pct": {
+    "all days": 3.02,
+    "reaction days": 5.55,
+    "day after": 3.49,
+    "other days": 2.98
+   }
+  }
+ },
+ "0.01": {
+  "GARCH-t": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.347,
+    "CC": 0.362,
+    "DQ": 0.583,
+    "DQ-date": 0.96,
+    "date terms only": 0.925
+   },
+   "median_p": {
+    "UC": 0.112,
+    "CC": 0.112,
+    "DQ": 0.019,
+    "DQ-date": 0.0,
+    "date terms only": 0.0
+   },
+   "breach_pct": {
+    "all days": 1.3,
+    "reaction days": 17.7,
+    "day after": 1.52,
+    "other days": 1.03
+   }
+  },
+  "calendar GARCH-t (C1)": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.462,
+    "CC": 0.442,
+    "DQ": 0.608,
+    "DQ-date": 0.513,
+    "date terms only": 0.241
+   },
+   "median_p": {
+    "UC": 0.053,
+    "CC": 0.068,
+    "DQ": 0.014,
+    "DQ-date": 0.048,
+    "date terms only": 0.509
+   },
+   "breach_pct": {
+    "all days": 1.38,
+    "reaction days": 2.79,
+    "day after": 1.5,
+    "other days": 1.35
+   }
+  },
+  "with the firm's announcement variance (C2)": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.447,
+    "CC": 0.422,
+    "DQ": 0.603,
+    "DQ-date": 0.447,
+    "date terms only": 0.151
+   },
+   "median_p": {
+    "UC": 0.078,
+    "CC": 0.081,
+    "DQ": 0.015,
+    "DQ-date": 0.078,
+    "date terms only": 0.544
+   },
+   "breach_pct": {
+    "all days": 1.36,
+    "reaction days": 1.89,
+    "day after": 1.5,
+    "other days": 1.35
+   }
+  },
+  "neural network, no calendar": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.497,
+    "CC": 0.452,
+    "DQ": 0.508,
+    "DQ-date": 0.935,
+    "date terms only": 0.925
+   },
+   "median_p": {
+    "UC": 0.053,
+    "CC": 0.09,
+    "DQ": 0.05,
+    "DQ-date": 0.0,
+    "date terms only": 0.0
+   },
+   "breach_pct": {
+    "all days": 1.4,
+    "reaction days": 18.4,
+    "day after": 1.67,
+    "other days": 1.11
+   }
+  },
+  "neural network, calendar inputs": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.432,
+    "CC": 0.427,
+    "DQ": 0.513,
+    "DQ-date": 0.447,
+    "date terms only": 0.156
+   },
+   "median_p": {
+    "UC": 0.078,
+    "CC": 0.094,
+    "DQ": 0.049,
+    "DQ-date": 0.079,
+    "date terms only": 0.554
+   },
+   "breach_pct": {
+    "all days": 1.33,
+    "reaction days": 2.11,
+    "day after": 1.02,
+    "other days": 1.32
+   }
+  },
+  "trees on robust scale, calendar inputs": {
+   "names_tested": 199,
+   "rejected_at_5pct_share": {
+    "UC": 0.528,
+    "CC": 0.503,
+    "DQ": 0.643,
+    "DQ-date": 0.593,
+    "date terms only": 0.261
+   },
+   "median_p": {
+    "UC": 0.035,
+    "CC": 0.045,
+    "DQ": 0.015,
+    "DQ-date": 0.018,
+    "date terms only": 0.459
+   },
+   "breach_pct": {
+    "all days": 1.41,
+    "reaction days": 2.99,
+    "day after": 1.8,
+    "other days": 1.38
+   }
+  }
+ }
+}
