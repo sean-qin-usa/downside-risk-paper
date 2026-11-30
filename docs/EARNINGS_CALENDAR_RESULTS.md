@@ -2388,3 +2388,41 @@ for a quarter of the names, which is the drift in the announcement effect of Sec
 | T3 | Unconditional and conditional coverage: GARCH-t's rejection rate within 10 points of the calendar model's | Holds in five of six; on US large caps unconditional coverage rejects GARCH-t for 17 points fewer names |
 | T4 | Dynamic quantile test: every model rejected for 5% to 40% of names | **Fails**: 16% to 62%; no gap between GARCH-t and the calendar models |
 | T5 | At 1% the date test rejects GARCH-t for at least 40% of names | Holds (72%, 83%, 96%) |
+
+## 30. Books built the way a fund builds them (`tools/r112_fund_style_books.py`)
+
+Sections 23 to 26 used equal-weighted random books and Section 27 limited the claim to books that are mostly
+firm-specific risk. This pass builds the book the claim is about: a signal for every one of the 478 firms of
+Section 25, regressed on beta, size, momentum, the 21-day return and volatility so that only its residual is kept,
+weights proportional to that residual over the firm's variance, the weights made exactly neutral to the same
+characteristics, gross exposure one. Two signals: a random draw per firm each month (40 seeds), and residual
+reversal (minus the last five days' specific return, rebuilt every five days), which is a signal people trade.
+Predictions N1 to N4 and the reading were written before the run.
+
+| 2.5% level | Random signal, neutralised | Random signal, as it is | Residual reversal, neutralised | Residual reversal, as it is |
+|---|---|---|---|---|
+| Effective number of names | 222 | 219 | 246 | 239 |
+| Firm-specific part of the book's variance | 143% | 116% | 36% | 11% |
+| Earnings share of the book's variance | 17.6% | 14.1% | 4.0% | 1.1% |
+| Gain from the calendar (standard error over seeds, or DM) | 2.53% (0.21) | 1.69% (0.18) | -0.38% (-1.2) | -0.23% (-1.8) |
+| Breach on the heaviest 5% of days: plain / informed | 8.0% / 2.9% | 7.0% / 2.7% | 3.5% / 2.6% | 1.8% / 0.9% |
+
+Unequal weights and neutralisation do no harm: with a signal that is unrelated across firms the calendar is worth
+2.5% of tail loss at 2.5% (3.4% at 1%), in every one of the 40 seeds, more than in the equal-weighted books of
+Section 25, and the plain VaR is breached on 8.0% of the heaviest reporting days against 2.9%. With a real signal
+the result is gone: the residual-reversal book is only 36% firm-specific risk after neutralisation, because a
+signal that works across firms is itself a common factor and no regression on other characteristics removes it,
+and the calendar adds nothing (at 1% it costs 1.4%, DM -2.6).
+
+So the limit of Section 27 holds for fund-style books and has a sharper form. What decides it is not the weights or
+the hedge but whether the positions share a common source of return. A book whose bets are separate judgements
+about separate firms is firm-specific risk and needs the dates; a book that runs one signal across all firms is a
+factor and does not. The paper's portfolio claim should be stated with that condition and the firm-specific share
+as the number to compute.
+
+| | Prediction | Result |
+|---|---|---|
+| N1 | Firm-specific share at least 100% for the neutralised random signal and 75% for neutralised residual reversal | Random holds (143%); reversal **fails** (36%) |
+| N2 | Random signal, neutralised: gain 0.8% to 2.0%, positive for 75% of seeds; heaviest days plain at least 5%, informed at most 3.3% | Gain above the band (2.53%), all 40 seeds; breach rates hold (8.0%, 2.9%) |
+| N3 | Residual reversal, neutralised: gain 0.5% to 2.5%, DM at least 1.5 | **Fails**: -0.38% (DM -1.2) |
+| N4 | Effective names between 80 and 250 | Holds (219 to 246) |
