@@ -19,6 +19,8 @@ Two later findings were checked on 29 November 2026 (Section 5):
 - **Drift in the announcement effect (C6).** That the market response to earnings announcements has risen since about 2001 is established: Beaver, McNichols and Wang (2018, 2020) for US firms to 2016, and a 2025 working paper (Cai, Fu, Lau and Zhang) for a global panel to 2023, with dips after volatility spikes. The rise is not ours to claim. What was not found is a one-day series for large US stocks through 2024, or its consequence for a risk model fitted on earlier years.
 - **The largest firms and the rest of the index (C7).** That reports by large firms move the index beyond their own weight is known (Ogneva, Xia and Ye, working paper 2022; Christensen, Timmermann and Veliyev 2025, who remove the announcer from the index and find jumps when Apple, Amazon or Microsoft report). The daily variance of the index without reporters against a GARCH forecast, and the 20% figure, were not found. The statement that other firms' reports show nothing is in tension with two papers that find effects growing with the number of announcers (Christensen et al. 2025; Kim, Schonberger, Wasley and Yang 2024) and should not be made without that qualification.
 
+The portfolio results were checked on 29 November 2026 (Section 6): the hedged-book result (C8) and the breach rates on heavy reporting days (C9) were not found; the long-only half of C8 is stated in words by Frazzini and Lamont (2007) and Cohen et al. (2007); the bottom-up specific-risk result (C10) is partly anticipated by vendor models that adjust specific risk with option-implied volatility, and two practitioner textbooks that may bear on it have not been read.
+
 ## 1. Verdict by claim
 
 | Claim | Verdict | Closest papers | What they do and do not do |
@@ -249,3 +251,97 @@ Checked after Sections 15 and 16 of the results note. Several publishers refused
 - Kim, Schonberger, Wasley and Yang (2024), The Accounting Review 99(4), 251-279 (also Section 3). Abstract only. Aggregated earnings information forecasts index volatility in an EGARCH with macroeconomic controls, most when more firms announce. In tension with "other firms show nothing".
 - Barth and So (2014), also Section 3: option-implied announcement risk premia are larger for bellwether firms. Bonsall, Bozanic and Fischer (2013), Anilowski, Feng and Skinner (2007), Foster (1981): citations confirmed, abstracts only or not read.
 
+## 6. The portfolio results: hedged books, heavy reporting days, bottom-up specific risk (search date 29 November 2026)
+
+Checked after Sections 23 to 25 of the results note. A web search with page fetches, not a citation-database
+search; PDFs were read by keyword in extracted text ("targeted" below), not cover to cover. Read levels are given
+per source and statements are restricted to what was read.
+
+| Claim | Verdict | Closest sources |
+|---|---|---|
+| C8. In long-only portfolios the value of the constituents' earnings dates to the VaR is gone by ten to twenty names; in hedged and long-short books it is not: announcements are a constant share of the book's variance (16% to 26%) at every size and the dates are worth a little over 1% of 2.5% tail loss in books of 200 to 400 names | Long-only half PARTLY ANTICIPATED in words; hedged half NOT FOUND | Frazzini and Lamont (2007); Cohen, Dey, Lys and Sunder (2007); Di Maggio, Franzoni, Kogan and Xing (2023); Bollerslev, Law and Tauchen (2008); MSCI (Mashtaler and Meng 2015) |
+| C9. On the days when the largest share of a hedged book reports, a standard 2.5% VaR is breached on 6% to 9% of days | NOT FOUND | Kim, Schonberger, Wasley and Yang (2024); Chan and Marsh (2022) |
+| C10. A bottom-up risk model (factor variance plus name-level specific variance) has the same failure unless the specific-risk forecast knows the date; a masked filter with a variance multiple on the specific return repairs it | PARTLY ANTICIPATED: vendors know the problem and adjust specific risk around events, by option-implied volatility or news flow, not by the calendar; no published measurement by announcement day was found | Menchero, Orr and Wang (2011, Barra USE4 notes); MSCI Barra US trading model (2015); Axioma US Trading Horizon model (2022 release); Northfield near-horizon models |
+| C2 again. A closed form for the value of a scheduled event to a quantile forecast, with the pairwise correlation for portfolios | Ingredients only, as in Section 1 | Holzmann and Eulert (2014); Dimitriadis and Puke (2026); Krüger and Ziegel (2018); Dubinsky, Johannes, Kaeck and Seeger (2019) |
+
+What this changes in how the results are stated.
+
+- **Hedged books (C8).** The identity behind the result (a reporter's variance diversifies at the same rate as any
+  idiosyncratic variance, so its share of idiosyncratic variance does not depend on the number of names) is
+  textbook diversification algebra and should be presented as such. The claim is the measurement and its
+  consequence for a VaR. The long-only half must be credited: Frazzini and Lamont say announcement-month volatility
+  is largely idiosyncratic and diversifies away in portfolios of many stocks, and Cohen et al. argue announcement
+  risk should be diversifiable. The stock-level share of variance on earnings days is documented (a 2025
+  practitioner note puts it near 15% of total stock variance; Ball and Shivakumar 2008 report 5% to 9% of annual
+  return variation), so the 16% to 26% book-level share should be introduced as that stock-level fact surviving
+  the hedge, not as a new magnitude.
+- **Bottom-up specific risk (C10).** This is the most exposed claim. The comparison a reader from a risk vendor will
+  ask for is against an option-implied adjustment of specific risk, which is what the MSCI and Axioma short-horizon
+  models use. Section 9.3 of the results note already has the single-name version of that comparison on the CRSP
+  panel (the firm's announcement history against the option-implied announcement variance); the book-level version
+  has not been run. Do not claim that practice ignores earnings in specific risk: say that the published methods
+  found use implied volatility or news flow, and that none found publishes the failure by announcement day or a
+  calendar-driven forecast.
+- **Not read and must be before C10 is claimed:** Paleologo (2025), The Elements of Quantitative Investing, section
+  6.4.3 ("Short-Term Idio Update"), and Paleologo (2021), Advanced Portfolio Management, sections 8.2.1 and 8.3,
+  which discuss risk management around earnings trades. Only tables of contents and a sample chapter were
+  accessible.
+
+### Sources for C8 and C9
+
+- Frazzini, A. and Lamont, O. (2007), "The earnings announcement premium and trading volume", NBER Working Paper
+  13090. Read: targeted full text. States that announcement-month volatility is largely idiosyncratic and
+  diversifies away in portfolios holding many stocks; the announcer portfolio always holds at least 161 firms.
+  Long-only; no risk forecast.
+- Cohen, D., Dey, A., Lys, T. and Sunder, S. (2007), Journal of Accounting and Economics 43, 153-180. Read: the
+  2004 working paper, targeted. Announcement risk should be diversifiable; dropping announcers from a diversified
+  portfolio lowers its standard deviation by 3.1%. Long-only.
+- Di Maggio, M., Franzoni, F., Kogan, S. and Xing, R. (2023), "Avoiding idiosyncratic volatility: flow sensitivity
+  to individual stock returns", NBER Working Paper 31360. Read: abstract and targeted passages. The announcement-day
+  spike is largely idiosyncratic and has a negligible effect on a diversified fund's volatility at the quarterly
+  horizon; institutions cut exposure before announcements.
+- Bollerslev, T., Law, T. H. and Tauchen, G. (2008), "Risk, jumps, and diversification", Journal of Econometrics
+  144, 234-256. Read: targeted. Forty large stocks, 2001 to 2005: the equal-weighted index jumps far less often
+  than its components. Not about earnings or hedged books.
+- Mashtaler, O. and Meng, G. (2015), "Employing implied volatility to improve short-term risk forecasts of equity
+  models", MSCI slides. Read: full slide text. An implied-volatility adjustment whose factor part improves forecasts
+  for long portfolios and whose specific-risk part helps active portfolios: the same long-against-active contrast,
+  not about earnings and without the identity.
+- Kim, Schonberger, Wasley and Yang (2024), The Accounting Review 99(4) (also Sections 3 and 5): search summary
+  only; earnings information forecasts index volatility best when more firms announce on a day. Chan and Marsh
+  (2022), Journal of Financial Economics 144: abstract only; days when many large firms report. Both are index-side.
+- Practitioner commentary on dispersion (Cboe, July 2026; S&P Dow Jones Indices, 2015 and 2024): search or fetch
+  summaries only. Stock-return dispersion rises and component correlation falls in earnings months, the
+  index-level mirror of C8. No academic paper on implied correlation in the reporting season was found.
+- Avellaneda, M. and Lee, J.-H. (2008 working version), "Statistical arbitrage in the US equities market": keyword
+  scan. Earnings appear only as a reason for the estimation window; nothing on announcement risk.
+
+### Sources for C10
+
+- Menchero, J., Orr, D. J. and Wang, J. (2011), "The Barra US Equity Model (USE4): Methodology Notes", MSCI. Read:
+  targeted (specific-risk section). Earnings announcements can produce extreme jumps in specific returns that make
+  time-series specific-risk forecasts unreliable, so fat-tailed names are blended toward a structural model. That
+  makes the forecast less responsive to announcements, and there is no calendar input.
+- MSCI (2015), Barra US Total Market Equity Trading Model, datasheet, with the Mashtaler and Meng slides. Read:
+  targeted. The latest specific-risk forecast is scaled by the stock's implied-to-model volatility ratio to capture
+  event risk; bias statistics by size decile improve. Earnings are not named.
+- Qontigo (3 February 2022), press release for the Axioma US Trading Horizon model. Read: page summary. An
+  implied-volatility adjustment said to capture uncertainty around events such as earnings announcements; no method
+  paper found. The October 2025 worldwide trading-horizon fact sheet (read: targeted) lists an exponentially
+  weighted specific variance with a cross-sectional adjustment and no earnings input.
+- diBartolomeo, D. (2018), "A tale of two WYNNers", Northfield; and Northfield notes of 2011, 2015 and 2018 on
+  near-horizon and news-conditioned risk. Read: full text of the first, targeted for the others. A single stock's
+  near-horizon risk estimate rises ahead of a scheduled announcement through press coverage; the adjustment is
+  driven by news flow, not the calendar. No portfolio, no backtest.
+- Not accessed: Paleologo (2021; 2025), the sections named above; Isichenko (2021); Grinold and Kahn; diBartolomeo
+  and Warrick (2005); the Axioma US Trading Horizon handbook; the Barra trading-model methodology notes.
+
+### Searched for and not found
+
+Any statement or measurement that earnings variance is a constant share of idiosyncratic variance or does not
+diversify in a market-neutral, long-short, statistical-arbitrage or pairs book; any VaR or ES backtest for such
+books tied to earnings dates, or exception clustering attributed to the reporting season; any vendor document
+with a calendar-driven specific-risk forecast or bias statistics for announcers against non-announcers; any
+broker or clearing-house margin add-on for scheduled earnings beyond one retail broker's notice; a closed form for
+the value of scale information to a quantile forecast. Paywalled papers and client-only vendor documents may
+contain what was missed.

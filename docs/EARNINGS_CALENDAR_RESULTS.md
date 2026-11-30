@@ -2040,7 +2040,7 @@ to three times too often in the weeks when many holdings report. The baseline he
 its returns. A risk model built bottom-up from name-level variances is in Section 24 and has the same failure. Not tested:
 books chosen by a signal and not at random, weights that are not equal, and more than two hundred names.
 
-Prior work, three searches on 29 November 2026 (a general web search, sources not read in full): that
+Prior work (a fuller check is in `docs/PRIOR_WORK.md`, Section 6). Three searches on 29 November 2026 (a general web search, sources not read in full): that
 announcement-period volatility is largely idiosyncratic and diversifies away in portfolios is the standard reading
 (a seminar deck of Frazzini and Lamont's announcement-premium paper says so in those words), and Savor and Wilson
 (2016) argue part of it is systematic. Vendor documents acknowledge the problem without a method: the Barra USE4
