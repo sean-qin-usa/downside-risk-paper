@@ -2027,7 +2027,8 @@ the informed VaR on 2.5%, 2.1% and 2.1%. At a hundred names: 6.4%, 7.9% and 6.0%
 
 Two things the run does not show. The gain has not levelled off: it falls by 35% to 57% between twenty and a
 hundred names (the prediction was a third at most), because the count of reporters in a small book is noisy and a
-date tells more there; where the floor is cannot be read from panels of under two hundred names. And the equation
+date tells more there; where the floor is cannot be read from panels of under two hundred names (Section 25 finds it with
+books of up to four hundred). And the equation
 overstates for these books: at fifty and a hundred names V is about twice the realized gain (the prediction of a
 factor 1.5 fails), which is the direction of the error of Section 16.4 and is expected where the book's own GARCH
 already follows part of the reporting season.
@@ -2103,3 +2104,57 @@ predicted, so the weeks after a report matter less in a book than in a single na
 | B4 | Long-only books of twenty names or more: gain under 0.5% | Holds (-0.04% to 0.37%) |
 | B5 | Calendar-aware bottom-up has the lowest loss of the five models for hedged books in seven of nine cells, and is 0.5% better than the top-down informed model at fifty names on each panel | **Fails**: six of nine; ahead of the top-down informed model on the holdout (1.9%) and US large caps (0.5%), behind on the CRSP panel (-0.5%) |
 | B6 | The announcement variance alone gets a third to two thirds of the calendar-aware model's gain at fifty names | **Fails**: 73% to 88% |
+
+## 25. Where the calendar's value to a hedged book levels off: books of up to 400 names (`tools/r106_sp500_hedged_books.py`)
+
+Sections 23 and 24 left one question open: in hedged books the calendar's value was still falling between twenty
+and a hundred names, and those panels have under two hundred. This pass uses the S&P 500 files of Section 15: the
+478 firms with a return on every day from 2005 to 2024 and enough history for a variance, test period 2016 to 2024,
+the books and the informed VaR of Section 23, 40 draws per size. On an average test day 1.6% of the firms report,
+on one day in ten more than 5.4%, and on 24% of days none.
+
+What the value should converge to. In a hedged equal-weighted book the day's variance is its ordinary level times
+`1 + (kappa - 1) p_t`, with `p_t` the share of the book's names that report. Over random books of N names `p_t` has
+mean `pi_t`, the share of the whole universe reporting that day, and sampling variance about `pi_t (1 - pi_t) / N`.
+If the value of a scale correction is proportional to the variance of the log scale, the value is `a + b / N`: `a`
+from the reporting season, which no number of names removes, and `b / N` from which names a small book happens to
+hold. Predictions S1 to S6 were written before the run.
+
+| | N = 10 | N = 20 | N = 50 | N = 100 | N = 200 | N = 300 | N = 400 |
+|---|---|---|---|---|---|---|---|
+| Long-only: gain at 2.5% | 0.45% | 0.02% | -0.02% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Hedged: earnings share of variance | 19.7% | 19.7% | 19.4% | 18.7% | 18.5% | 18.3% | 18.4% |
+| Hedged: gain at 2.5% (standard error across books) | 5.42% (0.44) | 4.08% (0.40) | 2.33% (0.27) | 2.00% (0.23) | 1.16% (0.24) | 1.20% (0.18) | 1.84% (0.31) |
+| Long-short: gain at 2.5% | 5.01% (0.44) | 3.14% (0.36) | 2.82% (0.30) | 1.15% (0.19) | 1.26% (0.26) | 1.22% (0.20) | 1.50% (0.24) |
+| Hedged: gain at 1% | 7.04% | 5.58% | 3.05% | 2.30% | 1.70% | 1.95% | 2.62% |
+| Hedged: breach on the heaviest 5% of days, plain / informed | 11.2% / 3.0% | 9.0% / 2.8% | 8.1% / 2.3% | 7.3% / 2.8% | 6.2% / 2.1% | 5.9% / 2.2% | 7.5% / 2.7% |
+
+The gain levels off. From two hundred names it is 1.2% to 1.8% of 2.5% tail loss in hedged books and 1.2% to 1.5%
+in long-short books, positive for 82% to 88% of the draws, and at four hundred names it is 92% (hedged) and 130%
+(long-short) of what it is at a hundred. The earnings share of the book's variance is 18% to 20% at every size. On
+the heaviest reporting days a 300-name hedged book's plain 2.5% VaR is breached on 5.9% of days and the informed
+VaR on 2.2%. Long-only books show nothing from twenty names, as before.
+
+The form `a + b / N` is rougher than predicted. Fitted to the two sizes 20 and 100 it misses the other sizes by up
+to 0.6 points in hedged books and 1.2 in long-short books, where 0.3 was predicted: two means with standard errors
+of 0.2 to 0.4 do not fix a line that well. Fitted afterwards to every size from ten names by weighted least
+squares (a follow-up, no prediction), the floor is a = 1.27% (standard error 0.12) for hedged books and 1.14%
+(0.12) for long-short books at 2.5%, and 1.83% (0.19) and 1.52% (0.18) at 1%; the fit's chi-square is 10.0 and
+13.8 on five degrees of freedom, so the form describes the hedged books acceptably and the long-short books only
+roughly. The equation of Section 9.1 says 3.2% to 3.7% for books of two hundred names or more, about twice to
+three times the realized gain, as in Section 23.
+
+So the statement for a large book: with the market hedged out, announcements are about a fifth of the book's
+variance whatever its size, and knowing the dates is worth a little over 1% of tail loss at the 2.5% level and
+nearer 2% at the 1% level, with the plain VaR breached two to three times too often in the weeks when most of the
+book reports. Limits: random equal-weighted books of surviving S&P 500 members; a 63-day variance per firm and not
+a fitted model; one test period.
+
+| | Prediction | Result |
+|---|---|---|
+| S1 | (check) long-only: under 0.3% from twenty names | Holds |
+| S2 | Hedged: earnings share of variance at 50 to 400 names within a quarter of its value at ten | Holds (18.3% to 19.4% against 19.7%) |
+| S3 | Hedged: gain 0.8% to 2.5% at a hundred names | Holds (2.00%) |
+| S4 | a + b / N fitted to N = 20 and 100 gives the gains at 50, 200, 300 and 400 to within 0.3 points, with a between 0.5% and 1.5% | **Fails**: within 0.3 in two of four sizes for hedged books and none of four for long-short; a is 1.48% and 0.66% |
+| S5 | The gain at 400 names is at least 60% of the gain at 100, positive for 80% of draws | Holds (92% and 130%; 82% and 85%) |
+| S6 | Hedged, 300 names, heaviest 5% of days: plain VaR breached on at least 4%, informed on at most 3.3% | Holds (5.9%; 2.2%) |
