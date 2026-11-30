@@ -4,13 +4,25 @@ What is left to do on the paper, by theme. Status: OPEN, RUNNING, DONE, DECIDE (
 each DONE item is in the file named beside it. Nothing is cut from the manuscript until the writing-out pass is done;
 cutting is a separate, later pass.
 
-Last updated 2026-11-29.
+Last updated 2026-11-30.
 
 ## 0. Where the paper stands
 
 The manuscript in `submission/` is revision R67. The results produced since then (`docs/SHOCK_RESPONSE_RESULTS.md`,
 `docs/PANELS_PRECOMMIT.md`, `results/paper/diagnostics/r69` to `r75`) are not in the text yet. They change what the paper
 is about, so the next step is a rewrite around them, not an edit of R67.
+
+**Update, 30 November 2026.** The results of items 7.20 to 7.28 (results note, Sections 19 to 27) move the centre of
+the paper. The question the evidence now answers is what an earnings announcement date is worth to a forecast of
+tail risk, for one stock and for a portfolio. Four findings: (1) one stock: the 2.5% VaR is breached on 18% to 25% of
+announcement days and the date is worth 5% to 9% of tail loss, on three panels; (2) with the date and the firm's own
+announcement record as inputs the choice of model is worth about 1%; (3) in portfolios announcements are a constant
+12% of firm-specific variance, so the value is gone by twenty names long-only, levels off near 1.2% in books with
+no factor risk, and is gone once a quarter to a half of the variance is a common factor; (4) scaling risk by
+option-implied volatility does not repair reporting weeks and the dates do. Withdrawn: that a combined classical
+model is level with the flexible models (7.22), and that the result holds for hedged and long-short books in
+general (7.28). The five steps below are the earlier plan and are kept for the record; the outline is being settled
+with the advisor.
 
 **The paper the evidence now supports.** One question: when a flexible tail-risk model beats GARCH on stocks, what has
 it learned? The answer in five steps, each with its own table:
