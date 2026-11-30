@@ -127,10 +127,10 @@ def work(job):   # r79/r81's per-name step and calpanel's, in one
         o = {"y": y[te], "cal": cal[te]}
         for lab, sg, m_ in (("g", sig, mu), ("b", bsd, bmu), ("m", msig, mm)):
             df = C.feats(y, np.where(np.isfinite(sg), sg, 1.0), m_); f = df[ZX].values; f[~np.isfinite(sg)] = np.nan; okf = np.isfinite(f).all(1) & known & np.isfinite(sg)
-            o[lab] = dict(Xtr=f[tr & okf], Ctr=cal[tr & okf], ztr=df["z"].values[tr & okf], Xte=f[te], sig=sg[te], mu=m_)
+            o[lab] = dict(Xtr=f[tr & okf], Ctr=cal[tr & okf], ztr=df["z"].values[tr & okf], Xte=f[te], sig=sg[te], mu=m_, itr=np.where(tr & okf)[0])   # itr: the day index of each training row (read by r103)
             if lab == "m": logsig = df["logsig"].values
         scn = float(np.std(y[tr])); F = P.nfeat(y / scn); okn = np.isfinite(F).all(1) & known
-        o["n"] = dict(Ftr=F[tr & okn], Ctr=cal[tr & okn], ytr=y[tr & okn] / scn, Fva=F[ca & okn], Cva=cal[ca & okn], yva=y[ca & okn] / scn, Fte=np.nan_to_num(F[te]), scn=scn)
+        o["n"] = dict(Ftr=F[tr & okn], Ctr=cal[tr & okn], ytr=y[tr & okn] / scn, Fva=F[ca & okn], Cva=cal[ca & okn], yva=y[ca & okn] / scn, Fte=np.nan_to_num(F[te]), scn=scn, itr=np.where(tr & okn)[0], iva=np.where(ca & okn)[0]); o["ne"] = ne; o["n_days"] = n
         i = np.arange(k0 + 126, n); o["A"] = pd.DataFrame({"name": key, "date": dates[i], "y": y[i], "r0": r0[i], "r1": r1[i], "ds": ds[i], "sig": sig[i], "mu": mu, "nu": nu, "msig": msig[i], "mmu": mm, "mnu": mnu, "Dm": Dm[i], "wm": wm[i], "logsig": logsig[i], "test": i >= ne, "pos": i - ne})
         return key, o
     except Exception as e:

@@ -1551,7 +1551,9 @@ constant for the rescaling.
 Read with Section 20: on the joint VaR and expected shortfall loss the combined model is level with the flexible
 models on US large caps and behind the neural network on the CRSP panel at 2.5%. Read also with Section 21: on a
 panel the combined model was not built on it is again level with the flexible models, but the rescaling adds
-nothing there.
+nothing there. And with Section 22: the flexible models here lacked the firm's announcement history, which the
+classical model has; a flexible model on ordinary days with the classical model on the reaction day is ahead of the
+combined model on both panels at 2.5%.
 
 ## 20. The combined classical model on the joint VaR and expected shortfall loss (`tools/r101_combined_joint_loss.py`)
 
@@ -1827,7 +1829,8 @@ One statement holds on the two later panels only: the flexible models keep a mar
 and six numbers that rescale GARCH volatility recover most of it. On the holdout the margin is absent and the
 rescaling does nothing. The rescaling should be presented as a description of what the flexible models learned on
 those two panels, not as a third general fix, and the combined model's parity with the flexible models as a result
-that needs the rescaling on the later panels and does not need it on the earlier one.
+that needs the rescaling on the later panels and does not need it on the earlier one. Section 22 qualifies that
+parity: it is against flexible models without the firm's announcement history.
 
 | | Prediction | Result |
 |---|---|---|
@@ -1848,3 +1851,121 @@ that needs the rescaling on the later panels and does not need it on the earlier
 | A | (follow-up) Without the rescaling: DM against the best flexible model above 0 on the holdout at 2.5% and below -2 on the CRSP panel at 2.5%, on both scores | Holds (+0.5 and 0.0; -3.6 and -5.0) |
 | B | (follow-up) Holdout: the rescaling's loss sits in 2008 and 2009 and is within 0.3% in 2010 to 2013; its sign matches the flexible margin in two thirds of panel-years | **Fails**: +0.8% in 2009 and -0.8% to +0.7% later; 14 of 22 |
 | C | (follow-up) On dates with at least half of the names no verdict changes | Holds |
+
+## 22. Is the classical lead on reaction days an input or a form? The flexible models given the firm's announcement history, and the calendar hybrid (`tools/r103_history_input.py`)
+
+In Sections 19 to 21 the classical model with the firm's announcement variance has the lower loss on reaction days
+against every flexible model. The flexible models had the date; they did not have what the classical model uses on
+it, the firm's own earlier announcement returns. So that comparison was not on equal inputs, in the classical
+model's favour. Two runs settle what the lead is. In the first the four flexible models are retrained with the
+classical model's own history as three more inputs: the mean excess squared return of the firm's last eight
+announcements relative to the day's variance, a flag for whether it exists, and the firm's usual variance relative
+to the day's (in the network's units for the network). Nothing fitted for the classical model is handed over. In
+the second, the calendar hybrid, a flexible model supplies the VaR on every day except the reaction day and the
+classical model with the announcement variance supplies it there; nothing is fitted and the switch is the date.
+Seventeen models on the rows of Section 21, all three panels. Predictions K1 to K6 and the reading of each outcome
+were written before any run. The four calendar-input models retrained here equal Section 21's to the last digit,
+and the history handed to the flexible models equals the classical model's on every reaction day.
+
+### 22.1 Reaction days: most of the lead is the input
+
+The classical model's lead over each flexible model on reaction days at 2.5% (percent of the flexible model's
+reaction-day loss, DM in brackets), before and after the flexible model is given the history, and the share of the
+gap the history closes:
+
+| | Trees | Trees on the robust scale | Trees on the masked scale | Neural network |
+|---|---|---|---|---|
+| Holdout: before | +2.4 (2.1) | +3.6 (2.2) | +4.4 (2.6) | +2.6 (1.8) |
+| Holdout: after | -0.2 (1.6) | +0.4 (1.5) | -0.2 (1.6) | +1.2 (1.1) |
+| Holdout: share closed | all | 89% | all | 54% |
+| CRSP: before | +11.0 (2.5) | +6.4 (1.7) | +6.8 (1.5) | +8.6 (2.1) |
+| CRSP: after | +3.1 (1.6) | +1.2 (0.9) | +1.8 (1.0) | +7.2 (1.8) |
+| CRSP: share closed | 74% | 82% | 76% | 18% |
+| US large caps: before | +8.6 (4.3) | +8.6 (4.1) | +9.6 (4.6) | +7.5 (4.8) |
+| US large caps: after | +4.5 (2.8) | +4.2 (2.5) | +3.9 (2.6) | +4.4 (3.5) |
+| US large caps: share closed | 50% | 53% | 62% | 44% |
+
+The history lowers every flexible model's reaction-day loss on every panel (by 1.4% to 8.2%). For the trees it
+closes three quarters or more of the gap on the two CRSP panels and about half on US large caps; the network uses
+it less on the CRSP panel. Afterwards the classical model's lead has a DM above 2 in four of the twelve pairs, all
+on US large caps, where it is still 3.9% to 4.5%; before, nine of twelve. At 1% less is closed (38% to 77% on the
+holdout, 21% to 86% on the CRSP panel, 24% to 49% on US large caps) and the lead on US large caps stays
+significant (DM 2.5 to 3.4). So the lead is mostly an input the flexible models lacked; on US large caps about
+half of it is left once they have it, which is the part that belongs to the form: a variance added to the day's
+variance, set from the firm's own record, against a pooled model with a few thousand announcement rows. (On
+reaction-day subsets the pooled difference and the DM can differ in sign, as in the second row: announcements
+cluster in a few weeks, and the statistic weights a date with one announcement like a date with forty.)
+
+### 22.2 All days: the best model is the hybrid, and on the later panels it is ahead of the combined classical model
+
+Gain over GARCH-t in quantile loss:
+
+| | Holdout 2.5% | Holdout 1% | CRSP 2.5% | CRSP 1% | US 2.5% | US 1% |
+|---|---|---|---|---|---|---|
+| Calendar with the announcement variance | 5.39% | 8.33% | 9.60% | 16.22% | 7.03% | 11.18% |
+| Combined classical model | 5.24% | 8.16% | 10.32% | 17.11% | 7.54% | 11.85% |
+| Best flexible model, calendar inputs | 4.99% | 8.86% | 10.71% | 17.44% | 7.70% | 12.00% |
+| Best flexible model, calendar and history inputs | 5.35% | 9.37% | 10.80% | 17.94% | 7.90% | 11.99% |
+| Best hybrid | 5.10% | 8.93% | 11.19% | 17.90% | 8.10% | 12.48% |
+
+The combined classical model against the best of each kind (percent of the other model's loss, DM in brackets;
+negative means the other model is ahead):
+
+| | Holdout 2.5% | Holdout 1% | CRSP 2.5% | CRSP 1% | US 2.5% | US 1% |
+|---|---|---|---|---|---|---|
+| Best flexible model with the history | -0.12 (-0.2) | -1.34 (-0.4) | -0.54 (-1.6) | -1.02 (-2.2) | -0.40 (-1.1) | -0.16 (-0.5) |
+| Best hybrid | +0.15 (-0.8) | -0.85 (-0.1) | -0.97 (-3.0) | -0.96 (-2.1) | -0.61 (-2.3) | -0.72 (-1.4) |
+| Best hybrid on FZ0 (the network's in every column), FZ0 | -0.0022 (-0.4) | -0.0092 (-0.4) | -0.0141 (-3.4) | -0.0133 (-2.5) | -0.0031 (-0.9) | -0.0020 (-0.4) |
+| In the 90% set of the seventeen, quantile loss | yes | yes | no (p = 0.05) | yes | yes | yes |
+| In the 90% set of the seventeen, FZ0 | yes | yes | no (p = 0.01) | no (p = 0.10) | yes | yes |
+
+On equal inputs the combined classical model is still within a DM of -2 of the best flexible model at 2.5% on all
+three panels (the prediction was that it would not be on the CRSP panel), and behind at 1% on the CRSP panel. The
+hybrid is the lowest-loss model of the seventeen at 2.5% on both later panels, and the combined classical model is
+behind it there by 0.6% to 1.0% (DM -2.3 and -3.0) and outside the confidence set on the CRSP panel. On the
+holdout nothing separates the classical models, the hybrids and the network. The calendar with the announcement
+variance alone is in the set at both levels on the holdout and outside it on both later panels, behind the best
+hybrid by 1.2% to 2.0% (DM -2.2 to -6.1).
+
+Over all days the history adds 0.09 to 0.54 points to a flexible model on the later panels at 2.5% and moves its
+ordinary-day loss by 0.2% at most. On the holdout it does harm to the trees: their ordinary-day loss rises by 1.6%
+to 2.2% (DM -2.4), which takes 1.4 to 1.9 points off their gain, while the network gains 0.4. The harm is on
+ordinary days, where the firm's usual variance relative to the day's is one of the new inputs; a likely reason,
+not tested, is that this ratio leaves its training range in the crisis. Because of it the all-days comparisons of
+the trees with the history on the holdout say nothing about reaction days, and the hybrid's margin over those
+trees there (DM 2.0 to 2.7) should not be read as the formula beating the pooled model on the day; the reaction-day
+table above is the clean comparison.
+
+### 22.3 What this does to the claim, and which model when
+
+The share of the best model's gain over GARCH-t, with the best now taken over all seventeen:
+
+| | Holdout 2.5% | Holdout 1% | CRSP 2.5% | CRSP 1% | US 2.5% | US 1% |
+|---|---|---|---|---|---|---|
+| Calendar only | 95% | 84% | 82% | 88% | 81% | 85% |
+| with the firm's announcement variance | 100% | 89% | 86% | 90% | 87% | 90% |
+| with the rescaling as well (combined) | 97% | 87% | 92% | 95% | 93% | 95% |
+
+Sections 19 to 21 said the combined classical model was level with the flexible models. That held against flexible
+models that lacked one of its inputs, and it does not hold against the hybrid on the two later panels at 2.5%. What
+the three panels support is a statement about inputs. Two inputs known the evening before, the date of the
+announcement and the firm's own announcement record, give GARCH-t 86% to 100% of the best model's gain; the firm's
+record is worth as much to a flexible model as to the classical one once it is supplied (half to all of the
+reaction-day gap). What is left to the choice of model is on ordinary days, about 1% of loss on the two later
+panels and nothing on 2000 to 2013.
+
+Which model when, as far as the evidence goes. On the reaction day: the firm-level formula, which no flexible model
+is significantly ahead of on any panel even when given the same history, and which keeps a lead of about 4% of reaction-day loss on US
+large caps. On other days: on the two later panels a flexible model has the lower loss by 0.6% to 1.0% of the
+total, so the hybrid is the best model there; on the holdout the choice makes no difference. That rule is a switch
+on a known date with nothing fitted. A switch on the state of the market for ordinary days is a fitted model, the
+rescaling was one, and it did not hold up out of the panels it was built on (Section 21).
+
+| | Prediction | Result |
+|---|---|---|
+| K1 | The history lowers each flexible model's reaction-day loss; closes at least half of the gap for three of four models on each later panel, a quarter for two on the holdout | Holds (lower in all twelve; three of four on each later panel; all four on the holdout) |
+| K2 | Afterwards the classical lead on reaction days has a DM above 2 in at most four of twelve pairs | Holds (four, all on US large caps) |
+| K3 | Over all days the history adds 0.15 to 0.6 points to each flexible model on the later panels; ordinary-day loss moves by under 0.15% | Partly: five of eight in the band, three just below (0.09 to 0.14); one of eight ordinary-day changes outside (-0.17%). On the holdout, not covered by the prediction, the trees lose 1.4 to 1.9 points |
+| K4 | Combined classical model against the best flexible model with the history at 2.5%: DM below -2 on the CRSP panel, between -3 and -1 on US large caps, above -2 on the holdout | CRSP **fails** (-1.6, still within -2); US holds (-1.1); holdout holds (-0.2) |
+| K5 | Best hybrid has the lowest 2.5% loss of the seventeen on both later panels; combined model outside the 90% set on the CRSP panel at 2.5%, inside on the holdout; no hybrid worse than its flexible model with the history (DM above -2 in 24 cells) | Holds (p = 0.05 and 0.82; lowest DM -1.8), with the caution on the holdout trees in 22.2 |
+| K6 | Combined model at least 90%, calendar with announcement variance at least 83%, of the best model's gain on the later panels | Holds (92% to 95%; 86% to 90%) |

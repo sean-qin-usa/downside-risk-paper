@@ -1,0 +1,933 @@
+{
+ "universe": "us_largecap",
+ "names": 199,
+ "predictions_written_before_run": "see the script header (K1-K6)",
+ "check_calendar_input_models_against_r102_max_abs_diff_2.5pct": {
+  "trees, calendar inputs": 0.0,
+  "trees on robust scale, calendar inputs": 0.0,
+  "trees on masked scale, calendar inputs": 0.0,
+  "neural network, calendar inputs": 0.0
+ },
+ "ES_rule_for_flexible_forecasts": "m + (VaR - m) * ES_t(nu) / VaR_t(nu), m and nu of the name's masked fit (r101)",
+ "check_history_input_against_the_H_of_C2_on_reaction_days": {
+  "reaction_days": 16936,
+  "both_missing_or_equal_share": 1.0
+ },
+ "dates_with_fewer_than_half_the_names": 0,
+ "0.025": {
+  "rows": 543867,
+  "gain_over_garch_t_pct": {
+   "C1 masked calendar GARCH-t": 6.54,
+   "C2 with the second clock": 7.03,
+   "C1b with the rescaling": 7.05,
+   "C3 combined classical": 7.54,
+   "trees, calendar inputs": 6.96,
+   "trees on robust scale, calendar inputs": 7.7,
+   "trees on masked scale, calendar inputs": 7.6,
+   "neural network, calendar inputs": 7.62,
+   "trees, calendar and history inputs": 7.12,
+   "trees on robust scale, calendar and history inputs": 7.86,
+   "trees on masked scale, calendar and history inputs": 7.9,
+   "neural network, calendar and history inputs": 7.73,
+   "hybrid: trees, C2 on the reaction day": 7.35,
+   "hybrid: trees on robust scale, C2 on the reaction day": 8.1,
+   "hybrid: trees on masked scale, C2 on the reaction day": 8.05,
+   "hybrid: neural network, C2 on the reaction day": 7.97
+  },
+  "points_added_by_the_history_input": {
+   "trees, calendar inputs": 0.16,
+   "trees on robust scale, calendar inputs": 0.16,
+   "trees on masked scale, calendar inputs": 0.3,
+   "neural network, calendar inputs": 0.11
+  },
+  "breach_pct": {
+   "C0 GARCH-t": 2.85,
+   "C1 masked calendar GARCH-t": 3.04,
+   "C2 with the second clock": 3.02,
+   "C1b with the rescaling": 2.96,
+   "C3 combined classical": 2.95,
+   "trees, calendar inputs": 2.94,
+   "trees on robust scale, calendar inputs": 3.02,
+   "trees on masked scale, calendar inputs": 2.98,
+   "neural network, calendar inputs": 2.84,
+   "trees, calendar and history inputs": 2.9,
+   "trees on robust scale, calendar and history inputs": 2.98,
+   "trees on masked scale, calendar and history inputs": 2.93,
+   "neural network, calendar and history inputs": 2.87,
+   "hybrid: trees, C2 on the reaction day": 2.92,
+   "hybrid: trees on robust scale, C2 on the reaction day": 3.0,
+   "hybrid: trees on masked scale, C2 on the reaction day": 2.96,
+   "hybrid: neural network, C2 on the reaction day": 2.84
+  },
+  "lowest_loss": "hybrid: trees on robust scale, C2 on the reaction day",
+  "best_flexible_calendar": "trees on robust scale, calendar inputs",
+  "best_flexible_with_history": "trees on masked scale, calendar and history inputs",
+  "best_hybrid": "hybrid: trees on robust scale, C2 on the reaction day",
+  "share_of_best_model_gain_pct": {
+   "C3": 93.1,
+   "C2": 86.8,
+   "C1": 80.7
+  },
+  "all_days": {
+   "rows": 543867,
+   "history_input_against_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.18,
+     "DM": 1.61
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 0.17,
+     "DM": 2.05
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.33,
+     "DM": 2.2
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 0.11,
+     "DM": 1.0
+    }
+   },
+   "C3_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "edge_pct": 0.45,
+     "DM": 1.28
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "edge_pct": -0.35,
+     "DM": -1.25
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "edge_pct": -0.4,
+     "DM": -1.12
+    },
+    "neural network, calendar and history inputs": {
+     "edge_pct": -0.21,
+     "DM": -0.75
+    }
+   },
+   "C2_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "edge_pct": -0.09,
+     "DM": -0.27
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "edge_pct": -0.89,
+     "DM": -2.63
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "edge_pct": -0.94,
+     "DM": -2.14
+    },
+    "neural network, calendar and history inputs": {
+     "edge_pct": -0.75,
+     "DM": -2.14
+    }
+   },
+   "hybrid_against_its_flexible_model": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.42,
+     "DM": 5.44
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 0.43,
+     "DM": 5.42
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.49,
+     "DM": 6.1
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 0.37,
+     "DM": 6.06
+    }
+   },
+   "hybrid_against_its_flexible_model_with_history": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.25,
+     "DM": 2.08
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 0.26,
+     "DM": 2.53
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.16,
+     "DM": 1.04
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 0.26,
+     "DM": 2.12
+    }
+   },
+   "C3_against_hybrid": {
+    "hybrid: trees, C2 on the reaction day": {
+     "edge_pct": 0.2,
+     "DM": 0.51
+    },
+    "hybrid: trees on robust scale, C2 on the reaction day": {
+     "edge_pct": -0.61,
+     "DM": -2.32
+    },
+    "hybrid: trees on masked scale, C2 on the reaction day": {
+     "edge_pct": -0.56,
+     "DM": -1.41
+    },
+    "hybrid: neural network, C2 on the reaction day": {
+     "edge_pct": -0.47,
+     "DM": -1.56
+    }
+   },
+   "C2_against_hybrid": {
+    "hybrid: trees, C2 on the reaction day": {
+     "edge_pct": -0.34,
+     "DM": -0.91
+    },
+    "hybrid: trees on robust scale, C2 on the reaction day": {
+     "edge_pct": -1.16,
+     "DM": -3.52
+    },
+    "hybrid: trees on masked scale, C2 on the reaction day": {
+     "edge_pct": -1.1,
+     "DM": -2.35
+    },
+    "hybrid: neural network, C2 on the reaction day": {
+     "edge_pct": -1.01,
+     "DM": -2.72
+    }
+   },
+   "fz0_C3_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "mean_fz0_difference": 0.0061,
+     "DM": 1.71
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "mean_fz0_difference": -0.0004,
+     "DM": -0.12
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "mean_fz0_difference": -0.0022,
+     "DM": -0.63
+    },
+    "neural network, calendar and history inputs": {
+     "mean_fz0_difference": -0.0015,
+     "DM": -0.43
+    }
+   },
+   "fz0_C3_against_hybrid": {
+    "hybrid: trees, C2 on the reaction day": {
+     "mean_fz0_difference": 0.0051,
+     "DM": 1.32
+    },
+    "hybrid: trees on robust scale, C2 on the reaction day": {
+     "mean_fz0_difference": -0.0013,
+     "DM": -0.39
+    },
+    "hybrid: trees on masked scale, C2 on the reaction day": {
+     "mean_fz0_difference": -0.0024,
+     "DM": -0.7
+    },
+    "hybrid: neural network, C2 on the reaction day": {
+     "mean_fz0_difference": -0.0031,
+     "DM": -0.94
+    }
+   },
+   "fz0_hybrid_against_its_flexible_model_with_history": {
+    "trees, calendar inputs": {
+     "mean_fz0_difference": 0.001,
+     "DM": 0.96
+    },
+    "trees on robust scale, calendar inputs": {
+     "mean_fz0_difference": 0.0009,
+     "DM": 0.86
+    },
+    "trees on masked scale, calendar inputs": {
+     "mean_fz0_difference": 0.0002,
+     "DM": 0.16
+    },
+    "neural network, calendar inputs": {
+     "mean_fz0_difference": 0.0016,
+     "DM": 1.34
+    }
+   }
+  },
+  "reaction_days": {
+   "rows": 8688,
+   "C2_against_flexible_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": 8.57,
+     "DM": 4.33
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 8.61,
+     "DM": 4.05
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 9.6,
+     "DM": 4.57
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 7.54,
+     "DM": 4.76
+    }
+   },
+   "C2_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "edge_pct": 4.48,
+     "DM": 2.77
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "edge_pct": 4.24,
+     "DM": 2.47
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "edge_pct": 3.91,
+     "DM": 2.63
+    },
+    "neural network, calendar and history inputs": {
+     "edge_pct": 4.38,
+     "DM": 3.49
+    }
+   },
+   "history_input_against_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": 4.27,
+     "DM": 5.45
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 4.57,
+     "DM": 6.36
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 5.93,
+     "DM": 6.38
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 3.3,
+     "DM": 4.76
+    }
+   },
+   "share_of_gap_to_C2_closed_by_the_history_input": {
+    "trees, calendar inputs": 0.5,
+    "trees on robust scale, calendar inputs": 0.53,
+    "trees on masked scale, calendar inputs": 0.62,
+    "neural network, calendar inputs": 0.44
+   },
+   "C1_against_flexible_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": -2.07,
+     "DM": -1.41
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -2.02,
+     "DM": -1.46
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -0.91,
+     "DM": -0.06
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -3.22,
+     "DM": -1.94
+    }
+   },
+   "breach_pct": {
+    "C0 GARCH-t": 22.96,
+    "C1 masked calendar GARCH-t": 5.34,
+    "C2 with the second clock": 4.27,
+    "C1b with the rescaling": 5.34,
+    "C3 combined classical": 4.27,
+    "trees, calendar inputs": 5.21,
+    "trees on robust scale, calendar inputs": 5.55,
+    "trees on masked scale, calendar inputs": 5.57,
+    "neural network, calendar inputs": 4.12,
+    "trees, calendar and history inputs": 5.16,
+    "trees on robust scale, calendar and history inputs": 5.2,
+    "trees on masked scale, calendar and history inputs": 5.06,
+    "neural network, calendar and history inputs": 4.25
+   }
+  },
+  "ordinary_days": {
+   "rows": 526493,
+   "history_input_against_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": -0.04,
+     "DM": -0.45
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -0.06,
+     "DM": -0.84
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.02,
+     "DM": 0.12
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -0.05,
+     "DM": -0.42
+    }
+   },
+   "C3_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "edge_pct": 0.29,
+     "DM": 0.8
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "edge_pct": -0.53,
+     "DM": -1.86
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "edge_pct": -0.57,
+     "DM": -1.53
+    },
+    "neural network, calendar and history inputs": {
+     "edge_pct": -0.37,
+     "DM": -1.31
+    }
+   }
+  },
+  "mcs_90pct": {
+   "included": [
+    "C3 combined classical",
+    "hybrid: neural network, C2 on the reaction day",
+    "hybrid: trees on masked scale, C2 on the reaction day",
+    "hybrid: trees on robust scale, C2 on the reaction day",
+    "hybrid: trees, C2 on the reaction day",
+    "neural network, calendar and history inputs",
+    "trees on masked scale, calendar and history inputs",
+    "trees on robust scale, calendar and history inputs"
+   ],
+   "pvalues": {
+    "C0 GARCH-t": 0.0,
+    "trees on masked scale, calendar inputs": 0.0,
+    "neural network, calendar inputs": 0.0,
+    "C1b with the rescaling": 0.0,
+    "C1 masked calendar GARCH-t": 0.0,
+    "trees, calendar inputs": 0.0,
+    "trees on robust scale, calendar inputs": 0.0,
+    "C2 with the second clock": 0.014,
+    "trees, calendar and history inputs": 0.1,
+    "trees on robust scale, calendar and history inputs": 0.115,
+    "neural network, calendar and history inputs": 0.162,
+    "C3 combined classical": 0.175,
+    "hybrid: trees, C2 on the reaction day": 0.282,
+    "trees on masked scale, calendar and history inputs": 0.626,
+    "hybrid: neural network, C2 on the reaction day": 0.771,
+    "hybrid: trees on masked scale, C2 on the reaction day": 0.854,
+    "hybrid: trees on robust scale, C2 on the reaction day": 1.0
+   }
+  },
+  "fz0": {
+   "mean": {
+    "C0 GARCH-t": 1.5892,
+    "C1 masked calendar GARCH-t": 1.4883,
+    "C2 with the second clock": 1.4853,
+    "C1b with the rescaling": 1.4803,
+    "C3 combined classical": 1.4773,
+    "trees, calendar inputs": 1.4847,
+    "trees on robust scale, calendar inputs": 1.4785,
+    "trees on masked scale, calendar inputs": 1.4776,
+    "neural network, calendar inputs": 1.4761,
+    "trees, calendar and history inputs": 1.4834,
+    "trees on robust scale, calendar and history inputs": 1.4769,
+    "trees on masked scale, calendar and history inputs": 1.4751,
+    "neural network, calendar and history inputs": 1.4758,
+    "hybrid: trees, C2 on the reaction day": 1.4824,
+    "hybrid: trees on robust scale, C2 on the reaction day": 1.476,
+    "hybrid: trees on masked scale, C2 on the reaction day": 1.4749,
+    "hybrid: neural network, C2 on the reaction day": 1.4742
+   },
+   "lowest": "hybrid: neural network, C2 on the reaction day",
+   "mcs_90pct": {
+    "included": [
+     "C3 combined classical",
+     "hybrid: neural network, C2 on the reaction day",
+     "hybrid: trees on masked scale, C2 on the reaction day",
+     "hybrid: trees on robust scale, C2 on the reaction day",
+     "hybrid: trees, C2 on the reaction day",
+     "neural network, calendar and history inputs",
+     "trees on masked scale, calendar and history inputs",
+     "trees on robust scale, calendar and history inputs",
+     "trees, calendar and history inputs"
+    ],
+    "pvalues": {
+     "C0 GARCH-t": 0.0,
+     "C1 masked calendar GARCH-t": 0.0,
+     "C1b with the rescaling": 0.0,
+     "trees on masked scale, calendar inputs": 0.0,
+     "neural network, calendar inputs": 0.0,
+     "trees on robust scale, calendar inputs": 0.0,
+     "trees, calendar inputs": 0.0,
+     "C2 with the second clock": 0.01,
+     "trees, calendar and history inputs": 0.117,
+     "hybrid: trees, C2 on the reaction day": 0.317,
+     "neural network, calendar and history inputs": 0.719,
+     "C3 combined classical": 0.907,
+     "trees on robust scale, calendar and history inputs": 0.907,
+     "hybrid: trees on robust scale, C2 on the reaction day": 0.928,
+     "trees on masked scale, calendar and history inputs": 0.956,
+     "hybrid: trees on masked scale, C2 on the reaction day": 0.956,
+     "hybrid: neural network, C2 on the reaction day": 1.0
+    }
+   }
+  }
+ },
+ "0.01": {
+  "rows": 543867,
+  "gain_over_garch_t_pct": {
+   "C1 masked calendar GARCH-t": 10.55,
+   "C2 with the second clock": 11.18,
+   "C1b with the rescaling": 11.21,
+   "C3 combined classical": 11.85,
+   "trees, calendar inputs": 10.56,
+   "trees on robust scale, calendar inputs": 11.54,
+   "trees on masked scale, calendar inputs": 11.44,
+   "neural network, calendar inputs": 12.0,
+   "trees, calendar and history inputs": 10.76,
+   "trees on robust scale, calendar and history inputs": 11.7,
+   "trees on masked scale, calendar and history inputs": 11.84,
+   "neural network, calendar and history inputs": 11.99,
+   "hybrid: trees, C2 on the reaction day": 11.19,
+   "hybrid: trees on robust scale, C2 on the reaction day": 12.21,
+   "hybrid: trees on masked scale, C2 on the reaction day": 11.98,
+   "hybrid: neural network, C2 on the reaction day": 12.48
+  },
+  "points_added_by_the_history_input": {
+   "trees, calendar inputs": 0.2,
+   "trees on robust scale, calendar inputs": 0.16,
+   "trees on masked scale, calendar inputs": 0.4,
+   "neural network, calendar inputs": -0.01
+  },
+  "breach_pct": {
+   "C0 GARCH-t": 1.3,
+   "C1 masked calendar GARCH-t": 1.38,
+   "C2 with the second clock": 1.36,
+   "C1b with the rescaling": 1.32,
+   "C3 combined classical": 1.31,
+   "trees, calendar inputs": 1.38,
+   "trees on robust scale, calendar inputs": 1.41,
+   "trees on masked scale, calendar inputs": 1.41,
+   "neural network, calendar inputs": 1.33,
+   "trees, calendar and history inputs": 1.33,
+   "trees on robust scale, calendar and history inputs": 1.38,
+   "trees on masked scale, calendar and history inputs": 1.36,
+   "neural network, calendar and history inputs": 1.34,
+   "hybrid: trees, C2 on the reaction day": 1.36,
+   "hybrid: trees on robust scale, C2 on the reaction day": 1.39,
+   "hybrid: trees on masked scale, C2 on the reaction day": 1.4,
+   "hybrid: neural network, C2 on the reaction day": 1.33
+  },
+  "lowest_loss": "hybrid: neural network, C2 on the reaction day",
+  "best_flexible_calendar": "neural network, calendar inputs",
+  "best_flexible_with_history": "neural network, calendar and history inputs",
+  "best_hybrid": "hybrid: neural network, C2 on the reaction day",
+  "share_of_best_model_gain_pct": {
+   "C3": 95.0,
+   "C2": 89.6,
+   "C1": 84.5
+  },
+  "all_days": {
+   "rows": 543867,
+   "history_input_against_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.22,
+     "DM": 1.12
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 0.18,
+     "DM": 1.14
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.45,
+     "DM": 3.1
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -0.01,
+     "DM": -0.02
+    }
+   },
+   "C3_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "edge_pct": 1.22,
+     "DM": 1.37
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "edge_pct": 0.16,
+     "DM": 0.38
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "edge_pct": 0.01,
+     "DM": 0.03
+    },
+    "neural network, calendar and history inputs": {
+     "edge_pct": -0.16,
+     "DM": -0.47
+    }
+   },
+   "C2_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "edge_pct": 0.47,
+     "DM": 0.57
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "edge_pct": -0.59,
+     "DM": -1.21
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "edge_pct": -0.75,
+     "DM": -1.62
+    },
+    "neural network, calendar and history inputs": {
+     "edge_pct": -0.92,
+     "DM": -2.03
+    }
+   },
+   "hybrid_against_its_flexible_model": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.7,
+     "DM": 5.26
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 0.76,
+     "DM": 5.65
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.61,
+     "DM": 4.78
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 0.55,
+     "DM": 5.43
+    }
+   },
+   "hybrid_against_its_flexible_model_with_history": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.48,
+     "DM": 2.18
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 0.58,
+     "DM": 3.17
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.17,
+     "DM": 0.96
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 0.55,
+     "DM": 1.6
+    }
+   },
+   "C3_against_hybrid": {
+    "hybrid: trees, C2 on the reaction day": {
+     "edge_pct": 0.74,
+     "DM": 0.98
+    },
+    "hybrid: trees on robust scale, C2 on the reaction day": {
+     "edge_pct": -0.42,
+     "DM": -1.02
+    },
+    "hybrid: trees on masked scale, C2 on the reaction day": {
+     "edge_pct": -0.16,
+     "DM": -0.46
+    },
+    "hybrid: neural network, C2 on the reaction day": {
+     "edge_pct": -0.72,
+     "DM": -1.38
+    }
+   },
+   "C2_against_hybrid": {
+    "hybrid: trees, C2 on the reaction day": {
+     "edge_pct": -0.01,
+     "DM": -0.02
+    },
+    "hybrid: trees on robust scale, C2 on the reaction day": {
+     "edge_pct": -1.18,
+     "DM": -2.36
+    },
+    "hybrid: trees on masked scale, C2 on the reaction day": {
+     "edge_pct": -0.91,
+     "DM": -2.1
+    },
+    "hybrid: neural network, C2 on the reaction day": {
+     "edge_pct": -1.48,
+     "DM": -2.23
+    }
+   },
+   "fz0_C3_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "mean_fz0_difference": 0.0123,
+     "DM": 1.7
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "mean_fz0_difference": 0.0056,
+     "DM": 1.09
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "mean_fz0_difference": 0.0012,
+     "DM": 0.27
+    },
+    "neural network, calendar and history inputs": {
+     "mean_fz0_difference": 0.001,
+     "DM": 0.23
+    }
+   },
+   "fz0_C3_against_hybrid": {
+    "hybrid: trees, C2 on the reaction day": {
+     "mean_fz0_difference": 0.0115,
+     "DM": 1.7
+    },
+    "hybrid: trees on robust scale, C2 on the reaction day": {
+     "mean_fz0_difference": 0.004,
+     "DM": 0.74
+    },
+    "hybrid: trees on masked scale, C2 on the reaction day": {
+     "mean_fz0_difference": 0.0047,
+     "DM": 0.9
+    },
+    "hybrid: neural network, C2 on the reaction day": {
+     "mean_fz0_difference": -0.002,
+     "DM": -0.43
+    }
+   },
+   "fz0_hybrid_against_its_flexible_model_with_history": {
+    "trees, calendar inputs": {
+     "mean_fz0_difference": 0.0008,
+     "DM": 0.38
+    },
+    "trees on robust scale, calendar inputs": {
+     "mean_fz0_difference": 0.0016,
+     "DM": 0.96
+    },
+    "trees on masked scale, calendar inputs": {
+     "mean_fz0_difference": -0.0035,
+     "DM": -1.74
+    },
+    "neural network, calendar inputs": {
+     "mean_fz0_difference": 0.003,
+     "DM": 1.24
+    }
+   }
+  },
+  "reaction_days": {
+   "rows": 8688,
+   "C2_against_flexible_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": 13.82,
+     "DM": 3.91
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 14.58,
+     "DM": 4.0
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 12.14,
+     "DM": 3.21
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 10.89,
+     "DM": 3.66
+    }
+   },
+   "C2_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "edge_pct": 10.18,
+     "DM": 3.26
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "edge_pct": 10.5,
+     "DM": 3.44
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "edge_pct": 9.49,
+     "DM": 3.42
+    },
+    "neural network, calendar and history inputs": {
+     "edge_pct": 5.88,
+     "DM": 2.54
+    }
+   },
+   "history_input_against_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": 4.06,
+     "DM": 3.98
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 4.56,
+     "DM": 4.31
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 2.93,
+     "DM": 1.44
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": 5.32,
+     "DM": 3.89
+    }
+   },
+   "share_of_gap_to_C2_closed_by_the_history_input": {
+    "trees, calendar inputs": 0.29,
+    "trees on robust scale, calendar inputs": 0.31,
+    "trees on masked scale, calendar inputs": 0.24,
+    "neural network, calendar inputs": 0.49
+   },
+   "C1_against_flexible_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": -0.09,
+     "DM": -0.11
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": 0.79,
+     "DM": 0.81
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": -2.04,
+     "DM": -1.57
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -3.49,
+     "DM": -1.49
+    }
+   },
+   "breach_pct": {
+    "C0 GARCH-t": 17.7,
+    "C1 masked calendar GARCH-t": 2.79,
+    "C2 with the second clock": 1.89,
+    "C1b with the rescaling": 2.79,
+    "C3 combined classical": 1.89,
+    "trees, calendar inputs": 2.85,
+    "trees on robust scale, calendar inputs": 2.99,
+    "trees on masked scale, calendar inputs": 2.54,
+    "neural network, calendar inputs": 2.11,
+    "trees, calendar and history inputs": 2.83,
+    "trees on robust scale, calendar and history inputs": 2.87,
+    "trees on masked scale, calendar and history inputs": 2.76,
+    "neural network, calendar and history inputs": 2.23
+   }
+  },
+  "ordinary_days": {
+   "rows": 526493,
+   "history_input_against_calendar_only": {
+    "trees, calendar inputs": {
+     "edge_pct": 0.0,
+     "DM": 0.0
+    },
+    "trees on robust scale, calendar inputs": {
+     "edge_pct": -0.08,
+     "DM": -0.53
+    },
+    "trees on masked scale, calendar inputs": {
+     "edge_pct": 0.3,
+     "DM": 2.02
+    },
+    "neural network, calendar inputs": {
+     "edge_pct": -0.29,
+     "DM": -0.79
+    }
+   },
+   "C3_against_flexible_with_history": {
+    "trees, calendar and history inputs": {
+     "edge_pct": 0.78,
+     "DM": 0.84
+    },
+    "trees on robust scale, calendar and history inputs": {
+     "edge_pct": -0.35,
+     "DM": -0.84
+    },
+    "trees on masked scale, calendar and history inputs": {
+     "edge_pct": -0.46,
+     "DM": -1.32
+    },
+    "neural network, calendar and history inputs": {
+     "edge_pct": -0.4,
+     "DM": -1.16
+    }
+   }
+  },
+  "mcs_90pct": {
+   "included": [
+    "C3 combined classical",
+    "hybrid: neural network, C2 on the reaction day",
+    "hybrid: trees on masked scale, C2 on the reaction day",
+    "hybrid: trees on robust scale, C2 on the reaction day",
+    "hybrid: trees, C2 on the reaction day",
+    "neural network, calendar and history inputs",
+    "trees on masked scale, calendar and history inputs",
+    "trees, calendar and history inputs"
+   ],
+   "pvalues": {
+    "C0 GARCH-t": 0.0,
+    "trees on robust scale, calendar inputs": 0.0,
+    "neural network, calendar inputs": 0.0,
+    "trees, calendar inputs": 0.0,
+    "C1 masked calendar GARCH-t": 0.0,
+    "C1b with the rescaling": 0.0,
+    "trees on masked scale, calendar inputs": 0.0,
+    "C2 with the second clock": 0.032,
+    "trees on robust scale, calendar and history inputs": 0.032,
+    "trees, calendar and history inputs": 0.192,
+    "trees on masked scale, calendar and history inputs": 0.449,
+    "neural network, calendar and history inputs": 0.449,
+    "hybrid: trees on masked scale, C2 on the reaction day": 0.475,
+    "hybrid: trees, C2 on the reaction day": 0.475,
+    "C3 combined classical": 0.475,
+    "hybrid: trees on robust scale, C2 on the reaction day": 0.48,
+    "hybrid: neural network, C2 on the reaction day": 1.0
+   }
+  },
+  "fz0": {
+   "mean": {
+    "C0 GARCH-t": 1.8869,
+    "C1 masked calendar GARCH-t": 1.7334,
+    "C2 with the second clock": 1.7295,
+    "C1b with the rescaling": 1.7222,
+    "C3 combined classical": 1.7182,
+    "trees, calendar inputs": 1.7336,
+    "trees on robust scale, calendar inputs": 1.7266,
+    "trees on masked scale, calendar inputs": 1.7261,
+    "neural network, calendar inputs": 1.719,
+    "trees, calendar and history inputs": 1.7305,
+    "trees on robust scale, calendar and history inputs": 1.7239,
+    "trees on masked scale, calendar and history inputs": 1.7194,
+    "neural network, calendar and history inputs": 1.7192,
+    "hybrid: trees, C2 on the reaction day": 1.7297,
+    "hybrid: trees on robust scale, C2 on the reaction day": 1.7222,
+    "hybrid: trees on masked scale, C2 on the reaction day": 1.723,
+    "hybrid: neural network, C2 on the reaction day": 1.7162
+   },
+   "lowest": "hybrid: neural network, C2 on the reaction day",
+   "mcs_90pct": {
+    "included": [
+     "C3 combined classical",
+     "hybrid: neural network, C2 on the reaction day",
+     "hybrid: trees on masked scale, C2 on the reaction day",
+     "hybrid: trees on robust scale, C2 on the reaction day",
+     "hybrid: trees, C2 on the reaction day",
+     "neural network, calendar and history inputs",
+     "trees on masked scale, calendar and history inputs",
+     "trees on robust scale, calendar and history inputs",
+     "trees, calendar and history inputs"
+    ],
+    "pvalues": {
+     "C0 GARCH-t": 0.0,
+     "trees on robust scale, calendar inputs": 0.0,
+     "C1 masked calendar GARCH-t": 0.0,
+     "C1b with the rescaling": 0.0,
+     "neural network, calendar inputs": 0.0,
+     "trees, calendar inputs": 0.0,
+     "trees on masked scale, calendar inputs": 0.001,
+     "C2 with the second clock": 0.012,
+     "hybrid: trees, C2 on the reaction day": 0.478,
+     "trees, calendar and history inputs": 0.478,
+     "hybrid: trees on masked scale, C2 on the reaction day": 0.478,
+     "trees on robust scale, calendar and history inputs": 0.478,
+     "neural network, calendar and history inputs": 0.675,
+     "hybrid: trees on robust scale, C2 on the reaction day": 0.675,
+     "trees on masked scale, calendar and history inputs": 0.675,
+     "C3 combined classical": 0.675,
+     "hybrid: neural network, C2 on the reaction day": 1.0
+    }
+   }
+  }
+ }
+}
