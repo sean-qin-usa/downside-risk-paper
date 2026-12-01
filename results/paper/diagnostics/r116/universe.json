@@ -1,0 +1,190 @@
+{
+ "universe": "US common stocks, one rule (see code/panels/download_crsp_universe.py); estimated to 2015, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (P1-P7)",
+ "names": 1830,
+ "left_out": {
+  "fewer than 30 announcements before 2016 or 8 after": 107,
+  "no announcement record": 16
+ },
+ "test_rows": 3701370,
+ "all_rows": 8415104,
+ "share_of_days_that_are_reaction_days_pct": 1.56,
+ "parameters_pre_2016": {
+  "c0": 2.9,
+  "c1": 1.3,
+  "theta_no_history": 5.5,
+  "theta": 5.0,
+  "w": 0.6
+ },
+ "median_market_value_end_2015_millions_by_tercile": {
+  "smallest third": 260.0,
+  "middle third": 1544.0,
+  "largest third": 10235.0
+ },
+ "degrees_of_freedom": {
+  "all days, median": 4.32,
+  "two days left out, median": 5.64,
+  "median_rise": 0.95,
+  "share_of_stocks_with_a_rise": 0.926
+ },
+ "share_of_extreme_days_that_are_reaction_days_pct": {
+  "0.05": {
+   "losses": 7.7,
+   "gains": 8.3
+  },
+  "0.01": {
+   "losses": 23.1,
+   "gains": 25.3
+  },
+  "0.005": {
+   "losses": 34.1,
+   "gains": 37.1
+  },
+  "0.001": {
+   "losses": 53.3,
+   "gains": 52.3
+  }
+ },
+ "0.025": {
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "other days": 2.11
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 2.62,
+    "reaction days": 5.33,
+    "day after": 3.85,
+    "other days": 2.56
+   },
+   "with the firm's announcement variance (C2)": {
+    "all days": 2.6,
+    "reaction days": 3.59,
+    "day after": 3.85,
+    "other days": 2.56
+   }
+  },
+  "C1_over_garch_t": {
+   "gain_pct": 7.31,
+   "DM": 14.66
+  },
+  "C2_over_C1": {
+   "points_of_garch_t_loss": 0.69,
+   "DM": 9.04
+  },
+  "C2_over_garch_t_gain_pct": 8.0,
+  "by_market_value": {
+   "smallest third": {
+    "names": 610,
+    "garch_t_breach_reaction_days_pct": 18.78,
+    "C1_over_garch_t_gain_pct": 6.29,
+    "DM": 13.89
+   },
+   "middle third": {
+    "names": 610,
+    "garch_t_breach_reaction_days_pct": 23.85,
+    "C1_over_garch_t_gain_pct": 8.47,
+    "DM": 14.24
+   },
+   "largest third": {
+    "names": 610,
+    "garch_t_breach_reaction_days_pct": 23.73,
+    "C1_over_garch_t_gain_pct": 7.22,
+    "DM": 12.25
+   }
+  },
+  "tests_share_of_names_rejected_at_5pct": {
+   "GARCH-t": {
+    "UC": 0.224,
+    "CC": 0.263,
+    "date terms only": 0.876,
+    "names_tested": 1830
+   },
+   "calendar GARCH-t (C1)": {
+    "UC": 0.264,
+    "CC": 0.281,
+    "date terms only": 0.282,
+    "names_tested": 1830
+   },
+   "with the firm's announcement variance (C2)": {
+    "UC": 0.254,
+    "CC": 0.275,
+    "date terms only": 0.179,
+    "names_tested": 1830
+   }
+  }
+ },
+ "0.01": {
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "other days": 0.78
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 1.09,
+    "reaction days": 2.83,
+    "day after": 1.76,
+    "other days": 1.05
+   },
+   "with the firm's announcement variance (C2)": {
+    "all days": 1.07,
+    "reaction days": 1.64,
+    "day after": 1.76,
+    "other days": 1.05
+   }
+  },
+  "C1_over_garch_t": {
+   "gain_pct": 12.1,
+   "DM": 14.75
+  },
+  "C2_over_C1": {
+   "points_of_garch_t_loss": 0.8,
+   "DM": 8.31
+  },
+  "C2_over_garch_t_gain_pct": 12.9,
+  "by_market_value": {
+   "smallest third": {
+    "names": 610,
+    "garch_t_breach_reaction_days_pct": 13.74,
+    "C1_over_garch_t_gain_pct": 10.59,
+    "DM": 13.88
+   },
+   "middle third": {
+    "names": 610,
+    "garch_t_breach_reaction_days_pct": 18.63,
+    "C1_over_garch_t_gain_pct": 13.91,
+    "DM": 13.96
+   },
+   "largest third": {
+    "names": 610,
+    "garch_t_breach_reaction_days_pct": 18.3,
+    "C1_over_garch_t_gain_pct": 11.83,
+    "DM": 12.83
+   }
+  },
+  "tests_share_of_names_rejected_at_5pct": {
+   "GARCH-t": {
+    "UC": 0.192,
+    "CC": 0.174,
+    "date terms only": 0.88,
+    "names_tested": 1830
+   },
+   "calendar GARCH-t (C1)": {
+    "UC": 0.278,
+    "CC": 0.25,
+    "date terms only": 0.277,
+    "names_tested": 1830
+   },
+   "with the firm's announcement variance (C2)": {
+    "UC": 0.268,
+    "CC": 0.245,
+    "date terms only": 0.191,
+    "names_tested": 1830
+   }
+  }
+ }
+}

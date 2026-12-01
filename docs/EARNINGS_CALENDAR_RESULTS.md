@@ -2604,3 +2604,47 @@ definition the paper used has to be read in the paper, which was not accessible.
 | O2 | Reaction days at least 40% and 65% of the extreme overnight days (1%, 0.1%); at most 12% and 25% of the extreme trading-session days | **Fails** on all four: 31% and 54%; 16% and 30% |
 | O3 | 15% to 30% of days beyond three standard deviations are reaction days; with the calendar date, 45% to 65% of that | Holds (25.5%; 14.9%, which is 58% of it) |
 | O4 | The share at five standard deviations at least 1.8 times the share at three | Holds (2.1 times) |
+
+## 34. The core result on a broad universe: 1,830 US common stocks (`tools/r116_broad_universe.py`)
+
+The single-stock result rested on three panels of about 200 names and one of 478. This pass runs the core of it,
+and only the core, on every stock that meets one rule fixed before any return was looked at
+(`code/panels/download_crsp_universe.py`): ordinary common shares on NYSE, NYSE American or NASDAQ at the end of
+2015, price at least 5 dollars, at least 1,500 daily returns in 2005 to 2015 and 500 in 2016 to 2024, and at least
+30 timed announcements before 2016 and 8 after. 1,953 stocks meet the price and history rule and 1,830 the
+announcement rule. One calendar split: everything is estimated on data to the end of 2015 and scored on 3.7 million
+stock-days from 2016 to 2024. No flexible model is fitted. Predictions P1 to P7 were written before the run; a
+trial on 45 stocks, made to test the code, was seen after they were written.
+
+| | 2.5% | 1% |
+|---|---|---|
+| GARCH-t: breach on all days / on reaction days | 2.46% / 22.3% | 1.05% / 17.0% |
+| Calendar GARCH-t: breach on reaction days | 5.3% | 2.8% |
+| With the firm's announcement variance: breach on reaction days | 3.6% | 1.6% |
+| Calendar GARCH-t over GARCH-t: gain in quantile loss (DM) | 7.31% (14.7) | 12.10% (14.8) |
+| The firm's announcement variance: further points (DM) | 0.69 (9.0) | 0.80 (8.3) |
+| Unconditional coverage rejects GARCH-t / the model with both inputs, share of names | 22% / 25% | 19% / 27% |
+| Conditional coverage rejects, the same two | 26% / 28% | 17% / 25% |
+| Date terms only rejects, the same two | 88% / 18% | 88% / 19% |
+
+By market value at the end of 2015 (610 names in each third; medians 0.26, 1.5 and 10.2 billion dollars), at 2.5%:
+GARCH-t is breached on 18.8%, 23.9% and 23.7% of reaction days and the calendar gains 6.3%, 8.5% and 7.2% (DM 12.3 to
+14.2), from the smallest third to the largest.
+
+The distribution (Section 32) on this universe: the Student-t degrees of freedom rise from a median of 4.32 to 5.64
+when the two days are left out, for 93% of stocks; reaction days are 1.56% of days and 23% of a stock's worst 1% of
+days by standardized return, 34% of its worst 0.5% and 53% of its worst 0.1%, with gains the same.
+
+Every number is inside the range of the panels. The core finding does not depend on how the panels were chosen,
+holds in each third of the size distribution, and now rests on a universe nine times the size of the largest panel
+used before.
+
+| | Prediction | Result |
+|---|---|---|
+| P1 | GARCH-t breached on 18% to 27% of reaction days at 2.5% and 12% to 20% at 1%; all-days rate within 0.5 points of nominal | Holds (22.3%, 17.0%; 2.46%) |
+| P2 | Calendar GARCH-t gains 5% to 10% at 2.5% and 8% to 16% at 1%, DM above 8 | Holds (7.31%, 12.10%; 14.7, 14.8) |
+| P3 | The firm's announcement variance adds 0.2 to 0.7 points at 2.5%, DM above 2 | Holds (0.69; 9.0) |
+| P4 | The date test rejects GARCH-t for at least 75% of names and the model with both inputs for at most 25%; unconditional and conditional coverage within 10 points for the two | Holds (88%, 18%; 22% and 25%, 26% and 28%) |
+| P5 | Degrees of freedom rise for at least 85% of names, by a median of at least 0.8 | Holds (93%; 0.95) |
+| P6 | Reaction days are 20% to 30% of the worst 1% of days and 45% to 65% of the worst 0.1% | Holds (23.1%; 53.3%) |
+| P7 | Each third of market value: breached on at least 15% of reaction days, gain at least 4%; the gain largest in the smallest third | First two hold in each third; the last **fails**: the smallest third has the smallest gain (6.3%) |
