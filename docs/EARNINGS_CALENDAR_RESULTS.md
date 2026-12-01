@@ -2552,3 +2552,55 @@ outside it.
 | F5 | Median excess kurtosis at least a third lower on ordinary days; Hill index higher by at least 0.3 | Kurtosis holds (50% to 62% lower); Hill **fails** on two panels (0.23, 0.34, 0.28) |
 | F6 | ETFs have at least 1.0 more degrees of freedom; the masked fit closes at least half of the difference on the later panels | First part holds; second **fails** on CRSP (27%) and is just under on US large caps (49%) |
 | F7 | The share at the 1% depth is at least 1.3 times larger in the later panels' test periods than in the holdout's | Holds (1.46 and 1.36 times) |
+
+## 33. Two published results that seem to contradict Section 32, checked on our data (`tools/r115_overnight_and_jump_definitions.py`)
+
+The prior-work check on Section 32 found two results that read the other way: high-frequency studies find that
+most price jumps in individual stocks come with no news, and Kapadia and Zekhnini (2019) are reported, secondhand,
+to find that only 13% of daily idiosyncratic jump days are earnings days. Both can be tried on our own data. The
+universe is the S&P 500 firms of Section 25 (477 firms, 2005 to 2024), with opening and closing prices from CRSP
+(`code/panels/download_sp500_open.py`), each daily return split into its overnight part (previous close to open)
+and its trading-session part (open to close), each standardized by the firm's volatility of that part over its
+last 63 ordinary days. Predictions O1 to O4 were written before the run. On this fourth universe and with this
+simpler volatility the result of Section 32 repeats: reaction days are 24% of the days beyond a firm's 1% quantiles
+of the total return and 51% beyond its 0.1% quantiles.
+
+Overnight against the trading session:
+
+| | Total return | Overnight | Trading session |
+|---|---|---|---|
+| Variance on reaction days against ordinary days | 10.4 | 26.0 | 5.0 |
+| Reaction days among the days beyond the 1% quantiles | 24.2% | 30.7% | 15.5% |
+| Reaction days among the days beyond the 0.1% quantiles | 50.6% | 54.1% | 29.9% |
+
+The prediction was that the scheduled tail would sit in the overnight return and that the trading session's
+extreme days would be mostly unscheduled. It is only half right. The overnight return is the more scheduled of the
+two, but the trading session of a reaction day is five times as variable as an ordinary one, the session carries
+42% of the reaction day's variance (the overnight part 58%, against 26% on ordinary days), and reaction days are
+30% of the most extreme open-to-close returns. So the difference from the high-frequency literature is not only
+when the news arrives. Those studies test for a discontinuity against the volatility around it; on a reaction day
+the whole session is volatile, and a large move over the day need not contain a jump in their sense. A large daily
+return and a detected intraday jump are different objects, and Section 32 is a statement about the first.
+
+The three-standard-deviation jump and the calendar date:
+
+| Days on which the total return is beyond | 3 s.d. | 4 s.d. | 5 s.d. | 6 s.d. |
+|---|---|---|---|---|
+| Share of all days | 1.88% | 0.76% | 0.38% | 0.21% |
+| Of these, reaction days (timed rule) | 25.5% | 41.0% | 52.7% | 60.6% |
+| Of these, the announcement's calendar date | 14.9% | 23.0% | 28.6% | 31.7% |
+| Of these, the calendar date or the day after | 28.4% | 43.4% | 54.5% | 61.8% |
+
+With a jump defined at three standard deviations and the announcement flagged on its calendar date, 14.9% of jump
+days are earnings days on our data, which is the size of the reported 13%. The same days with the reaction-day rule
+give 25.5%, because 41% of these firms' announcements come after the close and their reaction is the next day's
+return; and the share doubles between three and five standard deviations. So the reported figure is what our data
+give under a shallower threshold and an untimed date, and there is no disagreement to explain. Whether that is the
+definition the paper used has to be read in the paper, which was not accessible.
+
+| | Prediction | Result |
+|---|---|---|
+| O1 | Overnight variance ratio at least five times the trading session's; overnight at least 70% of the reaction day's variance | Ratio holds (26.0 against 5.0); the share **fails** (58%) |
+| O2 | Reaction days at least 40% and 65% of the extreme overnight days (1%, 0.1%); at most 12% and 25% of the extreme trading-session days | **Fails** on all four: 31% and 54%; 16% and 30% |
+| O3 | 15% to 30% of days beyond three standard deviations are reaction days; with the calendar date, 45% to 65% of that | Holds (25.5%; 14.9%, which is 58% of it) |
+| O4 | The share at five standard deviations at least 1.8 times the share at three | Holds (2.1 times) |

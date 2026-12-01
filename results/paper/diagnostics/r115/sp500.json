@@ -1,0 +1,93 @@
+{
+ "universe": "S&P 500 members with a return on every day 2005-2024, larger share class",
+ "predictions_written_before_run": "see the script header (O1-O4)",
+ "firms": 477,
+ "share_of_announcements_after_the_close": 0.408,
+ "share_of_days_that_are_reaction_days_pct": 1.59,
+ "part_1_overnight_and_trading_session": {
+  "total": {
+   "variance_ratio_reaction_day_against_ordinary": 10.43,
+   "share_of_extreme_days_that_are_reaction_days_pct": {
+    "0.01": {
+     "both tails": 24.2,
+     "losses": 22.1,
+     "gains": 26.3
+    },
+    "0.001": {
+     "both tails": 50.6,
+     "losses": 47.5,
+     "gains": 53.7
+    }
+   }
+  },
+  "overnight": {
+   "variance_ratio_reaction_day_against_ordinary": 26.01,
+   "share_of_extreme_days_that_are_reaction_days_pct": {
+    "0.01": {
+     "both tails": 30.7,
+     "losses": 27.8,
+     "gains": 33.7
+    },
+    "0.001": {
+     "both tails": 54.1,
+     "losses": 53.8,
+     "gains": 54.3
+    }
+   }
+  },
+  "trading session": {
+   "variance_ratio_reaction_day_against_ordinary": 5.03,
+   "share_of_extreme_days_that_are_reaction_days_pct": {
+    "0.01": {
+     "both tails": 15.5,
+     "losses": 14.3,
+     "gains": 16.6
+    },
+    "0.001": {
+     "both tails": 29.9,
+     "losses": 27.3,
+     "gains": 32.4
+    }
+   }
+  },
+  "overnight_share_of_variance_pct": {
+   "reaction days": 57.9,
+   "ordinary days": 25.6
+  }
+ },
+ "part_2_days_beyond_k_standard_deviations": {
+  "3": {
+   "jump_days_pct_of_all_days": 1.882,
+   "share_on_reaction_days_pct": 25.5,
+   "share_on_announcement_calendar_dates_pct": 14.9,
+   "share_on_calendar_date_or_the_next_day_pct": 28.4,
+   "share_on_reaction_days_2005_2012_pct": 24.5,
+   "share_on_reaction_days_2013_2024_pct": 26.2
+  },
+  "4": {
+   "jump_days_pct_of_all_days": 0.761,
+   "share_on_reaction_days_pct": 41.0,
+   "share_on_announcement_calendar_dates_pct": 23.0,
+   "share_on_calendar_date_or_the_next_day_pct": 43.4,
+   "share_on_reaction_days_2005_2012_pct": 39.1,
+   "share_on_reaction_days_2013_2024_pct": 42.0
+  },
+  "5": {
+   "jump_days_pct_of_all_days": 0.383,
+   "share_on_reaction_days_pct": 52.7,
+   "share_on_announcement_calendar_dates_pct": 28.6,
+   "share_on_calendar_date_or_the_next_day_pct": 54.5,
+   "share_on_reaction_days_2005_2012_pct": 50.4,
+   "share_on_reaction_days_2013_2024_pct": 53.9
+  },
+  "6": {
+   "jump_days_pct_of_all_days": 0.214,
+   "share_on_reaction_days_pct": 60.6,
+   "share_on_announcement_calendar_dates_pct": 31.7,
+   "share_on_calendar_date_or_the_next_day_pct": 61.8,
+   "share_on_reaction_days_2005_2012_pct": 58.1,
+   "share_on_reaction_days_2013_2024_pct": 61.7
+  }
+ },
+ "share_of_days_that_are_announcement_calendar_dates_pct": 1.59
+}
