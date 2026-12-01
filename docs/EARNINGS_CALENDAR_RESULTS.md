@@ -3014,6 +3014,12 @@ What changes is the cross-section: the rank correlation between the predicted an
 rate over 1,553 stocks rises from 0.58 to 0.71 at 2.5% and from 0.60 to 0.74 at 1%, because the announcement clock
 tells firms apart better than the eight-announcement rule did.
 
+Coverage tests of the model (added after the run was seen; `python tools/r122_model_final_form.py tests`). Share
+of the 1,830 stocks rejected at 5% in 2016 to 2024, model against GARCH-t: unconditional coverage 25% against 22%
+at 2.5% and 26% against 19% at 1%; conditional coverage 26% against 26% and 23% against 17%; the test of the two
+date coefficients 16% against 88% and 18% against 88%. As in Sections 29 and 34, the standard tests do not prefer
+the model that has the date, and the date test does.
+
 | | Prediction | Result |
 |---|---|---|
 | N1 | Gains 8.15% to 8.5% at 2.5% and 13.0% to 13.6% at 1%; ahead of Section 38's best form by 0.05 to 0.25 points at 2.5%, DM above 2 | Holds (8.24%, 13.14%; 0.11 points, DM 4.9) |

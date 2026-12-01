@@ -66,7 +66,36 @@ def work(job):
     except Exception as e:
         return key, "failed: %s" % str(e)[:100]
 
+def tests():
+    # ADDED AFTER THE RUN WAS SEEN (2026-12-01; no predictions): the three coverage tests of r111 and r116, per stock, on
+    # the model's VaR and on GARCH-t's, 2016 to 2024, from the saved rows. python tools/r122_model_final_form.py tests
+    xlogy = lambda x, y_: np.where(x > 0, x * np.log(np.maximum(y_, 1e-300)), 0.0)
+    def uc(h, a): n, x = len(h), float(h.sum()); p = x / n; return float(-2 * (xlogy(n - x, 1 - a) + xlogy(x, a) - xlogy(n - x, 1 - p) - xlogy(x, p)))
+    def ind(h):
+        a_, b_ = h[:-1], h[1:]; n00 = float(((a_ == 0) & (b_ == 0)).sum()); n01 = float(((a_ == 0) & (b_ == 1)).sum()); n10 = float(((a_ == 1) & (b_ == 0)).sum()); n11 = float(((a_ == 1) & (b_ == 1)).sum()); p01 = n01 / max(n00 + n01, 1); p11 = n11 / max(n10 + n11, 1); p = (n01 + n11) / max(n00 + n01 + n10 + n11, 1)
+        return float(-2 * (xlogy(n00 + n10, 1 - p) + xlogy(n01 + n11, p) - xlogy(n00, 1 - p01) - xlogy(n01, p01) - xlogy(n10, 1 - p11) - xlogy(n11, p11)))
+    def date_only(h, X):
+        p = float(h.mean())
+        if p <= 0 or p >= 1: return np.nan
+        try: Ci = np.linalg.inv(X.T @ X); b = Ci @ (X.T @ h); return float(b[1:] @ np.linalg.solve(Ci[1:, 1:], b[1:]) / (p * (1 - p)))
+        except np.linalg.LinAlgError: return np.nan
+    UD = os.path.join(ROOT, "data", "panels", "crsp_universe"); Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); R = np.load(os.path.join(UD, "r122rows.npz")); nid, typ, te = Z["nid"], Z["typ"], Z["te"]; y = Z["y"].astype(float); assert np.array_equal(R["nid"], nid)
+    F = {"GARCH-t": (Z["mu"].astype(float), Z["sig"].astype(float), Z["nu"].astype(float)), "the model (r122)": (R["mu"].astype(float), np.sqrt(R["v"].astype(float)), R["nu"].astype(float))}; idx = [np.flatnonzero((nid == i) & te) for i in range(int(nid.max()) + 1)]; OUT = {"note": "added after the main run was seen; share of stocks rejected at 5%, 2016-2024"}
+    for a in AL:
+        OUT[str(a)] = {}
+        for k, (c, s, v) in F.items():
+            hit = (y <= c + s * tq(a, v)).astype(float); P = {"UC": [], "CC": [], "date terms only": []}
+            for ii in idx:
+                if len(ii) < 500: continue
+                h = hit[ii]; r0 = (typ[ii] == 0).astype(float); r1 = (typ[ii] == 1).astype(float); P["UC"].append(float(stats.chi2.sf(uc(h, a), 1))); P["CC"].append(float(stats.chi2.sf(uc(h, a) + ind(h), 2)))
+                if r0.sum() >= 8:
+                    st_ = date_only(h, np.column_stack([np.ones(len(h)), r0, r1]))
+                    if np.isfinite(st_): P["date terms only"].append(float(stats.chi2.sf(st_, 2)))
+            OUT[str(a)][k] = {t_: round(float(np.mean(np.array(p_) < 0.05)), 3) for t_, p_ in P.items()}; OUT[str(a)][k]["names_tested"] = len(P["UC"])
+    json.dump(OUT, open(os.path.join(OUTD, "coverage_tests.json"), "w"), indent=1); print(json.dumps(OUT))
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "tests": tests(); sys.exit()
     Z = np.load(os.path.join(ROOT, "data", "panels", "crsp_universe", "r116rows.npz"), allow_pickle=True); nid, dd, typ, te = Z["nid"], Z["d"], Z["typ"], Z["te"]; y, sig, ms, H, mu, nu, mm, mn, sb = (Z[k].astype(float) for k in ("y", "sig", "ms", "H", "mu", "nu", "mm", "mn", "sb")); MAXN = int(os.environ.get("R122_MAXN", "1000000"))
     if MAXN < int(nid.max()) + 1: m_ = nid < MAXN; nid, dd, typ, te, y, sig, ms, H, mu, nu, mm, mn, sb = (x[m_] for x in (nid, dd, typ, te, y, sig, ms, H, mu, nu, mm, mn, sb))
     pre = ~te; o = typ == 2; nf = int(nid.max()) + 1; cut = np.flatnonzero(np.diff(nid)) + 1; st = np.concatenate([[0], cut]); en = np.concatenate([cut, [len(y)]]); NW = int(os.environ.get("R122_WORKERS", "6"))
