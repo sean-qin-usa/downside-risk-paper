@@ -3026,3 +3026,192 @@ the model that has the date, and the date test does.
 | N2 | Highest log predictive density of the forms compared, 0.0243 to 0.0260 above GARCH-t | Holds (0.0248) |
 | N3 | Between the two passes `theta` moves by less than 0.3 and `a`, `b` by less than 0.02; `a + b` between 0.96 and 0.99; `kappa_1` between 1.5 and 2.0 | Holds (no change to two decimals; 0.977; 1.80) |
 | N4 | Breached on 3.3% to 4.0% of reaction days at 2.5% and 1.4% to 1.9% at 1% | Holds (3.67%, 1.66%) |
+
+## 40. Outside the United States: 5,882 firms in thirteen countries (`tools/r120_international.py`)
+
+Sections 1 to 39 are US stocks. This pass runs the core of the paper (Section 34) and the model's predictions
+(Section 35) on stocks listed outside the US. The universe comes from one rule, written in
+`code/panels/download_intl_universe.py` before any return was looked at: the company's primary ordinary share in
+Compustat Global, listed in its own country, linked to I/B/E/S through the ticker Compustat carries and checked
+against I/B/E/S's own SEDOL (99.2% of linked firms agree; the rest are left out); at least 12 announcement dates with
+a time of day from 2000 to 2015 and 6 from 2016 to 2024, so that firms reporting twice a year qualify; at least 100
+million US dollars of market value at the end of 2015; at least 1,500 daily returns in 2005 to 2015 and 500 in 2016
+to 2024; at most 15% zero returns; and every country with at least 100 such firms. Of 36,951 linked primary shares,
+14,480 have the announcement record, 10,229 the size, 8,649 the returns, 7,159 pass the zero-return limit, and 5,894
+are in the thirteen countries with at least 100 firms (1,265 firms in smaller countries are left out by the
+rule). Twelve more drop for having under 750 days with a calendar before 2016, leaving 5,882. Japan (1,670) and
+China (1,247) are half of the pooled sample.
+
+Design as in Section 34: GARCH-t, the calendar GARCH-t (C1) and C1 with the firm's own announcement variance (C2),
+estimated to the end of 2015 and scored from 2016 to 2024, the multipliers and the announcement-variance numbers
+chosen per country on its pre-2016 rows. I/B/E/S time stamps are US Eastern time in every country (UK
+announcements peak at 02:00, the 07:00 London news release; Japanese ones at 01:00 to 03:00, 15:00 to 17:00 in
+Tokyo). Two rules for the flagged days are reported. Under the timed rule each stamp is converted to the exchange's
+local time and the reaction day is the local date if the announcement is before the local close, else the next
+trading day. Under the window rule the time of day is not used: the recorded date and the next trading day are both
+flagged, which covers the first reaction to an announcement at any hour in any time zone. Predictions I1 to I8 were
+written before the run, knowing the US results, the selection counts and the time-of-day distributions, and no
+return of any firm in this universe. (A trial on 60 firms in two countries was run to test the code after the
+predictions were written and before the full run; nothing was changed after it.)
+
+### 40.1 The core result, timed rule
+
+| Country | Firms | Reports a year | After the close | Variance ratio, before 2016 | Breach on reaction days, 2.5% / 1% | C1 gain, 2.5% (DM) | C1 gain, 1% (DM) | C2 over C1, points (DM) | Degrees of freedom, standard and masked |
+|---|---|---|---|---|---|---|---|---|---|
+| Japan | 1,670 | 4.0 | 70% | 4.5 | 20.6% / 14.6% | 5.78% (11.9) | 9.09% (11.3) | 0.84 (7.3) | 4.54, 4.80 |
+| China | 1,247 | 3.3 | 58% | 1.5 | 6.7% / 3.6% | 0.24% (4.5) | 0.25% (3.4) | 0.11 (3.8) | 5.94, 5.88 |
+| India | 570 | 4.0 | 54% | 2.9 | 11.0% / 5.4% | 1.76% (13.7) | 2.23% (13.2) | 0.18 (6.2) | 3.83, 3.89 |
+| Korea | 551 | 3.8 | 68% | 1.8 | 5.7% / 3.1% | 0.39% (6.5) | 0.58% (6.5) | 0.09 (3.5) | 3.92, 3.99 |
+| Taiwan | 507 | 4.0 | 75% | 1.4 | 6.3% / 3.3% | 0.34% (4.7) | 0.50% (5.5) | 0.25 (4.7) | 4.20, 4.20 |
+| United Kingdom | 281 | 2.0 | 4% | 6.3 | 20.3% / 15.7% | 2.68% (13.2) | 4.42% (12.3) | 0.22 (3.6) | 4.39, 4.61 |
+| Germany | 202 | 4.0 | 7% | 3.2 | 12.4% / 8.1% | 1.66% (11.3) | 2.52% (10.8) | 0.25 (4.9) | 4.05, 4.13 |
+| France | 193 | 2.2 | 32% | 4.4 | 15.5% / 10.9% | 2.05% (8.2) | 3.32% (8.7) | 0.49 (6.0) | 3.83, 3.98 |
+| Hong Kong | 168 | 2.0 | 62% | 3.9 | 12.2% / 7.7% | 1.36% (8.6) | 2.13% (8.6) | 0.07 (1.9) | 4.33, 4.51 |
+| Australia | 142 | 2.0 | 32% | 4.6 | 19.6% / 15.6% | 2.43% (7.0) | 4.26% (6.9) | 0.76 (4.8) | 5.60, 6.00 |
+| Italy | 125 | 3.9 | 22% | 2.4 | 9.7% / 5.8% | 1.36% (8.0) | 2.07% (7.1) | 0.19 (2.4) | 4.55, 4.68 |
+| Sweden | 121 | 4.0 | 2% | 6.8 | 22.1% / 16.4% | 6.64% (11.0) | 10.26% (10.3) | 0.77 (5.6) | 4.53, 5.25 |
+| Switzerland | 105 | 2.0 | 5% | 4.7 | 18.2% / 13.3% | 2.45% (9.0) | 4.18% (9.2) | 0.26 (2.7) | 4.06, 4.16 |
+| **All thirteen** | 5,882 |  |  | 3.1 | 13.4% / 8.9% | 2.37% (15.5) | 3.71% (14.9) | 0.37 (9.6) | 4.68, 4.85 |
+
+The standard model fails on announcement days in every country, and the size differs by a factor of four. In
+Japan, the United Kingdom, Australia, Sweden and Switzerland the 2.5% VaR is breached on 18% to 22% of reaction
+days, as in the US (22.3%). In Germany, France, Hong Kong, India and Italy it is 10% to 15%. In China, Korea and
+Taiwan it is 6% to 7%, still more than twice the nominal rate, and the calendar is worth a quarter to a half of a
+percent of tail loss there. The gain from the calendar is significant in all thirteen (the smallest DM statistic is
+4.5) and the firm's own announcement variance adds to it in all thirteen (significantly in twelve). Pooled, the
+calendar is worth 2.4% of tail loss at 2.5% and 3.7% at 1%, about a third of the US figures (7.3% and 12.1%):
+reaction days are a smaller share of days (1.3% against 1.6%) and the day's variance ratio is lower. With C2 the
+reaction-day breach rate falls from 13.4% to 3.7%. The test of the date terms rejects GARCH-t for 65% of firms
+(93% in Japan, 92% in Sweden, 35% in China) and C2 for 24%; unconditional coverage rejects the two for the same
+share (44%). Reaction days are 1.3% of days, 9% of a firm's most extreme 1% of days by standardized return and 20%
+of its most extreme 0.1% (36% in Japan, 48% in Sweden, 6% in China).
+
+### 40.2 Without the time of day
+
+| Country | Breach, first day / second day, 2.5% | C1 gain, 2.5% (DM) | C1 gain, 1% (DM) | C2 over C1, points (DM) | C2 breach, first / second day |
+|---|---|---|---|---|---|
+| Japan | 4.7% / 20.1% | 5.44% (12.1) | 8.62% (11.6) | 0.89 (7.1) | 2.2% / 4.3% |
+| China | 3.0% / 6.0% | 0.13% (2.7) | 0.09% (1.3) | 0.06 (1.1) | 1.3% / 2.6% |
+| India | 5.2% / 8.8% | 1.51% (13.2) | 1.87% (12.9) | 0.19 (7.7) | 2.2% / 3.7% |
+| Korea | 2.5% / 5.9% | 0.35% (5.3) | 0.55% (5.6) | 0.01 (0.2) | 1.5% / 2.6% |
+| Taiwan | 3.5% / 6.0% | 0.23% (3.0) | 0.37% (3.7) | 0.22 (3.0) | 1.8% / 2.7% |
+| United Kingdom | 20.4% / 6.0% | 2.72% (13.6) | 4.48% (12.6) | 0.29 (4.4) | 5.9% / 4.3% |
+| Germany | 12.1% / 4.8% | 1.52% (11.2) | 2.28% (10.8) | 0.45 (6.4) | 3.4% / 3.2% |
+| France | 9.4% / 10.7% | 1.64% (7.4) | 2.63% (8.1) | 0.56 (5.9) | 3.3% / 4.7% |
+| Hong Kong | 4.3% / 10.8% | 1.08% (8.2) | 1.70% (8.0) | 0.13 (2.9) | 2.1% / 2.9% |
+| Australia | 6.2% / 17.4% | 2.04% (7.3) | 3.67% (7.1) | 0.76 (4.7) | 2.4% / 3.6% |
+| Italy | 7.4% / 7.5% | 1.05% (6.4) | 1.54% (5.3) | 0.38 (3.6) | 3.5% / 3.7% |
+| Sweden | 22.1% / 4.8% | 6.64% (11.0) | 10.24% (10.2) | 0.89 (6.2) | 4.5% / 4.3% |
+| Switzerland | 17.3% / 6.1% | 2.40% (9.1) | 4.03% (9.2) | 0.44 (4.1) | 4.1% / 3.5% |
+| **All thirteen** | 5.7% / 11.4% | 2.18% (15.4) | 3.43% (14.9) | 0.39 (8.9) | 2.2% / 3.5% |
+
+Flagging the recorded date and the next trading day, with no use of the time, keeps 92% of the calendar's pooled
+gain (2.18% against 2.37%, DM 15.4), so the result does not rest on the time stamps or on the conversion of time
+zones. The breach rates show which of the two days carries the reaction: the first in the United Kingdom, Sweden,
+Germany and Switzerland, where firms report before the open; the second in Japan, Hong Kong and Australia, where
+they report after the close or, for Australia, where the Eastern date is the day before the local one. The timed
+rule gains more than the window rule in eleven of thirteen countries.
+
+### 40.3 The two-clock model's predictions
+
+| Country | (A) reaction day, 2.5%: predicted / realized | (A) 1%: predicted / realized | (B) days 2 to 10: predicted / realized | Later ordinary days: predicted / realized | (C) standard fit's degrees of freedom: predicted / fitted | (A) with numbers from 2011 to 2015: predicted |
+|---|---|---|---|---|---|---|
+| Japan | 13.5% / 20.6% | 8.2% / 14.6% | 1.90% / 1.40% | 2.32% / 1.86% | 4.49 / 4.54 | 14.5% |
+| China | 4.7% / 6.7% | 2.2% / 3.6% | 2.43% / 1.48% | 2.45% / 2.02% | 5.86 / 5.94 | 5.4% |
+| India | 8.6% / 11.0% | 4.5% / 5.4% | 2.26% / 1.18% | 2.38% / 1.39% | 3.81 / 3.83 | 10.6% |
+| Korea | 5.3% / 5.7% | 2.4% / 3.1% | 2.43% / 1.35% | 2.45% / 1.60% | 3.97 / 3.92 | 7.4% |
+| Taiwan | 4.1% / 6.3% | 1.8% / 3.3% | 2.46% / 1.30% | 2.44% / 1.72% | 4.19 / 4.20 | 5.0% |
+| United Kingdom | 17.0% / 20.3% | 11.2% / 15.7% | 1.93% / 2.15% | 2.38% / 2.40% | 4.37 / 4.39 | 19.8% |
+| Germany | 9.8% / 12.4% | 5.3% / 8.1% | 2.21% / 1.78% | 2.36% / 2.22% | 4.03 / 4.05 | 12.3% |
+| France | 12.5% / 15.5% | 7.2% / 10.9% | 2.09% / 2.00% | 2.37% / 2.38% | 3.83 / 3.83 | 14.0% |
+| Hong Kong | 12.0% / 12.2% | 7.0% / 7.7% | 2.15% / 1.23% | 2.42% / 1.77% | 4.39 / 4.33 | 13.5% |
+| Australia | 14.5% / 19.6% | 9.2% / 15.6% | 1.82% / 1.53% | 2.37% / 2.12% | 5.68 / 5.60 | 19.0% |
+| Italy | 7.5% / 9.7% | 3.8% / 5.8% | 2.24% / 1.85% | 2.41% / 2.12% | 4.59 / 4.55 | 9.2% |
+| Sweden | 17.9% / 22.1% | 11.9% / 16.4% | 1.75% / 1.31% | 2.20% / 2.02% | 4.62 / 4.53 | 19.8% |
+| Switzerland | 13.7% / 18.2% | 8.2% / 13.3% | 1.98% / 2.30% | 2.38% / 2.38% | 4.02 / 4.06 | 16.6% |
+| **All thirteen** | 9.6% / 13.4% | 5.5% / 8.9% | 2.16% / 1.45% | 2.39% / 1.89% | 4.67 / 4.68 | 11.0% |
+
+With two numbers per country measured before 2016, the model ranks the countries almost exactly (rank correlation
+of predicted and realized reaction-day breach rates across the thirteen, 0.95) and ranks firms within the pooled
+sample (0.69 across 5,468 firms). It predicts the fitted tail: a median of 4.67 degrees of freedom for the standard
+fit against 4.68 fitted, and a fall from the masked fit of 0.09 against 0.06. It under-predicts the level of the
+failure in all thirteen countries, by 3.8 points pooled (9.6% against 13.4%) and by 7 points in Japan. And it
+misses the days after: it predicts 2.16% in days 2 to 10 and 2.39% on later ordinary days, and the realized rates
+are 1.45% and 1.89%. GARCH-t over-covers ordinary days in the test period in Japan, India, Korea, Taiwan and Hong
+Kong, which the model has no term for; the ratio of the two rates, 0.77, is further below one than the predicted
+0.90.
+
+### 40.4 Why the level is under-predicted (written after the results were seen)
+
+The reaction day's variance ratio is higher in the test period than before 2016 in every country (Japan 4.5 and
+10.1, Australia 4.6 and 10.2, the United Kingdom 6.3 and 10.3). A check on raw returns with no model: the excess
+variance around the recorded date, in units of the firm's ordinary daily variance, over the recorded date and the
+next day and (in brackets) over the six days from two before to three after, median over firms.
+
+| Country | 2005 to 2010 | 2011 to 2015 | 2016 to 2019 | 2020 to 2024 |
+|---|---|---|---|---|
+| Japan | 0.4 (-0.5) | 3.0 (3.5) | 8.0 (10.0) | 6.8 (8.9) |
+| China | 0.5 (1.0) | 0.9 (1.4) | 0.5 (0.7) | 1.2 (1.8) |
+| India | 1.4 (2.3) | 2.4 (2.9) | 3.0 (3.6) | 2.1 (2.2) |
+| Korea | -0.2 (-0.4) | 0.9 (1.4) | 1.3 (2.0) | 0.9 (1.3) |
+| Taiwan | 0.3 (0.8) | 0.4 (0.5) | 1.2 (2.1) | 1.6 (2.8) |
+| United Kingdom | 3.2 (3.8) | 5.5 (6.0) | 7.2 (7.3) | 5.4 (6.1) |
+| Germany | 0.8 (1.2) | 2.4 (2.9) | 2.7 (3.7) | 3.8 (4.6) |
+| France | 2.5 (2.7) | 3.2 (4.0) | 4.5 (5.2) | 3.4 (3.9) |
+| Hong Kong | 1.4 (1.9) | 2.6 (3.5) | 3.5 (5.4) | 2.6 (4.2) |
+| Australia | 1.8 (2.7) | 4.2 (6.2) | 8.2 (10.3) | 4.6 (4.5) |
+| Italy | 1.0 (1.4) | 1.6 (1.6) | 2.3 (3.2) | 2.8 (4.4) |
+| Sweden | 3.7 (3.6) | 5.8 (7.0) | 10.8 (11.6) | 7.6 (7.0) |
+| Switzerland | 1.6 (2.1) | 4.1 (5.1) | 6.1 (7.5) | 5.2 (7.0) |
+| **All thirteen** | 0.6 (0.9) | 1.9 (2.4) | 3.0 (4.2) | 3.0 (4.1) |
+
+In 2005 to 2010 the recorded dates carry almost no excess variance in Japan and Korea in either window, and less
+than in 2011 to 2015 in every country. A date that is off by a day or two would leave the wide window's excess in
+place, and it is not there. 2011 is also the year from which nearly every I/B/E/S international record has a time
+of day (81% to 92% of records in 2005 to 2010, 100% from 2011). The early dates are not the announcement dates for a large part of the
+sample, so the numbers chosen "before 2016" were chosen on a period half of which has the wrong days flagged.
+Rescoring with the multipliers, the announcement-variance numbers and the variance ratios chosen on 2011 to 2015
+only (the fits unchanged): the pooled prediction for the reaction day rises from 9.6% to 11.0% against 13.4%, the
+prediction is within 4 points in twelve countries instead of nine, C1's reaction-day breach rate falls from 5.8% to
+5.2%, and its pooled gain is 2.42% instead of 2.37%. Japan stays 6 points under (14.5% against 20.6%): there the
+excess variance more than doubles again from 2011-2015 to 2016-2019, which is either a real rise or dates that were
+still imperfect before 2016, and this data cannot say which. This design was chosen after the results were seen.
+
+A second check: 41 firms have a daily return beyond 100% in absolute value (the largest +8,528%, in firms whose
+price fell to pennies; the rule's filter removes only moves reversed the next day). Without them the pooled numbers
+are unchanged to the second decimal (C1 2.39% and 3.74%); the one number they distort is a country's test-period
+variance ratio (France: 0.25 with them, 7.6 without).
+
+### 40.5 Predictions, graded
+
+| | Prediction | Result | |
+|---|---|---|---|
+| I1 | Pooled: breached on 8% to 16% of reaction days at 2.5%, 5% to 12% at 1%; pooled variance ratio before 2016 between 3 and 6 | 13.4%, 8.9%; 3.09 | holds |
+| I2 | In at least three quarters of countries the breach rate is at least 6% and C1 gains with DM above 2; Australia, UK, Japan each above China, Korea, Taiwan | 12 of 13 (Korea 5.7%); DM above 2 in all 13; ordering holds | holds |
+| I3 | Pooled C1 gain 1.5% to 4% at 2.5%, 2.5% to 7% at 1%, DM above 5 | 2.37% (15.5), 3.71% (14.9) | holds |
+| I4 | C2 over C1 adds 0.05 to 0.4 points at 2.5%, DM above 2 | 0.37 (9.6) | holds |
+| I5 | Masked fit raises the degrees of freedom for at least 70% of firms, median rise 0.3 to 0.8 | 65%; 0.06 | **fails** |
+| I6 | (A) within 3 points pooled; within 4 in three quarters of countries; rank correlation across countries at least 0.7. (B) within 0.4 points pooled. (C) degrees of freedom within 0.4, fall within 0.3 | (A) 3.8 points off; 9 of 13; 0.95. (B) 0.71 off. (C) 0.01 and 0.03 off | **mixed: the level and (B) fail, the ranking and (C) hold** |
+| I7 | Window rule keeps at least 60% of C1's gain, DM above 5; timed gain larger in three quarters of countries; timed variance ratio above both window ratios in three quarters | 92%, 15.4; 11 of 13; 10 of 13 | holds |
+| I8 | Date test rejects GARCH-t for 40% to 70% of firms; unconditional coverage for 15% to 30%; date test rejects C2 for at most 20% | 65%; 44%; 24% | **fails on two of three** |
+
+What I5 got wrong is itself predicted by the model: with fewer reports a year and a lower variance ratio the
+mixture is closer to a single distribution, and the model's own prediction of the fall was 0.09. The thinner tail of
+the masked fit is a US-sized effect only where the announcement effect is US-sized (Sweden: 5.25 against 4.53).
+
+### 40.6 What this adds and what it does not
+
+The failure of the standard model on announcement days, the value of the date and of the firm's own record, the
+blindness of unconditional coverage to it and the share of extreme days that are scheduled all hold outside the US,
+on 5,882 firms chosen by rule, with or without the time of day. The size is a third of the US size pooled and
+ranges from US-sized (Japan, Sweden, the UK, Australia, Switzerland) to small (China, Korea, Taiwan). The two-clock
+model orders countries and firms correctly and predicts the fitted tail; it under-predicts the level because the
+variance ratios it was given were measured on a period with poor dates, and it has no account of GARCH-t's
+over-coverage of ordinary days in five Asian markets.
+
+Limits. The pooled numbers are half Japan and China. Announcement dates before 2011 are unreliable in this source,
+which weakens every pre-2016 estimate and may flatter the test period relative to it. Only EPS announcements in
+I/B/E/S are flagged: trading updates (UK), monthly sales (Taiwan) and preliminary figures (China, Korea) are
+scheduled news that the calendar here does not have. One closing time per country is used, with two changes
+(Korea 2016, Japan 2024). Returns are in local currency from Compustat Global with a simple error filter; price
+limits in China, Korea and Taiwan cap the reaction day's move and are not modelled.

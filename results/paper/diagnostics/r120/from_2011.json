@@ -1,0 +1,6093 @@
+{
+ "universe": "stocks listed outside the US, one rule (see code/panels/download_intl_universe.py); estimated to 2015, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (I1-I8)",
+ "variant": "follow-up, written after results were seen: multipliers, announcement-variance numbers and kappas chosen on 2011-2015 only",
+ "countries": [
+  "JPN",
+  "CHN",
+  "IND",
+  "KOR",
+  "TWN",
+  "GBR",
+  "DEU",
+  "FRA",
+  "HKG",
+  "AUS",
+  "ITA",
+  "SWE",
+  "CHE"
+ ],
+ "left_out": {
+  "JPN": {
+   "fewer than 750 days before 2016 with a calendar": 1
+  },
+  "CHN": {},
+  "IND": {
+   "fewer than 750 days before 2016 with a calendar": 1
+  },
+  "KOR": {
+   "fewer than 750 days before 2016 with a calendar": 7
+  },
+  "TWN": {
+   "fewer than 750 days before 2016 with a calendar": 3
+  },
+  "GBR": {},
+  "DEU": {},
+  "FRA": {},
+  "HKG": {},
+  "AUS": {},
+  "ITA": {},
+  "SWE": {},
+  "CHE": {}
+ },
+ "timed": {
+  "JPN": {
+   "names": 1670,
+   "test_rows": 3534910,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.26,
+    "both days": 2.52
+   },
+   "parameters_pre_2016": {
+    "c0": 2.0,
+    "c1": 1.3,
+    "day 0": {
+     "theta_no_history": 2.0,
+     "theta": 2.0,
+     "w": 0.4
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 4.98,
+    "day 1": 1.84
+   },
+   "kappa_test_period": {
+    "day 0": 10.11,
+    "day 1": 2.55
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.54,
+    "two days left out, median": 4.8,
+    "median_rise": 0.16,
+    "share_of_firms_with_a_rise": 0.839,
+    "two_clock_predicted_for_the_standard_fit, median": 4.44,
+    "two_clock_predicted_fall, median": 0.36,
+    "rank_correlation_of_predicted_and_realized_fall": 0.469
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 15.59,
+     "either day": 18.27
+    },
+    "0.001": {
+     "day 0": 36.3,
+     "either day": 38.62
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    1.09,
+    1.09,
+    1.93,
+    7.51,
+    1.94,
+    1.37
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.14,
+      "day 0": 20.63,
+      "day 1": 4.38,
+      "other days": 1.8
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.15,
+      "day 0": 7.32,
+      "day 1": 3.71,
+      "other days": 2.04
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.11,
+      "day 0": 4.44,
+      "day 1": 3.71,
+      "other days": 2.04
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 5.78,
+     "DM": 11.92
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.84,
+     "DM": 7.3
+    },
+    "C2_over_garch_t_gain_pct": 6.62,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 14.53,
+      "realized_pct": 20.63
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 15.58,
+      "realized_pct": 20.63
+     },
+     "A day 1": {
+      "predicted_pct": 4.11,
+      "realized_pct": 4.38
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.9,
+      "realized_pct": 1.4
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.32,
+      "realized_pct": 1.86
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 1651,
+      "rank_correlation": 0.542
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.392,
+      "date terms only": 0.925,
+      "firms_tested": [
+       1670,
+       1670
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.388,
+      "date terms only": 0.49,
+      "firms_tested": [
+       1670,
+       1670
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.401,
+      "date terms only": 0.295,
+      "firms_tested": [
+       1670,
+       1670
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.85,
+      "day 0": 14.62,
+      "day 1": 2.04,
+      "other days": 0.61
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.78,
+      "day 0": 3.58,
+      "day 1": 1.55,
+      "other days": 0.72
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.75,
+      "day 0": 1.68,
+      "day 1": 1.55,
+      "other days": 0.72
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 9.09,
+     "DM": 11.35
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.94,
+     "DM": 6.35
+    },
+    "C2_over_garch_t_gain_pct": 10.03,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 9.02,
+      "realized_pct": 14.62
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 10.29,
+      "realized_pct": 14.62
+     },
+     "A day 1": {
+      "predicted_pct": 1.88,
+      "realized_pct": 2.04
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.73,
+      "realized_pct": 0.48
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.9,
+      "realized_pct": 0.63
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 1651,
+      "rank_correlation": 0.592
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.262,
+      "date terms only": 0.907,
+      "firms_tested": [
+       1670,
+       1670
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.341,
+      "date terms only": 0.434,
+      "firms_tested": [
+       1670,
+       1668
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.367,
+      "date terms only": 0.257,
+      "firms_tested": [
+       1670,
+       1668
+      ]
+     }
+    }
+   }
+  },
+  "CHN": {
+   "names": 1247,
+   "test_rows": 2625005,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.31,
+    "both days": 2.6
+   },
+   "parameters_pre_2016": {
+    "c0": 1.2,
+    "c1": 1.0,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.3
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 1.69,
+    "day 1": 1.28
+   },
+   "kappa_test_period": {
+    "day 0": 2.13,
+    "day 1": 1.25
+   },
+   "degrees_of_freedom": {
+    "all days, median": 5.94,
+    "two days left out, median": 5.88,
+    "median_rise": -0.06,
+    "share_of_firms_with_a_rise": 0.363,
+    "two_clock_predicted_for_the_standard_fit, median": 5.84,
+    "two_clock_predicted_fall, median": 0.04,
+    "rank_correlation_of_predicted_and_realized_fall": 0.017
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 3.66,
+     "either day": 5.14
+    },
+    "0.001": {
+     "day 0": 6.34,
+     "either day": 7.46
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    1.09,
+    1.13,
+    1.5,
+    1.74,
+    1.28,
+    1.08
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.02,
+      "day 0": 6.68,
+      "day 1": 2.61,
+      "other days": 1.96
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.05,
+      "day 0": 4.34,
+      "day 1": 3.06,
+      "other days": 2.01
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.03,
+      "day 0": 2.87,
+      "day 1": 3.06,
+      "other days": 2.01
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.24,
+     "DM": 4.53
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.11,
+     "DM": 3.76
+    },
+    "C2_over_garch_t_gain_pct": 0.35,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 5.36,
+      "realized_pct": 6.68
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.76,
+      "realized_pct": 6.68
+     },
+     "A day 1": {
+      "predicted_pct": 3.52,
+      "realized_pct": 2.61
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.43,
+      "realized_pct": 1.48
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.45,
+      "realized_pct": 2.02
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 1067,
+      "rank_correlation": 0.337
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.319,
+      "date terms only": 0.346,
+      "firms_tested": [
+       1247,
+       1223
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.297,
+      "date terms only": 0.208,
+      "firms_tested": [
+       1247,
+       1223
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.315,
+      "date terms only": 0.126,
+      "firms_tested": [
+       1247,
+       1223
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.86,
+      "day 0": 3.64,
+      "day 1": 1.05,
+      "other days": 0.82
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.86,
+      "day 0": 2.26,
+      "day 1": 1.38,
+      "other days": 0.84
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.85,
+      "day 0": 1.16,
+      "day 1": 1.38,
+      "other days": 0.84
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.25,
+     "DM": 3.41
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.21,
+     "DM": 4.56
+    },
+    "C2_over_garch_t_gain_pct": 0.46,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 2.57,
+      "realized_pct": 3.64
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 3.56,
+      "realized_pct": 3.64
+     },
+     "A day 1": {
+      "predicted_pct": 1.54,
+      "realized_pct": 1.05
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.98,
+      "realized_pct": 0.55
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.98,
+      "realized_pct": 0.85
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 1067,
+      "rank_correlation": 0.379
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.144,
+      "date terms only": 0.335,
+      "firms_tested": [
+       1247,
+       1223
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.148,
+      "date terms only": 0.24,
+      "firms_tested": [
+       1247,
+       1223
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.161,
+      "date terms only": 0.149,
+      "firms_tested": [
+       1247,
+       1223
+      ]
+     }
+    }
+   }
+  },
+  "IND": {
+   "names": 570,
+   "test_rows": 1230999,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.52,
+    "both days": 3.04
+   },
+   "parameters_pre_2016": {
+    "c0": 1.6,
+    "c1": 1.1,
+    "day 0": {
+     "theta_no_history": 1.0,
+     "theta": 1.0,
+     "w": 0.4
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 3.61,
+    "day 1": 1.54
+   },
+   "kappa_test_period": {
+    "day 0": 3.59,
+    "day 1": 1.42
+   },
+   "degrees_of_freedom": {
+    "all days, median": 3.83,
+    "two days left out, median": 3.89,
+    "median_rise": 0.05,
+    "share_of_firms_with_a_rise": 0.689,
+    "two_clock_predicted_for_the_standard_fit, median": 3.77,
+    "two_clock_predicted_fall, median": 0.12,
+    "rank_correlation_of_predicted_and_realized_fall": 0.271
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 9.22,
+     "either day": 11.64
+    },
+    "0.001": {
+     "day 0": 16.79,
+     "either day": 19.26
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    1.03,
+    1.07,
+    2.1,
+    2.67,
+    1.18,
+    0.95
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.53,
+      "day 0": 10.99,
+      "day 1": 2.86,
+      "other days": 1.36
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.53,
+      "day 0": 3.53,
+      "day 1": 2.99,
+      "other days": 1.48
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.52,
+      "day 0": 2.92,
+      "day 1": 2.99,
+      "other days": 1.48
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.8,
+     "DM": 13.51
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.13,
+     "DM": 5.62
+    },
+    "C2_over_garch_t_gain_pct": 1.94,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 10.58,
+      "realized_pct": 10.99
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 8.5,
+      "realized_pct": 10.99
+     },
+     "A day 1": {
+      "predicted_pct": 3.84,
+      "realized_pct": 2.86
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.26,
+      "realized_pct": 1.18
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.38,
+      "realized_pct": 1.39
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 541,
+      "rank_correlation": 0.535
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.74,
+      "date terms only": 0.739,
+      "firms_tested": [
+       570,
+       568
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.742,
+      "date terms only": 0.305,
+      "firms_tested": [
+       570,
+       568
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.747,
+      "date terms only": 0.268,
+      "firms_tested": [
+       570,
+       568
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.52,
+      "day 0": 5.38,
+      "day 1": 0.99,
+      "other days": 0.44
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.51,
+      "day 0": 1.38,
+      "day 1": 1.1,
+      "other days": 0.49
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.5,
+      "day 0": 0.99,
+      "day 1": 1.1,
+      "other days": 0.49
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.27,
+     "DM": 12.89
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.13,
+     "DM": 4.21
+    },
+    "C2_over_garch_t_gain_pct": 2.4,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 5.81,
+      "realized_pct": 5.38
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 4.58,
+      "realized_pct": 5.38
+     },
+     "A day 1": {
+      "predicted_pct": 1.69,
+      "realized_pct": 0.99
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.9,
+      "realized_pct": 0.37
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.94,
+      "realized_pct": 0.45
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 541,
+      "rank_correlation": 0.519
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.67,
+      "date terms only": 0.651,
+      "firms_tested": [
+       570,
+       568
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.682,
+      "date terms only": 0.27,
+      "firms_tested": [
+       570,
+       567
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.698,
+      "date terms only": 0.229,
+      "firms_tested": [
+       570,
+       567
+      ]
+     }
+    }
+   }
+  },
+  "KOR": {
+   "names": 551,
+   "test_rows": 1188634,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.3,
+    "both days": 2.61
+   },
+   "parameters_pre_2016": {
+    "c0": 1.4,
+    "c1": 1.0,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.2
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 2.37,
+    "day 1": 1.29
+   },
+   "kappa_test_period": {
+    "day 0": 2.45,
+    "day 1": 1.42
+   },
+   "degrees_of_freedom": {
+    "all days, median": 3.92,
+    "two days left out, median": 3.99,
+    "median_rise": 0.01,
+    "share_of_firms_with_a_rise": 0.525,
+    "two_clock_predicted_for_the_standard_fit, median": 3.94,
+    "two_clock_predicted_fall, median": 0.04,
+    "rank_correlation_of_predicted_and_realized_fall": 0.253
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 4.18,
+     "either day": 6.02
+    },
+    "0.001": {
+     "day 0": 6.72,
+     "either day": 8.42
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    1.01,
+    1.02,
+    1.33,
+    2.07,
+    1.24,
+    1.13
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.65,
+      "day 0": 5.7,
+      "day 1": 3.19,
+      "other days": 1.57
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.68,
+      "day 0": 2.79,
+      "day 1": 3.65,
+      "other days": 1.64
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.68,
+      "day 0": 2.7,
+      "day 1": 3.65,
+      "other days": 1.64
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.44,
+     "DM": 7.16
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.04,
+     "DM": 2.83
+    },
+    "C2_over_garch_t_gain_pct": 0.48,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 7.39,
+      "realized_pct": 5.7
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.15,
+      "realized_pct": 5.7
+     },
+     "A day 1": {
+      "predicted_pct": 3.44,
+      "realized_pct": 3.19
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.43,
+      "realized_pct": 1.35
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.45,
+      "realized_pct": 1.6
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 511,
+      "rank_correlation": 0.329
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.681,
+      "date terms only": 0.387,
+      "firms_tested": [
+       551,
+       548
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.653,
+      "date terms only": 0.235,
+      "firms_tested": [
+       551,
+       548
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.652,
+      "date terms only": 0.237,
+      "firms_tested": [
+       551,
+       548
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.55,
+      "day 0": 3.13,
+      "day 1": 1.22,
+      "other days": 0.51
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.55,
+      "day 0": 1.22,
+      "day 1": 1.39,
+      "other days": 0.53
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.55,
+      "day 0": 1.21,
+      "day 1": 1.39,
+      "other days": 0.53
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.66,
+     "DM": 7.03
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.04,
+     "DM": 2.36
+    },
+    "C2_over_garch_t_gain_pct": 0.7,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 3.72,
+      "realized_pct": 3.13
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 3.05,
+      "realized_pct": 3.13
+     },
+     "A day 1": {
+      "predicted_pct": 1.46,
+      "realized_pct": 1.22
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.97,
+      "realized_pct": 0.42
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.98,
+      "realized_pct": 0.52
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 511,
+      "rank_correlation": 0.402
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.633,
+      "date terms only": 0.419,
+      "firms_tested": [
+       551,
+       547
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.633,
+      "date terms only": 0.243,
+      "firms_tested": [
+       551,
+       547
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.63,
+      "date terms only": 0.239,
+      "firms_tested": [
+       551,
+       547
+      ]
+     }
+    }
+   }
+  },
+  "TWN": {
+   "names": 507,
+   "test_rows": 1087350,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.35,
+    "both days": 2.68
+   },
+   "parameters_pre_2016": {
+    "c0": 1.3,
+    "c1": 1.0,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.5
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 1.7,
+    "day 1": 1.13
+   },
+   "kappa_test_period": {
+    "day 0": 2.5,
+    "day 1": 1.31
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.2,
+    "two days left out, median": 4.2,
+    "median_rise": 0.0,
+    "share_of_firms_with_a_rise": 0.511,
+    "two_clock_predicted_for_the_standard_fit, median": 4.18,
+    "two_clock_predicted_fall, median": 0.02,
+    "rank_correlation_of_predicted_and_realized_fall": 0.176
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 4.01,
+     "either day": 5.5
+    },
+    "0.001": {
+     "day 0": 7.06,
+     "either day": 8.63
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    1.14,
+    1.16,
+    1.32,
+    1.95,
+    1.2,
+    1.07
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.75,
+      "day 0": 6.28,
+      "day 1": 2.43,
+      "other days": 1.67
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.8,
+      "day 0": 3.62,
+      "day 1": 2.92,
+      "other days": 1.75
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.78,
+      "day 0": 2.73,
+      "day 1": 2.92,
+      "other days": 1.75
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.45,
+     "DM": 6.12
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.13,
+     "DM": 4.48
+    },
+    "C2_over_garch_t_gain_pct": 0.58,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 5.04,
+      "realized_pct": 6.28
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.6,
+      "realized_pct": 6.28
+     },
+     "A day 1": {
+      "predicted_pct": 2.86,
+      "realized_pct": 2.43
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.46,
+      "realized_pct": 1.3
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.44,
+      "realized_pct": 1.72
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 465,
+      "rank_correlation": 0.384
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.617,
+      "date terms only": 0.396,
+      "firms_tested": [
+       507,
+       507
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.558,
+      "date terms only": 0.217,
+      "firms_tested": [
+       507,
+       507
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.582,
+      "date terms only": 0.168,
+      "firms_tested": [
+       507,
+       507
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.67,
+      "day 0": 3.31,
+      "day 1": 1.0,
+      "other days": 0.63
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.68,
+      "day 0": 1.79,
+      "day 1": 1.27,
+      "other days": 0.66
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.68,
+      "day 0": 1.24,
+      "day 1": 1.27,
+      "other days": 0.66
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.71,
+     "DM": 7.2
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.18,
+     "DM": 4.38
+    },
+    "C2_over_garch_t_gain_pct": 0.89,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 2.32,
+      "realized_pct": 3.31
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 3.44,
+      "realized_pct": 3.31
+     },
+     "A day 1": {
+      "predicted_pct": 1.19,
+      "realized_pct": 1.0
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.99,
+      "realized_pct": 0.47
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.98,
+      "realized_pct": 0.66
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 465,
+      "rank_correlation": 0.389
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.398,
+      "date terms only": 0.356,
+      "firms_tested": [
+       507,
+       506
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.379,
+      "date terms only": 0.221,
+      "firms_tested": [
+       507,
+       506
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.387,
+      "date terms only": 0.19,
+      "firms_tested": [
+       507,
+       506
+      ]
+     }
+    }
+   }
+  },
+  "GBR": {
+   "names": 281,
+   "test_rows": 585815,
+   "share_of_days_flagged_pct": {
+    "day 0": 0.83,
+    "both days": 1.65
+   },
+   "parameters_pre_2016": {
+    "c0": 2.5,
+    "c1": 1.1,
+    "day 0": {
+     "theta_no_history": 3.0,
+     "theta": 2.5,
+     "w": 0.2
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 8.1,
+    "day 1": 1.84
+   },
+   "kappa_test_period": {
+    "day 0": 10.3,
+    "day 1": 2.04
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.39,
+    "two days left out, median": 4.61,
+    "median_rise": 0.18,
+    "share_of_firms_with_a_rise": 0.829,
+    "two_clock_predicted_for_the_standard_fit, median": 4.29,
+    "two_clock_predicted_fall, median": 0.31,
+    "rank_correlation_of_predicted_and_realized_fall": 0.451
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 11.3,
+     "either day": 12.87
+    },
+    "0.001": {
+     "day 0": 24.27,
+     "either day": 25.29
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    0.97,
+    1.15,
+    8.31,
+    1.87,
+    1.34,
+    1.09
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.55,
+      "day 0": 20.32,
+      "day 1": 5.76,
+      "other days": 2.38
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.64,
+      "day 0": 5.68,
+      "day 1": 6.86,
+      "other days": 2.57
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.64,
+      "day 0": 6.05,
+      "day 1": 6.86,
+      "other days": 2.57
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.88,
+     "DM": 13.28
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.04,
+     "DM": 0.68
+    },
+    "C2_over_garch_t_gain_pct": 2.92,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 19.76,
+      "realized_pct": 20.32
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 15.68,
+      "realized_pct": 20.32
+     },
+     "A day 1": {
+      "predicted_pct": 4.3,
+      "realized_pct": 5.76
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.93,
+      "realized_pct": 2.15
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.38,
+      "realized_pct": 2.4
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 252,
+      "rank_correlation": 0.338
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.217,
+      "date terms only": 0.787,
+      "firms_tested": [
+       281,
+       268
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.231,
+      "date terms only": 0.347,
+      "firms_tested": [
+       281,
+       268
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.235,
+      "date terms only": 0.369,
+      "firms_tested": [
+       281,
+       268
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.07,
+      "day 0": 15.72,
+      "day 1": 2.65,
+      "other days": 0.93
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.07,
+      "day 0": 2.92,
+      "day 1": 3.48,
+      "other days": 1.04
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.07,
+      "day 0": 3.04,
+      "day 1": 3.48,
+      "other days": 1.04
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 4.71,
+     "DM": 12.37
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.06,
+     "DM": 0.75
+    },
+    "C2_over_garch_t_gain_pct": 4.77,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 13.67,
+      "realized_pct": 15.72
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 10.33,
+      "realized_pct": 15.72
+     },
+     "A day 1": {
+      "predicted_pct": 1.95,
+      "realized_pct": 2.65
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.74,
+      "realized_pct": 0.83
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.93,
+      "realized_pct": 0.94
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 252,
+      "rank_correlation": 0.341
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.26,
+      "date terms only": 0.795,
+      "firms_tested": [
+       281,
+       268
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.267,
+      "date terms only": 0.354,
+      "firms_tested": [
+       281,
+       268
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.26,
+      "date terms only": 0.343,
+      "firms_tested": [
+       281,
+       268
+      ]
+     }
+    }
+   }
+  },
+  "DEU": {
+   "names": 202,
+   "test_rows": 445401,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.48,
+    "both days": 2.96
+   },
+   "parameters_pre_2016": {
+    "c0": 1.9,
+    "c1": 1.1,
+    "day 0": {
+     "theta_no_history": 1.5,
+     "theta": 1.5,
+     "w": 0.5
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 4.12,
+    "day 1": 1.33
+   },
+   "kappa_test_period": {
+    "day 0": 4.67,
+    "day 1": 1.72
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.05,
+    "two days left out, median": 4.13,
+    "median_rise": 0.11,
+    "share_of_firms_with_a_rise": 0.787,
+    "two_clock_predicted_for_the_standard_fit, median": 3.97,
+    "two_clock_predicted_fall, median": 0.16,
+    "rank_correlation_of_predicted_and_realized_fall": 0.518
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 10.12,
+     "either day": 12.4
+    },
+    "0.001": {
+     "day 0": 19.35,
+     "either day": 21.21
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    1.13,
+    1.13,
+    3.82,
+    1.69,
+    1.19,
+    0.98
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.34,
+      "day 0": 12.44,
+      "day 1": 4.12,
+      "other days": 2.16
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.38,
+      "day 0": 3.79,
+      "day 1": 4.38,
+      "other days": 2.33
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.37,
+      "day 0": 3.54,
+      "day 1": 4.38,
+      "other days": 2.33
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.75,
+     "DM": 10.94
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.15,
+     "DM": 3.42
+    },
+    "C2_over_garch_t_gain_pct": 1.91,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 12.28,
+      "realized_pct": 12.44
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 11.09,
+      "realized_pct": 12.44
+     },
+     "A day 1": {
+      "predicted_pct": 3.23,
+      "realized_pct": 4.12
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.21,
+      "realized_pct": 1.78
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.36,
+      "realized_pct": 2.22
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 190,
+      "rank_correlation": 0.644
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.322,
+      "date terms only": 0.598,
+      "firms_tested": [
+       202,
+       199
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.322,
+      "date terms only": 0.231,
+      "firms_tested": [
+       202,
+       199
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.322,
+      "date terms only": 0.226,
+      "firms_tested": [
+       202,
+       199
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.95,
+      "day 0": 8.14,
+      "day 1": 1.94,
+      "other days": 0.83
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.95,
+      "day 0": 1.89,
+      "day 1": 2.32,
+      "other days": 0.91
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.94,
+      "day 0": 1.49,
+      "day 1": 2.32,
+      "other days": 0.91
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.69,
+     "DM": 10.47
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.15,
+     "DM": 2.14
+    },
+    "C2_over_garch_t_gain_pct": 2.83,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 7.11,
+      "realized_pct": 8.14
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.6,
+      "realized_pct": 8.14
+     },
+     "A day 1": {
+      "predicted_pct": 1.35,
+      "realized_pct": 1.94
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.86,
+      "realized_pct": 0.61
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.92,
+      "realized_pct": 0.87
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 190,
+      "rank_correlation": 0.67
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.307,
+      "date terms only": 0.628,
+      "firms_tested": [
+       202,
+       199
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.356,
+      "date terms only": 0.266,
+      "firms_tested": [
+       202,
+       199
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.361,
+      "date terms only": 0.241,
+      "firms_tested": [
+       202,
+       199
+      ]
+     }
+    }
+   }
+  },
+  "FRA": {
+   "names": 193,
+   "test_rows": 413825,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.08,
+    "both days": 2.16
+   },
+   "parameters_pre_2016": {
+    "c0": 1.9,
+    "c1": 1.3,
+    "day 0": {
+     "theta_no_history": 2.0,
+     "theta": 2.0,
+     "w": 0.4
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 5.12,
+    "day 1": 2.08
+   },
+   "kappa_test_period": {
+    "day 0": 0.25,
+    "day 1": 0.07
+   },
+   "degrees_of_freedom": {
+    "all days, median": 3.83,
+    "two days left out, median": 3.98,
+    "median_rise": 0.11,
+    "share_of_firms_with_a_rise": 0.829,
+    "two_clock_predicted_for_the_standard_fit, median": 3.81,
+    "two_clock_predicted_fall, median": 0.17,
+    "rank_correlation_of_predicted_and_realized_fall": 0.625
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 10.18,
+     "either day": 12.75
+    },
+    "0.001": {
+     "day 0": 22.57,
+     "either day": 25.79
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    0.05,
+    0.05,
+    0.2,
+    0.2,
+    0.07,
+    0.05
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.52,
+      "day 0": 15.46,
+      "day 1": 5.17,
+      "other days": 2.34
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.59,
+      "day 0": 6.56,
+      "day 1": 3.88,
+      "other days": 2.53
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.57,
+      "day 0": 4.47,
+      "day 1": 3.88,
+      "other days": 2.53
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.03,
+     "DM": 8.16
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.49,
+     "DM": 5.96
+    },
+    "C2_over_garch_t_gain_pct": 2.52,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 13.99,
+      "realized_pct": 15.46
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 13.04,
+      "realized_pct": 15.46
+     },
+     "A day 1": {
+      "predicted_pct": 5.15,
+      "realized_pct": 5.17
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.09,
+      "realized_pct": 2.0
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.37,
+      "realized_pct": 2.38
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 181,
+      "rank_correlation": 0.416
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.254,
+      "date terms only": 0.73,
+      "firms_tested": [
+       193,
+       189
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.326,
+      "date terms only": 0.312,
+      "firms_tested": [
+       193,
+       189
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.295,
+      "date terms only": 0.206,
+      "firms_tested": [
+       193,
+       189
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.01,
+      "day 0": 10.9,
+      "day 1": 2.14,
+      "other days": 0.89
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.03,
+      "day 0": 3.64,
+      "day 1": 1.29,
+      "other days": 0.99
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.01,
+      "day 0": 1.92,
+      "day 1": 1.29,
+      "other days": 0.99
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 3.32,
+     "DM": 8.68
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.69,
+     "DM": 5.43
+    },
+    "C2_over_garch_t_gain_pct": 4.01,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 8.38,
+      "realized_pct": 10.9
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 8.08,
+      "realized_pct": 10.9
+     },
+     "A day 1": {
+      "predicted_pct": 2.39,
+      "realized_pct": 2.14
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.81,
+      "realized_pct": 0.71
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.92,
+      "realized_pct": 0.91
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 181,
+      "rank_correlation": 0.528
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.311,
+      "date terms only": 0.697,
+      "firms_tested": [
+       193,
+       188
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.332,
+      "date terms only": 0.293,
+      "firms_tested": [
+       193,
+       188
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.316,
+      "date terms only": 0.17,
+      "firms_tested": [
+       193,
+       188
+      ]
+     }
+    }
+   }
+  },
+  "HKG": {
+   "names": 168,
+   "test_rows": 355328,
+   "share_of_days_flagged_pct": {
+    "day 0": 0.82,
+    "both days": 1.64
+   },
+   "parameters_pre_2016": {
+    "c0": 1.9,
+    "c1": 1.2,
+    "day 0": {
+     "theta_no_history": 1.5,
+     "theta": 1.5,
+     "w": 0.3
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 4.53,
+    "day 1": 1.92
+   },
+   "kappa_test_period": {
+    "day 0": 5.74,
+    "day 1": 2.31
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.33,
+    "two days left out, median": 4.51,
+    "median_rise": 0.06,
+    "share_of_firms_with_a_rise": 0.655,
+    "two_clock_predicted_for_the_standard_fit, median": 4.36,
+    "two_clock_predicted_fall, median": 0.15,
+    "rank_correlation_of_predicted_and_realized_fall": 0.173
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 6.14,
+     "either day": 8.39
+    },
+    "0.001": {
+     "day 0": 15.05,
+     "either day": 17.51
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    1.04,
+    1.13,
+    2.0,
+    4.66,
+    1.83,
+    1.26
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.84,
+      "day 0": 12.15,
+      "day 1": 4.12,
+      "other days": 1.73
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.85,
+      "day 0": 3.77,
+      "day 1": 3.47,
+      "other days": 1.83
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.85,
+      "day 0": 3.36,
+      "day 1": 3.47,
+      "other days": 1.83
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.41,
+     "DM": 8.24
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.03,
+     "DM": 0.65
+    },
+    "C2_over_garch_t_gain_pct": 1.44,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 13.49,
+      "realized_pct": 12.15
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 11.73,
+      "realized_pct": 12.15
+     },
+     "A day 1": {
+      "predicted_pct": 5.15,
+      "realized_pct": 4.12
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.15,
+      "realized_pct": 1.23
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.42,
+      "realized_pct": 1.77
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 153,
+      "rank_correlation": 0.274
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.536,
+      "date terms only": 0.685,
+      "firms_tested": [
+       168,
+       162
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.554,
+      "date terms only": 0.228,
+      "firms_tested": [
+       168,
+       162
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.554,
+      "date terms only": 0.21,
+      "firms_tested": [
+       168,
+       162
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.67,
+      "day 0": 7.69,
+      "day 1": 1.99,
+      "other days": 0.6
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.67,
+      "day 0": 1.58,
+      "day 1": 1.58,
+      "other days": 0.65
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.67,
+      "day 0": 1.54,
+      "day 1": 1.58,
+      "other days": 0.65
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.23,
+     "DM": 8.25
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.06,
+     "DM": 0.98
+    },
+    "C2_over_garch_t_gain_pct": 2.29,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 8.16,
+      "realized_pct": 7.69
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 7.03,
+      "realized_pct": 7.69
+     },
+     "A day 1": {
+      "predicted_pct": 2.42,
+      "realized_pct": 1.99
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.84,
+      "realized_pct": 0.35
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.95,
+      "realized_pct": 0.62
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 153,
+      "rank_correlation": 0.399
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.482,
+      "date terms only": 0.665,
+      "firms_tested": [
+       168,
+       161
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.53,
+      "date terms only": 0.236,
+      "firms_tested": [
+       168,
+       161
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.524,
+      "date terms only": 0.224,
+      "firms_tested": [
+       168,
+       161
+      ]
+     }
+    }
+   }
+  },
+  "AUS": {
+   "names": 142,
+   "test_rows": 297730,
+   "share_of_days_flagged_pct": {
+    "day 0": 0.76,
+    "both days": 1.53
+   },
+   "parameters_pre_2016": {
+    "c0": 2.4,
+    "c1": 1.2,
+    "day 0": {
+     "theta_no_history": 3.5,
+     "theta": 7.0,
+     "w": 0.8
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 6.95,
+    "day 1": 2.34
+   },
+   "kappa_test_period": {
+    "day 0": 10.23,
+    "day 1": 2.94
+   },
+   "degrees_of_freedom": {
+    "all days, median": 5.6,
+    "two days left out, median": 6.0,
+    "median_rise": 0.18,
+    "share_of_firms_with_a_rise": 0.761,
+    "two_clock_predicted_for_the_standard_fit, median": 5.44,
+    "two_clock_predicted_fall, median": 0.56,
+    "rank_correlation_of_predicted_and_realized_fall": 0.248
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 9.31,
+     "either day": 11.54
+    },
+    "0.001": {
+     "day 0": 23.37,
+     "either day": 24.82
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    0.93,
+    1.0,
+    3.28,
+    6.32,
+    2.18,
+    1.33
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.27,
+      "day 0": 19.6,
+      "day 1": 7.79,
+      "other days": 2.08
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.34,
+      "day 0": 6.27,
+      "day 1": 6.86,
+      "other days": 2.27
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.32,
+      "day 0": 3.64,
+      "day 1": 6.86,
+      "other days": 2.27
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.9,
+     "DM": 6.92
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.31,
+     "DM": 2.89
+    },
+    "C2_over_garch_t_gain_pct": 3.21,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 18.97,
+      "realized_pct": 19.6
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 20.34,
+      "realized_pct": 19.6
+     },
+     "A day 1": {
+      "predicted_pct": 5.89,
+      "realized_pct": 7.79
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.82,
+      "realized_pct": 1.53
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.37,
+      "realized_pct": 2.12
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 129,
+      "rank_correlation": 0.553
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.296,
+      "date terms only": 0.874,
+      "firms_tested": [
+       142,
+       135
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.254,
+      "date terms only": 0.393,
+      "firms_tested": [
+       142,
+       135
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.254,
+      "date terms only": 0.274,
+      "firms_tested": [
+       142,
+       135
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.98,
+      "day 0": 15.58,
+      "day 1": 3.22,
+      "other days": 0.85
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.98,
+      "day 0": 3.09,
+      "day 1": 3.39,
+      "other days": 0.95
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.97,
+      "day 0": 1.61,
+      "day 1": 3.39,
+      "other days": 0.95
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 4.99,
+     "DM": 6.79
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.33,
+     "DM": 1.75
+    },
+    "C2_over_garch_t_gain_pct": 5.32,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 13.28,
+      "realized_pct": 15.58
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 15.13,
+      "realized_pct": 15.58
+     },
+     "A day 1": {
+      "predicted_pct": 2.99,
+      "realized_pct": 3.22
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.69,
+      "realized_pct": 0.57
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.92,
+      "realized_pct": 0.87
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 129,
+      "rank_correlation": 0.623
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.211,
+      "date terms only": 0.83,
+      "firms_tested": [
+       142,
+       135
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.211,
+      "date terms only": 0.378,
+      "firms_tested": [
+       142,
+       135
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.197,
+      "date terms only": 0.296,
+      "firms_tested": [
+       142,
+       135
+      ]
+     }
+    }
+   }
+  },
+  "ITA": {
+   "names": 125,
+   "test_rows": 251432,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.46,
+    "both days": 2.92
+   },
+   "parameters_pre_2016": {
+    "c0": 1.6,
+    "c1": 1.3,
+    "day 0": {
+     "theta_no_history": 1.0,
+     "theta": 0.5,
+     "w": 0.5
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 2.89,
+    "day 1": 1.67
+   },
+   "kappa_test_period": {
+    "day 0": 3.79,
+    "day 1": 2.22
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.55,
+    "two days left out, median": 4.68,
+    "median_rise": 0.05,
+    "share_of_firms_with_a_rise": 0.64,
+    "two_clock_predicted_for_the_standard_fit, median": 4.55,
+    "two_clock_predicted_fall, median": 0.13,
+    "rank_correlation_of_predicted_and_realized_fall": 0.211
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 7.17,
+     "either day": 10.75
+    },
+    "0.001": {
+     "day 0": 13.06,
+     "either day": 19.01
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    0.98,
+    1.03,
+    2.28,
+    2.58,
+    1.27,
+    1.03
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.24,
+      "day 0": 9.67,
+      "day 1": 5.19,
+      "other days": 2.09
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.27,
+      "day 0": 4.04,
+      "day 1": 4.05,
+      "other days": 2.22
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.27,
+      "day 0": 4.33,
+      "day 1": 4.05,
+      "other days": 2.22
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.52,
+     "DM": 7.29
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.03,
+     "DM": 0.49
+    },
+    "C2_over_garch_t_gain_pct": 1.55,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 9.23,
+      "realized_pct": 9.67
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 8.09,
+      "realized_pct": 9.67
+     },
+     "A day 1": {
+      "predicted_pct": 4.59,
+      "realized_pct": 5.19
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.24,
+      "realized_pct": 1.85
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.41,
+      "realized_pct": 2.12
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 108,
+      "rank_correlation": 0.432
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.36,
+      "date terms only": 0.569,
+      "firms_tested": [
+       125,
+       123
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.368,
+      "date terms only": 0.252,
+      "firms_tested": [
+       125,
+       123
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.368,
+      "date terms only": 0.236,
+      "firms_tested": [
+       125,
+       123
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.88,
+      "day 0": 5.77,
+      "day 1": 2.64,
+      "other days": 0.79
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.87,
+      "day 0": 1.92,
+      "day 1": 1.58,
+      "other days": 0.84
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.87,
+      "day 0": 2.07,
+      "day 1": 1.58,
+      "other days": 0.84
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.29,
+     "DM": 6.57
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.11,
+     "DM": 0.9
+    },
+    "C2_over_garch_t_gain_pct": 2.4,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 4.98,
+      "realized_pct": 5.77
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 4.55,
+      "realized_pct": 5.77
+     },
+     "A day 1": {
+      "predicted_pct": 2.1,
+      "realized_pct": 2.64
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.88,
+      "realized_pct": 0.65
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.95,
+      "realized_pct": 0.81
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 108,
+      "rank_correlation": 0.499
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.312,
+      "date terms only": 0.553,
+      "firms_tested": [
+       125,
+       123
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.32,
+      "date terms only": 0.197,
+      "firms_tested": [
+       125,
+       122
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.312,
+      "date terms only": 0.221,
+      "firms_tested": [
+       125,
+       122
+      ]
+     }
+    }
+   }
+  },
+  "SWE": {
+   "names": 121,
+   "test_rows": 254784,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.58,
+    "both days": 3.15
+   },
+   "parameters_pre_2016": {
+    "c0": 2.4,
+    "c1": 1.1,
+    "day 0": {
+     "theta_no_history": 3.5,
+     "theta": 3.0,
+     "w": 0.3
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 8.11,
+    "day 1": 1.81
+   },
+   "kappa_test_period": {
+    "day 0": 10.01,
+    "day 1": 2.42
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.53,
+    "two days left out, median": 5.25,
+    "median_rise": 0.5,
+    "share_of_firms_with_a_rise": 0.917,
+    "two_clock_predicted_for_the_standard_fit, median": 4.5,
+    "two_clock_predicted_fall, median": 0.75,
+    "rank_correlation_of_predicted_and_realized_fall": 0.615
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 22.34,
+     "either day": 25.89
+    },
+    "0.001": {
+     "day 0": 47.76,
+     "either day": 49.74
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    0.97,
+    1.13,
+    8.34,
+    2.08,
+    1.21,
+    0.94
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.27,
+      "day 0": 22.08,
+      "day 1": 4.66,
+      "other days": 1.92
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.42,
+      "day 0": 6.58,
+      "day 1": 6.88,
+      "other days": 2.28
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.4,
+      "day 0": 4.99,
+      "day 1": 6.88,
+      "other days": 2.28
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 6.66,
+     "DM": 10.84
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.53,
+     "DM": 4.76
+    },
+    "C2_over_garch_t_gain_pct": 7.19,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 19.84,
+      "realized_pct": 22.08
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 16.99,
+      "realized_pct": 22.08
+     },
+     "A day 1": {
+      "predicted_pct": 3.95,
+      "realized_pct": 4.66
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.75,
+      "realized_pct": 1.31
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.2,
+      "realized_pct": 2.02
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 116,
+      "rank_correlation": 0.436
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.298,
+      "date terms only": 0.917,
+      "firms_tested": [
+       121,
+       120
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.264,
+      "date terms only": 0.592,
+      "firms_tested": [
+       121,
+       120
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.264,
+      "date terms only": 0.533,
+      "firms_tested": [
+       121,
+       120
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.97,
+      "day 0": 16.38,
+      "day 1": 2.19,
+      "other days": 0.7
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.99,
+      "day 0": 2.9,
+      "day 1": 3.3,
+      "other days": 0.92
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.98,
+      "day 0": 2.17,
+      "day 1": 3.3,
+      "other days": 0.92
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 10.24,
+     "DM": 10.09
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.69,
+     "DM": 4.51
+    },
+    "C2_over_garch_t_gain_pct": 10.94,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 13.73,
+      "realized_pct": 16.38
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 11.4,
+      "realized_pct": 16.38
+     },
+     "A day 1": {
+      "predicted_pct": 1.73,
+      "realized_pct": 2.19
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.64,
+      "realized_pct": 0.37
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.81,
+      "realized_pct": 0.76
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 116,
+      "rank_correlation": 0.454
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.273,
+      "date terms only": 0.875,
+      "firms_tested": [
+       121,
+       120
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.264,
+      "date terms only": 0.496,
+      "firms_tested": [
+       121,
+       119
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.273,
+      "date terms only": 0.387,
+      "firms_tested": [
+       121,
+       119
+      ]
+     }
+    }
+   }
+  },
+  "CHE": {
+   "names": 105,
+   "test_rows": 232091,
+   "share_of_days_flagged_pct": {
+    "day 0": 0.99,
+    "both days": 1.98
+   },
+   "parameters_pre_2016": {
+    "c0": 2.4,
+    "c1": 1.2,
+    "day 0": {
+     "theta_no_history": 3.5,
+     "theta": 4.0,
+     "w": 0.6
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 6.26,
+    "day 1": 1.64
+   },
+   "kappa_test_period": {
+    "day 0": 7.77,
+    "day 1": 2.18
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.06,
+    "two days left out, median": 4.16,
+    "median_rise": 0.1,
+    "share_of_firms_with_a_rise": 0.743,
+    "two_clock_predicted_for_the_standard_fit, median": 3.96,
+    "two_clock_predicted_fall, median": 0.2,
+    "rank_correlation_of_predicted_and_realized_fall": 0.687
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 10.83,
+     "either day": 12.52
+    },
+    "0.001": {
+     "day 0": 26.49,
+     "either day": 27.36
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    1.1,
+    1.17,
+    5.85,
+    2.21,
+    1.44,
+    1.07
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.55,
+      "day 0": 18.21,
+      "day 1": 5.16,
+      "other days": 2.37
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.6,
+      "day 0": 4.44,
+      "day 1": 5.29,
+      "other days": 2.56
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.59,
+      "day 0": 3.36,
+      "day 1": 5.29,
+      "other days": 2.56
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.72,
+     "DM": 9.02
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.13,
+     "DM": 1.52
+    },
+    "C2_over_garch_t_gain_pct": 2.85,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 16.59,
+      "realized_pct": 18.21
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 16.59,
+      "realized_pct": 18.21
+     },
+     "A day 1": {
+      "predicted_pct": 3.72,
+      "realized_pct": 5.16
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.98,
+      "realized_pct": 2.3
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.38,
+      "realized_pct": 2.38
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 104,
+      "rank_correlation": 0.598
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.21,
+      "date terms only": 0.771,
+      "firms_tested": [
+       105,
+       105
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.248,
+      "date terms only": 0.286,
+      "firms_tested": [
+       105,
+       105
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.238,
+      "date terms only": 0.219,
+      "firms_tested": [
+       105,
+       105
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.99,
+      "day 0": 13.28,
+      "day 1": 2.02,
+      "other days": 0.86
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.97,
+      "day 0": 2.02,
+      "day 1": 2.2,
+      "other days": 0.95
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.96,
+      "day 0": 1.21,
+      "day 1": 2.2,
+      "other days": 0.95
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 4.55,
+     "DM": 8.98
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.04,
+     "DM": 0.36
+    },
+    "C2_over_garch_t_gain_pct": 4.59,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 10.63,
+      "realized_pct": 13.28
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 11.1,
+      "realized_pct": 13.28
+     },
+     "A day 1": {
+      "predicted_pct": 1.62,
+      "realized_pct": 2.02
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.76,
+      "realized_pct": 0.85
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.93,
+      "realized_pct": 0.86
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 104,
+      "rank_correlation": 0.615
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.219,
+      "date terms only": 0.752,
+      "firms_tested": [
+       105,
+       105
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.286,
+      "date terms only": 0.19,
+      "firms_tested": [
+       105,
+       105
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.267,
+      "date terms only": 0.181,
+      "firms_tested": [
+       105,
+       105
+      ]
+     }
+    }
+   }
+  },
+  "pooled": {
+   "names": 5882,
+   "test_rows": 12503304,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.27,
+    "both days": 2.53
+   },
+   "parameters_pre_2016": null,
+   "kappa_pre_2016": {
+    "day 0": 3.75,
+    "day 1": 1.57
+   },
+   "kappa_test_period": {
+    "day 0": 2.94,
+    "day 1": 0.93
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.68,
+    "two days left out, median": 4.85,
+    "median_rise": 0.06,
+    "share_of_firms_with_a_rise": 0.652,
+    "two_clock_predicted_for_the_standard_fit, median": 4.62,
+    "two_clock_predicted_fall, median": 0.13,
+    "rank_correlation_of_predicted_and_realized_fall": 0.507
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 9.36,
+     "either day": 11.51
+    },
+    "0.001": {
+     "day 0": 19.91,
+     "either day": 21.85
+    }
+   },
+   "variance_ratio_by_trading_day_from_the_recorded_date_minus2_to_plus3": [
+    0.64,
+    0.66,
+    1.45,
+    2.27,
+    0.89,
+    0.69
+   ],
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.02,
+      "day 0": 13.42,
+      "day 1": 3.72,
+      "other days": 1.84
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.05,
+      "day 0": 5.18,
+      "day 1": 3.7,
+      "other days": 1.99
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.03,
+      "day 0": 3.64,
+      "day 1": 3.7,
+      "other days": 1.99
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.42,
+     "DM": 15.59
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.32,
+     "DM": 8.93
+    },
+    "C2_over_garch_t_gain_pct": 2.73,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 11.0,
+      "realized_pct": 13.42
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 11.11,
+      "realized_pct": 13.42
+     },
+     "A day 1": {
+      "predicted_pct": 3.84,
+      "realized_pct": 3.72
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.16,
+      "realized_pct": 1.45
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.39,
+      "realized_pct": 1.89
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 5468,
+      "rank_correlation": 0.701
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.437,
+      "date terms only": 0.646,
+      "firms_tested": [
+       5882,
+       5817
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.427,
+      "date terms only": 0.327,
+      "firms_tested": [
+       5882,
+       5817
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.436,
+      "date terms only": 0.238,
+      "firms_tested": [
+       5882,
+       5817
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.8,
+      "day 0": 8.87,
+      "day 1": 1.62,
+      "other days": 0.68
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.78,
+      "day 0": 2.51,
+      "day 1": 1.58,
+      "other days": 0.75
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.77,
+      "day 0": 1.47,
+      "day 1": 1.58,
+      "other days": 0.75
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 3.79,
+     "DM": 14.95
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.38,
+     "DM": 8.24
+    },
+    "C2_over_garch_t_gain_pct": 4.17,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 6.5,
+      "realized_pct": 8.87
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.83,
+      "realized_pct": 8.87
+     },
+     "A day 1": {
+      "predicted_pct": 1.71,
+      "realized_pct": 1.62
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.85,
+      "realized_pct": 0.5
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.94,
+      "realized_pct": 0.7
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 5468,
+      "rank_correlation": 0.711
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.332,
+      "date terms only": 0.627,
+      "firms_tested": [
+       5882,
+       5813
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.36,
+      "date terms only": 0.312,
+      "firms_tested": [
+       5882,
+       5808
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.37,
+      "date terms only": 0.225,
+      "firms_tested": [
+       5882,
+       5808
+      ]
+     }
+    }
+   }
+  }
+ },
+ "window": {
+  "JPN": {
+   "names": 1670,
+   "test_rows": 3534910,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.26,
+    "both days": 2.52
+   },
+   "parameters_pre_2016": {
+    "c0": 1.2,
+    "c1": 2.0,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.4
+    },
+    "day 1": {
+     "theta_no_history": 2.0,
+     "theta": 2.0,
+     "w": 0.4
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 1.72,
+    "day 1": 4.86
+   },
+   "kappa_test_period": {
+    "day 0": 2.0,
+    "day 1": 9.73
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.54,
+    "two days left out, median": 4.76,
+    "median_rise": 0.15,
+    "share_of_firms_with_a_rise": 0.829,
+    "two_clock_predicted_for_the_standard_fit, median": 4.43,
+    "two_clock_predicted_fall, median": 0.33,
+    "rank_correlation_of_predicted_and_realized_fall": 0.489
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 3.25,
+     "either day": 18.18
+    },
+    "0.001": {
+     "day 0": 4.91,
+     "either day": 38.99
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.14,
+      "day 0": 4.73,
+      "day 1": 20.12,
+      "other days": 1.8
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.14,
+      "day 0": 3.18,
+      "day 1": 7.08,
+      "other days": 2.04
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.08,
+      "day 0": 2.23,
+      "day 1": 4.31,
+      "other days": 2.04
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 5.44,
+     "DM": 12.08
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.89,
+     "DM": 7.11
+    },
+    "C2_over_garch_t_gain_pct": 6.33,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 5.17,
+      "realized_pct": 4.73
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 5.94,
+      "realized_pct": 4.73
+     },
+     "A day 1": {
+      "predicted_pct": 14.2,
+      "realized_pct": 20.12
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.92,
+      "realized_pct": 1.61
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.34,
+      "realized_pct": 1.83
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 1651,
+      "rank_correlation": 0.446
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.392,
+      "date terms only": 0.914,
+      "firms_tested": [
+       1670,
+       1670
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.39,
+      "date terms only": 0.48,
+      "firms_tested": [
+       1670,
+       1670
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.42,
+      "date terms only": 0.223,
+      "firms_tested": [
+       1670,
+       1670
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.85,
+      "day 0": 2.48,
+      "day 1": 14.13,
+      "other days": 0.61
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.78,
+      "day 0": 1.65,
+      "day 1": 3.44,
+      "other days": 0.72
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.74,
+      "day 0": 1.01,
+      "day 1": 1.62,
+      "other days": 0.72
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 8.62,
+     "DM": 11.63
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 1.07,
+     "DM": 6.26
+    },
+    "C2_over_garch_t_gain_pct": 9.69,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 2.37,
+      "realized_pct": 2.48
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 2.95,
+      "realized_pct": 2.48
+     },
+     "A day 1": {
+      "predicted_pct": 8.81,
+      "realized_pct": 14.13
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.74,
+      "realized_pct": 0.57
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.91,
+      "realized_pct": 0.61
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 1651,
+      "rank_correlation": 0.506
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.262,
+      "date terms only": 0.907,
+      "firms_tested": [
+       1670,
+       1670
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.34,
+      "date terms only": 0.45,
+      "firms_tested": [
+       1670,
+       1667
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.374,
+      "date terms only": 0.204,
+      "firms_tested": [
+       1670,
+       1667
+      ]
+     }
+    }
+   }
+  },
+  "CHN": {
+   "names": 1247,
+   "test_rows": 2625005,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.31,
+    "both days": 2.6
+   },
+   "parameters_pre_2016": {
+    "c0": 1.1,
+    "c1": 1.1,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.4
+    },
+    "day 1": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.3
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 1.54,
+    "day 1": 1.54
+   },
+   "kappa_test_period": {
+    "day 0": 1.24,
+    "day 1": 1.99
+   },
+   "degrees_of_freedom": {
+    "all days, median": 5.94,
+    "two days left out, median": 5.87,
+    "median_rise": -0.07,
+    "share_of_firms_with_a_rise": 0.358,
+    "two_clock_predicted_for_the_standard_fit, median": 5.83,
+    "two_clock_predicted_fall, median": 0.04,
+    "rank_correlation_of_predicted_and_realized_fall": 0.027
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 2.33,
+     "either day": 5.23
+    },
+    "0.001": {
+     "day 0": 3.22,
+     "either day": 7.56
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.02,
+      "day 0": 3.02,
+      "day 1": 5.98,
+      "other days": 1.96
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.05,
+      "day 0": 2.26,
+      "day 1": 4.98,
+      "other days": 2.01
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.01,
+      "day 0": 1.4,
+      "day 1": 2.62,
+      "other days": 2.01
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.13,
+     "DM": 2.68
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.07,
+     "DM": 1.36
+    },
+    "C2_over_garch_t_gain_pct": 0.2,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 4.73,
+      "realized_pct": 3.02
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.05,
+      "realized_pct": 3.02
+     },
+     "A day 1": {
+      "predicted_pct": 4.8,
+      "realized_pct": 5.98
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.44,
+      "realized_pct": 1.6
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.45,
+      "realized_pct": 2.01
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 1076,
+      "rank_correlation": 0.22
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.319,
+      "date terms only": 0.324,
+      "firms_tested": [
+       1247,
+       1222
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.305,
+      "date terms only": 0.217,
+      "firms_tested": [
+       1247,
+       1222
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.342,
+      "date terms only": 0.062,
+      "firms_tested": [
+       1247,
+       1222
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.86,
+      "day 0": 1.36,
+      "day 1": 3.18,
+      "other days": 0.82
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.86,
+      "day 0": 0.95,
+      "day 1": 2.56,
+      "other days": 0.84
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.84,
+      "day 0": 0.51,
+      "day 1": 1.03,
+      "other days": 0.84
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.09,
+     "DM": 1.28
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.2,
+     "DM": 2.78
+    },
+    "C2_over_garch_t_gain_pct": 0.29,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 2.2,
+      "realized_pct": 1.36
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 3.09,
+      "realized_pct": 1.36
+     },
+     "A day 1": {
+      "predicted_pct": 2.25,
+      "realized_pct": 3.18
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.98,
+      "realized_pct": 0.61
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.98,
+      "realized_pct": 0.85
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 1076,
+      "rank_correlation": 0.254
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.144,
+      "date terms only": 0.323,
+      "firms_tested": [
+       1247,
+       1222
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.14,
+      "date terms only": 0.236,
+      "firms_tested": [
+       1247,
+       1222
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.16,
+      "date terms only": 0.073,
+      "firms_tested": [
+       1247,
+       1222
+      ]
+     }
+    }
+   }
+  },
+  "IND": {
+   "names": 570,
+   "test_rows": 1230999,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.52,
+    "both days": 3.04
+   },
+   "parameters_pre_2016": {
+    "c0": 1.3,
+    "c1": 1.4,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.5
+    },
+    "day 1": {
+     "theta_no_history": 1.0,
+     "theta": 1.0,
+     "w": 0.4
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 2.41,
+    "day 1": 2.7
+   },
+   "kappa_test_period": {
+    "day 0": 2.0,
+    "day 1": 2.83
+   },
+   "degrees_of_freedom": {
+    "all days, median": 3.83,
+    "two days left out, median": 3.88,
+    "median_rise": 0.04,
+    "share_of_firms_with_a_rise": 0.628,
+    "two_clock_predicted_for_the_standard_fit, median": 3.77,
+    "two_clock_predicted_fall, median": 0.1,
+    "rank_correlation_of_predicted_and_realized_fall": 0.273
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 5.12,
+     "either day": 12.01
+    },
+    "0.001": {
+     "day 0": 8.34,
+     "either day": 19.8
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.53,
+      "day 0": 5.24,
+      "day 1": 8.82,
+      "other days": 1.35
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.54,
+      "day 0": 2.8,
+      "day 1": 4.03,
+      "other days": 1.48
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.5,
+      "day 0": 2.22,
+      "day 1": 2.47,
+      "other days": 1.48
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.51,
+     "DM": 13.23
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.24,
+     "DM": 6.58
+    },
+    "C2_over_garch_t_gain_pct": 1.75,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 7.2,
+      "realized_pct": 5.24
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 5.64,
+      "realized_pct": 5.24
+     },
+     "A day 1": {
+      "predicted_pct": 8.01,
+      "realized_pct": 8.82
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.25,
+      "realized_pct": 1.22
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.38,
+      "realized_pct": 1.38
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 541,
+      "rank_correlation": 0.5
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.74,
+      "date terms only": 0.738,
+      "firms_tested": [
+       570,
+       568
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.744,
+      "date terms only": 0.335,
+      "firms_tested": [
+       570,
+       568
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.753,
+      "date terms only": 0.187,
+      "firms_tested": [
+       570,
+       568
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.52,
+      "day 0": 2.34,
+      "day 1": 4.1,
+      "other days": 0.44
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.51,
+      "day 0": 1.09,
+      "day 1": 1.58,
+      "other days": 0.48
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.49,
+      "day 0": 0.78,
+      "day 1": 0.81,
+      "other days": 0.48
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.87,
+     "DM": 12.86
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.24,
+     "DM": 4.7
+    },
+    "C2_over_garch_t_gain_pct": 2.11,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 3.55,
+      "realized_pct": 2.34
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 2.78,
+      "realized_pct": 2.34
+     },
+     "A day 1": {
+      "predicted_pct": 4.11,
+      "realized_pct": 4.1
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.89,
+      "realized_pct": 0.38
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.94,
+      "realized_pct": 0.45
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 541,
+      "rank_correlation": 0.495
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.67,
+      "date terms only": 0.644,
+      "firms_tested": [
+       570,
+       568
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.686,
+      "date terms only": 0.291,
+      "firms_tested": [
+       570,
+       567
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.711,
+      "date terms only": 0.176,
+      "firms_tested": [
+       570,
+       567
+      ]
+     }
+    }
+   }
+  },
+  "KOR": {
+   "names": 551,
+   "test_rows": 1188634,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.3,
+    "both days": 2.61
+   },
+   "parameters_pre_2016": {
+    "c0": 1.0,
+    "c1": 1.4,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.8
+    },
+    "day 1": {
+     "theta_no_history": 0.5,
+     "theta": 1.0,
+     "w": 0.5
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 1.36,
+    "day 1": 2.48
+   },
+   "kappa_test_period": {
+    "day 0": 1.37,
+    "day 1": 2.38
+   },
+   "degrees_of_freedom": {
+    "all days, median": 3.92,
+    "two days left out, median": 3.98,
+    "median_rise": 0.01,
+    "share_of_firms_with_a_rise": 0.528,
+    "two_clock_predicted_for_the_standard_fit, median": 3.93,
+    "two_clock_predicted_fall, median": 0.05,
+    "rank_correlation_of_predicted_and_realized_fall": 0.236
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 2.1,
+     "either day": 6.11
+    },
+    "0.001": {
+     "day 0": 2.66,
+     "either day": 8.98
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.65,
+      "day 0": 2.46,
+      "day 1": 5.89,
+      "other days": 1.58
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.67,
+      "day 0": 2.51,
+      "day 1": 2.8,
+      "other days": 1.64
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.64,
+      "day 0": 1.48,
+      "day 1": 2.16,
+      "other days": 1.64
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.4,
+     "DM": 5.61
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": -0.06,
+     "DM": -1.93
+    },
+    "C2_over_garch_t_gain_pct": 0.34,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 3.8,
+      "realized_pct": 2.46
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 4.66,
+      "realized_pct": 2.46
+     },
+     "A day 1": {
+      "predicted_pct": 7.87,
+      "realized_pct": 5.89
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.44,
+      "realized_pct": 1.47
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.45,
+      "realized_pct": 1.59
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 511,
+      "rank_correlation": 0.396
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.681,
+      "date terms only": 0.374,
+      "firms_tested": [
+       551,
+       548
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.664,
+      "date terms only": 0.186,
+      "firms_tested": [
+       551,
+       548
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.682,
+      "date terms only": 0.091,
+      "firms_tested": [
+       551,
+       548
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.55,
+      "day 0": 1.04,
+      "day 1": 3.15,
+      "other days": 0.51
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.55,
+      "day 0": 1.07,
+      "day 1": 1.22,
+      "other days": 0.54
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.54,
+      "day 0": 0.67,
+      "day 1": 0.83,
+      "other days": 0.54
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.63,
+     "DM": 6.08
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": -0.05,
+     "DM": -1.01
+    },
+    "C2_over_garch_t_gain_pct": 0.59,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 1.63,
+      "realized_pct": 1.04
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 2.26,
+      "realized_pct": 1.04
+     },
+     "A day 1": {
+      "predicted_pct": 4.03,
+      "realized_pct": 3.15
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.97,
+      "realized_pct": 0.47
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.98,
+      "realized_pct": 0.52
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 511,
+      "rank_correlation": 0.404
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.633,
+      "date terms only": 0.413,
+      "firms_tested": [
+       551,
+       547
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.63,
+      "date terms only": 0.225,
+      "firms_tested": [
+       551,
+       547
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.646,
+      "date terms only": 0.126,
+      "firms_tested": [
+       551,
+       547
+      ]
+     }
+    }
+   }
+  },
+  "TWN": {
+   "names": 507,
+   "test_rows": 1087350,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.35,
+    "both days": 2.68
+   },
+   "parameters_pre_2016": {
+    "c0": 1.1,
+    "c1": 1.3,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.7
+    },
+    "day 1": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.5
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 1.24,
+    "day 1": 1.69
+   },
+   "kappa_test_period": {
+    "day 0": 1.41,
+    "day 1": 2.43
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.2,
+    "two days left out, median": 4.17,
+    "median_rise": -0.01,
+    "share_of_firms_with_a_rise": 0.436,
+    "two_clock_predicted_for_the_standard_fit, median": 4.15,
+    "two_clock_predicted_fall, median": 0.02,
+    "rank_correlation_of_predicted_and_realized_fall": 0.061
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 2.07,
+     "either day": 5.92
+    },
+    "0.001": {
+     "day 0": 2.63,
+     "either day": 9.08
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.75,
+      "day 0": 3.53,
+      "day 1": 6.02,
+      "other days": 1.66
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.76,
+      "day 0": 2.72,
+      "day 1": 3.41,
+      "other days": 1.72
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.74,
+      "day 0": 1.95,
+      "day 1": 2.71,
+      "other days": 1.72
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.36,
+     "DM": 5.13
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.09,
+     "DM": 2.53
+    },
+    "C2_over_garch_t_gain_pct": 0.46,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 3.35,
+      "realized_pct": 3.53
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 5.19,
+      "realized_pct": 3.53
+     },
+     "A day 1": {
+      "predicted_pct": 5.15,
+      "realized_pct": 6.02
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.45,
+      "realized_pct": 1.46
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.46,
+      "realized_pct": 1.69
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 465,
+      "rank_correlation": 0.305
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.617,
+      "date terms only": 0.418,
+      "firms_tested": [
+       507,
+       507
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.598,
+      "date terms only": 0.185,
+      "firms_tested": [
+       507,
+       507
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.621,
+      "date terms only": 0.112,
+      "firms_tested": [
+       507,
+       507
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.67,
+      "day 0": 1.51,
+      "day 1": 3.15,
+      "other days": 0.63
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.67,
+      "day 0": 1.13,
+      "day 1": 1.75,
+      "other days": 0.65
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.66,
+      "day 0": 0.78,
+      "day 1": 1.18,
+      "other days": 0.65
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 0.58,
+     "DM": 5.85
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.16,
+     "DM": 2.86
+    },
+    "C2_over_garch_t_gain_pct": 0.74,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 1.41,
+      "realized_pct": 1.51
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 2.54,
+      "realized_pct": 1.51
+     },
+     "A day 1": {
+      "predicted_pct": 2.39,
+      "realized_pct": 3.15
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.99,
+      "realized_pct": 0.55
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.98,
+      "realized_pct": 0.64
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 465,
+      "rank_correlation": 0.258
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.398,
+      "date terms only": 0.387,
+      "firms_tested": [
+       507,
+       506
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.396,
+      "date terms only": 0.221,
+      "firms_tested": [
+       507,
+       506
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.424,
+      "date terms only": 0.128,
+      "firms_tested": [
+       507,
+       506
+      ]
+     }
+    }
+   }
+  },
+  "GBR": {
+   "names": 281,
+   "test_rows": 585815,
+   "share_of_days_flagged_pct": {
+    "day 0": 0.83,
+    "both days": 1.65
+   },
+   "parameters_pre_2016": {
+    "c0": 2.6,
+    "c1": 1.1,
+    "day 0": {
+     "theta_no_history": 3.0,
+     "theta": 2.5,
+     "w": 0.2
+    },
+    "day 1": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.0
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 8.2,
+    "day 1": 1.87
+   },
+   "kappa_test_period": {
+    "day 0": 10.35,
+    "day 1": 2.11
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.39,
+    "two days left out, median": 4.61,
+    "median_rise": 0.18,
+    "share_of_firms_with_a_rise": 0.829,
+    "two_clock_predicted_for_the_standard_fit, median": 4.29,
+    "two_clock_predicted_fall, median": 0.32,
+    "rank_correlation_of_predicted_and_realized_fall": 0.45
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 11.47,
+     "either day": 13.08
+    },
+    "0.001": {
+     "day 0": 24.6,
+     "either day": 25.73
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.55,
+      "day 0": 20.4,
+      "day 1": 5.97,
+      "other days": 2.38
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.63,
+      "day 0": 5.22,
+      "day 1": 7.06,
+      "other days": 2.57
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.62,
+      "day 0": 5.97,
+      "day 1": 4.27,
+      "other days": 2.57
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.91,
+     "DM": 13.3
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.14,
+     "DM": 2.17
+    },
+    "C2_over_garch_t_gain_pct": 3.05,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 19.9,
+      "realized_pct": 20.4
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 15.74,
+      "realized_pct": 20.4
+     },
+     "A day 1": {
+      "predicted_pct": 4.38,
+      "realized_pct": 5.97
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.92,
+      "realized_pct": 2.15
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.38,
+      "realized_pct": 2.39
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 252,
+      "rank_correlation": 0.33
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.217,
+      "date terms only": 0.795,
+      "firms_tested": [
+       281,
+       268
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.221,
+      "date terms only": 0.34,
+      "firms_tested": [
+       281,
+       268
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.221,
+      "date terms only": 0.261,
+      "firms_tested": [
+       281,
+       268
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.07,
+      "day 0": 15.72,
+      "day 1": 2.84,
+      "other days": 0.93
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.07,
+      "day 0": 2.65,
+      "day 1": 3.69,
+      "other days": 1.04
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.06,
+      "day 0": 3.04,
+      "day 1": 1.97,
+      "other days": 1.04
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 4.76,
+     "DM": 12.28
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.16,
+     "DM": 1.61
+    },
+    "C2_over_garch_t_gain_pct": 4.92,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 13.8,
+      "realized_pct": 15.72
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 10.37,
+      "realized_pct": 15.72
+     },
+     "A day 1": {
+      "predicted_pct": 1.99,
+      "realized_pct": 2.84
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.73,
+      "realized_pct": 0.83
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.92,
+      "realized_pct": 0.94
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 252,
+      "rank_correlation": 0.332
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.26,
+      "date terms only": 0.791,
+      "firms_tested": [
+       281,
+       268
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.263,
+      "date terms only": 0.343,
+      "firms_tested": [
+       281,
+       268
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.249,
+      "date terms only": 0.239,
+      "firms_tested": [
+       281,
+       268
+      ]
+     }
+    }
+   }
+  },
+  "DEU": {
+   "names": 202,
+   "test_rows": 445401,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.48,
+    "both days": 2.96
+   },
+   "parameters_pre_2016": {
+    "c0": 1.9,
+    "c1": 1.1,
+    "day 0": {
+     "theta_no_history": 1.5,
+     "theta": 1.5,
+     "w": 0.5
+    },
+    "day 1": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.5
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 4.11,
+    "day 1": 1.38
+   },
+   "kappa_test_period": {
+    "day 0": 4.43,
+    "day 1": 2.08
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.05,
+    "two days left out, median": 4.12,
+    "median_rise": 0.11,
+    "share_of_firms_with_a_rise": 0.777,
+    "two_clock_predicted_for_the_standard_fit, median": 3.97,
+    "two_clock_predicted_fall, median": 0.16,
+    "rank_correlation_of_predicted_and_realized_fall": 0.565
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 9.97,
+     "either day": 12.67
+    },
+    "0.001": {
+     "day 0": 18.54,
+     "either day": 21.56
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.34,
+      "day 0": 12.14,
+      "day 1": 4.82,
+      "other days": 2.16
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.38,
+      "day 0": 3.57,
+      "day 1": 4.99,
+      "other days": 2.33
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.36,
+      "day 0": 3.4,
+      "day 1": 3.33,
+      "other days": 2.33
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.67,
+     "DM": 10.71
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.3,
+     "DM": 5.36
+    },
+    "C2_over_garch_t_gain_pct": 1.97,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 12.25,
+      "realized_pct": 12.14
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 11.0,
+      "realized_pct": 12.14
+     },
+     "A day 1": {
+      "predicted_pct": 3.42,
+      "realized_pct": 4.82
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.2,
+      "realized_pct": 1.78
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.36,
+      "realized_pct": 2.22
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 190,
+      "rank_correlation": 0.651
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.322,
+      "date terms only": 0.603,
+      "firms_tested": [
+       202,
+       199
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.317,
+      "date terms only": 0.266,
+      "firms_tested": [
+       202,
+       199
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.317,
+      "date terms only": 0.161,
+      "firms_tested": [
+       202,
+       199
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.95,
+      "day 0": 7.92,
+      "day 1": 2.43,
+      "other days": 0.83
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.95,
+      "day 0": 1.78,
+      "day 1": 2.79,
+      "other days": 0.91
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.93,
+      "day 0": 1.3,
+      "day 1": 1.5,
+      "other days": 0.91
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.54,
+     "DM": 10.28
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.38,
+     "DM": 4.57
+    },
+    "C2_over_garch_t_gain_pct": 2.92,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 7.09,
+      "realized_pct": 7.92
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.52,
+      "realized_pct": 7.92
+     },
+     "A day 1": {
+      "predicted_pct": 1.45,
+      "realized_pct": 2.43
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.86,
+      "realized_pct": 0.61
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.92,
+      "realized_pct": 0.86
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 190,
+      "rank_correlation": 0.676
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.307,
+      "date terms only": 0.638,
+      "firms_tested": [
+       202,
+       199
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.356,
+      "date terms only": 0.296,
+      "firms_tested": [
+       202,
+       199
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.347,
+      "date terms only": 0.156,
+      "firms_tested": [
+       202,
+       199
+      ]
+     }
+    }
+   }
+  },
+  "FRA": {
+   "names": 193,
+   "test_rows": 413825,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.08,
+    "both days": 2.16
+   },
+   "parameters_pre_2016": {
+    "c0": 1.8,
+    "c1": 1.7,
+    "day 0": {
+     "theta_no_history": 1.5,
+     "theta": 1.0,
+     "w": 0.6
+    },
+    "day 1": {
+     "theta_no_history": 1.5,
+     "theta": 1.0,
+     "w": 0.4
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 3.93,
+    "day 1": 3.19
+   },
+   "kappa_test_period": {
+    "day 0": 0.15,
+    "day 1": 0.16
+   },
+   "degrees_of_freedom": {
+    "all days, median": 3.83,
+    "two days left out, median": 4.0,
+    "median_rise": 0.11,
+    "share_of_firms_with_a_rise": 0.808,
+    "two_clock_predicted_for_the_standard_fit, median": 3.83,
+    "two_clock_predicted_fall, median": 0.16,
+    "rank_correlation_of_predicted_and_realized_fall": 0.64
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 6.59,
+     "either day": 12.68
+    },
+    "0.001": {
+     "day 0": 13.42,
+     "either day": 26.0
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.52,
+      "day 0": 9.41,
+      "day 1": 10.69,
+      "other days": 2.35
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.57,
+      "day 0": 3.59,
+      "day 1": 4.89,
+      "other days": 2.53
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.57,
+      "day 0": 3.31,
+      "day 1": 4.69,
+      "other days": 2.53
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.73,
+     "DM": 7.53
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.48,
+     "DM": 5.37
+    },
+    "C2_over_garch_t_gain_pct": 2.21,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 11.39,
+      "realized_pct": 9.41
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 9.0,
+      "realized_pct": 9.41
+     },
+     "A day 1": {
+      "predicted_pct": 9.06,
+      "realized_pct": 10.69
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.11,
+      "realized_pct": 2.17
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.37,
+      "realized_pct": 2.37
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 181,
+      "rank_correlation": 0.654
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.254,
+      "date terms only": 0.683,
+      "firms_tested": [
+       193,
+       189
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.29,
+      "date terms only": 0.296,
+      "firms_tested": [
+       193,
+       189
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.29,
+      "date terms only": 0.201,
+      "firms_tested": [
+       193,
+       189
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.01,
+      "day 0": 6.06,
+      "day 1": 6.61,
+      "other days": 0.89
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.02,
+      "day 0": 1.96,
+      "day 1": 2.68,
+      "other days": 0.99
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.01,
+      "day 0": 1.61,
+      "day 1": 1.96,
+      "other days": 0.99
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.8,
+     "DM": 8.12
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.74,
+     "DM": 4.9
+    },
+    "C2_over_garch_t_gain_pct": 3.53,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 6.38,
+      "realized_pct": 6.06
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 5.24,
+      "realized_pct": 6.06
+     },
+     "A day 1": {
+      "predicted_pct": 4.78,
+      "realized_pct": 6.61
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.82,
+      "realized_pct": 0.78
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.92,
+      "realized_pct": 0.9
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 181,
+      "rank_correlation": 0.728
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.311,
+      "date terms only": 0.654,
+      "firms_tested": [
+       193,
+       188
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.342,
+      "date terms only": 0.271,
+      "firms_tested": [
+       193,
+       188
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.342,
+      "date terms only": 0.197,
+      "firms_tested": [
+       193,
+       188
+      ]
+     }
+    }
+   }
+  },
+  "HKG": {
+   "names": 168,
+   "test_rows": 355328,
+   "share_of_days_flagged_pct": {
+    "day 0": 0.82,
+    "both days": 1.64
+   },
+   "parameters_pre_2016": {
+    "c0": 1.2,
+    "c1": 1.8,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.1
+    },
+    "day 1": {
+     "theta_no_history": 1.5,
+     "theta": 1.0,
+     "w": 0.4
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 1.87,
+    "day 1": 4.07
+   },
+   "kappa_test_period": {
+    "day 0": 1.91,
+    "day 1": 5.39
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.33,
+    "two days left out, median": 4.47,
+    "median_rise": 0.06,
+    "share_of_firms_with_a_rise": 0.661,
+    "two_clock_predicted_for_the_standard_fit, median": 4.35,
+    "two_clock_predicted_fall, median": 0.13,
+    "rank_correlation_of_predicted_and_realized_fall": 0.122
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 2.24,
+     "either day": 7.96
+    },
+    "0.001": {
+     "day 0": 3.81,
+     "either day": 17.26
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.84,
+      "day 0": 4.29,
+      "day 1": 10.75,
+      "other days": 1.74
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 1.84,
+      "day 0": 3.02,
+      "day 1": 3.78,
+      "other days": 1.82
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 1.84,
+      "day 0": 2.09,
+      "day 1": 3.78,
+      "other days": 1.82
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.13,
+     "DM": 7.72
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.07,
+     "DM": 1.49
+    },
+    "C2_over_garch_t_gain_pct": 1.2,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 5.74,
+      "realized_pct": 4.29
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.03,
+      "realized_pct": 4.29
+     },
+     "A day 1": {
+      "predicted_pct": 12.36,
+      "realized_pct": 10.75
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.21,
+      "realized_pct": 1.43
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.43,
+      "realized_pct": 1.77
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 153,
+      "rank_correlation": 0.292
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.536,
+      "date terms only": 0.636,
+      "firms_tested": [
+       168,
+       162
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.554,
+      "date terms only": 0.235,
+      "firms_tested": [
+       168,
+       162
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.56,
+      "date terms only": 0.198,
+      "firms_tested": [
+       168,
+       162
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.67,
+      "day 0": 2.4,
+      "day 1": 6.83,
+      "other days": 0.61
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.67,
+      "day 0": 1.75,
+      "day 1": 1.72,
+      "other days": 0.65
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.66,
+      "day 0": 1.13,
+      "day 1": 1.96,
+      "other days": 0.65
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.79,
+     "DM": 7.67
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.11,
+     "DM": 1.76
+    },
+    "C2_over_garch_t_gain_pct": 1.89,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 2.71,
+      "realized_pct": 2.4
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 2.94,
+      "realized_pct": 2.4
+     },
+     "A day 1": {
+      "predicted_pct": 7.3,
+      "realized_pct": 6.83
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.87,
+      "realized_pct": 0.45
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.96,
+      "realized_pct": 0.62
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 153,
+      "rank_correlation": 0.275
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.482,
+      "date terms only": 0.627,
+      "firms_tested": [
+       168,
+       161
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.524,
+      "date terms only": 0.286,
+      "firms_tested": [
+       168,
+       161
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.518,
+      "date terms only": 0.236,
+      "firms_tested": [
+       168,
+       161
+      ]
+     }
+    }
+   }
+  },
+  "AUS": {
+   "names": 142,
+   "test_rows": 297730,
+   "share_of_days_flagged_pct": {
+    "day 0": 0.76,
+    "both days": 1.53
+   },
+   "parameters_pre_2016": {
+    "c0": 1.4,
+    "c1": 2.2,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.2
+    },
+    "day 1": {
+     "theta_no_history": 3.0,
+     "theta": 3.5,
+     "w": 0.6
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 2.89,
+    "day 1": 6.04
+   },
+   "kappa_test_period": {
+    "day 0": 3.38,
+    "day 1": 8.43
+   },
+   "degrees_of_freedom": {
+    "all days, median": 5.6,
+    "two days left out, median": 6.08,
+    "median_rise": 0.23,
+    "share_of_firms_with_a_rise": 0.754,
+    "two_clock_predicted_for_the_standard_fit, median": 5.54,
+    "two_clock_predicted_fall, median": 0.54,
+    "rank_correlation_of_predicted_and_realized_fall": 0.272
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 3.59,
+     "either day": 11.78
+    },
+    "0.001": {
+     "day 0": 7.4,
+     "either day": 26.71
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.27,
+      "day 0": 6.18,
+      "day 1": 17.44,
+      "other days": 2.11
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.34,
+      "day 0": 3.9,
+      "day 1": 6.35,
+      "other days": 2.3
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.32,
+      "day 0": 3.51,
+      "day 1": 4.15,
+      "other days": 2.3
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.36,
+     "DM": 7.17
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.4,
+     "DM": 3.82
+    },
+    "C2_over_garch_t_gain_pct": 2.76,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 9.72,
+      "realized_pct": 6.18
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 7.12,
+      "realized_pct": 6.18
+     },
+     "A day 1": {
+      "predicted_pct": 16.95,
+      "realized_pct": 17.44
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.9,
+      "realized_pct": 2.12
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.38,
+      "realized_pct": 2.11
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 129,
+      "rank_correlation": 0.493
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.296,
+      "date terms only": 0.793,
+      "firms_tested": [
+       142,
+       135
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.246,
+      "date terms only": 0.304,
+      "firms_tested": [
+       142,
+       135
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.246,
+      "date terms only": 0.2,
+      "firms_tested": [
+       142,
+       135
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.98,
+      "day 0": 4.19,
+      "day 1": 13.42,
+      "other days": 0.86
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.98,
+      "day 0": 2.46,
+      "day 1": 3.05,
+      "other days": 0.95
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.97,
+      "day 0": 2.03,
+      "day 1": 1.4,
+      "other days": 0.95
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 4.11,
+     "DM": 6.93
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.55,
+     "DM": 3.21
+    },
+    "C2_over_garch_t_gain_pct": 4.67,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 5.42,
+      "realized_pct": 4.19
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 3.8,
+      "realized_pct": 4.19
+     },
+     "A day 1": {
+      "predicted_pct": 11.5,
+      "realized_pct": 13.42
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.72,
+      "realized_pct": 0.79
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.92,
+      "realized_pct": 0.86
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 129,
+      "rank_correlation": 0.49
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.211,
+      "date terms only": 0.8,
+      "firms_tested": [
+       142,
+       135
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.239,
+      "date terms only": 0.326,
+      "firms_tested": [
+       142,
+       135
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.246,
+      "date terms only": 0.215,
+      "firms_tested": [
+       142,
+       135
+      ]
+     }
+    }
+   }
+  },
+  "ITA": {
+   "names": 125,
+   "test_rows": 251432,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.46,
+    "both days": 2.92
+   },
+   "parameters_pre_2016": {
+    "c0": 1.3,
+    "c1": 1.4,
+    "day 0": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.3
+    },
+    "day 1": {
+     "theta_no_history": 1.0,
+     "theta": 0.5,
+     "w": 0.3
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 2.11,
+    "day 1": 2.33
+   },
+   "kappa_test_period": {
+    "day 0": 2.78,
+    "day 1": 3.3
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.55,
+    "two days left out, median": 4.7,
+    "median_rise": 0.04,
+    "share_of_firms_with_a_rise": 0.6,
+    "two_clock_predicted_for_the_standard_fit, median": 4.59,
+    "two_clock_predicted_fall, median": 0.11,
+    "rank_correlation_of_predicted_and_realized_fall": 0.244
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 5.53,
+     "either day": 10.71
+    },
+    "0.001": {
+     "day 0": 8.26,
+     "either day": 19.01
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.24,
+      "day 0": 7.36,
+      "day 1": 7.55,
+      "other days": 2.09
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.26,
+      "day 0": 4.21,
+      "day 1": 4.36,
+      "other days": 2.21
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.25,
+      "day 0": 3.55,
+      "day 1": 3.9,
+      "other days": 2.21
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.14,
+     "DM": 6.51
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.26,
+     "DM": 2.73
+    },
+    "C2_over_garch_t_gain_pct": 1.4,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 6.65,
+      "realized_pct": 7.36
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.66,
+      "realized_pct": 7.36
+     },
+     "A day 1": {
+      "predicted_pct": 7.05,
+      "realized_pct": 7.55
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.24,
+      "realized_pct": 1.91
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.42,
+      "realized_pct": 2.11
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 108,
+      "rank_correlation": 0.271
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.36,
+      "date terms only": 0.545,
+      "firms_tested": [
+       125,
+       123
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.344,
+      "date terms only": 0.268,
+      "firms_tested": [
+       125,
+       123
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.344,
+      "date terms only": 0.187,
+      "firms_tested": [
+       125,
+       123
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.88,
+      "day 0": 3.9,
+      "day 1": 4.45,
+      "other days": 0.79
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.88,
+      "day 0": 1.98,
+      "day 1": 2.35,
+      "other days": 0.84
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.87,
+      "day 0": 1.6,
+      "day 1": 1.84,
+      "other days": 0.84
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 1.68,
+     "DM": 5.42
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.36,
+     "DM": 2.23
+    },
+    "C2_over_garch_t_gain_pct": 2.04,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 3.27,
+      "realized_pct": 3.9
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 3.44,
+      "realized_pct": 3.9
+     },
+     "A day 1": {
+      "predicted_pct": 3.57,
+      "realized_pct": 4.45
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.88,
+      "realized_pct": 0.68
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.96,
+      "realized_pct": 0.81
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 108,
+      "rank_correlation": 0.404
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.312,
+      "date terms only": 0.545,
+      "firms_tested": [
+       125,
+       123
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.336,
+      "date terms only": 0.279,
+      "firms_tested": [
+       125,
+       122
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.328,
+      "date terms only": 0.221,
+      "firms_tested": [
+       125,
+       122
+      ]
+     }
+    }
+   }
+  },
+  "SWE": {
+   "names": 121,
+   "test_rows": 254784,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.58,
+    "both days": 3.15
+   },
+   "parameters_pre_2016": {
+    "c0": 2.4,
+    "c1": 1.1,
+    "day 0": {
+     "theta_no_history": 3.5,
+     "theta": 3.0,
+     "w": 0.3
+    },
+    "day 1": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.1
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 8.08,
+    "day 1": 1.87
+   },
+   "kappa_test_period": {
+    "day 0": 10.03,
+    "day 1": 2.46
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.53,
+    "two days left out, median": 5.25,
+    "median_rise": 0.5,
+    "share_of_firms_with_a_rise": 0.934,
+    "two_clock_predicted_for_the_standard_fit, median": 4.5,
+    "two_clock_predicted_fall, median": 0.75,
+    "rank_correlation_of_predicted_and_realized_fall": 0.616
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 22.47,
+     "either day": 26.09
+    },
+    "0.001": {
+     "day 0": 47.84,
+     "either day": 50.26
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.27,
+      "day 0": 22.15,
+      "day 1": 4.81,
+      "other days": 1.91
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.42,
+      "day 0": 6.5,
+      "day 1": 7.03,
+      "other days": 2.28
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.35,
+      "day 0": 4.91,
+      "day 1": 3.96,
+      "other days": 2.28
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 6.65,
+     "DM": 10.8
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.84,
+     "DM": 6.27
+    },
+    "C2_over_garch_t_gain_pct": 7.49,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 19.81,
+      "realized_pct": 22.15
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 17.02,
+      "realized_pct": 22.15
+     },
+     "A day 1": {
+      "predicted_pct": 4.14,
+      "realized_pct": 4.81
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.75,
+      "realized_pct": 1.31
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.2,
+      "realized_pct": 2.01
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 116,
+      "rank_correlation": 0.419
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.298,
+      "date terms only": 0.917,
+      "firms_tested": [
+       121,
+       120
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.273,
+      "date terms only": 0.592,
+      "firms_tested": [
+       121,
+       120
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.281,
+      "date terms only": 0.3,
+      "firms_tested": [
+       121,
+       120
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.97,
+      "day 0": 16.48,
+      "day 1": 2.29,
+      "other days": 0.7
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.99,
+      "day 0": 2.87,
+      "day 1": 3.4,
+      "other days": 0.92
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.95,
+      "day 0": 2.12,
+      "day 1": 1.74,
+      "other days": 0.92
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 10.21,
+     "DM": 10.02
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 1.07,
+     "DM": 5.84
+    },
+    "C2_over_garch_t_gain_pct": 11.27,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 13.7,
+      "realized_pct": 16.48
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 11.42,
+      "realized_pct": 16.48
+     },
+     "A day 1": {
+      "predicted_pct": 1.83,
+      "realized_pct": 2.29
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.64,
+      "realized_pct": 0.37
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.81,
+      "realized_pct": 0.76
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 116,
+      "rank_correlation": 0.435
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.273,
+      "date terms only": 0.875,
+      "firms_tested": [
+       121,
+       120
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.264,
+      "date terms only": 0.504,
+      "firms_tested": [
+       121,
+       119
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.264,
+      "date terms only": 0.261,
+      "firms_tested": [
+       121,
+       119
+      ]
+     }
+    }
+   }
+  },
+  "CHE": {
+   "names": 105,
+   "test_rows": 232091,
+   "share_of_days_flagged_pct": {
+    "day 0": 0.99,
+    "both days": 1.98
+   },
+   "parameters_pre_2016": {
+    "c0": 2.4,
+    "c1": 1.3,
+    "day 0": {
+     "theta_no_history": 3.0,
+     "theta": 4.0,
+     "w": 0.6
+    },
+    "day 1": {
+     "theta_no_history": 0.5,
+     "theta": 0.5,
+     "w": 0.4
+    }
+   },
+   "kappa_pre_2016": {
+    "day 0": 5.98,
+    "day 1": 2.0
+   },
+   "kappa_test_period": {
+    "day 0": 7.15,
+    "day 1": 2.8
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.06,
+    "two days left out, median": 4.23,
+    "median_rise": 0.09,
+    "share_of_firms_with_a_rise": 0.733,
+    "two_clock_predicted_for_the_standard_fit, median": 4.02,
+    "two_clock_predicted_fall, median": 0.21,
+    "rank_correlation_of_predicted_and_realized_fall": 0.688
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 10.29,
+     "either day": 12.62
+    },
+    "0.001": {
+     "day 0": 25.34,
+     "either day": 27.55
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.55,
+      "day 0": 17.32,
+      "day 1": 6.1,
+      "other days": 2.37
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.59,
+      "day 0": 4.08,
+      "day 1": 5.21,
+      "other days": 2.55
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.57,
+      "day 0": 3.32,
+      "day 1": 3.59,
+      "other days": 2.55
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.63,
+     "DM": 9.1
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.27,
+     "DM": 2.62
+    },
+    "C2_over_garch_t_gain_pct": 2.9,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 16.1,
+      "realized_pct": 17.32
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 16.34,
+      "realized_pct": 17.32
+     },
+     "A day 1": {
+      "predicted_pct": 4.86,
+      "realized_pct": 6.1
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 1.98,
+      "realized_pct": 2.31
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.39,
+      "realized_pct": 2.38
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 104,
+      "rank_correlation": 0.613
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.21,
+      "date terms only": 0.762,
+      "firms_tested": [
+       105,
+       105
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.229,
+      "date terms only": 0.267,
+      "firms_tested": [
+       105,
+       105
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.219,
+      "date terms only": 0.124,
+      "firms_tested": [
+       105,
+       105
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.99,
+      "day 0": 12.43,
+      "day 1": 2.96,
+      "other days": 0.86
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.97,
+      "day 0": 1.88,
+      "day 1": 2.24,
+      "other days": 0.95
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.96,
+      "day 0": 1.12,
+      "day 1": 1.71,
+      "other days": 0.95
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 4.36,
+     "DM": 8.99
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.23,
+     "DM": 1.41
+    },
+    "C2_over_garch_t_gain_pct": 4.59,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 10.2,
+      "realized_pct": 12.43
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 10.88,
+      "realized_pct": 12.43
+     },
+     "A day 1": {
+      "predicted_pct": 2.24,
+      "realized_pct": 2.96
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.76,
+      "realized_pct": 0.85
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.93,
+      "realized_pct": 0.86
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 104,
+      "rank_correlation": 0.654
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.219,
+      "date terms only": 0.743,
+      "firms_tested": [
+       105,
+       105
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.257,
+      "date terms only": 0.181,
+      "firms_tested": [
+       105,
+       105
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.257,
+      "date terms only": 0.171,
+      "firms_tested": [
+       105,
+       105
+      ]
+     }
+    }
+   }
+  },
+  "pooled": {
+   "names": 5882,
+   "test_rows": 12503304,
+   "share_of_days_flagged_pct": {
+    "day 0": 1.27,
+    "both days": 2.53
+   },
+   "parameters_pre_2016": null,
+   "kappa_pre_2016": {
+    "day 0": 2.24,
+    "day 1": 3.03
+   },
+   "kappa_test_period": {
+    "day 0": 1.25,
+    "day 1": 2.43
+   },
+   "degrees_of_freedom": {
+    "all days, median": 4.68,
+    "two days left out, median": 4.84,
+    "median_rise": 0.05,
+    "share_of_firms_with_a_rise": 0.634,
+    "two_clock_predicted_for_the_standard_fit, median": 4.62,
+    "two_clock_predicted_fall, median": 0.12,
+    "rank_correlation_of_predicted_and_realized_fall": 0.515
+   },
+   "share_of_extreme_days_by_standardized_return_that_are_flagged_pct": {
+    "0.01": {
+     "day 0": 4.36,
+     "either day": 11.6
+    },
+    "0.001": {
+     "day 0": 7.53,
+     "either day": 22.21
+    }
+   },
+   "0.025": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.02,
+      "day 0": 5.66,
+      "day 1": 11.38,
+      "other days": 1.84
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 2.04,
+      "day 0": 3.07,
+      "day 1": 5.33,
+      "other days": 1.98
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 2.01,
+      "day 0": 2.28,
+      "day 1": 3.38,
+      "other days": 1.98
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 2.22,
+     "DM": 15.51
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.35,
+     "DM": 8.52
+    },
+    "C2_over_garch_t_gain_pct": 2.57,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 6.49,
+      "realized_pct": 5.66
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 6.73,
+      "realized_pct": 5.66
+     },
+     "A day 1": {
+      "predicted_pct": 9.02,
+      "realized_pct": 11.38
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 2.17,
+      "realized_pct": 1.59
+     },
+     "B later ordinary days": {
+      "predicted_pct": 2.4,
+      "realized_pct": 1.88
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 5477,
+      "rank_correlation": 0.523
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.437,
+      "date terms only": 0.634,
+      "firms_tested": [
+       5882,
+       5816
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.431,
+      "date terms only": 0.32,
+      "firms_tested": [
+       5882,
+       5816
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.452,
+      "date terms only": 0.16,
+      "firms_tested": [
+       5882,
+       5816
+      ]
+     }
+    }
+   },
+   "0.01": {
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.8,
+      "day 0": 3.24,
+      "day 1": 7.22,
+      "other days": 0.68
+     },
+     "calendar GARCH-t (C1)": {
+      "all days": 0.78,
+      "day 0": 1.45,
+      "day 1": 2.59,
+      "other days": 0.75
+     },
+     "with the firm's announcement variance (C2)": {
+      "all days": 0.76,
+      "day 0": 0.98,
+      "day 1": 1.33,
+      "other days": 0.75
+     }
+    },
+    "C1_over_garch_t": {
+     "gain_pct": 3.5,
+     "DM": 15.03
+    },
+    "C2_over_C1": {
+     "points_of_garch_t_loss": 0.45,
+     "DM": 8.1
+    },
+    "C2_over_garch_t_gain_pct": 3.96,
+    "two_clock": {
+     "A day 0": {
+      "predicted_pct": 3.37,
+      "realized_pct": 3.24
+     },
+     "A day 0, firm-level variance": {
+      "predicted_pct": 3.6,
+      "realized_pct": 3.24
+     },
+     "A day 1": {
+      "predicted_pct": 5.11,
+      "realized_pct": 7.22
+     },
+     "B days 2 to 10 after": {
+      "predicted_pct": 0.86,
+      "realized_pct": 0.56
+     },
+     "B later ordinary days": {
+      "predicted_pct": 0.94,
+      "realized_pct": 0.69
+     },
+     "cross_section_of_day_0_breach_rates": {
+      "firms": 5477,
+      "rank_correlation": 0.542
+     }
+    },
+    "tests_share_of_firms_rejected_at_5pct": {
+     "GARCH-t": {
+      "UC": 0.332,
+      "date terms only": 0.623,
+      "firms_tested": [
+       5882,
+       5812
+      ]
+     },
+     "calendar GARCH-t (C1)": {
+      "UC": 0.36,
+      "date terms only": 0.318,
+      "firms_tested": [
+       5882,
+       5806
+      ]
+     },
+     "with the firm's announcement variance (C2)": {
+      "UC": 0.379,
+      "date terms only": 0.162,
+      "firms_tested": [
+       5882,
+       5806
+      ]
+     }
+    }
+   }
+  }
+ },
+ "across_countries_timed_2.5pct": {
+  "rank_correlation_of_predicted_and_realized_reaction_day_breach": 0.945,
+  "countries_within_4_points": 12,
+  "countries": 13
+ }
+}
