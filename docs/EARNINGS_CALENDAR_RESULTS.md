@@ -2467,3 +2467,82 @@ what the model gains over GARCH-t is the date.
 | D2 | The date is worth to the hybrid within 1.5 points of what it is worth to the feed-forward network, DM above 4 | Holds (2.81 against 3.11; 8.07 against 8.52; 5.88 against 5.65) |
 | D3 | With the date, the classical model within 1.5% of the hybrid either way; lower loss on reaction days on each panel | Holds (+0.06%, +0.77%, -0.15%; +3.6%, +8.8%, +7.4%) |
 | D4 | The classical model's gain at least 85% of the hybrid's on each panel at 2.5% | Holds (101%, 108%, 98%) |
+
+## 32. How much of the fat tail of single-stock returns is scheduled (`tools/r114_scheduled_tails.py`)
+
+Sections 1 to 31 are about forecasts. Underneath is a question about the returns themselves. Daily stock returns
+have fat tails, fatter than an index's, and a GARCH with Student-t innovations is the standard way to carry them. If
+a large share of the extreme days fall on a date known in advance, part of what is modelled as a fat tail of the
+innovation is a mixture of an ordinary day and an announced one. This pass measures that part on the three panels
+(all rows, 0.5 to 1.1 million stock-days each), with z the GARCH-t standardized return. Reaction days are 1.6% of
+days. Predictions F1 to F7 were written before any run.
+
+Share of a stock's most extreme days that are reaction days (its own quantiles of z; losses / gains):
+
+| A stock's most extreme | Holdout, 2000 to 2013 | CRSP, 2014 to 2024 | US large caps, 2005 to 2026 |
+|---|---|---|---|
+| 5% of days | 6.9% / 7.4% | 8.7% / 9.2% | 8.2% / 9.2% |
+| 1% | 18.4% / 20.7% | 26.8% / 29.7% | 23.7% / 28.8% |
+| 0.5% | 26.0% / 28.5% | 39.0% / 43.0% | 33.9% / 41.4% |
+| 0.1% | 37.0% / 45.3% | 61.6% / 60.6% | 54.1% / 62.2% |
+| The same at 0.1% for the raw return | 21.6% / 18.6% | 35.5% / 30.6% | 27.4% / 25.5% |
+
+A quarter of a stock's worst 1% of days and more than half of its worst 0.1%, on the two later panels, fall on a
+date known in advance: thirty to forty times what an unscheduled tail would give. Gains are as scheduled as losses.
+For raw returns the shares are about half as large at the 0.1% depth, because the days of a market-wide crash
+enter every stock's list.
+
+What the other extreme days are (follow-up, written after the first results). Days beyond a stock's own 0.1%
+quantile of z in either tail:
+
+| | Holdout | CRSP | US large caps | Share of all days |
+|---|---|---|---|---|
+| Reaction day | 41% | 61% | 58% | 1.6% |
+| Day after | 2% | 1% | 1% | 1.6% |
+| Market day (a fifth of the panel beyond two standard deviations) | 22% | 11% | 17% | 2% to 4% |
+| Other: unscheduled and the firm's own | 35% | 27% | 24% | 93% to 95% |
+
+On the later panels three quarters of a stock's most extreme days are either announced in advance or days on which
+the whole market moves. An unscheduled, firm-specific extreme day is the exception: such days are 93% of the
+calendar and a quarter of the tail.
+
+The shape of the fitted distribution:
+
+| | Holdout | CRSP | US large caps |
+|---|---|---|---|
+| Student-t degrees of freedom, median over stocks: all days | 5.80 | 3.94 | 5.36 |
+| the same with the reaction day and the day after left out | 7.02 | 5.11 | 6.78 |
+| Share of stocks for which it rises | 94% | 94% | 95% |
+| Excess kurtosis of z, median over stocks: all days / ordinary days | 4.7 / 2.4 | 9.7 / 3.7 | 6.2 / 2.7 |
+| Hill left-tail index of z, median: all days / ordinary days | 3.25 / 3.48 | 2.91 / 3.25 | 3.03 / 3.31 |
+
+Leaving two days in sixty-three out of the likelihood and the recursion raises the degrees of freedom by 1.0 to 1.3
+for nineteen stocks in twenty and halves the excess kurtosis of the standardized return. Equity ETFs, which have no
+earnings date, have a median of 8.2 degrees of freedom (113 funds): the masked fit closes half of the distance
+between stocks and funds on the holdout and US large caps and a quarter on the CRSP panel, where small companies
+keep fat tails on ordinary days as well.
+
+By year (follow-up), the share of days beyond the 1% quantiles that are reaction days is 10% to 14% in 2000 to 2002,
+25% to 29% from 2003 to 2006, and 30% to 38% in the calm years since 2012; it falls to 10% to 13% in 2008 and 2020,
+when market days fill the tails. The early rise is not explained here.
+
+What it means for the rest of the note. The forecasting results are consequences of this fact about the
+distribution: a model that treats every day as a draw from one fat-tailed innovation is fitting a mixture, is too
+wide on ordinary days at deep levels and far too narrow on announced ones, and no amount of flexibility in the
+dynamics repairs a mixture whose weights are a calendar. It also bounds what is left to forecast: the unscheduled,
+firm-specific tail is a quarter of the extreme days.
+
+Prior work: a check is in progress and will be recorded in `docs/PRIOR_WORK.md`. That many detected jumps in single
+stocks coincide with earnings announcements is in the jump literature (Lee and Mykland 2008; Lee 2012; Maheu and
+McCurdy 2004 report 16% to 23% of inferred jump days for two firms); what share by depth, and what it does to the
+fitted tail of the standard model, has not been checked yet.
+
+| | Prediction | Result |
+|---|---|---|
+| F1 | Reaction days are 8% to 16% of the worst 5% of days by z, 15% to 30% of the worst 1%, 35% to 65% of the worst 0.1% | Holds at 1% and 0.1% on all three panels; the holdout is just under the band at 5% (6.9%) |
+| F2 | The share for the best days is within a third of the share for the worst at each depth | Holds |
+| F3 | Raw returns give at least two thirds of the share z gives at the 1% and 0.1% depths | **Fails** at 0.1% on all three (51% to 58%) and at 1% on the holdout (62%) |
+| F4 | Degrees of freedom rise by a median of at least 1.0 (0.5 on the holdout) and for 80% of stocks | Holds (1.03, 1.06, 1.29; 94% to 95%) |
+| F5 | Median excess kurtosis at least a third lower on ordinary days; Hill index higher by at least 0.3 | Kurtosis holds (50% to 62% lower); Hill **fails** on two panels (0.23, 0.34, 0.28) |
+| F6 | ETFs have at least 1.0 more degrees of freedom; the masked fit closes at least half of the difference on the later panels | First part holds; second **fails** on CRSP (27%) and is just under on US large caps (49%) |
+| F7 | The share at the 1% depth is at least 1.3 times larger in the later panels' test periods than in the holdout's | Holds (1.46 and 1.36 times) |
