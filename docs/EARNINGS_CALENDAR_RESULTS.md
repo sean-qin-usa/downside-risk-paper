@@ -2717,3 +2717,306 @@ miscoverage of their own that the model does not have.
 | R3 | (C) predicted median within 0.4 of the fitted median; predicted fall within 0.3 of the realized 0.95 | Holds (4.63 against 4.32; 1.01 against 0.95) |
 | R4 | (D) predicted rejection share of the date test within 8 points, of unconditional coverage within 10 | **Fails** for the date test (99% against 88%) and for unconditional coverage at 2.5% (11% against 22%); holds for unconditional coverage at 1% (11% against 19%) |
 | R5 | Rank correlation of predicted and realized reaction-day breach rates across stocks at least 0.15 | Holds (0.58 at 2.5%, 0.60 at 1%) |
+
+## 36. Do models built on intraday data already carry the date? (`tools/r118_realized_measures.py`)
+
+Every model in Sections 1 to 35 uses daily returns. The standard input of the volatility literature is a realized
+measure built from intraday prices, and the natural objection to the core result is that such a model sees the
+announcement in the data and needs no calendar. This pass puts two published realized-measure models on the broad
+universe of Section 34, each written from its equations, without and with the date: the log-linear Realized GARCH
+of Hansen, Huang and Shek (2012) with Student-t returns, by joint likelihood of returns and measure per stock; and
+the HAR of Corsi (2009) on the log measure with a Student-t for the return over the forecast scale. The intraday
+file starts in 2006, so the sample is 2006 to 2024, estimated to the end of 2015 and scored on 3.4 million
+stock-days from 2016. Each model has four forms, the date entering as it does for GARCH-t: as published; with two
+multipliers for the universe; with the two scheduled days out of the likelihood and the recursion, plus the
+multipliers; and that with the firm's announcement variance.
+
+The measure. Two were available on the day of the run, both from the WRDS Intraday Indicators: the Parkinson
+variance from the high and low trade price of the trading session (1,662 stocks have it on at least 97% of days),
+and the variance of one-second quote-midpoint returns (1,631 stocks). A five-minute realized variance from the
+trade files, the measure the literature uses, takes about a day of server time to build
+(`code/panels/download_taq_rv5.py`, running when this was written); the script takes it as a third measure and
+this section will be extended when it is done. The main table is the range.
+
+| 2016 to 2024, range as the measure | Breach on reaction days, 2.5% / 1% | Breach on days 2 to 10 after, 2.5% | Gain over GARCH-t, 2.5% (DM) | 1% (DM) |
+|---|---|---|---|---|
+| GARCH-t | 23.1% / 17.7% | 1.75% | | |
+| C1 | 5.6% / 3.0% | 2.75% | 7.79% (14.7) | 12.82% (14.8) |
+| C2 | 3.7% / 1.7% | 2.75% | 8.49% (14.9) | 13.64% (14.8) |
+| Realized GARCH, as published | 20.9% / 15.6% | 1.18% | 0.55% (0.8) | 0.85% (1.0) |
+| Realized GARCH, two multipliers | 4.5% / 2.0% | 1.18% | 6.16% (7.7) | 10.17% (8.7) |
+| Realized GARCH, scheduled days out, two multipliers | 4.7% / 2.4% | 1.92% | 6.96% (10.5) | 11.40% (11.9) |
+| Realized GARCH, scheduled days out, firm's announcement variance | 3.7% / 1.7% | 1.92% | 7.43% (10.8) | 11.95% (12.0) |
+| HAR, as published | 20.9% / 15.7% | 1.32% | 0.71% (1.9) | 0.76% (1.7) |
+| HAR, scheduled days out, firm's announcement variance | 3.6% / 1.6% | 1.97% | 7.57% (11.1) | 11.87% (10.2) |
+
+What it shows.
+
+1. **A realized measure does not see an announcement that has not happened.** Realized GARCH and HAR as published
+   are breached on 20.9% of reaction days at 2.5% and 15.6% to 15.7% at 1%, against 23.1% and 17.7% for GARCH-t. The
+   measure on the reaction day is 4.1 times its ordinary level, but that is known only after the close.
+2. **The date adds to a realized model what it adds to GARCH-t.** With the firm's announcement variance it adds
+   6.9 points of GARCH-t's loss to Realized GARCH and to HAR at 2.5% (DM 12.9 and 12.4) and 11.1 at 1%; for GARCH-t
+   on the same rows it adds 8.5 and 13.6.
+3. **The echo is stronger in a realized model.** As published, Realized GARCH is breached on 1.18% of days 2 to 10
+   after a reaction day at 2.5% (GARCH-t 1.75%): the reaction day's measure enters a recursion whose persistence is
+   0.97. Taking the two scheduled days out of the recursion beats two multipliers alone by 0.8 points (DM 3.0).
+4. **The two-clock formula of Section 35 predicts the realized models' failure.** With one number measured before
+   2016 it predicts a reaction-day breach rate of 21.6% for Realized GARCH and 21.5% for HAR at 2.5% (realized
+   20.9% and 20.9%) and 15.5% and 15.4% at 1% (realized 15.6% and 15.7%).
+5. **On ordinary days the range-based models are no better than GARCH-t, and this prediction failed.** Outside the
+   two-day window Realized GARCH is 0.6% worse than GARCH-t at 2.5% and HAR 0.5% worse; with the date and the firm's
+   record both are behind C2 by 1.1 and 0.9 points (DM -2.5 and -1.9). Their VaR is too wide in the test period:
+   breached on 1.6% of ordinary days at a nominal 2.5%. The mean squared standardized return on ordinary days fell
+   from 0.90 before 2016 to 0.78 after for both realized models and did not move for GARCH-t (0.90 and 0.89), so
+   the relation between the range and the variance of the close-to-close return drifted after the parameters were
+   fixed. The cause was not established.
+
+Follow-up, written after the run was seen (no predictions). To separate that drift from what the measure knows,
+every model, GARCH-t and the calendar forms included, gets the same correction from past data only: its scale is
+multiplied by the root of the stock's mean squared standardized return over its last 250 ordinary days relative to
+its mean before 2016. The correction costs GARCH-t 2.2% of its loss (it adds noise to a model with no drift), so
+the comparisons that follow are among corrected models only.
+
+| Level-corrected, 2016 to 2024 | 2.5% (DM) | 1% (DM) |
+|---|---|---|
+| Realized GARCH as published over GARCH-t | 3.74% (8.7) | 4.34% (8.2) |
+| C2 over GARCH-t | 8.37% (14.3) | 13.79% (14.7) |
+| Realized GARCH with the date and the firm's variance over GARCH-t | 10.28% (16.2) | 15.41% (15.5) |
+| The date added to Realized GARCH, points of GARCH-t's loss | 6.55 (12.5) | 11.07 (11.5) |
+| The measure added once the date is in (Realized GARCH with both over C2), points | 1.92 (4.7) | 1.62 (3.1) |
+| Breach on reaction days, Realized GARCH as published | 22.7% | 17.5% |
+
+With the level drift removed the measure is worth 3.7% on its own and 1.9 points on top of the date; the date is
+worth 6.6 points on top of the measure and is 81% of what the two give together at 2.5% and 89% at 1%. The two
+inputs carry different information and the larger part is the date.
+
+The one-second quote measure. With it the realized models are 12% to 27% worse than GARCH-t in quantile loss, with
+breach rates of 3.7% to 4.5% at a nominal 2.5%. The measure is quote noise outside the most liquid stocks (it is
+several times the variance of the session's return in the median stock) and it is no more than 1.3 times its
+ordinary level on reaction days, where the range is 4.1 times. The date result survives even here: the published
+forms are breached on 22.9% and 23.2% of reaction days, and the date adds 6.6 points of GARCH-t's loss to each.
+The measure should not be used as a volatility measure for a broad universe and is not used again.
+
+| | Prediction | Result (range) |
+|---|---|---|
+| M1 | Realized GARCH as published breached on 20% to 27% of reaction days at 2.5% and 15% to 22% at 1%, not more than 2 points below GARCH-t | Ranges hold (20.9%, 15.6%); it is 2.2 and 2.1 points below GARCH-t, so the second part **fails** narrowly |
+| M2 | Realized GARCH gains 1.5% to 5% over GARCH-t outside the two-day window at 2.5%, DM above 3, and is ahead at 1% | **Fails** (-0.63%, DM -1.1; -1.26% at 1%). With the level corrected in the follow-up: 3.65% (DM 7.5) |
+| M3 | Scheduled days out plus multipliers gains 5.5% to 9.5% over the published form at 2.5% and 9% to 15% at 1% | Holds (6.45%, 10.64%) |
+| M4 | Scheduled days out beats two multipliers for Realized GARCH, DM above 2; published form breached on at most 1.9% of days 2 to 10 after | Holds (0.85%, DM 3.0; 1.18%) |
+| M5 | Realized GARCH with both inputs is the lowest-loss model, 1% to 5% ahead of C2 (DM above 3), within 1.5 points of the sum of the two separate gains | **Fails**: C2 is lowest and Realized GARCH with both is 1.2% behind (DM -2.5); the sum is 9.04% against 7.43% together. In the follow-up it is lowest and 1.9 points ahead (DM 4.7) |
+| M6 | The date alone is at least 60% of the combined gain at 2.5% and 70% at 1% | Holds trivially (more than all of it); 81% and 89% in the follow-up |
+| M7 | HAR as published breached on 20% to 27% of reaction days; scheduled days out plus multipliers gains 5.5% to 9.5% over it | Holds (20.9%; 6.50%) |
+| M8 | The two-clock formula predicts the published forms' reaction-day breach within 2 points at 2.5% and 3 at 1% | Holds (0.7 and 0.6 points at 2.5%; 0.2 and 0.3 at 1%) |
+
+## 37. Two published tail-risk designs, written from their equations, with and without the date (`tools/r119_published_designs.py`)
+
+The flexible models of this note are our own designs or our reading of a published form. This pass takes two
+designs from the tail-risk literature itself, each of which models the quantile directly and assumes no
+distribution, and writes them from their published equations: the asymmetric-slope CAViaR of Engle and Manganelli
+(2004), fitted per stock and level by quantile loss, and the one-factor score-driven model for VaR and ES of
+Patton, Ziegel and Chen (2019), fitted per stock and level by the FZ0 loss. Both run on the 1,830 stocks and the
+rows of Section 34: estimated on rows before 2016, scored on 3.7 million stock-days from 2016 to 2024, parameters
+fixed at the split. Each design gets the date in the way C1 does (the reaction day and the day after are left out
+of the estimation loss and do not drive the recursion; two multipliers for the universe, chosen before 2016), and
+then the firm's announcement variance in the way C2 does (the rule of `tools/r85` applied to the design's implied
+variance; two numbers for the universe, chosen before 2016). GARCH-t, C1 and C2 are rebuilt from the stored rows
+and reproduce Section 34 to the last digit. Predictions Q1 to Q7 were written before the run; a build test on 30
+stocks was seen after they were written.
+
+The score-driven recursion was read, after the run, against the authors' working version of December 2018: their
+equations (17) and (20) are the recursion in the script term for term (one factor, the forcing variable from the
+FZ0 loss, the Hessian set to one, the intercept set to zero). The starting value of the factor and the optimiser
+are ours. The recursions are in `code/paper/tail_recursions.c`.
+
+| 2016 to 2024 | 2.5% | 1% |
+|---|---|---|
+| **Breach on reaction days** | | |
+| GARCH-t | 22.3% | 17.0% |
+| CAViaR, no date | 22.8% | 17.9% |
+| Score-driven, no date | 22.2% | 16.1% |
+| C1 / C2 | 5.3% / 3.6% | 2.8% / 1.6% |
+| CAViaR with the date / and the firm's variance | 5.3% / 3.6% | 3.0% / 1.7% |
+| Score-driven with the date / and the firm's variance | 5.0% / 3.6% | 2.4% / 1.6% |
+| **Gain in quantile loss over GARCH-t (DM)** | | |
+| CAViaR, no date | 1.60% (6.7) | 0.81% (1.7) |
+| Score-driven, no date | -1.77% (-2.3) | -5.27% (-4.1) |
+| C1 | 7.31% (14.7) | 12.10% (14.8) |
+| C2 | 8.00% (14.9) | 12.90% (14.8) |
+| CAViaR with the date | 8.08% (15.6) | 12.00% (11.8) |
+| CAViaR with the date and the firm's variance | 8.71% (15.5) | 12.77% (12.0) |
+| Score-driven with the date | 5.53% (7.2) | 7.40% (5.6) |
+| Score-driven with the date and the firm's variance | 6.08% (7.7) | 8.00% (5.9) |
+| **What the date adds to the design, in the design's own loss (DM)** | | |
+| CAViaR | 6.59% (13.3) | 11.28% (12.9) |
+| Score-driven | 7.17% (14.5) | 12.04% (15.2) |
+| The firm's variance, further points of GARCH-t's loss: CAViaR / score-driven | 0.63 (8.9) / 0.55 (9.0) | 0.77 (7.9) / 0.59 (8.1) |
+| Share of the design-with-date's gain over GARCH-t that is the date: CAViaR / score-driven | 80% / 132% | 93% / 171% |
+| **With the same inputs, design against calendar GARCH-t (DM)** | | |
+| CAViaR with the date against C1 | +0.83% (2.6) | -0.11% (-0.2) |
+| CAViaR with both against C2 | +0.77% (2.4) | -0.15% (-0.3) |
+| Score-driven with the date against C1 | -1.92% (-2.6) | -5.34% (-4.6) |
+| Score-driven with both against C2 | -2.10% (-2.8) | -5.63% (-4.8) |
+
+The three questions.
+
+1. Without the date both designs fail on the reaction day exactly as GARCH-t does: breached on 22.8% and 22.2% of
+   reaction days at 2.5% against 22.3%, and 17.9% and 16.1% at 1% against 17.0%. Modelling the quantile directly
+   and dropping the distribution does not help, because the failure is one of information.
+2. The date is worth as much to each design as to GARCH-t: 6.6% and 7.2% of the design's own loss at 2.5%, 11.3% and
+   12.0% at 1% (GARCH-t: 7.3% and 12.1%), DM 13 to 15. The firm's announcement variance adds 0.55 to 0.77 points more
+   (C2 over C1: 0.69 and 0.80). The date is 80% and 93% of what CAViaR with the date gains over GARCH-t; the
+   score-driven model without the date is worse than GARCH-t, so the date is more than all of its gain.
+3. With the date in, something small is left for one design at one level. CAViaR with the date is 0.8% better than
+   C1 at 2.5% (DM 2.6; 0.8% on ordinary days, DM 2.3) and level with it at 1%; with both inputs it is 0.8% better than
+   C2 at 2.5% (DM 2.4) and level at 1%. Its two slopes differ (median 0.11 on a rise, 0.22 on a fall), which the
+   symmetric GARCH-t cannot carry, and that is the likely source; it was not tested. The score-driven model is worse
+   than C1 by 1.9% and 5.3% (DM -2.6, -4.6), all of it on ordinary days: its factor moves only on a breach, 2.5 or 1
+   days in a hundred. By FZ0 loss the ranking of the score-driven model is the same (mean loss at 2.5%: GARCH-t
+   1.859, score-driven 1.879, score-driven with the date 1.773, C1 1.745; DM of score-driven with the date against C1
+   -4.2).
+
+Health of the fits. Breach on all days before 2016 (in sample) and after: CAViaR 2.56% and 2.75% at 2.5%, 1.06% and
+1.26% at 1%; score-driven 2.74% and 2.65%, 1.11% and 1.12%; GARCH-t 2.26% and 2.46%, 0.86% and 1.05%. Under 1% of
+stocks have a persistence parameter at its bound in either design; the score-driven coefficient is positive for
+all stocks at 2.5% and all but 0.3% at 1%; the factor touches its overflow guard on 5 rows in a million at 1% and
+never at 2.5%; a CAViaR forecast is non-negative on under 7 rows in 100,000. Stocks have 1,578 to 2,643 estimation
+rows (median 2,643).
+
+| | Prediction | Result |
+|---|---|---|
+| Q1 | Without the date both designs breached on 17% to 27% of reaction days at 2.5% and 12% to 21% at 1% | Holds (22.8%, 22.2%; 17.9%, 16.1%) |
+| Q2 | Without the date the gain over GARCH-t is between -4% and +2% at 2.5% and between -8% and +1% at 1% | Holds (1.60%, -1.77%; 0.81%, -5.27%) |
+| Q3 | The date adds 5% to 11% of the design's own loss at 2.5% and 8% to 17% at 1%, DM above 8 | Holds (6.59%, 7.17%; 11.28%, 12.04%; DM 12.9 to 15.2) |
+| Q4 | With the date, breached on 3% to 8% of reaction days at 2.5% | Holds (5.3%, 5.0%) |
+| Q5 | With the date neither design beats C1 by more than 1%; C2 has a lower loss than both designs with the date, DM above 2; the firm's variance adds 0.3 to 1.0 points at 2.5% | First and third hold (+0.83% at most; 0.63, 0.55). Second **fails for CAViaR**: with the date alone it is level with C2 at 2.5% (+0.08%, DM 0.2) and 1.0% behind at 1% (DM -1.5); it holds for the score-driven model (-2.69%, DM -3.6; -6.31%, DM -5.4) |
+| Q6 | On ordinary days with the date: CAViaR within 2% of C1 at 2.5%; score-driven between 5% worse and 1% better | Holds (+0.81%; -2.18%) |
+| Q7 | The date is at least 80% of each design-with-date's gain over GARCH-t | Holds, barely for CAViaR at 2.5% (80.2%; 93.3% at 1%; 132% and 171% for the score-driven model) |
+
+What this adds. The failure on the announcement day and the value of the date are not properties of GARCH-t or of
+our own flexible designs. Two designs from the tail-risk literature, written from their equations, have the same
+breach rate on the day, gain the same amount from the date and the same further amount from the firm's record.
+What the design itself is worth once the date is in: 0.8% at 2.5% for the asymmetric-slope CAViaR and nothing at
+1%; less than nothing for the one-factor score-driven model on single stocks. Limits: one optimiser per design and
+parameters fixed at the split (the papers re-estimate on rolling windows); the two-factor and the GARCH-hybrid
+versions of the score-driven model were not run, and the paper presents the hybrid as the better one at small
+levels, so the statement about the score-driven model is for its one-factor version only.
+
+## 38. Both clocks by likelihood, and the restriction that failed (`tools/r121_two_clocks_by_likelihood.py`)
+
+Section 35 states the two-clock model and tests what it implies. Two parts of it were still rules. The ordinary
+variance dropped a scheduled day's return from its recursion by construction, and the firm's announcement variance
+was "the last eight announcements, mixed with a multiple of the usual variance", two numbers chosen on a grid. This
+pass estimates both by likelihood on the 1,830 stocks of Section 34, on rows before 2016, and scores 2016 to 2024.
+
+The ordinary clock is nested in an announcement filter in the spirit of Li and Engle (1998) and Deng (2008), per
+stock: the variance on the reaction day and the day after is a multiple of the ordinary variance, and the recursion
+receives, on those two days, a weight `lambda` on the day's own squared return divided by its multiple and
+`1 - lambda` on the ordinary variance. `lambda = 1` is the announcement filter (the scheduled day's return, once
+rescaled, is news like any other); `lambda = 0` is the two-clock model as Sections 5 to 35 built it. The
+announcement clock is a recursion from one announcement of the firm to the next,
+`J(n+1) = (1 - a - b) theta hbar + a (e(n)^2 - h(n)) + b J(n)`, three numbers for the universe.
+
+| Before 2016 (estimation) | |
+|---|---|
+| `lambda`, median over stocks (quartiles) | 0.98 (0.37, 1.00) |
+| Share of stocks with `lambda` above 0.95 / below 0.05 | 52% / 14% |
+| Share of stocks for which `lambda = 0` is rejected at 5% / `lambda = 1` | 45% / 12% |
+| Announcement clock: `theta`, `a`, `b` | 4.50, 0.131, 0.847 |
+| Persistence per announcement, `a + b` (half-life) | 0.978 (30 announcements) |
+| Log-likelihood on 74,349 reaction days: estimated recursion / eight-announcement rule | -236,659 / -237,497 |
+
+| 2016 to 2024 | Gain over GARCH-t, 2.5% (DM) | 1% (DM) | Log predictive density over GARCH-t (DM) | Breach on reaction days, 2.5% / 1% |
+|---|---|---|---|---|
+| Announcement filter, `lambda = 1`, the stock's own fixed multiples | 7.79% (14.8) | 12.60% (14.8) | 0.0239 (16.7) | 4.9% / 2.5% |
+| The same with `lambda` free | 7.74% (14.7) | 12.54% (14.8) | 0.0237 (16.7) | 5.0% / 2.6% |
+| `lambda = 0`, the stock's own fixed multiples | 7.68% (14.6) | 12.49% (14.6) | 0.0233 (16.5) | 4.9% / 2.5% |
+| `lambda = 0`, two multipliers for the universe (C1) | 7.31% (14.7) | 12.10% (14.8) | 0.0227 (16.5) | 5.3% / 2.8% |
+| `lambda = 0`, eight-announcement rule (C2) | 8.00% (14.9) | 12.90% (14.8) | 0.0240 (16.5) | 3.6% / 1.6% |
+| `lambda = 0`, estimated announcement clock | 8.14% (14.9) | 13.04% (14.8) | 0.0243 (16.5) | 3.7% / 1.7% |
+
+What the estimates say.
+
+1. **The restriction built into the ordinary clock is rejected.** The data put a weight near one on the scheduled
+   day's own return once it is divided by the day's larger variance. Dropping the day costs 0.11 points of GARCH-t's
+   loss at 2.5% (DM -3.5) and 0.12 at 1% (DM -2.9) against the announcement filter with the same multiples. The
+   size is small because either treatment removes the error that matters, which is the standard model feeding a
+   squared return that is nine times its usual size into the recursion unscaled. But the statement in Section 35
+   that "a scheduled day's shock does not enter" the ordinary variance is wrong as a description: the standardized
+   surprise enters, on every day. The model is restated in that form in Section 39.
+2. **The announcement variance has its own clock, and it is slow.** Its persistence is 0.978 per announcement, a
+   half-life of thirty announcements or seven and a half years, with a weight of 0.13 on the last announcement's
+   excess. The estimated recursion beats the eight-announcement rule by 0.13 points at 2.5% (DM 7.9) and 0.14 at 1%
+   (DM 5.7): the rule was a truncated version of it.
+3. **How the level of the announcement variance is set matters more than how the ordinary clock treats the day.**
+   Two multipliers for the universe, the stock's own fixed multiple, the eight-announcement rule and the estimated
+   recursion gain 7.31%, 7.68%, 8.00% and 8.14%.
+
+| | Prediction | Result |
+|---|---|---|
+| L1 | Median `lambda` between 0.1 and 0.6; `lambda = 0` rejected for at most 30% of stocks and for no more than `lambda = 1` is | **Fails** on every count (0.98; 45% against 12%) |
+| L2 | `lambda = 0` within 0.15 points of the free-`lambda` form at 2.5% and not behind `lambda = 1` | First holds (-0.06, DM -2.0); second **fails** (-0.11, DM -3.5) |
+| L3 | The stock's own fixed multiples within 0.4 points of C1 either way; both behind C2 | Holds (+0.37, though with DM 6.7 it is a real gain; C2 ahead of both, DM 4.9) |
+| L4 | `a + b` between 0.85 and 0.99, `a` between 0.03 and 0.20, `theta` between 5 and 10 | Holds for `a + b` (0.978) and `a` (0.131); **fails** for `theta` (4.50) |
+| L5 | Estimated recursion and the eight-announcement rule within 0.15 points at 2.5% and 0.3 at 1% | Holds (0.13, 0.14), and the recursion is significantly ahead |
+| L6 | The two-clock model with the estimated announcement clock has the highest log predictive density, 0.008 to 0.020 above GARCH-t, DM above 8, and above the `lambda = 1` filter | Highest, and above the filter (+0.0004, DM 3.3); the size was **under-predicted** (0.0243, DM 16.5) |
+
+## 39. The model in the form the likelihood asked for (`tools/r122_model_final_form.py`)
+
+Section 38 rejected one restriction of the two-clock model and replaced one of its rules with an estimated
+recursion, each on its own. This pass combines them and estimates the result whole on the 1,830 stocks, on rows
+before 2016.
+
+    r_t = mu + sqrt(v_t) eps_t,                     eps_t Student-t(nu), unit variance
+    v_t = h_t            on an ordinary day
+          h_t + J_n      on the firm's n-th reaction day
+          kappa_1 h_t    on the day after
+    daily clock:         h_{t+1} = omega + alpha h_t eps_t^2 + beta h_t
+    announcement clock:  J_{n+1} = (1 - a - b) theta hbar + a (e_n^2 - h_n) + b J_n     (floored at zero; J_1 = theta hbar)
+
+The daily clock is driven by the standardized surprise on every day. GARCH(1,1)-t is this model with `J = 0` and
+`kappa_1 = 1`, and differs in one more respect that only shows on scheduled days: it feeds `v_t eps_t^2`, the raw
+squared return, into the recursion. Each stock has five numbers (its GARCH-t has the same five); the universe has
+four (`theta`, `a`, `b`, `kappa_1`). Estimation alternates: each stock's daily clock with a fixed multiple of its
+own on scheduled days; the four universe numbers by likelihood on reaction days and days after; each stock's daily
+clock again with the announcement variance in place of the fixed multiple; the four numbers again.
+
+| Estimated before 2016 | First pass | Second pass |
+|---|---|---|
+| `theta` | 4.47 | 4.47 |
+| `a` | 0.131 | 0.131 |
+| `b` | 0.847 | 0.847 |
+| `kappa_1` | 1.80 | 1.80 |
+| Daily clock, medians over stocks: `alpha`, `beta`, `nu` | 0.072, 0.918, 5.71 | 0.072, 0.918, 5.68 |
+
+The announcement variance is 6.5 times the ordinary variance on the median reaction day before 2016 and 7.4 times
+in 2016 to 2024, with quartiles of 3.6 and 14.3 in the later period: the recursion follows the rise of the
+announcement effect that the fixed multiples of Section 35 could not.
+
+| 2016 to 2024 | Gain over GARCH-t, 2.5% (DM) | 1% (DM) | Log predictive density over GARCH-t (DM) | Breach on reaction days, 2.5% / 1% |
+|---|---|---|---|---|
+| C1 (Section 34) | 7.31% (14.7) | 12.10% (14.8) | 0.0227 (16.5) | 5.3% / 2.8% |
+| C2 (Section 34) | 8.00% (14.9) | 12.90% (14.8) | 0.0240 (16.5) | 3.6% / 1.6% |
+| Section 38's best form | 8.14% (14.9) | 13.04% (14.8) | 0.0243 (16.5) | 3.7% / 1.7% |
+| The model | 8.24% (15.0) | 13.14% (14.9) | 0.0248 (16.6) | 3.7% / 1.7% |
+
+The model is ahead of Section 38's best form by 0.11 points of GARCH-t's loss at 2.5% (DM 4.9) and 0.10 at 1%
+(DM 3.5), all of it on ordinary days, and ahead of C2 by 0.24 points at both levels (DM 8.3 and 6.2). Its breach
+rate over all days is 2.56% and 1.06%. The steps from C1 are small beside the step from GARCH-t to C1, which is the
+date itself; what they buy is a model whose every part is estimated and none of whose parts is a rule.
+
+The predictions of Section 35 with this model's clocks (added after Sections 38 and 39 were seen; no new
+predictions; `R117_CLOCK=r122 python tools/r117_model_predictions.py`). With the daily clock and the announcement
+variance of this section in place of Section 34's, the two numbers measured before 2016 are 9.42 and 1.84 (9.40 and
+1.86 before) and the predictions barely move: breach on reaction days 21.6% at 2.5% and 15.4% at 1% (realized 22.3%
+and 17.0%), days 2 to 10 after 1.68% (realized 1.76%), degrees of freedom of the standard fit 4.65 (fitted 4.32).
+What changes is the cross-section: the rank correlation between the predicted and the realized reaction-day breach
+rate over 1,553 stocks rises from 0.58 to 0.71 at 2.5% and from 0.60 to 0.74 at 1%, because the announcement clock
+tells firms apart better than the eight-announcement rule did.
+
+| | Prediction | Result |
+|---|---|---|
+| N1 | Gains 8.15% to 8.5% at 2.5% and 13.0% to 13.6% at 1%; ahead of Section 38's best form by 0.05 to 0.25 points at 2.5%, DM above 2 | Holds (8.24%, 13.14%; 0.11 points, DM 4.9) |
+| N2 | Highest log predictive density of the forms compared, 0.0243 to 0.0260 above GARCH-t | Holds (0.0248) |
+| N3 | Between the two passes `theta` moves by less than 0.3 and `a`, `b` by less than 0.02; `a + b` between 0.96 and 0.99; `kappa_1` between 1.5 and 2.0 | Holds (no change to two decimals; 0.977; 1.80) |
+| N4 | Breached on 3.3% to 4.0% of reaction days at 2.5% and 1.4% to 1.9% at 1% | Holds (3.67%, 1.66%) |

@@ -1,0 +1,265 @@
+{
+ "universe": "r116's US common stocks; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (N1-N4)",
+ "names": 1830,
+ "test_rows": 3701370,
+ "stage_A_median_parameters": {
+  "alpha": 0.072,
+  "beta": 0.918,
+  "nu": 5.707
+ },
+ "stage_C_median_parameters": {
+  "alpha": 0.072,
+  "beta": 0.918,
+  "nu": 5.676
+ },
+ "log_likelihood_pre_2016": {
+  "stage A": -10110317.0,
+  "stage C": -10116102.0
+ },
+ "universe_numbers": {
+  "stage B": {
+   "theta": 4.47,
+   "a": 0.131,
+   "b": 0.847,
+   "kappa_1": 1.8
+  },
+  "stage D": {
+   "theta": 4.47,
+   "a": 0.131,
+   "b": 0.847,
+   "kappa_1": 1.8,
+   "persistence_per_announcement": 0.977
+  },
+  "r121's form, re-estimated here": {
+   "theta": 4.5,
+   "a": 0.131,
+   "b": 0.847
+  }
+ },
+ "announcement_variance_over_ordinary_variance_on_reaction_days": {
+  "median, before 2016": 6.46,
+  "median, 2016-2024": 7.39,
+  "quartiles, 2016-2024": [
+   3.59,
+   14.33
+  ]
+ },
+ "log_predictive_density_2016_2024": {
+  "GARCH-t": {
+   "mean": -2.1289,
+   "over_garch_t": 0.0,
+   "DM": 0.0,
+   "on reaction days": -4.384,
+   "on other days": -2.0869
+  },
+  "C1": {
+   "mean": -2.1062,
+   "over_garch_t": 0.0227,
+   "DM": 16.51,
+   "on reaction days": -3.376,
+   "on other days": -2.0799
+  },
+  "C2": {
+   "mean": -2.1049,
+   "over_garch_t": 0.024,
+   "DM": 16.48,
+   "on reaction days": -3.291,
+   "on other days": -2.0799
+  },
+  "r121's best form (scheduled days out of the daily clock, estimated announcement clock)": {
+   "mean": -2.1046,
+   "over_garch_t": 0.0243,
+   "DM": 16.49,
+   "on reaction days": -3.272,
+   "on other days": -2.0799
+  },
+  "stage A (the stock's own fixed multiples, standardized surprise in the daily clock)": {
+   "mean": -2.105,
+   "over_garch_t": 0.0238,
+   "DM": 16.68,
+   "on reaction days": -3.331,
+   "on other days": -2.0795
+  },
+  "the model (r122)": {
+   "mean": -2.1041,
+   "over_garch_t": 0.0248,
+   "DM": 16.62,
+   "on reaction days": -3.272,
+   "on other days": -2.0795
+  },
+  "highest": "the model (r122)",
+  "the model over r121's best form": {
+   "difference": 0.0005,
+   "DM": 7.7
+  }
+ },
+ "0.025": {
+  "gain_over_garch_t_pct": {
+   "C1": {
+    "gain": 7.31,
+    "DM": 14.66
+   },
+   "C2": {
+    "gain": 8.0,
+    "DM": 14.86
+   },
+   "r121's best form (scheduled days out of the daily clock, estimated announcement clock)": {
+    "gain": 8.14,
+    "DM": 14.88
+   },
+   "stage A (the stock's own fixed multiples, standardized surprise in the daily clock)": {
+    "gain": 7.8,
+    "DM": 14.78
+   },
+   "the model (r122)": {
+    "gain": 8.24,
+    "DM": 14.99
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "other days": 2.11
+   },
+   "C1": {
+    "all days": 2.62,
+    "reaction days": 5.33,
+    "day after": 3.85,
+    "other days": 2.56
+   },
+   "C2": {
+    "all days": 2.6,
+    "reaction days": 3.59,
+    "day after": 3.85,
+    "other days": 2.56
+   },
+   "r121's best form (scheduled days out of the daily clock, estimated announcement clock)": {
+    "all days": 2.6,
+    "reaction days": 3.67,
+    "day after": 3.85,
+    "other days": 2.56
+   },
+   "stage A (the stock's own fixed multiples, standardized surprise in the daily clock)": {
+    "all days": 2.57,
+    "reaction days": 4.87,
+    "day after": 3.37,
+    "other days": 2.52
+   },
+   "the model (r122)": {
+    "all days": 2.56,
+    "reaction days": 3.67,
+    "day after": 3.42,
+    "other days": 2.53
+   }
+  },
+  "pairs": {
+   "the model over r121's best form": {
+    "points_of_garch_t_loss": 0.11,
+    "DM": 4.9
+   },
+   "on reaction days": {
+    "points_of_garch_t_loss": 0.0,
+    "DM": -0.14
+   },
+   "on other days": {
+    "points_of_garch_t_loss": 0.07,
+    "DM": 3.69
+   },
+   "the model over C2": {
+    "points_of_garch_t_loss": 0.24,
+    "DM": 8.29
+   },
+   "the model over stage A": {
+    "points_of_garch_t_loss": 0.44,
+    "DM": 7.08
+   }
+  }
+ },
+ "0.01": {
+  "gain_over_garch_t_pct": {
+   "C1": {
+    "gain": 12.1,
+    "DM": 14.75
+   },
+   "C2": {
+    "gain": 12.9,
+    "DM": 14.77
+   },
+   "r121's best form (scheduled days out of the daily clock, estimated announcement clock)": {
+    "gain": 13.04,
+    "DM": 14.78
+   },
+   "stage A (the stock's own fixed multiples, standardized surprise in the daily clock)": {
+    "gain": 12.6,
+    "DM": 14.77
+   },
+   "the model (r122)": {
+    "gain": 13.14,
+    "DM": 14.87
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "other days": 0.78
+   },
+   "C1": {
+    "all days": 1.09,
+    "reaction days": 2.83,
+    "day after": 1.76,
+    "other days": 1.05
+   },
+   "C2": {
+    "all days": 1.07,
+    "reaction days": 1.64,
+    "day after": 1.76,
+    "other days": 1.05
+   },
+   "r121's best form (scheduled days out of the daily clock, estimated announcement clock)": {
+    "all days": 1.07,
+    "reaction days": 1.67,
+    "day after": 1.76,
+    "other days": 1.05
+   },
+   "stage A (the stock's own fixed multiples, standardized surprise in the daily clock)": {
+    "all days": 1.07,
+    "reaction days": 2.52,
+    "day after": 1.47,
+    "other days": 1.04
+   },
+   "the model (r122)": {
+    "all days": 1.06,
+    "reaction days": 1.66,
+    "day after": 1.49,
+    "other days": 1.04
+   }
+  },
+  "pairs": {
+   "the model over r121's best form": {
+    "points_of_garch_t_loss": 0.1,
+    "DM": 3.45
+   },
+   "on reaction days": {
+    "points_of_garch_t_loss": 0.0,
+    "DM": -0.28
+   },
+   "on other days": {
+    "points_of_garch_t_loss": 0.06,
+    "DM": 2.3
+   },
+   "the model over C2": {
+    "points_of_garch_t_loss": 0.24,
+    "DM": 6.16
+   },
+   "the model over stage A": {
+    "points_of_garch_t_loss": 0.55,
+    "DM": 6.91
+   }
+  }
+ }
+}

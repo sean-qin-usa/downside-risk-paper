@@ -1,0 +1,309 @@
+{
+ "universe": "r116's US common stocks; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (L1-L6)",
+ "names": 1830,
+ "test_rows": 3701370,
+ "part_1_lambda": {
+  "median": 0.982,
+  "quartiles": [
+   0.371,
+   1.0
+  ],
+  "share_below_0.05": 0.136,
+  "share_above_0.95": 0.517,
+  "share_of_stocks_rejecting_lambda_0_at_5pct": 0.454,
+  "share_of_stocks_rejecting_lambda_1_at_5pct": 0.122,
+  "sum_of_log_likelihoods_pre_2016": {
+   "lam0": -10112289.0,
+   "lam1": -10110014.0,
+   "free": -10109020.0
+  },
+  "median_parameters": {
+   "lam0": {
+    "alpha": 0.073,
+    "beta": 0.917,
+    "nu": 5.689,
+    "d0": 7.095,
+    "d1": 0.745
+   },
+   "lam1": {
+    "alpha": 0.072,
+    "beta": 0.918,
+    "nu": 5.709,
+    "d0": 7.032,
+    "d1": 0.735
+   },
+   "free": {
+    "alpha": 0.072,
+    "beta": 0.917,
+    "nu": 5.713,
+    "d0": 6.842,
+    "d1": 0.688
+   }
+  }
+ },
+ "part_2_event_clock": {
+  "theta": 4.5,
+  "a": 0.131,
+  "b": 0.847,
+  "persistence_per_announcement": 0.978,
+  "half_life_in_announcements": 30.5,
+  "pre_2016_log_likelihood_reaction_days": {
+   "estimated recursion": -236659.0,
+   "eight-announcement rule": -237497.0,
+   "reaction_days": 74349
+  }
+ },
+ "log_predictive_density_2016_2024": {
+  "GARCH-t": {
+   "mean": -2.1289,
+   "over_garch_t": 0.0,
+   "DM": 0.0,
+   "on reaction days": -4.384,
+   "on other days": -2.0869
+  },
+  "announcement filter, lambda = 1 (per stock)": {
+   "mean": -2.105,
+   "over_garch_t": 0.0239,
+   "DM": 16.73,
+   "on reaction days": -3.331,
+   "on other days": -2.0795
+  },
+  "announcement filter, lambda free (per stock)": {
+   "mean": -2.1052,
+   "over_garch_t": 0.0237,
+   "DM": 16.71,
+   "on reaction days": -3.334,
+   "on other days": -2.0795
+  },
+  "two clocks, lambda = 0, the stock's own fixed multipliers": {
+   "mean": -2.1055,
+   "over_garch_t": 0.0233,
+   "DM": 16.53,
+   "on reaction days": -3.331,
+   "on other days": -2.0799
+  },
+  "two clocks, two multipliers for the universe (C1)": {
+   "mean": -2.1062,
+   "over_garch_t": 0.0227,
+   "DM": 16.51,
+   "on reaction days": -3.376,
+   "on other days": -2.0799
+  },
+  "two clocks, eight-announcement rule (C2)": {
+   "mean": -2.1049,
+   "over_garch_t": 0.024,
+   "DM": 16.48,
+   "on reaction days": -3.291,
+   "on other days": -2.0799
+  },
+  "two clocks, estimated event clock": {
+   "mean": -2.1046,
+   "over_garch_t": 0.0243,
+   "DM": 16.49,
+   "on reaction days": -3.272,
+   "on other days": -2.0799
+  },
+  "estimated event clock over lambda = 1 filter": {
+   "difference": 0.0004,
+   "DM": 3.32
+  },
+  "highest": "two clocks, estimated event clock"
+ },
+ "0.025": {
+  "gain_over_garch_t_pct": {
+   "announcement filter, lambda = 1 (per stock)": {
+    "gain": 7.79,
+    "DM": 14.78
+   },
+   "announcement filter, lambda free (per stock)": {
+    "gain": 7.74,
+    "DM": 14.73
+   },
+   "two clocks, lambda = 0, the stock's own fixed multipliers": {
+    "gain": 7.68,
+    "DM": 14.63
+   },
+   "two clocks, two multipliers for the universe (C1)": {
+    "gain": 7.31,
+    "DM": 14.66
+   },
+   "two clocks, eight-announcement rule (C2)": {
+    "gain": 8.0,
+    "DM": 14.86
+   },
+   "two clocks, estimated event clock": {
+    "gain": 8.14,
+    "DM": 14.88
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "other days": 2.11
+   },
+   "announcement filter, lambda = 1 (per stock)": {
+    "all days": 2.57,
+    "reaction days": 4.9,
+    "day after": 3.42,
+    "other days": 2.52
+   },
+   "announcement filter, lambda free (per stock)": {
+    "all days": 2.58,
+    "reaction days": 5.02,
+    "day after": 3.62,
+    "other days": 2.52
+   },
+   "two clocks, lambda = 0, the stock's own fixed multipliers": {
+    "all days": 2.61,
+    "reaction days": 4.94,
+    "day after": 3.68,
+    "other days": 2.55
+   },
+   "two clocks, two multipliers for the universe (C1)": {
+    "all days": 2.62,
+    "reaction days": 5.33,
+    "day after": 3.85,
+    "other days": 2.56
+   },
+   "two clocks, eight-announcement rule (C2)": {
+    "all days": 2.6,
+    "reaction days": 3.59,
+    "day after": 3.85,
+    "other days": 2.56
+   },
+   "two clocks, estimated event clock": {
+    "all days": 2.6,
+    "reaction days": 3.67,
+    "day after": 3.85,
+    "other days": 2.56
+   }
+  },
+  "pairs": {
+   "lambda = 0 over lambda free": {
+    "points_of_garch_t_loss": -0.06,
+    "DM": -2.04
+   },
+   "lambda = 0 over lambda = 1": {
+    "points_of_garch_t_loss": -0.11,
+    "DM": -3.53
+   },
+   "the stock's own fixed multipliers over C1": {
+    "points_of_garch_t_loss": 0.37,
+    "DM": 6.68
+   },
+   "C2 over the stock's own fixed multipliers": {
+    "points_of_garch_t_loss": 0.32,
+    "DM": 4.86
+   },
+   "estimated event clock over the eight-announcement rule": {
+    "points_of_garch_t_loss": 0.13,
+    "DM": 7.93
+   },
+   "estimated event clock over C1": {
+    "points_of_garch_t_loss": 0.83,
+    "DM": 10.02
+   }
+  }
+ },
+ "0.01": {
+  "gain_over_garch_t_pct": {
+   "announcement filter, lambda = 1 (per stock)": {
+    "gain": 12.6,
+    "DM": 14.77
+   },
+   "announcement filter, lambda free (per stock)": {
+    "gain": 12.54,
+    "DM": 14.76
+   },
+   "two clocks, lambda = 0, the stock's own fixed multipliers": {
+    "gain": 12.49,
+    "DM": 14.57
+   },
+   "two clocks, two multipliers for the universe (C1)": {
+    "gain": 12.1,
+    "DM": 14.75
+   },
+   "two clocks, eight-announcement rule (C2)": {
+    "gain": 12.9,
+    "DM": 14.77
+   },
+   "two clocks, estimated event clock": {
+    "gain": 13.04,
+    "DM": 14.78
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "other days": 0.78
+   },
+   "announcement filter, lambda = 1 (per stock)": {
+    "all days": 1.07,
+    "reaction days": 2.53,
+    "day after": 1.49,
+    "other days": 1.04
+   },
+   "announcement filter, lambda free (per stock)": {
+    "all days": 1.08,
+    "reaction days": 2.6,
+    "day after": 1.62,
+    "other days": 1.04
+   },
+   "two clocks, lambda = 0, the stock's own fixed multipliers": {
+    "all days": 1.09,
+    "reaction days": 2.51,
+    "day after": 1.7,
+    "other days": 1.05
+   },
+   "two clocks, two multipliers for the universe (C1)": {
+    "all days": 1.09,
+    "reaction days": 2.83,
+    "day after": 1.76,
+    "other days": 1.05
+   },
+   "two clocks, eight-announcement rule (C2)": {
+    "all days": 1.07,
+    "reaction days": 1.64,
+    "day after": 1.76,
+    "other days": 1.05
+   },
+   "two clocks, estimated event clock": {
+    "all days": 1.07,
+    "reaction days": 1.67,
+    "day after": 1.76,
+    "other days": 1.05
+   }
+  },
+  "pairs": {
+   "lambda = 0 over lambda free": {
+    "points_of_garch_t_loss": -0.05,
+    "DM": -1.31
+   },
+   "lambda = 0 over lambda = 1": {
+    "points_of_garch_t_loss": -0.12,
+    "DM": -2.87
+   },
+   "the stock's own fixed multipliers over C1": {
+    "points_of_garch_t_loss": 0.39,
+    "DM": 4.63
+   },
+   "C2 over the stock's own fixed multipliers": {
+    "points_of_garch_t_loss": 0.41,
+    "DM": 4.72
+   },
+   "estimated event clock over the eight-announcement rule": {
+    "points_of_garch_t_loss": 0.14,
+    "DM": 5.65
+   },
+   "estimated event clock over C1": {
+    "points_of_garch_t_loss": 0.94,
+    "DM": 9.18
+   }
+  }
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "note": "written after the main run was seen; every model's scale times the root of its trailing 250-ordinary-day mean squared standardized return over its pre-2016 mean",
+ "mean_correction_factor_2016_2024": {
+  "GARCH-t": 0.981,
+  "GARCH-t, two multipliers": 0.981,
+  "calendar GARCH-t (C1)": 0.993,
+  "with the firm's announcement variance (C2)": 0.993,
+  "Realized GARCH": 0.913,
+  "Realized GARCH, two multipliers": 0.913,
+  "Realized GARCH, two clocks": 0.915,
+  "Realized GARCH, two clocks, announcement variance": 0.915,
+  "HAR": 0.907,
+  "HAR, two multipliers": 0.907,
+  "HAR, two clocks": 0.909,
+  "HAR, two clocks, announcement variance": 0.909
+ },
+ "mean_squared_standardized_return_on_ordinary_days": {
+  "GARCH-t": {
+   "before 2016": 0.904,
+   "2016-2024": 0.894
+  },
+  "Realized GARCH": {
+   "before 2016": 0.896,
+   "2016-2024": 0.784
+  },
+  "HAR": {
+   "before 2016": 0.911,
+   "2016-2024": 0.783
+  }
+ },
+ "0.025": {
+  "corrected_garch_t_over_uncorrected_pct": -2.21,
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.76,
+    "reaction days": 23.51,
+    "days outside the two-day window": 2.38
+   },
+   "GARCH-t, two multipliers": {
+    "all days": 2.47,
+    "reaction days": 6.2,
+    "days outside the two-day window": 2.38
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 2.87,
+    "reaction days": 6.1,
+    "days outside the two-day window": 2.79
+   },
+   "with the firm's announcement variance (C2)": {
+    "all days": 2.83,
+    "reaction days": 3.93,
+    "days outside the two-day window": 2.79
+   },
+   "Realized GARCH": {
+    "all days": 2.63,
+    "reaction days": 22.69,
+    "days outside the two-day window": 2.28
+   },
+   "Realized GARCH, two multipliers": {
+    "all days": 2.36,
+    "reaction days": 5.96,
+    "days outside the two-day window": 2.28
+   },
+   "Realized GARCH, two clocks": {
+    "all days": 2.73,
+    "reaction days": 6.14,
+    "days outside the two-day window": 2.66
+   },
+   "Realized GARCH, two clocks, announcement variance": {
+    "all days": 2.72,
+    "reaction days": 5.01,
+    "days outside the two-day window": 2.66
+   },
+   "HAR": {
+    "all days": 2.73,
+    "reaction days": 22.73,
+    "days outside the two-day window": 2.39
+   },
+   "HAR, two multipliers": {
+    "all days": 2.46,
+    "reaction days": 5.97,
+    "days outside the two-day window": 2.39
+   },
+   "HAR, two clocks": {
+    "all days": 2.83,
+    "reaction days": 5.68,
+    "days outside the two-day window": 2.76
+   },
+   "HAR, two clocks, announcement variance": {
+    "all days": 2.82,
+    "reaction days": 4.9,
+    "days outside the two-day window": 2.76
+   }
+  },
+  "gain_over_corrected_garch_t_pct": {
+   "GARCH-t, two multipliers": {
+    "all days": 6.16,
+    "DM": 12.7,
+    "days outside the two-day window": 0.0,
+    "DM outside": 0.0
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 7.54,
+    "DM": 14.08,
+    "days outside the two-day window": 1.55,
+    "DM outside": 6.01
+   },
+   "with the firm's announcement variance (C2)": {
+    "all days": 8.37,
+    "DM": 14.32,
+    "days outside the two-day window": 1.55,
+    "DM outside": 6.01
+   },
+   "Realized GARCH": {
+    "all days": 3.74,
+    "DM": 8.73,
+    "days outside the two-day window": 3.65,
+    "DM outside": 7.53
+   },
+   "Realized GARCH, two multipliers": {
+    "all days": 9.65,
+    "DM": 14.66,
+    "days outside the two-day window": 3.65,
+    "DM outside": 7.53
+   },
+   "Realized GARCH, two clocks": {
+    "all days": 9.79,
+    "DM": 16.21,
+    "days outside the two-day window": 4.0,
+    "DM outside": 9.35
+   },
+   "Realized GARCH, two clocks, announcement variance": {
+    "all days": 10.28,
+    "DM": 16.17,
+    "days outside the two-day window": 4.0,
+    "DM outside": 9.35
+   },
+   "HAR": {
+    "all days": 3.63,
+    "DM": 9.62,
+    "days outside the two-day window": 3.56,
+    "DM outside": 8.44
+   },
+   "HAR, two multipliers": {
+    "all days": 9.54,
+    "DM": 15.24,
+    "days outside the two-day window": 3.56,
+    "DM outside": 8.44
+   },
+   "HAR, two clocks": {
+    "all days": 9.68,
+    "DM": 13.23,
+    "days outside the two-day window": 3.75,
+    "DM outside": 6.01
+   },
+   "HAR, two clocks, announcement variance": {
+    "all days": 10.09,
+    "DM": 13.33,
+    "days outside the two-day window": 3.75,
+    "DM outside": 6.01
+   }
+  },
+  "pairs": {
+   "Realized GARCH with both over C2": {
+    "points_of_garch_t_loss": 1.92,
+    "DM": 4.7
+   },
+   "HAR with both over C2": {
+    "points_of_garch_t_loss": 1.72,
+    "DM": 2.51
+   },
+   "the date added to Realized GARCH": {
+    "points_of_garch_t_loss": 6.55,
+    "DM": 12.53
+   },
+   "the date added to HAR": {
+    "points_of_garch_t_loss": 6.46,
+    "DM": 11.88
+   },
+   "the date added to GARCH-t": {
+    "points_of_garch_t_loss": 8.37,
+    "DM": 14.32
+   }
+  },
+  "lowest_loss_model": "Realized GARCH, two clocks, announcement variance"
+ },
+ "0.01": {
+  "corrected_garch_t_over_uncorrected_pct": -2.5,
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.21,
+    "reaction days": 18.37,
+    "days outside the two-day window": 0.91
+   },
+   "GARCH-t, two multipliers": {
+    "all days": 0.96,
+    "reaction days": 3.11,
+    "days outside the two-day window": 0.91
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 1.22,
+    "reaction days": 3.28,
+    "days outside the two-day window": 1.18
+   },
+   "with the firm's announcement variance (C2)": {
+    "all days": 1.2,
+    "reaction days": 1.81,
+    "days outside the two-day window": 1.18
+   },
+   "Realized GARCH": {
+    "all days": 1.15,
+    "reaction days": 17.53,
+    "days outside the two-day window": 0.88
+   },
+   "Realized GARCH, two multipliers": {
+    "all days": 0.92,
+    "reaction days": 2.91,
+    "days outside the two-day window": 0.88
+   },
+   "Realized GARCH, two clocks": {
+    "all days": 1.18,
+    "reaction days": 3.31,
+    "days outside the two-day window": 1.13
+   },
+   "Realized GARCH, two clocks, announcement variance": {
+    "all days": 1.17,
+    "reaction days": 2.51,
+    "days outside the two-day window": 1.13
+   },
+   "HAR": {
+    "all days": 1.19,
+    "reaction days": 17.72,
+    "days outside the two-day window": 0.92
+   },
+   "HAR, two multipliers": {
+    "all days": 0.96,
+    "reaction days": 2.93,
+    "days outside the two-day window": 0.92
+   },
+   "HAR, two clocks": {
+    "all days": 1.22,
+    "reaction days": 2.98,
+    "days outside the two-day window": 1.18
+   },
+   "HAR, two clocks, announcement variance": {
+    "all days": 1.21,
+    "reaction days": 2.5,
+    "days outside the two-day window": 1.18
+   }
+  },
+  "gain_over_corrected_garch_t_pct": {
+   "GARCH-t, two multipliers": {
+    "all days": 10.79,
+    "DM": 12.54,
+    "days outside the two-day window": 0.0,
+    "DM outside": 0.0
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 12.78,
+    "DM": 14.78,
+    "days outside the two-day window": 2.54,
+    "DM outside": 8.32
+   },
+   "with the firm's announcement variance (C2)": {
+    "all days": 13.79,
+    "DM": 14.72,
+    "days outside the two-day window": 2.54,
+    "DM outside": 8.32
+   },
+   "Realized GARCH": {
+    "all days": 4.34,
+    "DM": 8.16,
+    "days outside the two-day window": 4.13,
+    "DM outside": 6.54
+   },
+   "Realized GARCH, two multipliers": {
+    "all days": 14.54,
+    "DM": 14.43,
+    "days outside the two-day window": 4.13,
+    "DM outside": 6.54
+   },
+   "Realized GARCH, two clocks": {
+    "all days": 14.78,
+    "DM": 15.54,
+    "days outside the two-day window": 4.86,
+    "DM outside": 8.4
+   },
+   "Realized GARCH, two clocks, announcement variance": {
+    "all days": 15.41,
+    "DM": 15.5,
+    "days outside the two-day window": 4.86,
+    "DM outside": 8.4
+   },
+   "HAR": {
+    "all days": 4.07,
+    "DM": 8.68,
+    "days outside the two-day window": 3.98,
+    "DM outside": 7.26
+   },
+   "HAR, two multipliers": {
+    "all days": 14.35,
+    "DM": 14.53,
+    "days outside the two-day window": 3.98,
+    "DM outside": 7.26
+   },
+   "HAR, two clocks": {
+    "all days": 14.56,
+    "DM": 11.44,
+    "days outside the two-day window": 4.41,
+    "DM outside": 3.95
+   },
+   "HAR, two clocks, announcement variance": {
+    "all days": 15.06,
+    "DM": 11.58,
+    "days outside the two-day window": 4.41,
+    "DM outside": 3.95
+   }
+  },
+  "pairs": {
+   "Realized GARCH with both over C2": {
+    "points_of_garch_t_loss": 1.62,
+    "DM": 3.1
+   },
+   "HAR with both over C2": {
+    "points_of_garch_t_loss": 1.27,
+    "DM": 1.24
+   },
+   "the date added to Realized GARCH": {
+    "points_of_garch_t_loss": 11.07,
+    "DM": 11.49
+   },
+   "the date added to HAR": {
+    "points_of_garch_t_loss": 10.99,
+    "DM": 10.69
+   },
+   "the date added to GARCH-t": {
+    "points_of_garch_t_loss": 13.79,
+    "DM": 14.72
+   }
+  },
+  "lowest_loss_model": "Realized GARCH, two clocks, announcement variance"
+ }
+}

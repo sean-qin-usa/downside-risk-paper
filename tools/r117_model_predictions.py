@@ -54,9 +54,12 @@ import numpy as np, pandas as pd
 from scipy import stats, optimize
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); OUTD = os.path.join(ROOT, "results", "paper", "diagnostics", "r117"); os.makedirs(OUTD, exist_ok=True); AL = (0.025, 0.01)
 Z = np.load(os.path.join(ROOT, "data", "panels", "crsp_universe", "r116rows.npz"), allow_pickle=True); nid, d, typ, te = Z["nid"], Z["d"], Z["typ"], Z["te"]; y, sig, ms, H, mu, nu, mm, mn, sb, cap = (Z[k].astype(float) for k in ("y", "sig", "ms", "H", "mu", "nu", "mm", "mn", "sb", "cap")); N = int(nid.max()) + 1; pre = ~te
+CLOCK = os.environ.get("R117_CLOCK", "")   # ADDED AFTER r121 AND r122 WERE SEEN (2026-12-01; no new predictions): R117_CLOCK=r122 repeats every calculation with the daily clock and the announcement variance of the model's final form (tools/r122) in place of r116's
+if CLOCK == "r122": Zc = np.load(os.path.join(ROOT, "data", "panels", "crsp_universe", "r122rows.npz")); assert np.array_equal(Zc["nid"], nid) and np.array_equal(Zc["typ"], typ); ms = np.sqrt(Zc["h"].astype(float)); mm = Zc["mu"].astype(float); mn = Zc["nu"].astype(float)
 tq = lambda a, v: stats.t.ppf(a, v) / np.sqrt(v / (v - 2)); Fs = lambda x, v: stats.t.cdf(x * np.sqrt(v / (v - 2)), v)   # unit-variance Student-t quantile and distribution function
 zm2 = ((y - mm) / ms) ** 2; base = float(zm2[pre & (typ == 2)].mean()); k0 = float(zm2[pre & (typ == 0)].mean() / base); k1 = float(zm2[pre & (typ == 1)].mean() / base); pi0 = float((typ[te] == 0).mean()); pi1 = float((typ[te] == 1).mean())
 P116 = json.load(open(os.path.join(ROOT, "results", "paper", "diagnostics", "r116", "universe.json"))); par = P116["parameters_pre_2016"]; J = np.where(np.isfinite(H), (1 - par["w"]) * par["theta"] * sb + par["w"] * np.nan_to_num(H), par["theta_no_history"] * sb)   # the firm's own announcement variance (r85 form, r116's numbers)
+if CLOCK == "r122": J = Zc["J"].astype(float)
 since = np.full(len(y), 99, dtype=int)   # trading days since the stock's last reaction day
 s_ = pd.Series(np.where(typ == 0, np.arange(len(y)), np.nan)).groupby(nid).ffill().values; since = np.where(np.isfinite(s_), np.arange(len(y)) - np.nan_to_num(s_), 99).astype(int)
 capn = pd.Series(cap).groupby(nid).first().values; tern = np.digitize(capn, np.nanquantile(capn, [1 / 3, 2 / 3])); ter = tern[nid]; TER = ("smallest third", "middle third", "largest third")
@@ -89,4 +92,4 @@ for a in AL:
     real = P116[str(a)]["tests_share_of_names_rejected_at_5pct"]["GARCH-t"]
     row["D_backtests_share_of_names_rejected_at_5pct"] = {"date terms only": {"predicted": round(float(np.mean(pw_d)), 3), "realized": real["date terms only"]}, "unconditional coverage": {"predicted": round(float(np.mean(pw_u)), 3), "realized": real["UC"]}, "names": len(pw_d), "mean_predicted_breach_probability": {"reaction days": round(float(np.mean(pe_l)), 4), "other days": round(float(np.mean(po_l)), 4)}}
     OUT[str(a)] = row; print("%s%%: (A) %s | (B) %s | cross-section %s | (D) %s" % (100 * a, row["A_reaction_days"], row["B_after_the_day"], row["cross_section_of_reaction_day_breach_rates"], row["D_backtests_share_of_names_rejected_at_5pct"]), flush=True)
-json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1)
+json.dump(OUT, open(os.path.join(OUTD, "universe%s.json" % ("_%s_clock" % CLOCK if CLOCK else "")), "w"), indent=1)

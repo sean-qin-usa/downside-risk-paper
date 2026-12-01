@@ -9,7 +9,7 @@ import numpy as np, pandas as pd, wrds
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); out = os.path.join(ROOT, "data", "panels", "crsp_universe", "taq_iid.pkl"); t0 = time.time()
 perm = sorted(pd.read_csv(os.path.join(ROOT, "data", "panels", "crsp_universe", "permnos.csv")).permno.astype(int).unique()); user = [l.strip().split(":")[3] for l in open(os.path.expanduser("~/.pgpass")) if "wrds" in l.split(":")[0]][0]; db = wrds.Connection(wrds_username=user)
 N = db.raw_sql("select permno, ticker, namedt, nameendt from crsp.dsenames where permno in (%s) and nameendt >= '2003-01-01' and ticker is not null" % ",".join(map(str, perm)), date_cols=["namedt", "nameendt"]); N["permno"] = N.permno.astype(int); tk = "','".join(sorted(N.ticker.unique())); parts = []
-for yr in range(2005, 2025):
+for yr in range(2006, 2025):   # the account's subscription starts in 2006 (2003-2005 are refused)
     q = db.raw_sql("select date, sym_root, sym_suffix, ivol_t, ivol_q, price_high_m, price_low_m, oprc, cprc from taqmsec.wrds_iid_%d where sym_root in ('%s') and sym_suffix is null" % (yr, tk), date_cols=["date"])
     q = q.merge(N, left_on="sym_root", right_on="ticker"); q = q[(q.date >= q.namedt) & (q.date <= q.nameendt)][["permno", "date", "ivol_t", "ivol_q", "price_high_m", "price_low_m", "oprc", "cprc"]].drop_duplicates(["permno", "date"]); parts.append(q); print(yr, len(q), "%.0fs" % (time.time() - t0), flush=True)
 db.close(); D = pd.concat(parts, ignore_index=True)

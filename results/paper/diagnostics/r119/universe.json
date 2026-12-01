@@ -1,0 +1,645 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; estimated on rows before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (Q1-Q7)",
+ "names": 1830,
+ "test_rows": 3701370,
+ "parameters_pre_2016": {
+  "C1 and C2": {
+   "c0": 2.9,
+   "c1": 1.3,
+   "theta_no_history": 5.5,
+   "theta": 5.0,
+   "w": 0.6
+  },
+  "CAViaR with the date": {
+   "c0": 3.0,
+   "c1": 1.4,
+   "theta_no_history": 6.5,
+   "theta": 6.5,
+   "w": 0.6
+  },
+  "score-driven with the date": {
+   "c0": 3.0,
+   "c1": 1.4,
+   "theta_no_history": 6.5,
+   "theta": 7.0,
+   "w": 0.6
+  }
+ },
+ "health": {
+  "0.025": {
+   "CAViaR median parameters (b1, b2, b3, b4)": [
+    -0.0907,
+    0.9112,
+    -0.1125,
+    -0.2191
+   ],
+   "CAViaR with the date median parameters": [
+    -0.0812,
+    0.9135,
+    -0.1112,
+    -0.2206
+   ],
+   "score-driven median parameters (a, b, beta, gamma)": [
+    -4.3523,
+    -6.3798,
+    0.991,
+    0.006
+   ],
+   "score-driven with the date median parameters": [
+    -4.1901,
+    -5.9334,
+    0.9905,
+    0.0061
+   ],
+   "share_of_stocks_CAViaR_b2_above_0.999_or_below_0": [
+    0.001,
+    0.0
+   ],
+   "share_of_stocks_score_driven_beta_above_0.999": [
+    0.007,
+    0.007
+   ],
+   "share_of_stocks_score_driven_gamma_not_positive": [
+    0.0,
+    0.0
+   ],
+   "share_of_rows_factor_at_the_guard": [
+    0.0,
+    0.0
+   ],
+   "share_of_test_rows_forecast_not_negative": {
+    "GARCH-t": 0.0,
+    "calendar GARCH-t (C1)": 0.0,
+    "C1 with the firm's announcement variance (C2)": 0.0,
+    "CAViaR": 8e-06,
+    "CAViaR with the date": 1e-05,
+    "CAViaR with the date and the firm's announcement variance": 1e-05,
+    "score-driven": 0.0,
+    "score-driven with the date": 0.0,
+    "score-driven with the date and the firm's announcement variance": 0.0
+   },
+   "median_over_stocks_of_test_breach_pct_all_days": {
+    "GARCH-t": 2.43,
+    "calendar GARCH-t (C1)": 2.61,
+    "C1 with the firm's announcement variance (C2)": 2.61,
+    "CAViaR": 2.69,
+    "CAViaR with the date": 2.71,
+    "CAViaR with the date and the firm's announcement variance": 2.69,
+    "score-driven": 2.52,
+    "score-driven with the date": 2.57,
+    "score-driven with the date and the firm's announcement variance": 2.56
+   }
+  },
+  "0.01": {
+   "CAViaR median parameters (b1, b2, b3, b4)": [
+    -0.1493,
+    0.9041,
+    -0.1401,
+    -0.2933
+   ],
+   "CAViaR with the date median parameters": [
+    -0.123,
+    0.909,
+    -0.1324,
+    -0.2936
+   ],
+   "score-driven median parameters (a, b, beta, gamma)": [
+    -6.0114,
+    -8.3552,
+    0.99,
+    0.0033
+   ],
+   "score-driven with the date median parameters": [
+    -5.5853,
+    -7.5222,
+    0.9902,
+    0.0037
+   ],
+   "share_of_stocks_CAViaR_b2_above_0.999_or_below_0": [
+    0.002,
+    0.001
+   ],
+   "share_of_stocks_score_driven_beta_above_0.999": [
+    0.01,
+    0.009
+   ],
+   "share_of_stocks_score_driven_gamma_not_positive": [
+    0.003,
+    0.001
+   ],
+   "share_of_rows_factor_at_the_guard": [
+    5e-06,
+    2e-06
+   ],
+   "share_of_test_rows_forecast_not_negative": {
+    "GARCH-t": 0.0,
+    "calendar GARCH-t (C1)": 0.0,
+    "C1 with the firm's announcement variance (C2)": 0.0,
+    "CAViaR": 5e-06,
+    "CAViaR with the date": 6.7e-05,
+    "CAViaR with the date and the firm's announcement variance": 6.7e-05,
+    "score-driven": 0.0,
+    "score-driven with the date": 0.0,
+    "score-driven with the date and the firm's announcement variance": 0.0
+   },
+   "median_over_stocks_of_test_breach_pct_all_days": {
+    "GARCH-t": 1.02,
+    "calendar GARCH-t (C1)": 1.06,
+    "C1 with the firm's announcement variance (C2)": 1.06,
+    "CAViaR": 1.19,
+    "CAViaR with the date": 1.24,
+    "CAViaR with the date and the firm's announcement variance": 1.19,
+    "score-driven": 1.02,
+    "score-driven with the date": 1.02,
+    "score-driven with the date and the firm's announcement variance": 1.02
+   }
+  }
+ },
+ "0.025": {
+  "breach_pct_test": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "other days": 2.11
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 2.62,
+    "reaction days": 5.33,
+    "day after": 3.85,
+    "other days": 2.56
+   },
+   "C1 with the firm's announcement variance (C2)": {
+    "all days": 2.6,
+    "reaction days": 3.59,
+    "day after": 3.85,
+    "other days": 2.56
+   },
+   "CAViaR": {
+    "all days": 2.75,
+    "reaction days": 22.84,
+    "day after": 5.38,
+    "other days": 2.39
+   },
+   "CAViaR with the date": {
+    "all days": 2.78,
+    "reaction days": 5.28,
+    "day after": 3.44,
+    "other days": 2.73
+   },
+   "CAViaR with the date and the firm's announcement variance": {
+    "all days": 2.76,
+    "reaction days": 3.6,
+    "day after": 3.44,
+    "other days": 2.73
+   },
+   "score-driven": {
+    "all days": 2.65,
+    "reaction days": 22.23,
+    "day after": 5.78,
+    "other days": 2.29
+   },
+   "score-driven with the date": {
+    "all days": 2.7,
+    "reaction days": 4.96,
+    "day after": 3.26,
+    "other days": 2.66
+   },
+   "score-driven with the date and the firm's announcement variance": {
+    "all days": 2.68,
+    "reaction days": 3.62,
+    "day after": 3.26,
+    "other days": 2.66
+   }
+  },
+  "breach_pct_all_days_pre_2016": {
+   "GARCH-t": 2.26,
+   "calendar GARCH-t (C1)": 2.38,
+   "C1 with the firm's announcement variance (C2)": 2.38,
+   "CAViaR": 2.56,
+   "CAViaR with the date": 2.57,
+   "CAViaR with the date and the firm's announcement variance": 2.56,
+   "score-driven": 2.74,
+   "score-driven with the date": 2.75,
+   "score-driven with the date and the firm's announcement variance": 2.75
+  },
+  "gain_over_garch_t_pct": {
+   "calendar GARCH-t (C1)": {
+    "all days": 7.31,
+    "DM": 14.66,
+    "other days": 1.65,
+    "DM other days": 7.22
+   },
+   "C1 with the firm's announcement variance (C2)": {
+    "all days": 8.0,
+    "DM": 14.86,
+    "other days": 1.65,
+    "DM other days": 7.22
+   },
+   "CAViaR": {
+    "all days": 1.6,
+    "DM": 6.74,
+    "other days": 2.24,
+    "DM other days": 8.22
+   },
+   "CAViaR with the date": {
+    "all days": 8.08,
+    "DM": 15.56,
+    "other days": 2.45,
+    "DM other days": 7.2
+   },
+   "CAViaR with the date and the firm's announcement variance": {
+    "all days": 8.71,
+    "DM": 15.51,
+    "other days": 2.45,
+    "DM other days": 7.2
+   },
+   "score-driven": {
+    "all days": -1.77,
+    "DM": -2.28,
+    "other days": -1.76,
+    "DM other days": -2.02
+   },
+   "score-driven with the date": {
+    "all days": 5.53,
+    "DM": 7.21,
+    "other days": -0.49,
+    "DM other days": -0.68
+   },
+   "score-driven with the date and the firm's announcement variance": {
+    "all days": 6.08,
+    "DM": 7.68,
+    "other days": -0.49,
+    "DM other days": -0.68
+   }
+  },
+  "what_the_date_adds": {
+   "CAViaR": {
+    "gain_in_the_design's_own_loss_pct": 6.59,
+    "DM": 13.28,
+    "firm_variance_adds_points_of_garch_t_loss": 0.63,
+    "DM firm variance": 8.91,
+    "both_in_the_design's_own_loss_pct": 7.23,
+    "share_of_the_gain_over_garch_t_that_is_the_date_pct": 80.2
+   },
+   "score-driven": {
+    "gain_in_the_design's_own_loss_pct": 7.17,
+    "DM": 14.54,
+    "firm_variance_adds_points_of_garch_t_loss": 0.55,
+    "DM firm variance": 9.04,
+    "both_in_the_design's_own_loss_pct": 7.71,
+    "share_of_the_gain_over_garch_t_that_is_the_date_pct": 132.0
+   }
+  },
+  "against_the_calendar_garch": {
+   "CAViaR": {
+    "with the date, against C1": {
+     "all days": {
+      "gain_pct": 0.83,
+      "DM": 2.55
+     },
+     "reaction days": {
+      "gain_pct": 0.85,
+      "DM": 2.09
+     },
+     "day after": {
+      "gain_pct": 1.96,
+      "DM": 4.31
+     },
+     "other days": {
+      "gain_pct": 0.81,
+      "DM": 2.34
+     }
+    },
+    "with the date and the firm's variance, against C2": {
+     "all days": {
+      "gain_pct": 0.77,
+      "DM": 2.36
+     },
+     "reaction days": {
+      "gain_pct": -0.4,
+      "DM": 1.3
+     },
+     "day after": {
+      "gain_pct": 1.96,
+      "DM": 4.31
+     },
+     "other days": {
+      "gain_pct": 0.81,
+      "DM": 2.34
+     }
+    },
+    "with the date, against C2": {
+     "gain_pct": 0.08,
+     "DM": 0.2
+    }
+   },
+   "score-driven": {
+    "with the date, against C1": {
+     "all days": {
+      "gain_pct": -1.92,
+      "DM": -2.6
+     },
+     "reaction days": {
+      "gain_pct": 1.6,
+      "DM": 2.48
+     },
+     "day after": {
+      "gain_pct": -0.07,
+      "DM": 0.23
+     },
+     "other days": {
+      "gain_pct": -2.18,
+      "DM": -2.81
+     }
+    },
+    "with the date and the firm's variance, against C2": {
+     "all days": {
+      "gain_pct": -2.1,
+      "DM": -2.81
+     },
+     "reaction days": {
+      "gain_pct": -1.34,
+      "DM": -0.56
+     },
+     "day after": {
+      "gain_pct": -0.07,
+      "DM": 0.23
+     },
+     "other days": {
+      "gain_pct": -2.18,
+      "DM": -2.81
+     }
+    },
+    "with the date, against C2": {
+     "gain_pct": -2.69,
+     "DM": -3.61
+    }
+   }
+  },
+  "fz0_test": {
+   "rows_used_share": 1.0,
+   "mean_loss": {
+    "GARCH-t": 1.8586,
+    "calendar GARCH-t (C1)": 1.7454,
+    "C1 with the firm's announcement variance (C2)": 1.7413,
+    "score-driven": 1.8786,
+    "score-driven with the date": 1.7726,
+    "score-driven with the date and the firm's announcement variance": 1.7696
+   },
+   "DM_against_garch_t (positive: lower loss than GARCH-t)": {
+    "calendar GARCH-t (C1)": 13.8,
+    "C1 with the firm's announcement variance (C2)": 13.79,
+    "score-driven": -3.0,
+    "score-driven with the date": 8.48,
+    "score-driven with the date and the firm's announcement variance": 8.64
+   },
+   "DM score-driven with the date against C1": -4.2,
+   "DM score-driven with the date and the firm's variance against C2": -4.37
+  }
+ },
+ "0.01": {
+  "breach_pct_test": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "other days": 0.78
+   },
+   "calendar GARCH-t (C1)": {
+    "all days": 1.09,
+    "reaction days": 2.83,
+    "day after": 1.76,
+    "other days": 1.05
+   },
+   "C1 with the firm's announcement variance (C2)": {
+    "all days": 1.07,
+    "reaction days": 1.64,
+    "day after": 1.76,
+    "other days": 1.05
+   },
+   "CAViaR": {
+    "all days": 1.26,
+    "reaction days": 17.91,
+    "day after": 2.49,
+    "other days": 0.98
+   },
+   "CAViaR with the date": {
+    "all days": 1.27,
+    "reaction days": 2.95,
+    "day after": 1.65,
+    "other days": 1.24
+   },
+   "CAViaR with the date and the firm's announcement variance": {
+    "all days": 1.26,
+    "reaction days": 1.73,
+    "day after": 1.65,
+    "other days": 1.24
+   },
+   "score-driven": {
+    "all days": 1.12,
+    "reaction days": 16.13,
+    "day after": 2.35,
+    "other days": 0.86
+   },
+   "score-driven with the date": {
+    "all days": 1.12,
+    "reaction days": 2.37,
+    "day after": 1.3,
+    "other days": 1.1
+   },
+   "score-driven with the date and the firm's announcement variance": {
+    "all days": 1.11,
+    "reaction days": 1.6,
+    "day after": 1.3,
+    "other days": 1.1
+   }
+  },
+  "breach_pct_all_days_pre_2016": {
+   "GARCH-t": 0.86,
+   "calendar GARCH-t (C1)": 0.89,
+   "C1 with the firm's announcement variance (C2)": 0.89,
+   "CAViaR": 1.06,
+   "CAViaR with the date": 1.07,
+   "CAViaR with the date and the firm's announcement variance": 1.07,
+   "score-driven": 1.11,
+   "score-driven with the date": 1.11,
+   "score-driven with the date and the firm's announcement variance": 1.11
+  },
+  "gain_over_garch_t_pct": {
+   "calendar GARCH-t (C1)": {
+    "all days": 12.1,
+    "DM": 14.75,
+    "other days": 2.55,
+    "DM other days": 8.11
+   },
+   "C1 with the firm's announcement variance (C2)": {
+    "all days": 12.9,
+    "DM": 14.77,
+    "other days": 2.55,
+    "DM other days": 8.11
+   },
+   "CAViaR": {
+    "all days": 0.81,
+    "DM": 1.66,
+    "other days": 2.12,
+    "DM other days": 3.78
+   },
+   "CAViaR with the date": {
+    "all days": 12.0,
+    "DM": 11.81,
+    "other days": 2.49,
+    "DM other days": 3.04
+   },
+   "CAViaR with the date and the firm's announcement variance": {
+    "all days": 12.77,
+    "DM": 11.98,
+    "other days": 2.49,
+    "DM other days": 3.04
+   },
+   "score-driven": {
+    "all days": -5.27,
+    "DM": -4.08,
+    "other days": -6.18,
+    "DM other days": -4.17
+   },
+   "score-driven with the date": {
+    "all days": 7.4,
+    "DM": 5.55,
+    "other days": -3.04,
+    "DM other days": -2.35
+   },
+   "score-driven with the date and the firm's announcement variance": {
+    "all days": 8.0,
+    "DM": 5.9,
+    "other days": -3.04,
+    "DM other days": -2.35
+   }
+  },
+  "what_the_date_adds": {
+   "CAViaR": {
+    "gain_in_the_design's_own_loss_pct": 11.28,
+    "DM": 12.85,
+    "firm_variance_adds_points_of_garch_t_loss": 0.77,
+    "DM firm variance": 7.86,
+    "both_in_the_design's_own_loss_pct": 12.06,
+    "share_of_the_gain_over_garch_t_that_is_the_date_pct": 93.3
+   },
+   "score-driven": {
+    "gain_in_the_design's_own_loss_pct": 12.04,
+    "DM": 15.18,
+    "firm_variance_adds_points_of_garch_t_loss": 0.59,
+    "DM firm variance": 8.14,
+    "both_in_the_design's_own_loss_pct": 12.6,
+    "share_of_the_gain_over_garch_t_that_is_the_date_pct": 171.2
+   }
+  },
+  "against_the_calendar_garch": {
+   "CAViaR": {
+    "with the date, against C1": {
+     "all days": {
+      "gain_pct": -0.11,
+      "DM": -0.23
+     },
+     "reaction days": {
+      "gain_pct": -1.34,
+      "DM": -1.31
+     },
+     "day after": {
+      "gain_pct": 0.93,
+      "DM": 0.62
+     },
+     "other days": {
+      "gain_pct": -0.06,
+      "DM": -0.14
+     }
+    },
+    "with the date and the firm's variance, against C2": {
+     "all days": {
+      "gain_pct": -0.15,
+      "DM": -0.28
+     },
+     "reaction days": {
+      "gain_pct": -2.32,
+      "DM": -1.12
+     },
+     "day after": {
+      "gain_pct": 0.93,
+      "DM": 0.62
+     },
+     "other days": {
+      "gain_pct": -0.06,
+      "DM": -0.14
+     }
+    },
+    "with the date, against C2": {
+     "gain_pct": -1.03,
+     "DM": -1.52
+    }
+   },
+   "score-driven": {
+    "with the date, against C1": {
+     "all days": {
+      "gain_pct": -5.34,
+      "DM": -4.62
+     },
+     "reaction days": {
+      "gain_pct": 0.22,
+      "DM": 0.27
+     },
+     "day after": {
+      "gain_pct": -3.48,
+      "DM": -0.08
+     },
+     "other days": {
+      "gain_pct": -5.73,
+      "DM": -4.72
+     }
+    },
+    "with the date and the firm's variance, against C2": {
+     "all days": {
+      "gain_pct": -5.63,
+      "DM": -4.83
+     },
+     "reaction days": {
+      "gain_pct": -4.65,
+      "DM": -1.01
+     },
+     "day after": {
+      "gain_pct": -3.48,
+      "DM": -0.08
+     },
+     "other days": {
+      "gain_pct": -5.73,
+      "DM": -4.72
+     }
+    },
+    "with the date, against C2": {
+     "gain_pct": -6.31,
+     "DM": -5.38
+    }
+   }
+  },
+  "fz0_test": {
+   "rows_used_share": 1.0,
+   "mean_loss": {
+    "GARCH-t": 2.1685,
+    "calendar GARCH-t (C1)": 1.9932,
+    "C1 with the firm's announcement variance (C2)": 1.9883,
+    "score-driven": 2.2167,
+    "score-driven with the date": 2.054,
+    "score-driven with the date and the firm's announcement variance": 2.0504
+   },
+   "DM_against_garch_t (positive: lower loss than GARCH-t)": {
+    "calendar GARCH-t (C1)": 13.36,
+    "C1 with the firm's announcement variance (C2)": 13.34,
+    "score-driven": -3.65,
+    "score-driven with the date": 6.1,
+    "score-driven with the date and the firm's announcement variance": 6.24
+   },
+   "DM score-driven with the date against C1": -5.01,
+   "DM score-driven with the date and the firm's variance against C2": -5.11
+  }
+ }
+}
