@@ -21,6 +21,8 @@ Two later findings were checked on 29 November 2026 (Section 5):
 
 The portfolio results were checked on 29 November 2026 (Section 6): the hedged-book result (C8) and the breach rates on heavy reporting days (C9) were not found; the long-only half of C8 is stated in words by Frazzini and Lamont (2007) and Cohen et al. (2007); the bottom-up specific-risk result (C10) is partly anticipated by vendor models that adjust specific risk with option-implied volatility, and two practitioner textbooks that may bear on it have not been read.
 
+The tail result was checked on 1 December 2026 (Section 7): that most of a stock's extreme days are earnings days, increasingly so since 2001, is in print (Ak, Rossi, Sloan and Tracy 2015 for crashes; Nguyen and Truong 2018 for maximum returns); what a masked fit does to the Student-t degrees of freedom and the residual kurtosis was not found.
+
 ## 1. Verdict by claim
 
 | Claim | Verdict | Closest papers | What they do and do not do |
@@ -346,3 +348,80 @@ with a calendar-driven specific-risk forecast or bias statistics for announcers 
 broker or clearing-house margin add-on for scheduled earnings beyond one retail broker's notice; a closed form for
 the value of scale information to a quantile forecast. Paywalled papers and client-only vendor documents may
 contain what was missed.
+
+## 7. Scheduled days in the tail of single-stock returns (search date 1 December 2026)
+
+Checked after Section 32 of the results note. A web search with page fetches; PDFs read by keyword in extracted
+text ("targeted"). Several publisher pages and SSRN were blocked, so absence is weaker than it looks.
+
+| Claim | Verdict | Closest sources |
+|---|---|---|
+| C11. Reaction days are 1.6% of days and 18% to 27% of a stock's worst 1% of days by standardized return, 37% to 62% of its worst 0.1%, the same for gains | PARTLY ANTICIPATED: the fact is in print for both tails; the gradient by depth on one definition is not | Ak, Rossi, Sloan and Tracy (2015); Nguyen and Truong (2018); Maheu and McCurdy (2004) |
+| C12. Leaving the reaction day and the day after out of a GARCH-t fit raises the degrees of freedom by 1.0 to 1.3 for 94% of stocks, halves the excess kurtosis of the residual, and closes a quarter to a half of the distance to equity ETFs | NOT FOUND; the mixture idea is old | Roll (1988); Blanc, Chicheportiche and Bouchaud (2014); Maheu and McCurdy (2004) |
+| C13. The share is larger after 2016 than in 2008 to 2013, and low in crisis years | PARTLY ANTICIPATED through 2014 and 2015, the crisis dip included | Ak et al. (2015); Nguyen and Truong (2018) |
+
+What this changes in how Section 32 is stated.
+
+- **The headline share is not ours.** Ak, Rossi, Sloan and Tracy classify 686 stock price crashes of July 2012 to
+  June 2014 by hand and attribute 67.9% to earnings announcements and another 9.9% to preannouncements or guidance;
+  their crash is a stock-half-year in the top 5% of one of three measures, which is about as deep as our 0.1%. Their
+  Figure 1 has the share of crashes at announcements rising from about 20% in 2001 to almost 70% in 2014, with a
+  temporary decline in 2008 and 2009. Nguyen and Truong do the right tail: of the highest-decile maximum daily
+  returns in a month, 18.3% fall in a five-day earnings window against about 8% by chance, 12.3% in 1973 to 1994
+  and 23.3% in 1995 to 2015. So "most of a stock's extreme days are earnings days, increasingly" must be cited to
+  them. What Section 32 adds is the gradient at four depths within each stock's own distribution, both tails on one
+  definition with a one-day reaction window, standardized against raw returns, and the split of the rest into
+  market days and the firm's own.
+- **The rise from 2000 to 2003 is documented** (Ak et al.; Nguyen and Truong), so the test proposed in the worklist
+  (extending the panel into the 1990s) would repeat known work and is dropped. Their 2008 and 2009 decline also
+  means our holdout's test period is a depressed baseline; C13 should be stated against a pre-crisis window as
+  well.
+- **The effect on the fitted tail is the part to claim.** No paper was found that masks or dummies earnings days in
+  a GARCH-t likelihood and reports the change in degrees of freedom or residual kurtosis for a panel of stocks, or
+  that ties the gap between stocks and indices to announcements. Roll (1988) is the ancestor: removing news dates
+  changes sample kurtosis, which he reads as a mixture of return distributions. Blanc et al. (2014) fit ARCH models
+  with Student-t residuals to overnight and intraday returns of US stocks and get 13.5 degrees of freedom intraday
+  and 3.61 overnight. Maheu and McCurdy (2004) tried an earnings dummy in a GARCH-jump model for single stocks and
+  report it imprecisely estimated.
+- **A contrary literature to address.** High-frequency studies find most jumps are not news (Bajgrowicz, Scaillet
+  and Treccani 2016; Joulin et al. 2008). They measure the trading session; earnings arrive outside it. Aït-Sahalia,
+  Li and Li (2024) find at least 85% of intraday jumps have no identifiable news and 96% of overnight jumps do.
+  Kapadia and Zekhnini (2019) are reported, secondhand, to find a 13% overlap between daily idiosyncratic jump days
+  and earnings days; the primary text was not accessible and must be read, since their jump is a move beyond three
+  conditional standard deviations, a depth at which our share is near 20%.
+
+### Sources
+
+- Ak, B. K., Rossi, S., Sloan, R. and Tracy, S. (2015), "Navigating stock price crashes", working paper (a published
+  version in the Journal of Portfolio Management, 2016, is an unverified lead). Read: targeted (introduction, crash
+  definitions, results, Table 2, the text on Figure 1). Sample July 2001 to July 2014, returns adjusted for the
+  Russell 3000.
+- Nguyen, H. and Truong, C. (2018), "When are extreme daily returns not lottery? At earnings announcements!",
+  Journal of Financial Markets 41, 92-116. Read: the 2017 working paper, targeted; the published abstract by search
+  summary only. US stocks, 1973 to 2015.
+- Maheu and McCurdy (2004), also Sections 2 and 6. Read: the working paper, targeted: 16% of IBM's inferred jump
+  days and 23% of Intel's are earnings announcement days; only about 20% of scheduled announcements produce a jump.
+- Roll, R. (1988), "R-squared", Journal of Finance 43(3), 541-566. Read: abstract only.
+- Blanc, P., Chicheportiche, R. and Bouchaud, J.-P. (2014), Physica A 402, 58-75. Read: targeted. US stocks, 2000
+  to 2009.
+- Andersen, T. G., Bollerslev, T., Frederiksen, P. and Nielsen, M. Ø. (2010), Journal of Applied Econometrics 25(2),
+  233-261. Read: the working paper, targeted. Returns of the 30 Dow stocks standardized by realized volatility are
+  much closer to Gaussian, jumps being the remaining obstacle; the jumps are not linked to earnings.
+- Albuquerque, R. (2012), Review of Financial Studies 25(5), 1630-1673. Read: the working paper, targeted. Periodic
+  announcement events make the unconditional firm return a mixture of normals; applied to skewness.
+- Lee and Mykland (2008); Lee (2012); Bradley, Clarke, Lee and Ornthanalai (2014); Christensen, Timmermann and
+  Veliyev (2025); Bajgrowicz, Scaillet and Treccani (2016); Aït-Sahalia, Li and Li (2024); Joulin, Lefevre, Grunberg
+  and Bouchaud (2008); Boudoukh, Feldman, Kogan and Richardson (2013 working paper). Read: targeted passages of
+  working-paper versions. They report the probability of a jump given an announcement, or intraday jumps only; none
+  gives the share of a stock's extreme daily returns that are earnings days by depth.
+- Not accessed beyond abstracts or summaries: Kapadia and Zekhnini (2019); Jeon, McCurdy and Zhao (2022); Savor
+  (2012); Jiang and Zhu (2017); Jiang and Yao (2013); the GARCH-outlier papers (Franses and van Dijk 1999; Carnero,
+  Peña and Ruiz; Charles and Darné; Verhoeven and McAleer 2004), none of which, in what was seen, ties outliers to
+  earnings dates.
+
+### Searched for and not found
+
+A table of the share of the top or bottom 5%, 1%, 0.5% or 0.1% of a stock's daily returns that are earnings days; a
+GARCH or GARCH-t fit with earnings days masked that reports degrees of freedom or residual kurtosis; kurtosis or a
+tail index of daily stock returns with and without earnings days; a paper attributing the gap between stocks and
+indices in tail thickness to firm announcements; tail-specific trend evidence after 2015 beyond Christensen et al.

@@ -2524,7 +2524,7 @@ keep fat tails on ordinary days as well.
 
 By year (follow-up), the share of days beyond the 1% quantiles that are reaction days is 10% to 14% in 2000 to 2002,
 25% to 29% from 2003 to 2006, and 30% to 38% in the calm years since 2012; it falls to 10% to 13% in 2008 and 2020,
-when market days fill the tails. The early rise is not explained here.
+when market days fill the tails.
 
 What it means for the rest of the note. The forecasting results are consequences of this fact about the
 distribution: a model that treats every day as a draw from one fat-tailed innovation is fitting a mixture, is too
@@ -2532,10 +2532,16 @@ wide on ordinary days at deep levels and far too narrow on announced ones, and n
 dynamics repairs a mixture whose weights are a calendar. It also bounds what is left to forecast: the unscheduled,
 firm-specific tail is a quarter of the extreme days.
 
-Prior work: a check is in progress and will be recorded in `docs/PRIOR_WORK.md`. That many detected jumps in single
-stocks coincide with earnings announcements is in the jump literature (Lee and Mykland 2008; Lee 2012; Maheu and
-McCurdy 2004 report 16% to 23% of inferred jump days for two firms); what share by depth, and what it does to the
-fitted tail of the standard model, has not been checked yet.
+Prior work (`docs/PRIOR_WORK.md`, Section 7). The headline share is in print: Ak, Rossi, Sloan and Tracy (2015)
+attribute 68% of 686 hand-classified stock price crashes to earnings announcements and show the share rising from
+about 20% in 2001 to almost 70% in 2014, with a decline in 2008 and 2009; Nguyen and Truong (2018) show the same for
+maximum daily returns. So the early rise and the crisis dip in the yearly series above are known, and the table of
+shares must be cited to them: what it adds is the gradient by depth within a stock's own distribution, both tails
+on one definition, and the split of the remainder. Not found: any paper that leaves announcement days out of a
+GARCH-t fit and reports what happens to the degrees of freedom or the residual kurtosis, or that ties the
+difference between stocks and funds to announcements. Roll (1988) is the ancestor of the mixture reading. The
+high-frequency literature that finds most jumps are not news measures the trading session, and earnings arrive
+outside it.
 
 | | Prediction | Result |
 |---|---|---|
