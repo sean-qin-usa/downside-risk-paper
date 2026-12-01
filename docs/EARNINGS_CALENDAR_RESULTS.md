@@ -2648,3 +2648,72 @@ used before.
 | P5 | Degrees of freedom rise for at least 85% of names, by a median of at least 0.8 | Holds (93%; 0.95) |
 | P6 | Reaction days are 20% to 30% of the worst 1% of days and 45% to 65% of the worst 0.1% | Holds (23.1%; 53.3%) |
 | P7 | Each third of market value: breached on at least 15% of reaction days, gain at least 4%; the gain largest in the smallest third | First two hold in each third; the last **fails**: the smallest third has the smallest gain (6.3%) |
+
+## 35. A model, and what it predicts with nothing fitted in the test period (`tools/r117_model_predictions.py`)
+
+Sections 1 to 34 are measurements. This pass states the model behind them and asks whether the model, with two
+numbers measured before 2016, predicts the facts of the test period. Universe: the 1,830 stocks of Section 34.
+
+The model has two clocks. For a stock on day t,
+
+    r_t = mu + sqrt(h_t + a_t J) eps_t,    eps_t i.i.d. Student-t(nu_0) with unit variance,
+
+with `a_t = 1` on a reaction day, known the evening before. The ordinary variance `h_t` follows a GARCH(1,1)
+recursion on the calendar clock in which a scheduled day's shock does not enter. The announcement variance `J`
+moves on the event clock, from one announcement of the firm to the next; in its simplest form the reaction day's
+variance is `kappa_0` times the ordinary variance and the day after's `kappa_1` times. The standard model,
+GARCH(1,1)-t on all days, is this model with the schedule ignored, and four things follow from ignoring it:
+
+- (A) On a reaction day the standard VaR is breached with probability `F(q_a sigma_t / (sqrt(kappa_0) s_t))`, F the
+  unit-variance Student-t distribution function with `nu_0` degrees of freedom, `sigma_t` the standard model's
+  volatility and `s_t` the ordinary one.
+- (B) In the days after, the reaction day's shock is in the standard recursion and not in `h`, so `sigma_t > s_t`
+  and the VaR is breached with probability `F(q_a sigma_t / s_t)`, below the nominal level.
+- (C) The standard fit sees a scale mixture, and its degrees of freedom converge to the value that maximises the
+  expected log-likelihood under the mixture, which is below `nu_0`: the fitted tail of a stock is fatter than the
+  tail of its innovation.
+- (D) Breaches are independent draws with one probability on reaction days and another on other days, with the
+  average near nominal, so a test of the level or of whether breaches follow breaches has little to find and a test
+  of the date coefficients has a non-centrality that can be written down.
+
+Everything on the right-hand sides is known before the test period: `kappa_0` and `kappa_1` are pooled ratios from
+2005 to 2015 (9.40 and 1.86), each stock's `nu_0`, `s_t` and mean are its masked fit, `sigma_t` and the VaR are its
+standard fit, and the calendar is public. Predictions R1 to R5 were written before the run, knowing the realized
+breach rates and medians of Section 34 and none of the predicted numbers.
+
+| Test period, 2016 to 2024 | Predicted | Realized |
+|---|---|---|
+| (A) Breach on reaction days, 2.5% | 21.6% | 22.3% |
+| (A) Breach on reaction days, 1% | 15.3% | 17.0% |
+| (A) Breach on the day after, 2.5% / 1% | 4.2% / 1.8% | 4.6% / 1.9% |
+| (B) Breach in days 2 to 10 after, 2.5% / 1% | 1.76% / 0.63% | 1.76% / 0.61% |
+| (B) Breach on later ordinary days, 2.5% / 1% | 2.16% / 0.78% | 2.17% / 0.81% |
+| (C) Degrees of freedom of the standard fit, median (the masked fit's is 5.64) | 4.63 | 4.32 |
+| (C) Fall in degrees of freedom from masked to standard, median | 1.01 | 0.95 |
+| (D) Share of stocks rejected by the date test, 2.5% / 1% | 99% / 100% | 88% / 88% |
+| (D) Share rejected by unconditional coverage, 2.5% / 1% | 11% / 11% | 22% / 19% |
+
+By third of market value the reaction-day breach at 2.5% is predicted at 20.6%, 21.7% and 22.3% and realized at
+18.8%, 23.9% and 23.7%. Across the 1,553 stocks with at least 20 test reaction days, the predicted breach rate
+(with the firm's own announcement variance) and the realized one have a rank correlation of 0.58; the predicted and
+realized falls in degrees of freedom have a rank correlation of 0.62 across all stocks.
+
+Two pooled numbers measured before 2016 give the level of the failure on the day to within a point at 2.5% and two
+at 1%, the shortfall of breaches in the nine days after to the second decimal, the tail the standard model will fit,
+and which stocks fail most. The standard model's variance is 60% too high in days 2 to 10 after a report, which is
+the over-wide VaR that Sections 1 to 4 first found as "the weeks after a large shock".
+
+Where the model is wrong. It under-predicts the breach rate at 1% by 1.7 points and in the two larger thirds by 1.5
+to 3.2 points; the variance ratio was 9.4 before 2016 and is 12.8 in the test period, the drift of Section 16.4.
+And it over-predicts the backtests' verdicts: it says the date test should reject nearly every stock and it rejects
+88%, and it says unconditional coverage should reject 11% and it rejects 19% to 22%. Breaches are not independent
+draws with two probabilities: firms differ in ways the pooled ratio does not carry, and ordinary days have
+miscoverage of their own that the model does not have.
+
+| | Prediction | Result |
+|---|---|---|
+| R1 | (A) within 3 points at 2.5% and 1%, over all stocks and in each third of market value | Holds over all stocks (0.7 and 1.7 points) and in each third at 2.5%; at 1% the middle third is 3.2 points off |
+| R2 | (B) days 2 to 10: breached at most 2.2% of the time at 2.5%, prediction within 0.4 points | Holds (1.76% against 1.76%) |
+| R3 | (C) predicted median within 0.4 of the fitted median; predicted fall within 0.3 of the realized 0.95 | Holds (4.63 against 4.32; 1.01 against 0.95) |
+| R4 | (D) predicted rejection share of the date test within 8 points, of unconditional coverage within 10 | **Fails** for the date test (99% against 88%) and for unconditional coverage at 2.5% (11% against 22%); holds for unconditional coverage at 1% (11% against 19%) |
+| R5 | Rank correlation of predicted and realized reaction-day breach rates across stocks at least 0.15 | Holds (0.58 at 2.5%, 0.60 at 1%) |

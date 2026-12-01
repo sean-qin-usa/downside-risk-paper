@@ -1,0 +1,133 @@
+{
+ "universe": "r116's 1,830 US common stocks; estimated to 2015, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (R1-R5)",
+ "names": 1830,
+ "kappa_pre_2016": {
+  "reaction day": 9.4,
+  "day after": 1.86
+ },
+ "kappa_test_period": {
+  "reaction day": 12.84,
+  "day after": 2.14
+ },
+ "share_of_test_days": {
+  "reaction day": 0.0154,
+  "day after": 0.0154
+ },
+ "C_degrees_of_freedom": {
+  "masked fit, median": 5.64,
+  "standard fit, median": 4.32,
+  "predicted for the standard fit, median": 4.63,
+  "realized fall, median": 0.95,
+  "predicted fall, median": 1.01,
+  "rank_correlation_of_predicted_and_realized_fall": 0.619,
+  "rank_correlation_of_predicted_and_fitted_level": 0.823,
+  "example_pseudo_true": {
+   "4.0": 3.58,
+   "5.0": 4.25,
+   "6.0": 4.83,
+   "8.0": 5.75,
+   "12.0": 6.94
+  }
+ },
+ "0.025": {
+  "A_reaction_days": {
+   "realized_pct": 22.27,
+   "predicted_pooled_kappa_pct": 21.56,
+   "predicted_firm_level_variance_pct": 21.36,
+   "day_after_realized_pct": 4.59,
+   "day_after_predicted_pct": 4.18,
+   "by_market_value": {
+    "smallest third": {
+     "realized_pct": 18.78,
+     "predicted_pct": 20.61
+    },
+    "middle third": {
+     "realized_pct": 23.85,
+     "predicted_pct": 21.65
+    },
+    "largest third": {
+     "realized_pct": 23.73,
+     "predicted_pct": 22.27
+    }
+   }
+  },
+  "B_after_the_day": {
+   "days_2_to_10_realized_pct": 1.76,
+   "days_2_to_10_predicted_pct": 1.76,
+   "later_ordinary_days_realized_pct": 2.17,
+   "later_ordinary_days_predicted_pct": 2.16,
+   "variance_ratio_standard_over_masked_days_2_to_10": 1.598
+  },
+  "cross_section_of_reaction_day_breach_rates": {
+   "names": 1553,
+   "rank_correlation": 0.579,
+   "slope_of_realized_on_predicted": 1.57
+  },
+  "D_backtests_share_of_names_rejected_at_5pct": {
+   "date terms only": {
+    "predicted": 0.992,
+    "realized": 0.876
+   },
+   "unconditional coverage": {
+    "predicted": 0.113,
+    "realized": 0.224
+   },
+   "names": 1830,
+   "mean_predicted_breach_probability": {
+    "reaction days": 0.2148,
+    "other days": 0.021
+   }
+  }
+ },
+ "0.01": {
+  "A_reaction_days": {
+   "realized_pct": 17.03,
+   "predicted_pooled_kappa_pct": 15.34,
+   "predicted_firm_level_variance_pct": 15.61,
+   "day_after_realized_pct": 1.86,
+   "day_after_predicted_pct": 1.82,
+   "by_market_value": {
+    "smallest third": {
+     "realized_pct": 13.74,
+     "predicted_pct": 14.11
+    },
+    "middle third": {
+     "realized_pct": 18.63,
+     "predicted_pct": 15.43
+    },
+    "largest third": {
+     "realized_pct": 18.3,
+     "predicted_pct": 16.29
+    }
+   }
+  },
+  "B_after_the_day": {
+   "days_2_to_10_realized_pct": 0.61,
+   "days_2_to_10_predicted_pct": 0.63,
+   "later_ordinary_days_realized_pct": 0.81,
+   "later_ordinary_days_predicted_pct": 0.78,
+   "variance_ratio_standard_over_masked_days_2_to_10": 1.598
+  },
+  "cross_section_of_reaction_day_breach_rates": {
+   "names": 1553,
+   "rank_correlation": 0.604,
+   "slope_of_realized_on_predicted": 1.54
+  },
+  "D_backtests_share_of_names_rejected_at_5pct": {
+   "date terms only": {
+    "predicted": 0.995,
+    "realized": 0.88
+   },
+   "unconditional coverage": {
+    "predicted": 0.105,
+    "realized": 0.192
+   },
+   "names": 1830,
+   "mean_predicted_breach_probability": {
+    "reaction days": 0.1524,
+    "other days": 0.0076
+   }
+  }
+ }
+}
