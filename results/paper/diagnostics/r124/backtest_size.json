@@ -1,0 +1,154 @@
+{
+ "note": "per stock, 2016-2024; under a correct VaR the breaches are independent Bernoulli draws at the nominal level; 400 simulated series per stock and level; predictions Z1-Z3 in the script header",
+ "stocks": 1830,
+ "0.025": {
+  "true_size_at_the_asymptotic_5pct_critical_value": {
+   "unconditional coverage": 0.05,
+   "conditional coverage": 0.04,
+   "date terms": 0.06
+  },
+  "median_simulated_5pct_critical_value": {
+   "unconditional coverage": 3.72,
+   "conditional coverage": 5.64,
+   "date terms": 6.3
+  },
+  "asymptotic_critical_value": {
+   "unconditional coverage": 3.84,
+   "conditional coverage": 5.99,
+   "date terms": 5.99
+  },
+  "share_of_stocks_rejected": {
+   "GARCH-t": {
+    "unconditional coverage": {
+     "asymptotic": 0.224,
+     "simulated critical value": 0.221
+    },
+    "conditional coverage": {
+     "asymptotic": 0.263,
+     "simulated critical value": 0.29
+    },
+    "date terms": {
+     "asymptotic": 0.876,
+     "simulated critical value": 0.872
+    }
+   },
+   "the model (r122)": {
+    "unconditional coverage": {
+     "asymptotic": 0.251,
+     "simulated critical value": 0.243
+    },
+    "conditional coverage": {
+     "asymptotic": 0.262,
+     "simulated critical value": 0.288
+    },
+    "date terms": {
+     "asymptotic": 0.158,
+     "simulated critical value": 0.142
+    }
+   },
+   "the model with its own tail on the two scheduled days": {
+    "unconditional coverage": {
+     "asymptotic": 0.25,
+     "simulated critical value": 0.243
+    },
+    "conditional coverage": {
+     "asymptotic": 0.263,
+     "simulated critical value": 0.289
+    },
+    "date terms": {
+     "asymptotic": 0.146,
+     "simulated critical value": 0.128
+    }
+   },
+   "GARCH-t with two multiples per stock": {
+    "unconditional coverage": {
+     "asymptotic": 0.244,
+     "simulated critical value": 0.233
+    },
+    "conditional coverage": {
+     "asymptotic": 0.242,
+     "simulated critical value": 0.271
+    },
+    "date terms": {
+     "asymptotic": 0.253,
+     "simulated critical value": 0.238
+    }
+   }
+  }
+ },
+ "0.01": {
+  "true_size_at_the_asymptotic_5pct_critical_value": {
+   "unconditional coverage": 0.057,
+   "conditional coverage": 0.032,
+   "date terms": 0.087
+  },
+  "median_simulated_5pct_critical_value": {
+   "unconditional coverage": 3.85,
+   "conditional coverage": 5.05,
+   "date terms": 7.82
+  },
+  "asymptotic_critical_value": {
+   "unconditional coverage": 3.84,
+   "conditional coverage": 5.99,
+   "date terms": 5.99
+  },
+  "share_of_stocks_rejected": {
+   "GARCH-t": {
+    "unconditional coverage": {
+     "asymptotic": 0.192,
+     "simulated critical value": 0.173
+    },
+    "conditional coverage": {
+     "asymptotic": 0.174,
+     "simulated critical value": 0.216
+    },
+    "date terms": {
+     "asymptotic": 0.88,
+     "simulated critical value": 0.851
+    }
+   },
+   "the model (r122)": {
+    "unconditional coverage": {
+     "asymptotic": 0.256,
+     "simulated critical value": 0.236
+    },
+    "conditional coverage": {
+     "asymptotic": 0.225,
+     "simulated critical value": 0.275
+    },
+    "date terms": {
+     "asymptotic": 0.179,
+     "simulated critical value": 0.126
+    }
+   },
+   "the model with its own tail on the two scheduled days": {
+    "unconditional coverage": {
+     "asymptotic": 0.253,
+     "simulated critical value": 0.232
+    },
+    "conditional coverage": {
+     "asymptotic": 0.221,
+     "simulated critical value": 0.268
+    },
+    "date terms": {
+     "asymptotic": 0.159,
+     "simulated critical value": 0.113
+    }
+   },
+   "GARCH-t with two multiples per stock": {
+    "unconditional coverage": {
+     "asymptotic": 0.254,
+     "simulated critical value": 0.239
+    },
+    "conditional coverage": {
+     "asymptotic": 0.221,
+     "simulated critical value": 0.268
+    },
+    "date terms": {
+     "asymptotic": 0.256,
+     "simulated critical value": 0.204
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "note": "the stocks of r116, estimated to the end of the year named and scored from the next year to 2024; predictions S1-S5 in the script header",
+ "splits": {
+  "2015": {
+   "stocks": 1829,
+   "scored_rows": 3699106,
+   "universe_numbers": {
+    "theta": 4.48,
+    "a": 0.131,
+    "b": 0.847,
+    "a_plus_b": 0.978,
+    "kappa_1": 1.8
+   },
+   "median_parameters": {
+    "GARCH-t": {
+     "alpha": 0.07,
+     "beta": 0.919,
+     "nu": 4.308
+    },
+    "the model": {
+     "alpha": 0.072,
+     "beta": 0.918,
+     "nu": 5.679
+    }
+   },
+   "variance_ratio_reaction_days_to_ordinary (squared return over the daily clock's variance)": {
+    "estimation period": 9.42,
+    "scored period": 12.9
+   },
+   "0.025": {
+    "gain_over_garch_t_pct": {
+     "GARCH-t with two multiples per stock": {
+      "gain": 7.72,
+      "DM": 14.67
+     },
+     "the model": {
+      "gain": 8.17,
+      "DM": 14.89
+     }
+    },
+    "the model over the two-multiple GARCH-t": {
+     "points_of_garch_t_loss": 0.45,
+     "DM": 7.2
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.46,
+      "reaction days": 22.24,
+      "day after": 4.55,
+      "ordinary days": 2.11
+     },
+     "GARCH-t with two multiples per stock": {
+      "all days": 2.57,
+      "reaction days": 4.87,
+      "day after": 3.37,
+      "ordinary days": 2.52
+     },
+     "the model": {
+      "all days": 2.56,
+      "reaction days": 3.67,
+      "day after": 3.42,
+      "ordinary days": 2.53
+     }
+    }
+   },
+   "0.01": {
+    "gain_over_garch_t_pct": {
+     "GARCH-t with two multiples per stock": {
+      "gain": 12.51,
+      "DM": 14.29
+     },
+     "the model": {
+      "gain": 13.06,
+      "DM": 14.43
+     }
+    },
+    "the model over the two-multiple GARCH-t": {
+     "points_of_garch_t_loss": 0.55,
+     "DM": 6.96
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.04,
+      "reaction days": 17.04,
+      "day after": 1.84,
+      "ordinary days": 0.78
+     },
+     "GARCH-t with two multiples per stock": {
+      "all days": 1.07,
+      "reaction days": 2.52,
+      "day after": 1.47,
+      "ordinary days": 1.04
+     },
+     "the model": {
+      "all days": 1.06,
+      "reaction days": 1.66,
+      "day after": 1.49,
+      "ordinary days": 1.04
+     }
+    }
+   }
+  },
+  "2012": {
+   "stocks": 1818,
+   "scored_rows": 5054663,
+   "universe_numbers": {
+    "theta": 3.71,
+    "a": 0.141,
+    "b": 0.811,
+    "a_plus_b": 0.952,
+    "kappa_1": 1.69
+   },
+   "median_parameters": {
+    "GARCH-t": {
+     "alpha": 0.081,
+     "beta": 0.909,
+     "nu": 4.476
+    },
+    "the model": {
+     "alpha": 0.082,
+     "beta": 0.908,
+     "nu": 5.722
+    }
+   },
+   "variance_ratio_reaction_days_to_ordinary (squared return over the daily clock's variance)": {
+    "estimation period": 8.55,
+    "scored period": 12.54
+   },
+   "0.025": {
+    "gain_over_garch_t_pct": {
+     "GARCH-t with two multiples per stock": {
+      "gain": 7.64,
+      "DM": 17.72
+     },
+     "the model": {
+      "gain": 8.2,
+      "DM": 17.66
+     }
+    },
+    "the model over the two-multiple GARCH-t": {
+     "points_of_garch_t_loss": 0.56,
+     "DM": 9.59
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.18,
+      "reaction days": 21.06,
+      "day after": 4.02,
+      "ordinary days": 1.85
+     },
+     "GARCH-t with two multiples per stock": {
+      "all days": 2.28,
+      "reaction days": 4.97,
+      "day after": 3.48,
+      "ordinary days": 2.22
+     },
+     "the model": {
+      "all days": 2.26,
+      "reaction days": 3.25,
+      "day after": 3.32,
+      "ordinary days": 2.23
+     }
+    }
+   },
+   "0.01": {
+    "gain_over_garch_t_pct": {
+     "GARCH-t with two multiples per stock": {
+      "gain": 12.2,
+      "DM": 16.96
+     },
+     "the model": {
+      "gain": 12.92,
+      "DM": 16.88
+     }
+    },
+    "the model over the two-multiple GARCH-t": {
+     "points_of_garch_t_loss": 0.72,
+     "DM": 9.09
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.92,
+      "reaction days": 15.91,
+      "day after": 1.65,
+      "ordinary days": 0.67
+     },
+     "GARCH-t with two multiples per stock": {
+      "all days": 0.92,
+      "reaction days": 2.6,
+      "day after": 1.56,
+      "ordinary days": 0.89
+     },
+     "the model": {
+      "all days": 0.91,
+      "reaction days": 1.47,
+      "day after": 1.48,
+      "ordinary days": 0.89
+     }
+    }
+   }
+  },
+  "2018": {
+   "stocks": 1659,
+   "scored_rows": 2322031,
+   "universe_numbers": {
+    "theta": 5.42,
+    "a": 0.12,
+    "b": 0.864,
+    "a_plus_b": 0.984,
+    "kappa_1": 1.92
+   },
+   "median_parameters": {
+    "GARCH-t": {
+     "alpha": 0.069,
+     "beta": 0.921,
+     "nu": 4.136
+    },
+    "the model": {
+     "alpha": 0.07,
+     "beta": 0.92,
+     "nu": 5.529
+    }
+   },
+   "variance_ratio_reaction_days_to_ordinary (squared return over the daily clock's variance)": {
+    "estimation period": 10.61,
+    "scored period": 11.75
+   },
+   "0.025": {
+    "gain_over_garch_t_pct": {
+     "GARCH-t with two multiples per stock": {
+      "gain": 6.81,
+      "DM": 11.03
+     },
+     "the model": {
+      "gain": 7.17,
+      "DM": 11.57
+     }
+    },
+    "the model over the two-multiple GARCH-t": {
+     "points_of_garch_t_loss": 0.36,
+     "DM": 4.51
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.58,
+      "reaction days": 21.64,
+      "day after": 4.61,
+      "ordinary days": 2.25
+     },
+     "GARCH-t with two multiples per stock": {
+      "all days": 2.69,
+      "reaction days": 3.81,
+      "day after": 2.99,
+      "ordinary days": 2.66
+     },
+     "the model": {
+      "all days": 2.69,
+      "reaction days": 3.58,
+      "day after": 3.02,
+      "ordinary days": 2.67
+     }
+    }
+   },
+   "0.01": {
+    "gain_over_garch_t_pct": {
+     "GARCH-t with two multiples per stock": {
+      "gain": 11.32,
+      "DM": 10.92
+     },
+     "the model": {
+      "gain": 11.75,
+      "DM": 11.28
+     }
+    },
+    "the model over the two-multiple GARCH-t": {
+     "points_of_garch_t_loss": 0.42,
+     "DM": 4.56
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.05,
+      "reaction days": 16.2,
+      "day after": 1.82,
+      "ordinary days": 0.8
+     },
+     "GARCH-t with two multiples per stock": {
+      "all days": 1.09,
+      "reaction days": 1.79,
+      "day after": 1.2,
+      "ordinary days": 1.08
+     },
+     "the model": {
+      "all days": 1.09,
+      "reaction days": 1.56,
+      "day after": 1.24,
+      "ordinary days": 1.08
+     }
+    }
+   }
+  }
+ }
+}

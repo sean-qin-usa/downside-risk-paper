@@ -3285,3 +3285,100 @@ design. An asymmetric daily clock inside the model is the obvious next form and 
 
 R1, R2 and R3 are close to arithmetic on the stored results of Sections 37 and 39 and say little about foresight;
 R4, R5 and R6 could have failed.
+
+## 42. Three checks on the model: the split date, the tail of the announcement day, the size of the backtests (`tools/r124_three_checks.py`)
+
+A critical read-through of the paper's draft on 2 December raised three questions about the model of Section 39. Does the
+result depend on the split at the end of 2015? Is the innovation on an announcement day drawn from the same
+distribution as on other days? Are the per-stock backtests of Sections 29 and 39 reliable with about 36 reaction
+days per stock? Predictions S1 to S5, T1 to T3 and Z1 to Z3 were written before the run, with every earlier result
+known; the two numbers quoted under T below were computed from the stored rows before the script was written.
+
+### 42.1 The split date
+
+The same stocks, estimated to the end of 2012 and to the end of 2018 as well as 2015. Per split: a GARCH-t per
+stock, a GARCH-t with two announcement multiples per stock (stage A of Section 39), and the model. A stock is kept
+if it has 1,000 returns and 12 reaction days before the split and 250 returns after. The sample itself was chosen
+by a rule dated at the end of 2015, so the 2012 column is not free of hindsight in who is in it.
+
+| Estimated to the end of | 2012 | 2015 | 2018 |
+|---|---|---|---|
+| Scored on | 2013-2024 | 2016-2024 | 2019-2024 |
+| Stocks | 1,818 | 1,829 | 1,659 |
+| GARCH-t breached on reaction days, 2.5% / 1% | 21.06% / 15.91% | 22.24% / 17.04% | 21.64% / 16.20% |
+| The model: gain over GARCH-t at 2.5% (DM) | 8.20% (17.7) | 8.17% (14.9) | 7.17% (11.6) |
+| The model: gain at 1% (DM) | 12.92% (16.9) | 13.06% (14.4) | 11.75% (11.3) |
+| Two multiples per stock: gain at 2.5% / 1% | 7.64% / 12.20% | 7.72% / 12.51% | 6.81% / 11.32% |
+| The model over two multiples per stock, points at 2.5% (DM) | 0.56 (9.6) | 0.45 (7.2) | 0.36 (4.5) |
+| The same at 1% (DM) | 0.72 (9.1) | 0.55 (7.0) | 0.42 (4.6) |
+| The model breached on reaction days, 2.5% / 1% | 3.25% / 1.47% | 3.67% / 1.66% | 3.58% / 1.56% |
+| The model breached on ordinary days at 2.5% | 2.23% | 2.53% | 2.67% |
+| theta; a; a + b; kappa_1 | 3.71; 0.141; 0.952; 1.69 | 4.48; 0.131; 0.978; 1.80 | 5.42; 0.120; 0.984; 1.92 |
+| Variance ratio on reaction days, estimation / scored period | 8.55 / 12.54 | 9.42 / 12.90 | 10.61 / 11.75 |
+
+The result does not depend on the split. GARCH-t fails on 21% to 22% of reaction days in each scored period, the
+model gains 7.2% to 8.2% and 11.8% to 13.1%, and it is ahead of the per-stock two-multiple GARCH-t in each. The
+2015 column differs from Section 39 by up to 0.09 because GARCH-t is refitted here by the model's routine. The
+universe numbers move with the sample: theta rises from 3.7 to 5.4 as later announcements enter, in line with the
+rising variance ratio, and the persistence of the announcement clock stays between 0.95 and 0.98.
+
+### 42.2 The tail of the announcement day
+
+On the stored rows of Section 39 the standardized surprise on reaction days has a mean square of 1.14 before 2016
+(ordinary days 1.02), and a Student-t fitted to the pooled reaction-day surprises with a free scale has 4.0 degrees
+of freedom (pooled ordinary days 5.2). The extension tried: one degrees-of-freedom number for the reaction day,
+common to all firms, estimated with (theta, a, b) on reaction days before 2016, and the same for the day after
+with kappa_1; the daily clock is not re-estimated.
+
+It does not help. The estimate is 4.88 for the reaction day and 4.55 for the day after, theta moves from 4.47 to
+4.59, and the log-likelihood of the reaction days before 2016 is lower with the common number than with each
+stock's own degrees of freedom (-236,969 against -236,565); on the days after likewise (-181,174 against
+-180,925). From 2016 to 2024 the log predictive density on reaction days falls (-3.275 against -3.272, DM -5.6),
+the reaction-day breach rate is unchanged at 2.5% (3.67%) and moves from 1.66% to 1.60% at 1%, and quantile loss
+changes by 0.004 points at 2.5% and 0.024 at 1% (DM 1.0 and 3.0). The mean square of the standardized surprise on
+reaction days is still 1.14 before 2016 and 1.28 after. So the excess is in a few very large announcements that a
+common tail parameter does not capture better than the stocks' own, and the model is left as it is. In the
+estimation sample the model's VaR is breached on 2.83% and 1.26% of reaction days at 2.5% and 1%; the 3.67% and
+1.66% of the test period come with a variance ratio that rose from 9.4 to 12.9 while the parameters stood still.
+
+### 42.3 The size of the per-stock backtests
+
+Under a correctly specified VaR the breach indicators are independent Bernoulli draws at the nominal level
+whatever the model, so the null distribution of each test statistic depends only on the stock's calendar. With 400
+simulated breach series per stock (1,830 stocks, 2016 to 2024):
+
+| Share of stocks rejected at 5% | Unconditional coverage | Conditional coverage | Date terms |
+|---|---|---|---|
+| A correct VaR, asymptotic critical value, 2.5% | 5.0% | 4.0% | 6.0% |
+| A correct VaR, asymptotic critical value, 1% | 5.7% | 3.2% | 8.7% |
+| GARCH-t, simulated critical values, 2.5% / 1% | 22.1% / 17.3% | 29.0% / 21.6% | 87.2% / 85.1% |
+| Two multiples per stock, simulated, 2.5% / 1% | 23.3% / 23.9% | 27.1% / 26.8% | 23.8% / 20.4% |
+| The model, simulated, 2.5% / 1% | 24.3% / 23.6% | 28.8% / 27.5% | 14.2% / 12.6% |
+| The model with the tail of 42.2, simulated, 2.5% / 1% | 24.3% / 23.2% | 28.9% / 26.8% | 12.8% / 11.3% |
+
+The tests are close to their nominal size; the date test is somewhat oversized at 1% (8.7%). The rejection shares
+of Sections 29 and 39 therefore stand nearly unchanged with simulated critical values, and they say two things.
+The date test rejects GARCH-t for 85% to 87% of stocks and the model for 13% to 14%, and the announcement clock is
+what takes a per-stock two-multiple GARCH-t from 20% to 24% down to that. And the model is rejected for more
+stocks than a correct model would be on every test: about a quarter under unconditional coverage, as GARCH-t is.
+That is misspecification, not the tests' size; whether it is the nine-year freeze of the parameters is what the
+run of 42.4 asks. (Here a date statistic that is undefined because a series has no breach counts as no rejection;
+Sections 29 and 39 left such stocks out, which moves the shares by a few tenths.)
+
+| | Prediction | Result |
+|---|---|---|
+| S1 | (check) the 2015 split reproduces 8.24% and 13.14% for the model and 7.80% and 12.60% for two multiples per stock, within 0.15 | Holds (8.17, 13.06; 7.72, 12.51) |
+| S2 | GARCH-t breached on 19% to 26% of reaction days at 2.5% and 14% to 20% at 1% in the 2012 and 2018 splits | Holds (21.1, 15.9; 21.6, 16.2) |
+| S3 | The model gains 6.5% to 10% and 10.5% to 15.5% in both, DM above 8 | Holds (8.20, 12.92; 7.17, 11.75; DM 11 to 18) |
+| S4 | The model ahead of two multiples per stock in both at both levels by 0.2 to 0.8 points, DM above 3 | Holds (0.36 to 0.72; DM 4.5 to 9.6) |
+| S5 | theta 3.5 to 5.5, a 0.08 to 0.18, a + b 0.95 to 0.99, kappa_1 1.5 to 2.1 in both | Holds (theta 5.42 in the 2018 split is at the edge) |
+| T1 | nu_E between 3.5 and 4.6, theta rises to 4.9 to 5.8; nu_1 between 4.0 and 5.2 | **Fails** for the reaction day (4.88; theta 4.59). Holds for the day after (4.55) |
+| T2 | Reaction-day breach rate falls to 3.0% to 3.5% at 2.5% and 1.1% to 1.5% at 1% | **Fails** (3.67% and 1.60%) |
+| T3 | Loss changes by 0.00 to 0.10 points at 2.5% and 0.02 to 0.20 at 1% (DM above 2 at 1%); log density on reaction days rises | The sizes hold (0.004; 0.024, DM 3.0). The density **falls** |
+| Z1 | True size of the date test 7% to 15% at 2.5% and 8% to 20% at 1%; unconditional coverage 4% to 7%; conditional 3% to 9% | The date test at 2.5% **fails** on the low side (6.0%); the rest holds |
+| Z2 | With simulated critical values the date test rejects GARCH-t for at least 80% and the model for 8% to 20%; the model under unconditional coverage 18% to 28% | Holds |
+| Z3 | The model with the tail of 42.2 is rejected by the date test for 1 to 5 points fewer stocks | Holds (1.4 and 1.3) |
+
+The failures have one reading. I expected the model's shortfall on the announcement day to be a matter of tail
+shape and of tests that over-reject in short samples. Neither is so: a common tail parameter is rejected by the
+estimation sample itself, and the tests are close to nominal size.

@@ -1,0 +1,151 @@
+{
+ "note": "the daily clock of r122; (theta, a, b, nu_E) and (kappa_1, nu_1) by pooled likelihood before 2016; predictions T1-T3 in the script header",
+ "r122": {
+  "theta": 4.47,
+  "a": 0.131,
+  "b": 0.847,
+  "kappa_1": 1.8,
+  "log_likelihood_reaction_days_pre_2016": -236565.0,
+  "log_likelihood_days_after_pre_2016": -180925.0
+ },
+ "with its own tail": {
+  "theta": 4.59,
+  "a": 0.132,
+  "b": 0.85,
+  "nu_E": 4.88,
+  "kappa_1": 1.87,
+  "nu_1": 4.55,
+  "log_likelihood_reaction_days_pre_2016": -236969.0,
+  "log_likelihood_days_after_pre_2016": -181174.0
+ },
+ "mean_squared_standardized_surprise": {
+  "the model (r122)": {
+   "reaction days before 2016": 1.143,
+   "reaction days 2016-2024": 1.272,
+   "days after before 2016": 1.042,
+   "days after 2016-2024": 1.214
+  },
+  "the model with its own tail on the two scheduled days": {
+   "reaction days before 2016": 1.144,
+   "reaction days 2016-2024": 1.28,
+   "days after before 2016": 0.999,
+   "days after 2016-2024": 1.163
+  }
+ },
+ "log_predictive_density_2016_2024": {
+  "GARCH-t": {
+   "over_garch_t": 0.0,
+   "on reaction days": -4.384,
+   "on days after": -2.513
+  },
+  "the model (r122)": {
+   "over_garch_t": 0.0248,
+   "on reaction days": -3.272,
+   "on days after": -2.48
+  },
+  "the model with its own tail on the two scheduled days": {
+   "over_garch_t": 0.0247,
+   "on reaction days": -3.275,
+   "on days after": -2.482
+  },
+  "DM own tail over the model, reaction days": -5.62
+ },
+ "0.025": {
+  "gain_over_garch_t_pct": {
+   "the model (r122)": {
+    "gain": 8.24,
+    "DM": 14.99
+   },
+   "the model with its own tail on the two scheduled days": {
+    "gain": 8.25,
+    "DM": 14.97
+   }
+  },
+  "own tail over the model": {
+   "all days": {
+    "points_of_garch_t_loss": 0.004,
+    "DM": 0.98
+   },
+   "reaction days": {
+    "points_of_garch_t_loss": 0.005,
+    "DM": 1.63
+   },
+   "days after": {
+    "points_of_garch_t_loss": -0.0,
+    "DM": -1.01
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "ordinary days": 2.11,
+    "reaction days before 2016": 17.88
+   },
+   "the model (r122)": {
+    "all days": 2.56,
+    "reaction days": 3.67,
+    "day after": 3.42,
+    "ordinary days": 2.53,
+    "reaction days before 2016": 2.83
+   },
+   "the model with its own tail on the two scheduled days": {
+    "all days": 2.56,
+    "reaction days": 3.67,
+    "day after": 3.2,
+    "ordinary days": 2.53,
+    "reaction days before 2016": 2.8
+   }
+  }
+ },
+ "0.01": {
+  "gain_over_garch_t_pct": {
+   "the model (r122)": {
+    "gain": 13.14,
+    "DM": 14.87
+   },
+   "the model with its own tail on the two scheduled days": {
+    "gain": 13.17,
+    "DM": 14.85
+   }
+  },
+  "own tail over the model": {
+   "all days": {
+    "points_of_garch_t_loss": 0.024,
+    "DM": 2.98
+   },
+   "reaction days": {
+    "points_of_garch_t_loss": 0.017,
+    "DM": 1.46
+   },
+   "days after": {
+    "points_of_garch_t_loss": 0.007,
+    "DM": 1.88
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "ordinary days": 0.78,
+    "reaction days before 2016": 12.74
+   },
+   "the model (r122)": {
+    "all days": 1.06,
+    "reaction days": 1.66,
+    "day after": 1.49,
+    "ordinary days": 1.04,
+    "reaction days before 2016": 1.26
+   },
+   "the model with its own tail on the two scheduled days": {
+    "all days": 1.06,
+    "reaction days": 1.6,
+    "day after": 1.29,
+    "ordinary days": 1.04,
+    "reaction days before 2016": 1.2
+   }
+  }
+ }
+}
