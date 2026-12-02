@@ -47,6 +47,22 @@
 #  M8. The two-clock model of r117 predicts the published forms' failure with one number measured before 2016 (the
 #      ratio of reaction-day to ordinary-day variance on the two-clock scale): predicted breach on reaction days within
 #      2 points of realized at 2.5% and within 3 points at 1%, for Realized GARCH and for HAR.
+# FOR THE FIVE-MINUTE MEASURE (written 2026-12-02, before any model was fitted to it and after the runs on the range
+# and on the one-second quote measure were seen: Realized GARCH on the range breached on 20.9% of reaction days, the
+# date added 6.9 points to it, it gained 0.6% over GARCH-t as published and 3.7% once every model's level was
+# corrected, and with both inputs it was 1.1 points behind C2 uncorrected and 1.9 points ahead corrected). M1 to M8
+# stand as written above and are graded again for this measure. What is expected to differ, and what would count
+# against the reading of the range run:
+#  V1. Realized GARCH on five-minute realized variance, as published, is breached on 19% to 24% of reaction days at
+#      2.5% and 14% to 19% at 1%. A rate under 15% at 2.5% would mean a better measure does carry the date.
+#  V2. The date adds 6 to 8 points of GARCH-t's loss to it at 2.5% and 10 to 13 at 1%.
+#  V3. The five-minute measure is the better measure: as published the model gains 0% to 4% over GARCH-t at 2.5%
+#      (above the range's 0.6%), and with the level correction of the follow-up 4% to 8% over the corrected GARCH-t
+#      (above the range's 3.7%).
+#  V4. With both inputs and the level correction it is ahead of C2 by 2 to 6 points (Diebold-Mariano above 3); without
+#      the correction the sign is not predicted.
+#  V5. The date is still the larger part: C2's gain over GARCH-t is at least 55% of the gain of Realized GARCH with
+#      both inputs at 2.5%, corrected.
 # How to read it. If M1 and M3 hold, intraday data do not substitute for the date and the paper's claim covers the
 # realized-measure literature as well as daily-return models. If Realized GARCH as published is breached on fewer than
 # half as many reaction days as GARCH-t, the claim is confined to daily-return models and the paper must say so.
