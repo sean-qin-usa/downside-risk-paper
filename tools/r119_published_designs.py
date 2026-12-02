@@ -170,6 +170,10 @@ if __name__ == "__main__":
         return out, {"c0": d0, "c1": d1, "theta_no_history": par[0], "theta": par[1], "w": par[2]}
     cav = [cat("cav_%d" % li) for li in range(2)]; cavm = [cat("cavm_%d" % li) for li in range(2)]; gv = [cat("gv_%d" % li) for li in range(2)]; ge = [cat("ge_%d" % li) for li in range(2)]; gvm = [cat("gvm_%d" % li) for li in range(2)]; gem = [cat("gem_%d" % li) for li in range(2)]
     FC, PC = with_date(cavm[0], {0: cavm[0], 1: cavm[1]}); FG, PG = with_date(gvm[0], {0: gvm[0], 1: gvm[1]}); lg("date parameters: CAViaR %s | score-driven %s" % (PC, PG))
+    if os.environ.get("R119_SAVE"):   # the per-row forecasts, for comparisons made later (r123); licensed data, kept out of the repository
+        sv = {}
+        for li in range(2): sv.update({"cav_%d" % li: cav[li], "cavm_%d" % li: cavm[li], "gv_%d" % li: gv[li], "ge_%d" % li: ge[li], "gvm_%d" % li: gvm[li], "gem_%d" % li: gem[li], "fc1_%d" % li: FC[li][0], "fc2_%d" % li: FC[li][1], "fg1_%d" % li: FG[li][0], "fg2_%d" % li: FG[li][1]})
+        np.savez(DP(os.path.join("crsp_universe", "r119rows.npz")), **{k: np.asarray(v, dtype=np.float32) for k, v in sv.items()}); lg("saved the per-row forecasts")
     def dm(d, m):
         s = pd.Series(d[m]).groupby(dd[m]).mean().values; x = s - s.mean(); v = np.mean(x * x)
         for k in range(1, 11): v += 2 * (1 - k / 11) * np.mean(x[k:] * x[:-k])

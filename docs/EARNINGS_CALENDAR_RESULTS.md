@@ -3215,3 +3215,73 @@ I/B/E/S are flagged: trading updates (UK), monthly sales (Taiwan) and preliminar
 scheduled news that the calendar here does not have. One closing time per country is used, with two changes
 (Korea 2016, Japan 2024). Returns are in local currency from Compustat Global with a simple error filter; price
 limits in China, Korea and Taiwan cap the reaction day's move and are not modelled.
+
+## 41. The published designs against the model in its final form (`tools/r123_designs_against_the_model.py`)
+
+Section 37 compared CAViaR and the one-factor score-driven model, each given the date and the firm's announcement
+variance, with C2, which was the form the model had that day. The model was restated in Section 39. This pass
+scores the same designs against it, on the same 1,830 stocks and 3.7 million test rows, and gives each design the
+model's announcement clock in place of the eight-announcement rule: on a reaction day the design's forecast is
+multiplied by `sqrt(1 + J / s2)`, with `J` the announcement variance of Section 39 and `s2` the design's implied
+variance as in Section 37. Nothing is chosen for the designs in this script. It is a follow-up written after the
+results of Sections 37 and 39 were seen, and the gains over GARCH-t of the first comparison could be computed from
+those sections before the run; new are the Diebold-Mariano statistics, where on the calendar the differences
+arise, and the designs with the model's clock. Predictions R1 to R6 were written before the run. A rerun of
+`tools/r119` to store its per-row forecasts wrote a result file identical to the one of Section 37.
+
+Gain over GARCH-t in quantile loss, 2016 to 2024 (Diebold-Mariano statistic in parentheses):
+
+| | 2.5% | 1% |
+|---|---|---|
+| The model (Section 39) | 8.24% (15.0) | 13.14% (14.9) |
+| CAViaR, date and eight-announcement rule | 8.71% (15.5) | 12.77% (12.0) |
+| CAViaR, date and the model's announcement clock | 8.79% (15.6) | 12.82% (12.0) |
+| Score-driven, date and eight-announcement rule | 6.08% (7.7) | 8.00% (5.9) |
+| Score-driven, date and the model's announcement clock | 6.14% (7.7) | 8.06% (5.9) |
+
+Each design against the model, in percent of the model's loss (positive: the design has the lower loss):
+
+| | All days | Reaction days | Day after | Other days |
+|---|---|---|---|---|
+| CAViaR with the model's clock, 2.5% | 0.59% (1.8) | -1.72% (-4.3) | 0.10% (1.0) | 0.73% (2.1) |
+| CAViaR with the model's clock, 1% | -0.38% (-0.6) | -4.74% (-2.7) | -1.30% (-0.2) | -0.14% (-0.2) |
+| CAViaR with the rule, 2.5% | 0.51% (1.5) | -3.46% (-4.7) | 0.10% (1.0) | 0.73% (2.1) |
+| CAViaR with the rule, 1% | -0.43% (-0.7) | -5.89% (-2.7) | -1.30% (-0.2) | -0.14% (-0.2) |
+| Score-driven with the model's clock, 2.5% | -2.29% (-3.1) | -2.91% (-5.8) | -1.98% (-1.4) | -2.26% (-2.9) |
+| Score-driven with the model's clock, 1% | -5.85% (-5.0) | -6.66% (-6.4) | -5.82% (-0.8) | -5.81% (-4.8) |
+
+What it shows.
+
+- **Over all days the model and the asymmetric CAViaR cannot be told apart once both have the date.** CAViaR is
+  ahead by 0.5% to 0.6% of the model's loss at 2.5% and behind by 0.4% at 1%, and no statistic reaches two. The
+  score-driven design stays 2.3% behind at 2.5% and 5.9% at 1% (statistics of -3 and -5), and in the joint loss
+  for VaR and ES the model is ahead of it with statistics of 4.7 and 5.3.
+- **The two differ by type of day.** On reaction days the model has the lower loss at both levels, by 1.7% and 4.7%
+  against CAViaR with the same announcement variance (statistics of -4.3 and -2.7). On ordinary days at 2.5%
+  CAViaR is ahead by 0.73% (2.1), which is the advantage it already had over GARCH-t without any date (Section
+  37): its recursion lets negative returns move the quantile more than positive ones, and the model's daily clock
+  is a symmetric GARCH(1,1). At 1% there is no difference on ordinary days.
+- **The announcement clock transfers.** Estimated inside the model and applied unchanged to a design that has no
+  variance of its own, it lowers the design's loss by 0.05 to 0.08 points of GARCH-t's loss (statistics of 2.0 to
+  4.9) relative to a rule whose two numbers were chosen for that design. The move is smaller than the 0.14 points
+  it added inside the masked GARCH (Section 38). With the clock the designs are breached on 4.2% and 4.4% of
+  reaction days at 2.5%, against 3.6% with the rule, so their loss falls although their coverage on the day is
+  slightly worse; the rule's numbers were chosen by quantile loss at this level and the clock's by likelihood.
+
+What it changes. The sentence "the best design with the date is within 1% of the model" stands, with the sign and
+the calendar now stated: over all days the difference is not significant in either direction, the model is better
+on the announcement day and the asymmetric CAViaR on ordinary days at the 2.5% level. The paper's claim is about
+the date, which adds 7.2% to 7.7% of each design's own loss; it is not that the two-clock model beats every
+design. An asymmetric daily clock inside the model is the obvious next form and has not been run.
+
+| | Prediction | Result |
+|---|---|---|
+| R1 | (check) the model 8.24% and 13.14%, ahead of C2 by 0.24 points at both levels; the designs of Section 37 reproduced to 0.01 | Reproduced |
+| R2 | CAViaR with both inputs against the model: lower loss by 0.3% to 0.7% at 2.5% (statistic 0.8 to 2.5); the model lower by 0.2% to 0.7% at 1% (statistic under 2 in absolute value) | Holds (0.51%, 1.5; 0.43%, -0.7) |
+| R3 | Score-driven with both inputs: the model lower by 2.0% to 2.7% at 2.5% and 5.4% to 6.4% at 1%, statistic beyond 2.5 | Holds (2.36%, -3.2; 5.93%, -5.1) |
+| R4 | The model's clock in place of the rule moves each design's gain by -0.1 to +0.3 points, positive for CAViaR | Holds (0.08 and 0.05 for CAViaR, 0.07 and 0.07 for the score-driven design) |
+| R5 | CAViaR's lead at 2.5% is on ordinary days, 0.4% to 1.1%; on reaction days the model is lower or within 1% | Holds (0.73%; the model lower by 1.7% to 5.9%) |
+| R6 | In the joint loss the model is ahead of the score-driven design with either announcement variance, statistic above 2 | Holds (4.7 and 5.3) |
+
+R1, R2 and R3 are close to arithmetic on the stored results of Sections 37 and 39 and say little about foresight;
+R4, R5 and R6 could have failed.
