@@ -27,11 +27,23 @@
 # How to read it. If S3 fails for gamma the scale term is not pinned down and the paper should say the exponent is
 # imprecise; if it fails for lambda the common level's speed is not pinned down (its presence is a separate matter,
 # settled out of sample in r127).
+# ADDED AFTER THE FIRST RUN (2026-12-03). The check with steps twice as large failed for phi and rho: their sandwich
+# standard errors changed by a factor of up to ten (the two estimates have a correlation of -0.98 and the likelihood
+# has kinks where a firm's level meets its floor, so the Hessian block is not reliable numerically), while those of
+# theta, gamma, lambda and kappa_1 moved by under a quarter. The sandwich numbers for phi, rho and 1 - phi - rho are
+# therefore not to be used. Added: a bootstrap over calendar quarters that needs no derivative. In each of 1,000
+# replications the 42 quarters are drawn with replacement, each reaction day's log-likelihood is weighted by the
+# number of times its quarter was drawn, and the parameters are estimated again from the full-sample estimate
+# (kappa_1 likewise on the days after). The recursions run over the actual history in every replication; only the
+# weights change. Reported: the standard deviation and the 2.5% and 97.5% points across replications. No prediction
+# was written for it; S1 to S4 are graded on the sandwich as written, with the unstable entries marked.
+# (A code test with 12 replications was seen before the full bootstrap was run.)
 # Usage: python tools/r132_pooled_standard_errors.py  (needs r116rows.npz, r122rows.npz, r127rows_wide.npz under data/panels/crsp_universe/)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, math, time, warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from scipy import optimize
+from multiprocessing import Pool
 import r122_model_final_form as M
 import r127_common_level as C7
 ROOT = M.ROOT; OUTD = os.environ.get("R132_OUT") or os.path.join(ROOT, "results", "paper", "diagnostics", "r132"); os.makedirs(OUTD, exist_ok=True); UD = os.path.join(ROOT, "data", "panels", "crsp_universe"); t0 = time.time(); lg = lambda s: print("%5.0fs %s" % (time.time() - t0, s), flush=True)
@@ -49,6 +61,18 @@ def sandwich(ell, p, steps, groups):
     for name, g in groups.items():
         G = pd.DataFrame(S).groupby(g).sum().values; ng = len(G); B = G.T @ G * ng / (ng - 1); out[name] = Hi @ B @ Hi; out["clusters, " + name] = int(ng)
     return out
+G = {}
+def boot_one(seed):
+    rng = np.random.default_rng(seed); nq = G["nq"]; wq = np.bincount(rng.integers(0, nq, nq), minlength=nq).astype(float); w = wq[G["qi"]]; w1 = wq[G["qi1"]]; k = G["k"]; ell = G["ell"]
+    def neg(q):
+        p = np.array(q, float)
+        if k == 5: p[4] = math.exp(q[4])
+        if p[0] <= 0 or p[1] < 0 or p[2] < 0 or p[1] + p[2] >= 0.9995 or (k == 5 and (abs(p[3]) > 1.5 or p[4] > 0.2)): return 1e12
+        return -float((w * ell(p)).sum())
+    r = optimize.minimize(neg, G["q0"], method="Nelder-Mead", options={"xatol": 1e-6, "fatol": 1e-7, "maxiter": 8000, "maxfev": 8000}); p = np.array(r.x, float)
+    if k == 5: p[4] = math.exp(r.x[4])
+    k1 = float(optimize.minimize_scalar(lambda c: -float((w1 * G["ell1"](np.array([c]))).sum()), bounds=(0.5, 6.0), method="bounded").x)
+    return list(p) + [k1, float(r.nit)]
 def report(names, p, res, derived=None):
     o = {"estimate": {n: round(float(v), 5) for n, v in zip(names, p)}, "gradient at the estimate, in standard errors": res["gradient at the estimate, in standard errors"], "Hessian eigenvalues positive": res["Hessian eigenvalues positive"]}
     for c in [k_ for k_ in res if isinstance(res[k_], np.ndarray)]:
@@ -87,5 +111,15 @@ if __name__ == "__main__":
         # kappa_1 on the days after
         m1 = pre & r1; k1 = clk.kappa1(); d1r = dd[m1]; q1 = pd.PeriodIndex(pd.to_datetime(d1r.astype("int64"), unit="D"), freq="Q").astype(str).values
         ell1 = lambda q, clk=clk, m1=m1: M.ldens(y[m1] - clk.cen[m1], clk.h[m1] * float(q[0]), clk.nu[m1]); rk = sandwich(ell1, np.array([k1]), np.array([1e-3]), {"clustered by date": d1r, "clustered by quarter": q1}); o["kappa_1"] = report(["kappa_1"], [k1], rk); o["kappa_1"]["days after before 2016"] = int(m1.sum())
+        # the bootstrap over quarters (added after the first run, see the header)
+        uq, qi = np.unique(qr, return_inverse=True); qi1 = np.searchsorted(uq, q1); ok1 = (qi1 < len(uq)) & (uq[np.minimum(qi1, len(uq) - 1)] == q1); qi1 = np.where(ok1, qi1, 0); ell1b = (lambda q, f=ell1, ok1=ok1: np.where(ok1, f(q), 0.0)); q0b = p.copy()
+        if k == 5: q0b[4] = math.log(p[4])
+        G.update(nq=len(uq), qi=qi, qi1=qi1, k=k, ell=ell, ell1=ell1b, q0=q0b); NB = int(os.environ.get("R132_BOOT", "1000"))
+        with Pool(int(os.environ.get("R132_WORKERS", "12"))) as pool: BS = np.array(pool.map(boot_one, range(1000, 1000 + NB), chunksize=4))
+        cols = {n: BS[:, i] for i, n in enumerate(names)}; cols["kappa_1"] = BS[:, k]; cols["1 - phi - rho"] = 1 - BS[:, 1] - BS[:, 2]; cols["phi + rho"] = BS[:, 1] + BS[:, 2]
+        if k == 5: cols["half-life of the level in announcements"] = math.log(2) / BS[:, 4]
+        o["bootstrap over quarters (added after the first run)"] = {"replications": NB, "quarters": int(len(uq)), "replications that reached the iteration limit": int((BS[:, k + 1] >= 7999).sum()), "share of replications with phi + rho above 0.999": round(float((BS[:, 1] + BS[:, 2] > 0.999).mean()), 3),
+            "by parameter": {n: {"standard deviation": float("%.3g" % v.std(ddof=1)), "2.5%": float("%.4g" % np.quantile(v, 0.025)), "median": float("%.4g" % np.median(v)), "97.5%": float("%.4g" % np.quantile(v, 0.975))} for n, v in cols.items()}}
+        lg("%s, bootstrap: %s" % (tag, json.dumps(o["bootstrap over quarters (added after the first run)"])))
         OUT[tag] = o; lg("%s: %s" % (tag, json.dumps(o))); json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1)
     lg("wrote the result file")
