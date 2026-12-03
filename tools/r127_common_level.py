@@ -54,6 +54,7 @@
 # run, written before it: W1, the level exceeds 5 during 2016 to 2024; W2, the VaR is breached on 2.5% to 3.0% of
 # test reaction days at 2.5%; W3, the fall in loss is at least that of the first run (0.15 and 0.19 points).
 #   python tools/r127_common_level.py          the run as first designed
+#   python tools/r127_common_level.py split    the form kept, on the split dates 2012 and 2018 (predictions X1-X3 in split())
 #   R127_BOUNDS=0.01,100 python tools/r127_common_level.py     the second run
 # (needs r116rows.npz and r122rows.npz under data/panels/crsp_universe/, and gcc)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -84,11 +85,9 @@ def _lib():
     if not os.path.exists(so):
         src = so[:-3] + ".c"; open(src, "w").write(CSRC); subprocess.check_call(["gcc", "-O2", "-shared", "-fPIC", "-o", so + ".tmp", src, "-lm"]); os.replace(so + ".tmp", so)
     L = ctypes.CDLL(so); L.aclock.argtypes = [ctypes.c_void_p] * 6 + [ctypes.c_int, ctypes.c_void_p, ctypes.c_int] + [ctypes.c_double] * 5 + [ctypes.c_int, ctypes.c_double, ctypes.c_double, ctypes.c_void_p, ctypes.c_void_p]; L.aclock.restype = None; return L
-if __name__ == "__main__":
-    LIB = _lib(); MLO, MHI = (float(x) for x in os.environ.get("R127_BOUNDS", "0.2,5").split(",")); WIDE = (MLO, MHI) != (0.2, 5.0); Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); B = np.load(os.path.join(UD, "r122rows.npz")); nid, dd, typ, te = Z["nid"], Z["d"], Z["typ"], Z["te"]; assert np.array_equal(B["nid"], nid)
-    y, sig, mu0, nu0 = (Z[k].astype(float) for k in ("y", "sig", "mu", "nu")); h2, v2, J2, mu2, nu2 = (B[k].astype(float) for k in ("h", "v", "J", "mu", "nu")); pre = ~te; o = typ == 2; r0 = typ == 0; r1 = typ == 1; nf = int(nid.max()) + 1
+def clock_factory(LIB, y, nid, dd, typ, te, MLO, MHI):   # the class below, for one set of rows and one estimation period (te False)
+    pre = ~te; o = typ == 2; r0 = typ == 0; r1 = typ == 1; nf = int(nid.max()) + 1
     rr = np.flatnonzero(r0); rs = rr[np.argsort(dd[rr], kind="stable")]; gd, gs0 = np.unique(dd[rs], return_index=True); gs = np.ascontiguousarray(np.concatenate([gs0, [len(rs)]]).astype(np.int32)); ng = len(gd); fi = np.ascontiguousarray(nid[rs].astype(np.int32)); PRE = pre[rs]; a1 = np.flatnonzero(r1); gi1 = np.searchsorted(gd, dd[a1], "left")
-    P122 = json.load(open(os.path.join(ROOT, "results", "paper", "diagnostics", "r122", "universe.json")))["universe_numbers"]["stage D"]; lg("%d reaction days on %d dates, %d stocks" % (len(rs), ng, nf))
     class Clock:   # the announcement clock on one set of daily clocks (h, centre, degrees of freedom by row)
         def __init__(s, h, cen, nu):
             s.h, s.cen, s.nu = h, cen, nu; s.SB = np.ascontiguousarray(pd.Series(np.where(o & pre, h, np.nan)).groupby(nid).mean().values); s.e = (y - cen)[rs]; s.hh = np.ascontiguousarray(h[rs]); s.x = np.ascontiguousarray(s.e ** 2 - s.hh); s.lr = np.ascontiguousarray(np.log(s.hh / s.SB[fi])); s.nn = np.ascontiguousarray(nu[rs])
@@ -110,6 +109,40 @@ if __name__ == "__main__":
             J, md = s.path(*p, raw); Jr = np.zeros(len(y)); Jr[rs] = J; m1 = np.ones(len(y)); m1[a1] = md[gi1]; return Jr, m1, md
         def kappa1(s, m1=None):
             m_ = pre & r1; w = 1.0 if m1 is None else m1[m_]; return float(optimize.minimize_scalar(lambda k: -float(M.ldens(y[m_] - s.cen[m_], s.h[m_] * (1.0 + w * (k - 1.0)), s.nu[m_]).sum()), bounds=(0.5, 6.0), method="bounded").x)
+    return Clock, gd, len(rs)
+def split():
+    # ADDED AFTER THE TWO RUNS ABOVE WERE SEEN (2026-12-03): the form kept (both terms, bounds that never bind, daily
+    # clocks re-estimated) on the two other split dates of r124. Everything is estimated to the end of the year named
+    # and scored from the next year to 2024. Known beforehand from r124: the model of r122 is breached on 3.25% of
+    # scored reaction days at 2.5% and 1.47% at 1% in the 2012 split, and on 3.58% and 1.56% in the 2018 split.
+    # PREDICTIONS, WRITTEN BEFORE THIS RAN:
+    #  X1. With both terms the VaR is breached on 2.3% to 2.9% of scored reaction days at 2.5% and on 0.85% to 1.25%
+    #      at 1%, in both splits.
+    #  X2. The loss falls by 0.08 to 0.30 points of GARCH-t's loss at 2.5% and by 0.10 to 0.40 at 1%, in both, with
+    #      Diebold-Mariano statistics above 2.5.
+    #  X3. gamma is between 0.35 and 0.60 and the half-life of the level between 80 and 400 announcements, in both.
+    LIB = _lib(); nid0, dd0, typ0, te0, y0 = T.load(); OUT = {"note": "the form kept in the second run of r127, estimated to the end of the year named and scored from the next year to 2024; predictions X1-X3 in the script", "bounds on the common level": [0.01, 100.0], "splits": {}}
+    for yr in (2012, 2018):
+        cutd = int((np.datetime64("%d-12-31" % yr) - np.datetime64("1970-01-01")).astype(int)); te_ = dd0 > cutd; g = pd.DataFrame({"n": nid0, "pre": ~te_, "r0pre": (~te_) & (typ0 == 0), "te": te_}).groupby("n").sum(); keep = g.index[(g.pre >= 1000) & (g.r0pre >= 12) & (g.te >= 250)].values
+        m = np.isin(nid0, keep); nid = pd.factorize(nid0[m])[0].astype(np.int64); dd, typ, te, y = dd0[m], typ0[m], te_[m], y0[m]; pre = ~te; o = typ == 2; r0 = typ == 0; r1 = typ == 1; dm = T.dmf(dd); lg("split %d: %d stocks, %d rows, %d scored" % (yr, len(keep), len(y), te.sum()))
+        Clock, gd, _ = clock_factory(LIB, y, nid, dd, typ, te, 0.01, 100.0); G = T.stage(y, np.full(len(y), 2, dtype=np.int8), te, nid, np.zeros(len(y)), 1.0); A = T.stage(y, typ, te, nid, None, 1.0)
+        CA = Clock(A["h"], A["mu"], A["nu"]); pB, _ = CA.fit(False, False, (4.5, 0.13, 0.85)); JB, _, _ = CA.rows(pB); C = T.stage(y, typ, te, nid, JB, CA.kappa1()); CC = Clock(C["h"], C["mu"], C["nu"]); pD, llD = CC.fit(False, False, pB[:3]); JD, _, _ = CC.rows(pD); kD = CC.kappa1(); vM = np.where(r0, C["h"] + JD, np.where(r1, kD * C["h"], C["h"]))
+        p3, _ = CC.fit(True, True, pD[:3]); J3, _, _ = CC.rows(p3); S = T.stage(y, typ, te, nid, J3, kD); C5 = Clock(S["h"], S["mu"], S["nu"]); p5, ll5 = C5.fit(True, True, p3[:3]); J5, _, md = C5.rows(p5); k5 = C5.kappa1(); v5 = np.where(r0, S["h"] + J5, np.where(r1, k5 * S["h"], S["h"]))
+        F = {"GARCH-t": (G["mu"], np.sqrt(G["v"]), G["nu"]), "the model of r122": (C["mu"], np.sqrt(vM), C["nu"]), "with the common level and the scale term": (S["mu"], np.sqrt(v5), S["nu"])}; K = list(F); Z2 = {k: ((y - c) / s) ** 2 for k, (c, s, v) in F.items()}
+        row = {"stocks": int(len(keep)), "scored_rows": int(te.sum()), "scored_reaction_days": int((te & r0).sum()), "numbers, the model of r122": {"theta": R(pD[0], 2), "a": R(pD[1]), "b": R(pD[2]), "kappa_1": R(kD, 2)}, "numbers, with both terms": {"theta": R(p5[0], 2), "a": R(p5[1]), "b": R(p5[2]), "gamma": R(p5[3]), "lambda": R(p5[4], 5), "half_life_in_announcements": R(math.log(2) / p5[4], 0), "kappa_1": R(k5, 2)},
+               "mean squared standardized surprise on scored reaction days": {k: R(Z2[k][te & r0].mean()) for k in K[1:]}, "common level over the scored period: min, quartiles, max over reaction dates": [R(q, 2) for q in np.quantile(md[:-1][gd > cutd], [0, 0.25, 0.5, 0.75, 1])]}
+        for a in AL:
+            V = {k: c + s * M.tq(a, v) for k, (c, s, v) in F.items()}; L = {k: M.pin(y, V[k], a) for k in K}; ref = L[K[0]]; tot = ref[te].sum()
+            row[str(a)] = {"gain_over_garch_t_pct": {k: {"gain": R(100 * (ref - L[k])[te].sum() / tot, 2), "DM": dm(ref - L[k], te)} for k in K[1:]}, "both terms over the model of r122": {"points_of_garch_t_loss": R(100 * (L[K[1]] - L[K[2]])[te].sum() / tot, 3), "DM": dm(L[K[1]] - L[K[2]], te)},
+                           "breach_pct": {k: {lab: R(100 * (y <= V[k])[te & c_].mean(), 2) for lab, c_ in (("all days", np.ones(len(y), bool)), ("reaction days", r0), ("day after", r1), ("ordinary days", o))} for k in K}}
+        OUT["splits"][str(yr)] = row; lg("split %d: %s" % (yr, json.dumps(row))); json.dump(OUT, open(os.path.join(OUTD, "split_dates.json"), "w"), indent=1)
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "split": split(); sys.exit()
+    LIB = _lib(); MLO, MHI = (float(x) for x in os.environ.get("R127_BOUNDS", "0.2,5").split(",")); WIDE = (MLO, MHI) != (0.2, 5.0); Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); B = np.load(os.path.join(UD, "r122rows.npz")); nid, dd, typ, te = Z["nid"], Z["d"], Z["typ"], Z["te"]; assert np.array_equal(B["nid"], nid)
+    y, sig, mu0, nu0 = (Z[k].astype(float) for k in ("y", "sig", "mu", "nu")); h2, v2, J2, mu2, nu2 = (B[k].astype(float) for k in ("h", "v", "J", "mu", "nu")); pre = ~te; o = typ == 2; r0 = typ == 0; r1 = typ == 1; nf = int(nid.max()) + 1
+    Clock, gd, nrs = clock_factory(LIB, y, nid, dd, typ, te, MLO, MHI)
+    P122 = json.load(open(os.path.join(ROOT, "results", "paper", "diagnostics", "r122", "universe.json")))["universe_numbers"]["stage D"]; lg("%d reaction days on %d dates, %d stocks" % (nrs, len(gd), nf))
     C2 = Clock(h2, mu2, nu2); p0 = (P122["theta"], P122["a"], P122["b"]); pc, ll0 = C2.fit(False, False, p0); Jc, _, _ = C2.rows(pc); k1 = C2.kappa1(); chk = float(np.max(np.abs(Jc[r0] - J2[r0]) / np.maximum(J2[r0], 1e-12))); lg("check: theta %.2f a %.3f b %.3f kappa_1 %.2f, largest relative difference from r122's J %.4f, log-likelihood %.0f" % (*pc[:3], k1, chk, ll0))
     F = {"GARCH-t": (mu0, sig, nu0), "the model (r122)": (mu2, np.sqrt(v2), nu2)}; PAR = {"the model (r122), re-estimated here": {"theta": R(pc[0], 2), "a": R(pc[1]), "b": R(pc[2]), "kappa_1": R(k1, 2), "log_likelihood_reaction_days_pre_2016": R(ll0, 0), "largest relative difference from r122's announcement variance": R(chk, 4)}}; MD = {}
     def add(name, clk, p, ll, raw=0, after=False):
@@ -150,4 +183,7 @@ if __name__ == "__main__":
         row["share of stocks rejected at 5% (asymptotic critical values)"] = {k: {n_: R(np.nanmean(np.where(np.isfinite(np.array(rej[k])[:, j]), np.array(rej[k])[:, j] > C95[j], np.nan)), 3) for j, n_ in enumerate(("unconditional coverage", "conditional coverage", "date terms"))} for k in rej}; row["stocks tested"] = len(idx)
         OUT[str(a)] = row; lg("%s%%: %s" % (100 * a, json.dumps({k_: row[k_] for k_ in ("gain_over_garch_t_pct", "over the model (r122), points of GARCH-t's loss", "breach_pct, lower tail", "share of stocks rejected at 5% (asymptotic critical values)")})))
     json.dump(OUT, open(os.path.join(OUTD, "universe_wide_bounds.json" if WIDE else "universe.json"), "w"), indent=1); lg("wrote the result file")
-    if os.environ.get("R127_SAVE") == "1": kk = K6 if WIDE else K5; c, s, v = F[kk]; np.savez(os.path.join(UD, "r127rows_wide.npz" if WIDE else "r127rows.npz"), v=(s ** 2).astype(np.float32), mu=c.astype(np.float32), nu=v.astype(np.float32), h=HOF(kk).h.astype(np.float32)); lg("saved the rows of %s" % kk)
+    if os.environ.get("R127_SAVE") == "1":   # the rows of the form kept (both terms, daily clocks re-estimated) and, in the second run, of the day-after variant
+        sv = {}
+        for tag, kk in (("", K5),) + ((("_after", K6),) if WIDE else ()): c, s, v = F[kk]; sv.update({"v" + tag: (s ** 2).astype(np.float32), "mu" + tag: c.astype(np.float32), "nu" + tag: v.astype(np.float32), "h" + tag: HOF(kk).h.astype(np.float32)})
+        np.savez(os.path.join(UD, "r127rows_wide.npz" if WIDE else "r127rows.npz"), **sv); lg("saved the rows")

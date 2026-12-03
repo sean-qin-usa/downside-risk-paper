@@ -3552,8 +3552,8 @@ lambda = 0 this is the model of Section 39. Predictions H1 to H9 were written be
 
 **A bound I had put in the code binds, and the run was repeated without it.** The code kept the level between 0.2
 and 5 as a safeguard that was not in the description and was not expected to matter. The level has no anchor
-(theta is estimated with it, so one is only its starting value) and it was at 5 on at least a quarter of the
-reaction dates of 2016 to 2024. The second run widens the bounds to 0.01 and 100, at which they never bind, and
+(theta is estimated with it, so one is only its starting value) and it was at 5 on 27% of the reaction
+dates of 2016 to 2024. The second run widens the bounds to 0.01 and 100, at which they never bind, and
 estimates everything again. Both runs are in the result files; the table below is the second, and the first is
 given in the text after it.
 
@@ -3633,6 +3633,29 @@ points), as a level moved by single extreme returns would be.
 | W3 | (second run) The fall in loss is at least that of the first run | Holds (0.155 and 0.194 against 0.145 and 0.186 on the same daily clocks) |
 
 Two of my numbers were wrong in the same direction: the announcement variance follows the daily clock more
-closely than I expected, and the common level moves faster. What is not yet done for this form: the split dates of
-Section 42.1, the published designs carrying this announcement variance in place of Section 39's (Section 41),
-and the panels outside the United States.
+closely than I expected, and the common level moves faster.
+
+### 45.1 Other split dates
+
+Added after the two runs above were seen; predictions X1 to X3 were written in the script before it ran. The form
+kept (both terms, bounds that never bind, daily clocks re-estimated) is estimated to the end of 2012 and to the end
+of 2018 on the stocks of Section 42.1 and scored from the next year to 2024.
+
+| Estimated to | Scored reaction days | gamma | Half-life of the level | Breached on reaction days, 2.5%: model of Section 39, with both terms | The same at 1% | Mean of z^2 | Loss against the model of Section 39, points at 2.5% / 1% (DM) | Gain over GARCH-t, 2.5% / 1% |
+|---|---|---|---|---|---|---|---|---|
+| 2012 | 78,367 | 0.49 | 167 | 3.25%, 2.52% | 1.47%, 1.01% | 1.18, 1.00 | 0.19 (7.8) / 0.25 (6.9) | 8.39% / 13.17% |
+| 2015 | 57,004 | 0.47 | 165 | 3.67%, 2.54% | 1.66%, 1.00% | 1.27, 0.99 | 0.17 (5.8) / 0.21 (4.8) | 8.42% / 13.36% |
+| 2018 | 35,362 | 0.45 | 179 | 3.58%, 2.45% | 1.56%, 0.95% | 1.26, 0.99 | 0.14 (3.8) / 0.16 (3.2) | 7.31% / 11.91% |
+
+| | Prediction | Result |
+|---|---|---|
+| X1 | With both terms the VaR is breached on 2.3% to 2.9% of scored reaction days at 2.5% and 0.85% to 1.25% at 1%, in both splits | Holds (2.52%, 1.01%; 2.45%, 0.95%) |
+| X2 | The loss falls by 0.08 to 0.30 points at 2.5% and 0.10 to 0.40 at 1% in both, DM above 2.5 | Holds (0.19, 0.25; 0.14, 0.16; DM 3.2 to 7.8) |
+| X3 | gamma between 0.35 and 0.60 and the half-life between 80 and 400 announcements in both | Holds (0.49, 167; 0.45, 179) |
+
+The two numbers hardly depend on which of the three samples they are estimated on (gamma 0.45 to 0.49, half-life
+165 to 179 announcements), and the breach rate on reaction days is within 0.05 points of nominal at both levels in
+all three scored periods. The day after is unchanged (3.34% and 3.07% at 2.5% in the two splits).
+
+What is not yet done for this form: the published designs carrying this announcement variance in place of Section
+39's (Section 41), and the panels outside the United States.

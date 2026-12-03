@@ -1,0 +1,215 @@
+{
+ "note": "the form kept in the second run of r127, estimated to the end of the year named and scored from the next year to 2024; predictions X1-X3 in the script",
+ "bounds on the common level": [
+  0.01,
+  100.0
+ ],
+ "splits": {
+  "2012": {
+   "stocks": 1818,
+   "scored_rows": 5054663,
+   "scored_reaction_days": 78367,
+   "numbers, the model of r122": {
+    "theta": 3.71,
+    "a": 0.141,
+    "b": 0.811,
+    "kappa_1": 1.69
+   },
+   "numbers, with both terms": {
+    "theta": 2.66,
+    "a": 0.13,
+    "b": 0.848,
+    "gamma": 0.492,
+    "lambda": 0.00416,
+    "half_life_in_announcements": 167.0,
+    "kappa_1": 1.7
+   },
+   "mean squared standardized surprise on scored reaction days": {
+    "the model of r122": 1.177,
+    "with the common level and the scale term": 0.999
+   },
+   "common level over the scored period: min, quartiles, max over reaction dates": [
+    1.58,
+    2.66,
+    3.83,
+    4.87,
+    8.1
+   ],
+   "0.025": {
+    "gain_over_garch_t_pct": {
+     "the model of r122": {
+      "gain": 8.2,
+      "DM": 17.66
+     },
+     "with the common level and the scale term": {
+      "gain": 8.39,
+      "DM": 17.56
+     }
+    },
+    "both terms over the model of r122": {
+     "points_of_garch_t_loss": 0.192,
+     "DM": 7.79
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.18,
+      "reaction days": 21.06,
+      "day after": 4.02,
+      "ordinary days": 1.85
+     },
+     "the model of r122": {
+      "all days": 2.26,
+      "reaction days": 3.25,
+      "day after": 3.32,
+      "ordinary days": 2.23
+     },
+     "with the common level and the scale term": {
+      "all days": 2.27,
+      "reaction days": 2.52,
+      "day after": 3.34,
+      "ordinary days": 2.24
+     }
+    }
+   },
+   "0.01": {
+    "gain_over_garch_t_pct": {
+     "the model of r122": {
+      "gain": 12.92,
+      "DM": 16.89
+     },
+     "with the common level and the scale term": {
+      "gain": 13.17,
+      "DM": 16.79
+     }
+    },
+    "both terms over the model of r122": {
+     "points_of_garch_t_loss": 0.247,
+     "DM": 6.87
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 0.92,
+      "reaction days": 15.91,
+      "day after": 1.65,
+      "ordinary days": 0.67
+     },
+     "the model of r122": {
+      "all days": 0.91,
+      "reaction days": 1.47,
+      "day after": 1.48,
+      "ordinary days": 0.89
+     },
+     "with the common level and the scale term": {
+      "all days": 0.91,
+      "reaction days": 1.01,
+      "day after": 1.49,
+      "ordinary days": 0.89
+     }
+    }
+   }
+  },
+  "2018": {
+   "stocks": 1659,
+   "scored_rows": 2322031,
+   "scored_reaction_days": 35362,
+   "numbers, the model of r122": {
+    "theta": 5.42,
+    "a": 0.12,
+    "b": 0.864,
+    "kappa_1": 1.92
+   },
+   "numbers, with both terms": {
+    "theta": 3.46,
+    "a": 0.108,
+    "b": 0.885,
+    "gamma": 0.446,
+    "lambda": 0.00386,
+    "half_life_in_announcements": 179.0,
+    "kappa_1": 1.93
+   },
+   "mean squared standardized surprise on scored reaction days": {
+    "the model of r122": 1.259,
+    "with the common level and the scale term": 0.987
+   },
+   "common level over the scored period: min, quartiles, max over reaction dates": [
+    1.88,
+    3.63,
+    4.85,
+    6.34,
+    9.88
+   ],
+   "0.025": {
+    "gain_over_garch_t_pct": {
+     "the model of r122": {
+      "gain": 7.17,
+      "DM": 11.57
+     },
+     "with the common level and the scale term": {
+      "gain": 7.31,
+      "DM": 11.43
+     }
+    },
+    "both terms over the model of r122": {
+     "points_of_garch_t_loss": 0.14,
+     "DM": 3.81
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 2.58,
+      "reaction days": 21.64,
+      "day after": 4.61,
+      "ordinary days": 2.25
+     },
+     "the model of r122": {
+      "all days": 2.69,
+      "reaction days": 3.58,
+      "day after": 3.02,
+      "ordinary days": 2.67
+     },
+     "with the common level and the scale term": {
+      "all days": 2.68,
+      "reaction days": 2.45,
+      "day after": 3.07,
+      "ordinary days": 2.68
+     }
+    }
+   },
+   "0.01": {
+    "gain_over_garch_t_pct": {
+     "the model of r122": {
+      "gain": 11.75,
+      "DM": 11.28
+     },
+     "with the common level and the scale term": {
+      "gain": 11.91,
+      "DM": 11.16
+     }
+    },
+    "both terms over the model of r122": {
+     "points_of_garch_t_loss": 0.161,
+     "DM": 3.17
+    },
+    "breach_pct": {
+     "GARCH-t": {
+      "all days": 1.05,
+      "reaction days": 16.2,
+      "day after": 1.82,
+      "ordinary days": 0.8
+     },
+     "the model of r122": {
+      "all days": 1.09,
+      "reaction days": 1.56,
+      "day after": 1.24,
+      "ordinary days": 1.08
+     },
+     "with the common level and the scale term": {
+      "all days": 1.09,
+      "reaction days": 0.95,
+      "day after": 1.27,
+      "ordinary days": 1.08
+     }
+    }
+   }
+  }
+ }
+}
