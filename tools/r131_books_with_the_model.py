@@ -94,4 +94,20 @@ if __name__ == "__main__":
                 for a in AL:
                     d1 = {r["N"] * 0 + i: r for i, r in enumerate([r for r in res if r["tag"] == t1 and r["kind"] == kind and r["N"] == N])}; d2 = [r for r in res if r["tag"] == t2 and r["kind"] == kind and r["N"] == N]
                     if len(d1) == len(d2): df = np.array([d1[i][str(a)]["gain"] - d2[i][str(a)]["gain"] for i in range(len(d2))]); OUT[lab][kind]["%d names, %s" % (N, a)] = {"mean": round(float(df.mean()), 3), "t": round(float(df.mean() / (df.std() / math.sqrt(len(df)))), 2)}
+    # ---- S. ADDED AFTER THE RESULTS WERE SEEN (B5 failed: with the model of r127 the hedged books' VaR is breached on
+    # fewer than 2% of the heaviest days at three sizes). Is the model's single-name VaR too wide for these firms, which
+    # are larger than the average of the 1,830? Their own reaction days, 2016 to 2024, from the saved rows; nothing fitted.
+    from scipy import stats as _st
+    sub = np.zeros(int(nid.max()) + 1, bool); nm = set(names.tolist())
+    for j in full[keep]:
+        for p_ in pc[firms[j]]:
+            if p_ in nm: sub[int(np.flatnonzero(names == p_)[0])] = True; break
+    yy = A["y"].astype(float); tem = A["te"]; r0 = typ == 0; OUT["S, single names on their reaction days 2016-2024 (added after the results)"] = {}
+    for lab, msk in (("the S&P 500 firms of the books", sub[nid]), ("the other stocks of the 1,830", ~sub[nid])):
+        o_ = {"stocks": int(len(np.unique(nid[msk]))), "reaction days": int((msk & tem & r0).sum())}
+        for k, Wr in rowsets.items():
+            v = Wr["v"].astype(float); mu_ = Wr["mu"].astype(float); nu_ = Wr["nu"].astype(float); z = (yy - mu_) / np.sqrt(v); c_ = msk & tem & r0
+            o_[k] = {"breach_pct 2.5%": round(100 * float((z <= _st.t.ppf(0.025, nu_) / np.sqrt(nu_ / (nu_ - 2)))[c_].mean()), 2), "breach_pct 1%": round(100 * float((z <= _st.t.ppf(0.01, nu_) / np.sqrt(nu_ / (nu_ - 2)))[c_].mean()), 2), "upper 2.5%": round(100 * float((z >= -_st.t.ppf(0.025, nu_) / np.sqrt(nu_ / (nu_ - 2)))[c_].mean()), 2), "mean z^2": round(float((z ** 2)[c_].mean()), 3), "mean z^2 before 2016": round(float((z ** 2)[msk & ~tem & r0].mean()), 3)}
+        OUT["S, single names on their reaction days 2016-2024 (added after the results)"][lab] = o_
+    lg("S: %s" % json.dumps(OUT["S, single names on their reaction days 2016-2024 (added after the results)"]))
     json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("paired: %s" % json.dumps({k: v for k, v in OUT.items() if k.startswith("paired")})); lg("wrote the result file")

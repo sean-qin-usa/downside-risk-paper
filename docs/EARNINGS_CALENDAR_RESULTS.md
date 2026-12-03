@@ -3700,3 +3700,131 @@ announcement variance (the firm's clock, the scale term and the common level): i
 was not built with it, and it improves that design by as much as or more than it improves the model. The daily
 recursion around it matters little: an asymmetric CAViaR with this announcement variance has the highest gain at
 2.5% of anything in this note (9.01%), not distinguishable from the model's 8.42% at the usual level.
+
+## 47. The model with the level: the remaining statistics (`tools/r130_model_summary.py`)
+
+Section 45 added a common level and a scale term to the announcement clock of Section 39, and from here on that
+form is the model of this note; the form of Section 39 is its special case without the two terms (the firm-only
+form). Sections 37 to 42 reported the predicted breach rates of GARCH-t, the per-stock backtests with simulated
+critical values, the log density and the joint loss for the firm-only form only. This section computes them for
+the model. Nothing is estimated except the per-stock GARCH-t with two multiples, which is the comparison; the
+forecasts are the saved ones. Expectations M1 to M3 were written and committed before the run.
+
+| 2016 to 2024, 1,830 stocks | GARCH-t | Two multiples per stock | Firm-only form | The model |
+|---|---|---|---|---|
+| Gain over GARCH-t at 2.5% | | 7.80% (14.8) | 8.24% (15.0) | 8.42% (14.9) |
+| Gain over GARCH-t at 1% | | 12.60% (14.8) | 13.14% (14.9) | 13.36% (14.8) |
+| Log predictive density over GARCH-t | | 0.0238 (16.7) | 0.0248 (16.6) | 0.0252 (16.6) |
+| Joint loss for VaR and ES (FZ0), 2.5% / 1% | 1.859 / 2.169 | 1.742 / 1.990 | 1.739 / 1.986 | 1.738 / 1.984 |
+| Breached on reaction days, 2.5% / 1% | 22.27% / 17.03% | 4.87% / 2.52% | 3.67% / 1.66% | 2.54% / 1.00% |
+| Breached on the day after, 2.5% / 1% | 4.59% / 1.86% | 3.37% / 1.47% | 3.42% / 1.49% | 3.46% / 1.53% |
+| Breached on ordinary days, 2.5% / 1% | 2.11% / 0.78% | 2.52% / 1.04% | 2.53% / 1.04% | 2.54% / 1.05% |
+| Mean squared standardized surprise on reaction days, before 2016 / after | | 0.99 / 1.61 | 1.14 / 1.27 | 1.05 / 0.99 |
+| Rejected by the date test, simulated critical values, 2.5% / 1% | 87.2% / 85.1% | 23.8% / 20.4% | 14.2% / 12.6% | 10.5% / 9.1% |
+| Rejected by unconditional coverage, simulated, 2.5% / 1% | 22.1% / 17.3% | 23.3% / 23.9% | 24.3% / 23.6% | 24.1% / 24.1% |
+| Rejected by conditional coverage, simulated, 2.5% / 1% | 29.0% / 21.6% | 27.1% / 26.8% | 28.8% / 27.5% | 27.4% / 27.4% |
+
+Diebold-Mariano statistics in parentheses. The model is ahead of the per-stock GARCH-t with two multiples by 0.62
+points of GARCH-t's loss at 2.5% (DM 9.6) and 0.76 at 1% (DM 9.2), where the firm-only form was ahead by 0.44 and
+0.55 (DM 7.1 and 6.9). In the joint loss it is ahead of the firm-only form with DM 5.4 and 4.2 and of the
+two-multiple GARCH-t with DM 8.2 and 8.1.
+
+**The per-stock multiples show what a fixed number does out of sample.** A stock's own two multiples, fitted
+before 2016, give a mean squared surprise on reaction days of 0.99 in the estimation sample and 1.61 after it;
+the firm-only clock gives 1.14 and 1.27; the model 1.05 and 0.99. The model is the only one of the three whose
+scale on reaction days is the same before and after the split.
+
+**What the model says about GARCH-t.** The model's conditional probability that GARCH-t's VaR is breached,
+averaged over the days of each kind:
+
+| GARCH-t's VaR, 2016 to 2024 | Realized | Firm-only form | The model |
+|---|---|---|---|
+| Reaction days, 2.5% / 1% | 22.27% / 17.03% | 20.28% / 14.74% | 22.49% / 16.87% |
+| Day after | 4.59% / 1.86% | 3.83% / 1.62% | 3.79% / 1.60% |
+| Days 2 to 10 after | 1.76% / 0.61% | 1.68% / 0.59% | 1.66% / 0.58% |
+| Later ordinary days | 2.17% / 0.81% | 2.17% / 0.78% | 2.16% / 0.78% |
+| Rank correlation across 1,553 stocks, reaction days | | 0.707 / 0.742 | 0.717 / 0.746 |
+
+With the level the model's probabilities for the reaction day are within 0.2 points of what happened at both
+levels, where the firm-only form was 2.0 and 2.3 points low and the two pooled multiples of Section 37 were 0.7
+and 1.6 low. The days after the reaction day are unchanged, as they should be: the level acts on the reaction day
+only. The day after remains under-predicted by 0.8 points at 2.5%.
+
+**What is not repaired.** Unconditional coverage rejects the model for 24% of stocks, the same share as the
+firm-only form and the per-stock multiples, and conditional coverage for 27%. Its VaR is breached on 3.46% of
+days after and 2.54% of ordinary days at 2.5%. The level moved the date test (14.2% to 10.5%) and nothing else in
+the backtests, which locates the remaining misspecification on ordinary days and the day after and not on the
+announcement.
+
+The announcement variance relative to the daily clock on reaction days has a median of 6.4 before 2016 and 9.6
+after (quartiles 4.9 and 17.9) in the model, against 6.5 and 7.4 in the firm-only form: the level is what lets the
+ratio rise with the data.
+
+| | Expectation | Result |
+|---|---|---|
+| M1 | The model's probabilities for GARCH-t's VaR on reaction days average within 1.0 point of the realized 22.3% at 2.5% and within 1.5 points of the realized 17.0% at 1%; rank correlation across stocks at least 0.71 at 2.5% | Holds (22.49% and 16.87%; 0.717) |
+| M2 | With simulated critical values the date test rejects the model for 8% to 12% of stocks at 2.5% and unconditional coverage for 22% to 26% | Holds (10.5%; 24.1%) |
+| M3 | In the joint loss the model is ahead of the firm-only form with DM above 3 at both levels | Holds (5.4 and 4.2) |
+
+## 48. Portfolios with the model's announcement variance (`tools/r131_books_with_the_model.py`)
+
+Section 25 measured what the dates are worth to a book of S&P 500 names with one variance ratio for every name and
+every quarter. The model did not exist then. Here the books, the draws, the hedge and the scoring are those of
+Section 25, by its code, and only the announcement variance of a reporting name changes: the fixed ratio, the
+firm-only form of the model (Section 39), or the model (Section 45). The books are drawn from the 424 S&P 500
+firms with a full history that are among the 1,830 stocks; the model's numbers are those estimated on the 1,830
+stocks before 2016 and nothing is fitted at the level of a book. Predictions B1 to B5 were committed before the
+run. A code test with two draws per size was seen first and is disclosed in the script header; the predictions
+were written before it.
+
+| Gain over the plain forecast at 2.5%, 40 books a cell | 10 names | 20 | 50 | 100 | 200 | 400 |
+|---|---|---|---|---|---|---|
+| Hedged, fixed ratio | 4.46% | 4.39% | 2.25% | 1.67% | 1.84% | 3.35% |
+| Hedged, firm-only form | 5.60% | 5.78% | 3.15% | 2.72% | 2.78% | 4.53% |
+| Hedged, the model | 5.64% | 6.05% | 3.24% | 2.61% | 2.93% | 4.52% |
+| Hedged, the model less the fixed ratio (paired t) | 1.18 (4.0) | 1.67 (8.0) | 0.99 (4.9) | 0.93 (4.4) | 1.09 (8.1) | 1.17 (7.1) |
+| Hedged, the model less the firm-only form (paired t) | 0.05 (0.5) | 0.28 (2.8) | 0.09 (0.9) | -0.11 (-1.4) | 0.15 (2.5) | -0.00 (-0.0) |
+| Long-short, fixed ratio | 5.28% | 3.82% | 2.40% | 1.97% | 1.65% | 1.44% |
+| Long-short, the model | 6.87% | 5.12% | 3.65% | 2.88% | 2.39% | 2.12% |
+| Long-short, the model less the fixed ratio (paired t) | 1.59 (5.9) | 1.29 (5.3) | 1.25 (7.6) | 0.91 (5.3) | 0.74 (4.5) | 0.68 (5.1) |
+| Long-only, fixed ratio | 0.16% | 0.07% | -0.01% | -0.02% | -0.01% | -0.00% |
+| Long-only, the model | 0.46% | 0.32% | 0.06% | 0.02% | 0.02% | 0.01% |
+
+| Hedged books, breach rate of the 2.5% VaR | 10 names | 20 | 50 | 100 | 200 | 400 |
+|---|---|---|---|---|---|---|
+| All days, fixed ratio | 2.75% | 2.85% | 2.86% | 3.01% | 3.00% | 2.93% |
+| All days, firm-only form | 2.33% | 2.35% | 2.39% | 2.48% | 2.52% | 2.45% |
+| All days, the model | 2.33% | 2.31% | 2.30% | 2.40% | 2.37% | 2.40% |
+| Heaviest 5% of days as the model ranks them, plain forecast | 12.1% | 11.9% | 8.9% | 8.5% | 8.7% | 10.7% |
+| Heaviest 5% of days, fixed ratio | 2.43% | 2.35% | 1.89% | 2.06% | 2.68% | 2.57% |
+| Heaviest 5% of days, firm-only form | 2.41% | 2.87% | 2.43% | 2.24% | 3.16% | 2.54% |
+| Heaviest 5% of days, the model | 1.84% | 2.11% | 1.73% | 1.49% | 2.21% | 1.73% |
+
+**The firm's own clock is worth about a point to a hedged book at every size.** With the model's announcement
+variance in place of a fixed ratio, a hedged book's gain rises by 0.9 to 1.7 points at 2.5% at every size from 10
+to 400 names (paired t between 4.0 and 8.1), and a long-short book's by 0.7 to 1.6 (t between 4.5 and 7.6). At 1%
+the differences are 0.7 to 1.7 and 0.8 to 1.3. Section 25's conclusion that the value to a hedged book levels off
+near 2% is therefore a statement about a fixed ratio: with the model it levels off between 2.6% and 3.2% from 50
+to 200 names. A long-only book of 50 names or more still gains nothing (under 0.06%).
+
+**The common level adds nothing to a book.** Against the firm-only form the model's gain differs by between
+-0.11 and +0.28 points at 2.5%, positive beyond chance at two sizes of six and nowhere at 1%. The level is common
+to the firms that report on a day, and a book weights each name's announcement variance by its squared weight, so
+what the level adds for one name is small beside the book's other risk. It does move coverage: over all days the
+hedged books' VaR is breached on 2.75% to 3.01% of days with the fixed ratio and 2.30% to 2.40% with the model.
+
+**On the heaviest days the model's book VaR is breached less often than 2.5%.** On the 5% of days with the most
+reporting weight (about 113 days a book) the rate is 1.5% to 2.2% with the model, 2.2% to 3.2% with the firm-only
+form and 1.9% to 2.7% with the fixed ratio, against 8.5% to 12.1% for the plain forecast (each announcement variance ranks the days by its own share of the book's variance, so the three rows are not over identical days). A check added after
+this was seen: on their own reaction days the 424 firms' single-name VaR from the model is breached at 2.53% and
+1.00%, with a mean squared surprise of 0.98, so the model's variance is not too large for these firms one at a
+time. The books' days are the same 113 across draws, so 1.5% to 2.2% is a handful of days short of 2.5% and we do
+not read more into it; it is recorded as a failed prediction.
+
+| | Prediction | Result |
+|---|---|---|
+| B1 | (check) With the fixed ratio the hedged gains at 2.5% are within 0.5 points of Section 25's at 10, 20, 50 and 100 names | **Fails** at 10 names (4.46% against 5.4%); holds at 20, 50 and 100 (4.39 against 4.1, 2.25 against 2.3, 1.67 against 2.0). The firms are a subset of Section 25's |
+| B2 | Long-only books of 20 names or more: gain between -0.3% and +0.3% for every announcement variance | **Fails** narrowly at 20 names with the model (0.32%); holds from 50 names |
+| B3 | Hedged: with the model the gain at 2.5% is higher than with the fixed ratio at every size from 10 to 200, by 0.1 to 1.2 points | The direction holds at every size; the size **fails** at 20 names (1.67 points) |
+| B4 | Hedged: the model gains at least as much as the firm-only form at four or more of the sizes 10 to 200, difference under 0.4 points at each | Holds (four of five; -0.11 to +0.28) |
+| B5 | Hedged, heaviest 5% of days: with the model the VaR is breached on 2.0% to 3.6% of them at every size from 10 to 200 | **Fails** (1.84%, 2.11%, 1.73%, 1.49%, 2.21%) |
