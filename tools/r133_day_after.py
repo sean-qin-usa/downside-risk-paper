@@ -28,6 +28,11 @@
 #      2024 at both levels; against K0 its loss on days after is lower by 1% to 5% (Diebold-Mariano above 3), and its
 #      2.5% VaR is breached on 2.3% to 3.1% of them.
 #  F3. No form moves the gain over GARCH-t over all days by more than 0.10 points.
+# ADDED AFTER THE RESULTS WERE SEEN (2026-12-03): a fifth form that nests K0 and K2,
+#   K4  kappa h_1 + c J0                               (a multiple of the daily clock and a share of J0; two numbers)
+# K2 did best out of sample of the one-number forms but had a lower likelihood before 2016 than K0, and choosing it on
+# the scored period would be choosing on test data. K4 lets the likelihood before 2016 choose between the two. No
+# prediction was written for it; its test abroad (r134) has predictions of its own.
 # How to read it. If A2 holds and F2 holds, the day after is an echo of the announcement itself and the paper's model
 # should say so (a second pass with the daily clocks re-estimated would follow). If only K1 helps, the day after has
 # the level's drift and nothing firm-specific. If nothing brings the breach rate under 3%, the day after stays open.
@@ -56,7 +61,7 @@ if __name__ == "__main__":
     for lab, x in (("B, mean z1^2 by fifths of the reaction day's score u0", u0), ("C, mean z1^2 by fifths of J0 / h0", rJ), ("D, mean z1^2 by fifths of h / hbar on the day after", rh)): OUT[lab] = {"before 2016": fifths(x, P1), "2016-2024": fifths(x, T1)}
     OUT["mean z1^2"] = {"before 2016": R((z1[P1] ** 2).mean()), "2016-2024": R((z1[T1] ** 2).mean())}; lg("part 1: %s" % json.dumps({k: OUT[k] for k in OUT if k[:2] in ("A,", "B,", "C,", "D,") or k == "mean z1^2"}))
     # ---- part 2
-    FORM = {"K0": (lambda q: h1 * q[0], [1.8], [(1.0, 6.0)]), "K1": (lambda q: h1 * (1.0 + (q[0] - 1.0) * mm ** q[1]), [1.8, 0.3], [(1.0, 6.0), (-1.0, 2.0)]), "K2": (lambda q: h1 + q[0] * J0, [0.1], [(0.0, 2.0)]), "K3": (lambda q: h1 + J0 * (q[0] + q[1] * u0), [0.05, 0.05], [(0.0, 2.0), (0.0, 2.0)])}
+    FORM = {"K0": (lambda q: h1 * q[0], [1.8], [(1.0, 6.0)]), "K1": (lambda q: h1 * (1.0 + (q[0] - 1.0) * mm ** q[1]), [1.8, 0.3], [(1.0, 6.0), (-1.0, 2.0)]), "K2": (lambda q: h1 + q[0] * J0, [0.1], [(0.0, 2.0)]), "K3": (lambda q: h1 + J0 * (q[0] + q[1] * u0), [0.05, 0.05], [(0.0, 2.0), (0.0, 2.0)]), "K4": (lambda q: h1 * q[0] + q[1] * J0, [1.4, 0.05], [(0.5, 6.0), (0.0, 2.0)])}
     V1 = {}; PAR = {}
     for k, (f, x0, bd) in FORM.items():
         r = optimize.minimize(lambda q: -float(M.ldens(e1[P1], f(q)[P1], n1[P1]).sum()), x0, method="L-BFGS-B", bounds=bd); V1[k] = f(r.x); PAR[k] = {"numbers": [R(c, 4) for c in r.x], "log-likelihood before 2016": R(-r.fun, 1)}
