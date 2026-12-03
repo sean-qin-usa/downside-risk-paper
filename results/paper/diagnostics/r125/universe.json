@@ -1,0 +1,190 @@
+{
+ "universe": "the 1,830 stocks and rows of r116 and r122; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (E1-E5)",
+ "names": 1830,
+ "test_rows": 3701370,
+ "tail_parameters_median_over_stocks": {
+  "GARCH-t residuals": {
+   "xi": 0.148,
+   "beta": 0.526,
+   "threshold": 1.113
+  },
+  "two-clock surprises": {
+   "xi": 0.063,
+   "beta": 0.551,
+   "threshold": 1.171
+  }
+ },
+ "0.025": {
+  "median_standardized_quantile": {
+   "Student-t, GARCH-t": -1.976,
+   "extreme-value, GARCH-t residuals": -1.927,
+   "Student-t, two-clock": -1.995,
+   "extreme-value, two-clock surprises": -1.968
+  },
+  "gain_over_garch_t_pct": {
+   "GARCH-EVT": {
+    "all days": 0.23,
+    "DM": 1.71,
+    "ordinary days": 0.56
+   },
+   "the two-clock model (Student-t)": {
+    "all days": 8.24,
+    "DM": 14.99,
+    "ordinary days": 1.73
+   },
+   "the two-clock model with an extreme-value tail (GARCH-EVT with the date)": {
+    "all days": 8.43,
+    "DM": 15.52,
+    "ordinary days": 1.99
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "ordinary days": 2.11
+   },
+   "GARCH-EVT": {
+    "all days": 2.61,
+    "reaction days": 22.64,
+    "day after": 4.89,
+    "ordinary days": 2.26
+   },
+   "the two-clock model (Student-t)": {
+    "all days": 2.56,
+    "reaction days": 3.67,
+    "day after": 3.42,
+    "ordinary days": 2.53
+   },
+   "the two-clock model with an extreme-value tail (GARCH-EVT with the date)": {
+    "all days": 2.66,
+    "reaction days": 3.79,
+    "day after": 3.54,
+    "ordinary days": 2.63
+   }
+  },
+  "the date added to GARCH-EVT, in its own loss": {
+   "gain_pct": 8.22,
+   "DM": 14.45
+  },
+  "the extreme-value tail against the Student-t inside the two-clock model (positive: the extreme-value tail has the lower loss)": {
+   "all days": {
+    "gain_pct": 0.21,
+    "DM": 2.49
+   },
+   "reaction days": {
+    "gain_pct": -0.59,
+    "DM": -3.32
+   },
+   "day after": {
+    "gain_pct": -0.36,
+    "DM": -1.48
+   },
+   "ordinary days": {
+    "gain_pct": 0.26,
+    "DM": 3.06
+   }
+  },
+  "points_of_garch_t_loss, extreme-value tail over Student-t in the two-clock model": 0.19,
+  "fz0": {
+   "rows_used_share": 1.0,
+   "mean_loss": {
+    "GARCH-t": 1.8586,
+    "GARCH-EVT": 1.8581,
+    "the two-clock model (Student-t)": 1.7391,
+    "the two-clock model with an extreme-value tail (GARCH-EVT with the date)": 1.7369
+   },
+   "DM with the date over without (GARCH-EVT)": 13.83,
+   "DM GARCH-EVT over GARCH-t": 0.28,
+   "DM extreme-value tail over Student-t in the two-clock model": 1.93
+  }
+ },
+ "0.01": {
+  "median_standardized_quantile": {
+   "Student-t, GARCH-t": -2.632,
+   "extreme-value, GARCH-t residuals": -2.56,
+   "Student-t, two-clock": -2.577,
+   "extreme-value, two-clock surprises": -2.533
+  },
+  "gain_over_garch_t_pct": {
+   "GARCH-EVT": {
+    "all days": 0.33,
+    "DM": 1.85,
+    "ordinary days": 0.9
+   },
+   "the two-clock model (Student-t)": {
+    "all days": 13.14,
+    "DM": 14.87,
+    "ordinary days": 2.62
+   },
+   "the two-clock model with an extreme-value tail (GARCH-EVT with the date)": {
+    "all days": 13.58,
+    "DM": 15.14,
+    "ordinary days": 3.21
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "ordinary days": 0.78
+   },
+   "GARCH-EVT": {
+    "all days": 1.11,
+    "reaction days": 17.5,
+    "day after": 2.03,
+    "ordinary days": 0.84
+   },
+   "the two-clock model (Student-t)": {
+    "all days": 1.06,
+    "reaction days": 1.66,
+    "day after": 1.49,
+    "ordinary days": 1.04
+   },
+   "the two-clock model with an extreme-value tail (GARCH-EVT with the date)": {
+    "all days": 1.12,
+    "reaction days": 1.79,
+    "day after": 1.58,
+    "ordinary days": 1.1
+   }
+  },
+  "the date added to GARCH-EVT, in its own loss": {
+   "gain_pct": 13.3,
+   "DM": 14.67
+  },
+  "the extreme-value tail against the Student-t inside the two-clock model (positive: the extreme-value tail has the lower loss)": {
+   "all days": {
+    "gain_pct": 0.51,
+    "DM": 3.03
+   },
+   "reaction days": {
+    "gain_pct": -0.94,
+    "DM": -2.2
+   },
+   "day after": {
+    "gain_pct": -0.51,
+    "DM": -0.97
+   },
+   "ordinary days": {
+    "gain_pct": 0.6,
+    "DM": 3.53
+   }
+  },
+  "points_of_garch_t_loss, extreme-value tail over Student-t in the two-clock model": 0.44,
+  "fz0": {
+   "rows_used_share": 1.0,
+   "mean_loss": {
+    "GARCH-t": 2.1685,
+    "GARCH-EVT": 2.1688,
+    "the two-clock model (Student-t)": 1.9857,
+    "the two-clock model with an extreme-value tail (GARCH-EVT with the date)": 1.9819
+   },
+   "DM with the date over without (GARCH-EVT)": 13.32,
+   "DM GARCH-EVT over GARCH-t": -0.16,
+   "DM extreme-value tail over Student-t in the two-clock model": 1.77
+  }
+ }
+}

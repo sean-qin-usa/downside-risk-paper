@@ -3420,3 +3420,52 @@ The failures have one reading. I expected the model's shortfall on the announcem
 shape, of tests that over-reject in short samples, or of parameters frozen for nine years. None is so: a common
 tail parameter is rejected by the estimation sample itself, the tests are close to nominal size, and yearly
 updating changes almost nothing. The shortfall is unexplained.
+
+## 43. GARCH with an extreme-value tail, without and with the date (`tools/r125_garch_evt.py`)
+
+GARCH with an extreme-value tail (McNeil and Frey 2000) is the classical two-step benchmark for tail risk and was
+not among the designs of Sections 36, 37 and 41. It is added here on the same 1,830 stocks and rows, estimated
+before 2016 and scored on 2016 to 2024. Without the date it is the GARCH-t filter of Section 35 with a generalized
+Pareto distribution fitted per stock to the 10% largest losses among its standardized residuals. With the date it
+is the same tail estimator on the standardized surprises of the two-clock model of Section 39, so the second
+forecast is the model with an extreme-value tail in place of its Student-t quantile. Predictions E1 to E5 were
+written in the script header before the run.
+
+| 2016 to 2024, 3.70 million rows | GARCH-t | GARCH-EVT | The model (Student-t) | The model with an extreme-value tail |
+|---|---|---|---|---|
+| Gain over GARCH-t at 2.5% (DM) | | 0.23% (1.7) | 8.24% (15.0) | 8.43% (15.5) |
+| Gain over GARCH-t at 1% (DM) | | 0.33% (1.9) | 13.14% (14.9) | 13.58% (15.1) |
+| Breached on reaction days, 2.5% | 22.27% | 22.64% | 3.67% | 3.79% |
+| Breached on reaction days, 1% | 17.03% | 17.50% | 1.66% | 1.79% |
+| Breached on the day after, 2.5% | 4.59% | 4.89% | 3.42% | 3.54% |
+| Breached on ordinary days, 2.5% | 2.11% | 2.26% | 2.53% | 2.63% |
+| Breached on ordinary days, 1% | 0.78% | 0.84% | 1.04% | 1.10% |
+| Breached on all days, 2.5% / 1% | 2.46% / 1.05% | 2.61% / 1.11% | 2.56% / 1.06% | 2.66% / 1.12% |
+| Joint loss for VaR and ES (FZ0), 2.5% / 1% | 1.8586 / 2.1685 | 1.8581 / 2.1688 | 1.7391 / 1.9857 | 1.7369 / 1.9819 |
+
+An extreme-value tail does not know the date. GARCH-EVT without it is breached on 22.6% of reaction days at 2.5%
+and on 17.5% at 1%, the same as GARCH-t, and over all days it is 0.2% to 0.3% ahead of GARCH-t in quantile loss
+(DM 1.7 and 1.9) and level with it in the joint loss (DM 0.3 and -0.2). The date added to GARCH-EVT lowers its own
+loss by 8.22% at 2.5% (DM 14.5) and 13.30% at 1% (DM 14.7), and its joint loss with Diebold-Mariano statistics of
+13.8 and 13.3. The fifth published design behaves as the other four did.
+
+Inside the model the choice of tail is worth far less than the date, and its sign depends on the kind of day. The
+extreme-value tail lowers the model's quantile loss by 0.21% at 2.5% (DM 2.5) and 0.51% at 1% (DM 3.0), all of it
+on ordinary days (0.26% and 0.60%, DM 3.1 and 3.5); on reaction days it raises the loss by 0.59% and 0.94% (DM
+-3.3 and -2.2). In the joint loss the difference is not significant (DM 1.9 and 1.8). It also raises every breach
+rate by about a tenth of a point at 2.5%, so it does nothing for the model's shortfall on reaction days (3.79%
+against 3.67%). The median tail index is 0.148 on the GARCH-t residuals and 0.063 on the model's surprises: once
+the announcement days are scaled by their own variance, the left tail of the standardized returns is much thinner,
+which is the same fact as the rise in the median fitted degrees of freedom from 4.32 for GARCH-t to 5.68 for the
+model. The model keeps its Student-t quantile; the extreme-value tail is reported as a variant.
+
+| | Prediction | Result |
+|---|---|---|
+| E1 | GARCH-EVT without the date is breached on 20% to 24% of reaction days at 2.5% and 14% to 19% at 1% | Holds (22.64%, 17.50%) |
+| E2 | Without the date its gain over GARCH-t is between -0.5% and +1.0% at 2.5% and between -0.5% and +2.0% at 1% | Holds (0.23%, 0.33%) |
+| E3 | With the date it gains 7.8% to 8.8% and 12.5% to 13.8%, and is within 0.3 points of the model at both levels | The gains hold (8.43%, 13.58%). The distance from the model holds at 2.5% (0.19) and **fails** at 1% (0.44) |
+| E4 | The date adds 7% to 9% of GARCH-EVT's own loss at 2.5% and 11% to 14% at 1%, DM above 12 | Holds (8.22%, 13.30%; DM 14.5, 14.7) |
+| E5 | In the joint loss the version with the date is ahead of the version without it, DM above 10 at both levels | Holds (13.8, 13.3) |
+
+The one failure is on the side of the benchmark: at 1% a tail estimated from the data is worth 0.44 points of
+GARCH-t's loss more than the Student-t inside the model, where I expected at most 0.3.
