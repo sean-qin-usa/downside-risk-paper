@@ -75,6 +75,7 @@ def us():
     OUT = {"universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024", "predictions_written_before_run": "see the script header (U1-U3)", "numbers": {"first pass": {"kappa_1 alone": R(k1a), "kappa'": R(ka), "c": R(ca, 4), "log-likelihood on days after before 2016, over kappa_1": lla},
            "second pass": {"theta": R(p2[0], 2), "phi": R(p2[1]), "rho": R(p2[2]), "gamma": R(p2[3]), "lambda": R(p2[4], 5), "kappa_1 alone": R(k1b), "kappa'": R(kb), "c": R(cb, 4), "log-likelihood on days after before 2016, over kappa_1": llb, "daily clock medians": S["med"]}},
            "mean squared standardized surprise": {k: {p_ + ", " + lab: R((((y - c_) / s_) ** 2)[m_ & cc].mean()) for p_, m_ in (("before 2016", pre), ("2016-2024", te)) for lab, cc in CELL[1:]} for k, (c_, s_, n_) in list(F.items())[1:]}}
+    LS = {k: M.ldens(y - c_, s_ ** 2, n_) for k, (c_, s_, n_) in F.items()}; OUT["log predictive density 2016-2024 (added after the results, for the paper's table)"] = {k: {"over GARCH-t": R((LS[k] - LS[G])[te].mean(), 4), "DM": dm(LS[k] - LS[G], te), "over the model": R((LS[k] - LS[MO])[te].mean(), 5), "DM over the model": dm(LS[k] - LS[MO], te)} for k in K[1:]}
     hits = {}
     for a in AL:
         Q = {k: c_ + s_ * M.tq(a, n_) for k, (c_, s_, n_) in F.items()}; L = {k: M.pin(y, Q[k], a) for k in K}; tot = L[G][te].sum(); hits[a] = {k: (y <= Q[k]) for k in K}
