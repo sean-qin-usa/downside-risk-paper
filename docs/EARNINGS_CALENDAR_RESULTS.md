@@ -3967,3 +3967,55 @@ error is not included, and 42 quarters is a small number of clusters.
 | S2 | Clustered by quarter, the standard errors of theta and lambda are 1.2 to 4 times those by date | Holds for theta (1.66); **fails** for lambda (1.07) |
 | S3 | With quarter clusters gamma is more than five standard errors from 0 and from 1, and lambda more than 2.5 from 0 | Holds (15.0 and 16.9; 3.8). Bootstrap: 15.9 and 17.9; 3.1 |
 | S4 | With quarter clusters 1 - phi - rho is between 2 and 8 standard errors from 0 | 6.9 by the sandwich, which is not stable for this quantity; 4.1 by the bootstrap. Holds on the bootstrap |
+
+## 51. The day after the reaction day (`tools/r133_day_after.py`)
+
+The model gives the day after a variance of kappa_1 h with one kappa_1 = 1.80 for all firms and dates, and its
+2.5% VaR is breached on 3.46% of days after in 2016 to 2024 (1.53% at 1%). Section 45 tried the common level on
+that day and it over-corrected. This section asks what the day after's variance depends on, and then fits forms
+for it by likelihood on the days after before 2016, with the model's daily clocks left as they are. 131,344 days
+after, 56,999 of them in 2016 to 2024. Predictions A2, A3 and F1 to F3 were committed before the run.
+
+**The day after does not depend on how large the announcement turned out. It depends on how large it was expected
+to be.** Mean squared standardized surprise of the day after, by fifths:
+
+| Fifths of | Before 2016 | 2016 to 2024 |
+|---|---|---|
+| the reaction day's realized score u0 | 1.07, 1.02, 0.98, 1.09, 1.04 | 1.09, 1.26, 1.17, 1.24, 1.39 |
+| the reaction day's announcement variance over its daily clock, J0 / h0 | 0.75, 0.90, 1.03, 1.14, 1.38 | 0.88, 1.02, 1.18, 1.34, 1.74 |
+| the daily clock over its average on the day after, h / hbar | 1.24, 1.14, 1.07, 0.97, 0.79 | 1.31, 1.32, 1.26, 1.19, 1.08 |
+
+The first row is flat in the estimation sample: the daily clock already carries what the reaction day's return
+says about the next day. The second is steep in both periods: a firm whose announcement variance is large
+relative to its ordinary variance has a day after that one multiple of the ordinary variance under-forecasts,
+and a firm with small announcements has one it over-forecasts. Across the twenty years the day after's mean
+square has a correlation of 0.73 with the common level at the start of the year.
+
+| Form of the day after's variance | Numbers | Log-likelihood before 2016, over K0 | Mean z^2 before / after 2016 | Breach 2.5% / 1%, 2016 to 2024 | Loss on days after against K0, 2.5% / 1% (DM) | Points of GARCH-t's loss, all days |
+|---|---|---|---|---|---|---|
+| K0: kappa_1 h (the model) | 1.80 | 0 | 1.04 / 1.23 | 3.46% / 1.53% | | |
+| K1: h [1 + (kappa - 1) m^delta] | 1.37, delta 0.95 | +132.7 | 1.04 / 0.89 | 2.06% / 0.78% | 0.8% (0.3) / 0.7% (0.6) | 0.016 / 0.013 |
+| K2: h + c J0 | c 0.089 | -53.4 | 1.10 / 1.10 | 2.75% / 1.11% | 3.9% (4.8) / 3.8% (3.4) | 0.074 / 0.067 |
+| K3: h + J0 (c0 + c1 u0) | 0.076, 0.015 | +4.0 | 1.10 / 1.09 | 2.71% / 1.08% | 4.2% (4.9) / 3.9% (3.2) | 0.081 / 0.069 |
+| K4: kappa' h + c J0 (added after the results) | 1.447, c 0.042 | +288.1 | 1.03 / 1.10 | 2.81% / 1.16% | 3.6% (7.2) / 4.0% (5.2) | 0.069 / 0.071 |
+
+**The common level to a power is not the answer.** The likelihood wants nearly the whole level (delta 0.95), and
+out of sample that over-forecasts (2.06%) and lowers loss by nothing measurable, as in Section 45. **A share of
+the reaction day's announcement variance is.** With one number (K2) the breach rate falls to 2.75% and 1.11% and
+the loss on days after by 3.9% and 3.8%; the mean square is the same before and after 2016 (1.10), which no form
+tied to the daily clock alone achieves.
+
+K2 has a lower likelihood before 2016 than the model's kappa_1, so choosing it would be choosing on the scored
+period. K4, which nests the two, was therefore added after these results were seen, with no prediction: the
+likelihood before 2016 puts weight on both parts (kappa' 1.45, c 0.042) and prefers it to every other form by a
+wide margin (+288), and out of sample it gives 2.81% and 1.16% and the most reliable fall in loss on days after
+(3.6% and 4.0%, DM 7.2 and 5.2). By year its 2.5% rate is between 2.1% and 3.5% (K0: 2.1% to 4.4%). Because K4
+was added after the results, the United States cannot confirm it; Section 52 tests it where it was not chosen.
+
+| | Prediction | Result |
+|---|---|---|
+| A2 | Mean z^2 of the day after rises with the reaction day's score: highest fifth less lowest at least 0.25 in both periods | **Fails** before 2016 (-0.03); holds after (0.31) |
+| A3 | It rises with J0 / h0: highest fifth less lowest at least 0.15 in both periods | Holds (0.63 and 0.86) |
+| F1 | K1: delta between 0.2 and 0.7, breach on days after 2.4% to 3.0% | **Fails** (0.95; 2.06%) |
+| F2 | K3 has the highest likelihood before 2016 and the lowest loss on days after at both levels; lower than K0 by 1% to 5%, DM above 3; breach 2.3% to 3.1% | The likelihood part **fails** (K1 is higher, +132.7 against +4.0). The rest holds among the four forms written beforehand (4.2% and 3.9%, DM 4.9 and 3.2; 2.71%) |
+| F3 | No form moves the gain over GARCH-t over all days by more than 0.10 points | Holds (at most 0.08) |
