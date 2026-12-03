@@ -3469,3 +3469,170 @@ model. The model keeps its Student-t quantile; the extreme-value tail is reporte
 
 The one failure is on the side of the benchmark: at 1% a tail estimated from the data is worth 0.44 points of
 GARCH-t's loss more than the Student-t inside the model, where I expected at most 0.3.
+
+## 44. Where the model's shortfall on reaction days comes from (`tools/r126_reaction_day_shortfall.py`)
+
+Section 42 left one thing unexplained: the model's 2.5% VaR is breached on 3.67% of reaction days in 2016 to 2024
+and on 2.83% inside its estimation sample, and neither the shape of the announcement day's tail, nor the size of
+the tests, nor the freeze of the parameters accounts for it. Section 43 added that an extreme-value tail does not
+remove it either. One reason the tail could not be the answer was available beforehand and I missed it: the 2.5%
+quantile of a Student-t scaled to unit variance is nearly the same number for every tail parameter in the relevant
+range (-1.963, -1.991, -1.998, -1.997, -1.993 for 4, 5, 6, 8 and 10 degrees of freedom). At 2.5% the breach rate of
+such a forecast is set by the scale and the symmetry of the standardized surprise and not by the tail parameter.
+This section measures those on the saved rows of Section 39; no model is fitted. Predictions G1 to G6 were written
+before the run.
+
+| Standardized surprise z = (r - mu) / sqrt(v) | Mean of z^2 | Mean of z | Lower 2.5% breached | Upper 2.5% breached | Lower 1% | Upper 1% |
+|---|---|---|---|---|---|---|
+| Reaction days, before 2016 | 1.14 | 0.05 | 2.83% | 3.62% | 1.26% | 1.65% |
+| Reaction days, 2016 to 2024 | 1.27 | 0.01 | 3.67% | 3.63% | 1.66% | 1.45% |
+| Day after, before 2016 | 1.04 | -0.01 | 2.57% | 2.82% | 1.06% | 1.17% |
+| Day after, 2016 to 2024 | 1.21 | 0.00 | 3.42% | 3.45% | 1.49% | 1.48% |
+| Ordinary days, 2016 to 2024 | 1.04 | 0.00 | 2.53% | 2.31% | 1.04% | 0.90% |
+
+**It is scale.** On test reaction days the upper quantile is breached as often as the lower (3.63% and 3.67%), the
+mean of the standardized surprise is 0.01, and the mean of its square is 1.27: the announcement variance is
+under-forecast by about a quarter, on both sides. A unit-variance Student-t with six degrees of freedom whose
+scale is too small by a factor of 1.13 is breached on about 3.7% of days at 2.5%, which is the whole shortfall.
+The same holds on the day after (1.21, 3.42% and 3.45%).
+
+**The scale error has two parts, and both are already in the estimation sample.**
+
+| Reaction days, mean of z^2 | Lowest fifth | 2 | 3 | 4 | Highest fifth |
+|---|---|---|---|---|---|
+| By h / hbar, before 2016 | 0.78 | 1.00 | 1.15 | 1.33 | 1.45 |
+| By h / hbar, 2016 to 2024 | 0.99 | 1.24 | 1.29 | 1.41 | 1.44 |
+| By h / hbar within the calendar quarter, before 2016 (step F) | 0.88 | 1.08 | 1.20 | 1.30 | 1.26 |
+| By h / hbar within the calendar quarter, 2016 to 2024 (step F) | 1.00 | 1.22 | 1.29 | 1.31 | 1.54 |
+| By the forecast ratio J / h, 2016 to 2024 | 1.40 | 1.38 | 1.35 | 1.22 | 1.01 |
+
+The first part is the daily clock. The model anchors a firm's announcement variance to hbar, the firm's average
+ordinary variance in the estimation sample, and adds it to the daily clock h. When h is low relative to hbar the
+announcement variance is over-forecast, and when h is high it is under-forecast: the announcement moves the price
+more when the stock is already volatile. The pattern survives a sort within the calendar quarter, so it is not a
+few crisis quarters. The sort on J / h is the same fact seen from the other side, since a low ratio mostly means a
+high h.
+
+The second part is a level common to all firms. By calendar year the mean of z^2 on reaction days runs from 0.88
+(2010) and 0.92 (2013) to 1.57 (2008), 1.49 (2009) and 1.43 to 1.49 (2022 to 2024); the lower 2.5% breach rate is
+above 2.5% in seven of the nine test years (2.25% in 2020 and 2.10% in 2021 are the two below). The ratio of
+realized to forecast announcement variance, summed over the firms reporting in a calendar quarter, ranges from
+0.51 to 2.43 across the 42 quarters before 2016 and from 0.63 to 1.60 across the 36 afterwards, with a first
+autocorrelation of 0.60 over all 78 (0.34 at two quarters, 0.19 at four). In some quarters earnings announcements
+move every stock more than its own history says, and the quarter before is informative about it.
+
+| | Prediction | Result |
+|---|---|---|
+| G1 | The mean of z^2 on reaction days is 1.00 to 1.10 before 2016 and 1.15 to 1.40 afterwards | The test period holds (1.27). The estimation sample **fails** on the high side (1.14): the scale is already short in sample |
+| G2 | The upper 2.5% quantile is breached on 2.9% to 3.8% of test reaction days, within 0.6 points of the lower | Holds (3.63% against 3.67%) |
+| G3 | The lower 2.5% breach rate is above 2.5% in at least seven of the nine years | Holds (seven) |
+| G4 | The fifth with the lowest J / h is breached 1.0 to 2.5 points more often than the highest | Holds (3.76% against 2.39%), though the three middle fifths are as high as the lowest |
+| G5 | The mean of z on test reaction days is between -0.05 and +0.05 | Holds (0.01) |
+| G6 | (sign only) The fifth with the highest h / hbar is breached more often than the lowest | Holds (4.30% against 2.68%) |
+
+Step F (the sort within the quarter and the quarterly level) was added after A to E were seen and has no
+prediction. The shortfall that Section 42 could not explain is therefore explained: it is an announcement variance
+that is too low when the stock's own volatility is high and in the quarters when announcements move all stocks
+more. Section 45 puts both into the model.
+
+## 45. A common level and a scale that follows the daily clock (`tools/r127_common_level.py`)
+
+Section 44 found two patterns in the model's error on reaction days. This section adds one number for each to the
+announcement clock and estimates them, with the clock's three, by likelihood on reaction days before 2016:
+
+    v_t = h_t + m_t J_n (h_t / hbar)^gamma                                  on the firm's n-th reaction day
+    firm's clock:   J_{n+1} = max{(1 - a - b) theta hbar + a (e_n^2 - h_n) / (m_t (h_t / hbar)^gamma) + b J_n, 0}
+    common level:   m <- m [1 + w (ubar - 1)],   w = 1 - (1 - lambda)^N,   after each date with N reaction days
+
+where ubar is the mean over the N reporting firms of (nu + 1) z^2 / (nu - 2 + z^2). That quantity is the score of
+a Student-t likelihood with respect to a common scale: its mean is one when the scale is right and it is bounded,
+so one crash does not move the level. The level starts at one and uses reaction days strictly before t, so within
+an earnings season the firms that report late are forecast with what the early ones showed. With gamma = 0 and
+lambda = 0 this is the model of Section 39. Predictions H1 to H9 were written before the run.
+
+**A bound I had put in the code binds, and the run was repeated without it.** The code kept the level between 0.2
+and 5 as a safeguard that was not in the description and was not expected to matter. The level has no anchor
+(theta is estimated with it, so one is only its starting value) and it was at 5 on at least a quarter of the
+reaction dates of 2016 to 2024. The second run widens the bounds to 0.01 and 100, at which they never bind, and
+estimates everything again. Both runs are in the result files; the table below is the second, and the first is
+given in the text after it.
+
+| 2016 to 2024, 3.70 million rows | Model of Section 39 | Scale term only | Common level only | Both | Both, daily clocks re-estimated | The same with the level on the day after |
+|---|---|---|---|---|---|---|
+| Gain over GARCH-t at 2.5% | 8.24% | 8.25% | 8.36% | 8.40% | 8.42% | 8.42% |
+| Gain over GARCH-t at 1% | 13.14% | 13.18% | 13.30% | 13.34% | 13.36% | 13.36% |
+| Over the model at 2.5%, points of GARCH-t's loss (DM) | | 0.003 (0.1) | 0.113 (4.8) | 0.155 (5.2) | 0.174 (5.8) | 0.174 (5.3) |
+| Over the model at 1% (DM) | | 0.032 (1.0) | 0.160 (4.6) | 0.194 (4.6) | 0.212 (4.8) | 0.212 (4.1) |
+| Loss on reaction days against the model's, 2.5% / 1% | | -0.1% / -0.8% | -2.6% / -3.9% | -3.5% / -4.7% | -3.5% / -4.8% | -3.5% / -4.7% |
+| Breached on reaction days, 2.5% | 3.67% | 3.73% | 2.57% | 2.54% | 2.54% | 2.54% |
+| Breached on reaction days, 1% | 1.66% | 1.61% | 1.06% | 1.00% | 1.00% | 1.00% |
+| Breached on reaction days before 2016, 2.5% / 1% | 2.83% / 1.26% | 2.67% / 1.14% | 2.51% / 1.04% | 2.44% / 1.01% | 2.45% / 1.01% | 2.45% / 1.01% |
+| Mean of z^2 on reaction days | 1.27 | 1.25 | 0.99 | 0.99 | 0.99 | 0.99 |
+| Breached on the day after, 2.5% / 1% | 3.42% / 1.49% | 3.42% / 1.49% | 3.42% / 1.49% | 3.42% / 1.49% | 3.46% / 1.53% | 2.01% / 0.76% |
+| Stocks rejected by the date test, 2.5% / 1% | 15.8% / 17.9% | | | 12.4% / 13.2% | 11.9% / 13.1% | 6.3% / 7.3% |
+| Stocks rejected by unconditional coverage, 2.5% / 1% | 25.1% / 25.6% | | | 24.6% / 25.1% | 25.2% / 26.2% | 24.5% / 25.5% |
+
+The estimates with both terms and the daily clocks re-estimated: theta 3.10, a 0.113, b 0.876, gamma 0.47,
+lambda 0.0042, which is a half-life of 165 announcements, about two busy days of an earnings season. On the
+74,349 reaction days before 2016 the scale term raises the log-likelihood by 1,251, the common level by 1,065 and
+the two together by 1,615.
+
+**The shortfall is removed out of sample.** With both terms the 2.5% VaR is breached on 2.54% of the 57,004
+reaction days of 2016 to 2024 and the 1% VaR on 1.00%, against 3.67% and 1.66%, with parameters from before 2016.
+The mean squared standardized surprise is 0.99 against 1.27. By year the 2.5% breach rate is 2.65%, 2.61%, 2.59%,
+2.67%, 1.85%, 2.35%, 3.53%, 2.49% and 2.06% for 2016 to 2024, against 3.70%, 3.42%, 4.18%, 3.61%, 2.25%, 2.10%,
+5.01%, 4.87% and 4.15%. The quantile loss falls by 0.17 points of GARCH-t's loss at 2.5% (DM 5.8) and 0.21 at 1%
+(DM 4.8), which is 3.5% and 4.8% of the loss on reaction days; the log predictive density on reaction days rises
+by 0.021 (DM 8.7). The gain over GARCH-t is 8.42% and 13.36%.
+
+**Each term repairs its own pattern.** The mean of z^2 on test reaction days across fifths of h / hbar within the
+quarter is 1.00, 1.22, 1.29, 1.31, 1.54 for the model of Section 39. With the scale term alone it is flat but too
+high (1.25, 1.31, 1.28, 1.20, 1.19); with the common level alone it is right on average but still sloped (0.76,
+0.93, 1.00, 1.04, 1.24); with both it is 0.95, 1.01, 1.01, 0.98, 0.99. The standard deviation across quarters of
+the ratio of realized to forecast announcement variance falls from 0.25 to 0.09 and its first autocorrelation from
+0.46 to -0.21. In loss the common level does nearly all the work out of sample: the scale term alone is worth
+0.003 points at 2.5% (DM 0.1) although it has the larger likelihood gain in sample, and adds 0.04 points on top of
+the level.
+
+**The level rises.** It is 2.6 at the start of 2015, 4.2 at the start of 2016, 5.4 at the start of 2020, 2.8 a
+year later and 6.5 at the start of 2024 (quartiles over 2016 to 2024: 3.7, 4.3, 5.5; maximum 9.1). Its units have
+no meaning by themselves, since the firms' clocks are measured relative to it, but its path says that announcement
+variance rose faster than the firms' own clocks could follow through 2019 and again after 2021, and fell by half
+during 2020. A number estimated once on data to 2015, or again each year on an
+expanding window (Section 42.4), cannot follow that; a level updated after every reporting day can.
+
+**The day after is not settled.** Applying the same level to the day after (v_t = h_t [1 + m_t (kappa_1 - 1)],
+kappa_1 = 1.36) turns an under-forecast into an over-forecast: the 2.5% VaR is breached on 2.01% of days after
+against 3.42%, the mean of z^2 there is 0.88 against 1.23, and the loss on those days falls by only 0.5%. It does
+bring the share of stocks rejected by the date test to 6.3% and 7.3%, which is the true size of that test in these
+samples (6.0% and 8.7%, Section 42.3), but it does so with an error of the opposite sign on the day after. The
+day after moves with the common level, by less than one for one. The form kept is the one without it.
+
+**The first run, with the bound at 5.** Both terms, daily clocks re-estimated: breached on 3.02% of test reaction
+days at 2.5% and 1.24% at 1%, mean of z^2 1.09, loss lower by 0.166 points (DM 6.7) and 0.204 (DM 5.5), date test
+rejecting 13.1% and 14.4% of stocks. The level also on the day after gave 2.46% there, which was an accident of
+the bound. The estimates differ in theta (2.36) and lambda (0.0049, half-life 142); gamma is 0.46 in both runs.
+
+The variant declared beforehand, the level updated by the raw ratio of sums in place of the score, is worse on
+every count (half-life 1,243 announcements, 3.16% and 1.33% of test reaction days breached, 0.123 and 0.171
+points), as a level moved by single extreme returns would be.
+
+| | Prediction | Result |
+|---|---|---|
+| H1 | (check) With gamma = 0 and lambda = 0 the code reproduces the announcement variance of Section 39 | Holds (same likelihood, -236,565; the variance within 1.5% at the worst row, the numbers being estimated again) |
+| H2 | gamma between 0.15 and 0.45 | **Fails** on the high side (0.54 alone, 0.46 to 0.47 with the level) |
+| H3 | Half-life of the level between 200 and 2,000 announcements | **Fails** on the low side (116 to 167) |
+| H4 | With both, mean of z^2 on test reaction days 1.00 to 1.12; breached on 2.6% to 3.2% at 2.5% and 1.10% to 1.45% at 1% | Holds in the first run (1.09; 3.02%; 1.24%). In the second the calibration is better than the range (0.99; 2.54%; 1.00%) |
+| H5 | Loss lower by 0.10 to 0.35 points at 2.5% and 0.15 to 0.60 at 1%, DM above 3; gains 8.3% to 8.6% and 13.3% to 13.75% | Holds in both runs (0.15 to 0.17 and 0.19 to 0.21; DM 4.6 to 6.7; 8.39% to 8.42%, 13.33% to 13.36%) |
+| H6 | Out of sample the common level is worth more than the scale term | Holds (0.113 against 0.003 at 2.5%; 0.160 against 0.032 at 1%) |
+| H7 | The date test rejects for 9% to 14% of stocks at 2.5%; unconditional coverage within 2 points of 25.1% | Holds (11.9% to 13.4%; 24.5% to 25.2%) |
+| H8 | Re-estimating the daily clocks changes the gain by less than 0.05 points and gamma by less than 0.05 | Holds (0.02 points; gamma unchanged) |
+| H9 | (low confidence) The level on the day after lowers its breach rate to 2.8% to 3.3% without raising the loss | **Fails**: it overshoots (2.01%; 2.46% in the first run); the loss does not rise |
+| W1 | (second run) The level exceeds 5 during 2016 to 2024 | Holds (above 5.4 on a quarter of reaction dates; maximum 9.1) |
+| W2 | (second run) Breached on 2.5% to 3.0% of test reaction days at 2.5% | Holds (2.54%) |
+| W3 | (second run) The fall in loss is at least that of the first run | Holds (0.155 and 0.194 against 0.145 and 0.186 on the same daily clocks) |
+
+Two of my numbers were wrong in the same direction: the announcement variance follows the daily clock more
+closely than I expected, and the common level moves faster. What is not yet done for this form: the split dates of
+Section 42.1, the published designs carrying this announcement variance in place of Section 39's (Section 41),
+and the panels outside the United States.

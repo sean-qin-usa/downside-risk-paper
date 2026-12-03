@@ -1,0 +1,876 @@
+{
+ "universe": "the 1,830 stocks and rows of r116 and r122; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (H1-H9)",
+ "names": 1830,
+ "test_rows": 3701370,
+ "parameters_pre_2016": {
+  "the model (r122), re-estimated here": {
+   "theta": 4.47,
+   "a": 0.131,
+   "b": 0.847,
+   "kappa_1": 1.8,
+   "log_likelihood_reaction_days_pre_2016": -236565.0,
+   "largest relative difference from r122's announcement variance": 0.0154
+  },
+  "scale term only": {
+   "theta": 6.05,
+   "a": 0.099,
+   "b": 0.889,
+   "gamma": 0.539,
+   "lambda": 0.0,
+   "half_life_in_announcements": null,
+   "kappa_1": 1.8,
+   "log_likelihood_reaction_days_pre_2016": -235314.0,
+   "over the model": 1251.0
+  },
+  "common level only": {
+   "theta": 2.8,
+   "a": 0.124,
+   "b": 0.863,
+   "gamma": 0.0,
+   "lambda": 0.00598,
+   "half_life_in_announcements": 116.0,
+   "kappa_1": 1.8,
+   "log_likelihood_reaction_days_pre_2016": -235499.0,
+   "over the model": 1066.0
+  },
+  "both": {
+   "theta": 2.36,
+   "a": 0.114,
+   "b": 0.875,
+   "gamma": 0.464,
+   "lambda": 0.00488,
+   "half_life_in_announcements": 142.0,
+   "kappa_1": 1.8,
+   "log_likelihood_reaction_days_pre_2016": -234945.0,
+   "over the model": 1620.0
+  },
+  "both, level updated by the raw ratio": {
+   "theta": 2.36,
+   "a": 0.099,
+   "b": 0.888,
+   "gamma": 0.441,
+   "lambda": 0.00056,
+   "half_life_in_announcements": 1243.0,
+   "kappa_1": 1.8,
+   "log_likelihood_reaction_days_pre_2016": -235142.0,
+   "over the model": 1423.0
+  },
+  "both, level also on the day after": {
+   "theta": 2.36,
+   "a": 0.114,
+   "b": 0.875,
+   "gamma": 0.464,
+   "lambda": 0.00488,
+   "half_life_in_announcements": 142.0,
+   "kappa_1": 1.28,
+   "log_likelihood_reaction_days_pre_2016": -234945.0,
+   "over the model": 1620.0
+  },
+  "both, daily clocks re-estimated": {
+   "theta": 2.36,
+   "a": 0.113,
+   "b": 0.876,
+   "gamma": 0.464,
+   "lambda": 0.0049,
+   "half_life_in_announcements": 142.0,
+   "kappa_1": 1.8,
+   "log_likelihood_reaction_days_pre_2016": -234950.0,
+   "over the model": 1615.0,
+   "median daily-clock parameters": {
+    "alpha": 0.072,
+    "beta": 0.918,
+    "nu": 5.687
+   },
+   "note": "its likelihood is on re-estimated daily clocks and is not comparable with the rows above"
+  }
+ },
+ "common level at the first reaction date of each year": {
+  "common level only": {
+   "2005": 1.0,
+   "2006": 1.62,
+   "2007": 1.41,
+   "2008": 3.46,
+   "2009": 4.84,
+   "2010": 2.16,
+   "2011": 1.87,
+   "2012": 2.11,
+   "2013": 2.05,
+   "2014": 2.37,
+   "2015": 2.3,
+   "2016": 3.94,
+   "2017": 3.74,
+   "2018": 4.18,
+   "2019": 4.96,
+   "2020": 4.67,
+   "2021": 3.02,
+   "2022": 3.87,
+   "2023": 4.94,
+   "2024": 5.0
+  },
+  "both": {
+   "2005": 1.0,
+   "2006": 2.25,
+   "2007": 2.19,
+   "2008": 4.07,
+   "2009": 2.8,
+   "2010": 2.75,
+   "2011": 2.75,
+   "2012": 2.19,
+   "2013": 3.23,
+   "2014": 3.99,
+   "2015": 3.5,
+   "2016": 4.7,
+   "2017": 4.87,
+   "2018": 4.78,
+   "2019": 4.97,
+   "2020": 4.94,
+   "2021": 3.09,
+   "2022": 4.82,
+   "2023": 4.92,
+   "2024": 5.0
+  },
+  "both, daily clocks re-estimated": {
+   "2005": 1.0,
+   "2006": 2.25,
+   "2007": 2.2,
+   "2008": 4.09,
+   "2009": 2.8,
+   "2010": 2.75,
+   "2011": 2.75,
+   "2012": 2.19,
+   "2013": 3.23,
+   "2014": 3.99,
+   "2015": 3.5,
+   "2016": 4.7,
+   "2017": 4.87,
+   "2018": 4.78,
+   "2019": 4.97,
+   "2020": 4.94,
+   "2021": 3.09,
+   "2022": 4.82,
+   "2023": 4.92,
+   "2024": 5.0
+  }
+ },
+ "common level, 2016-2024: min, quartiles, max over reaction dates": {
+  "common level only": [
+   1.62,
+   3.22,
+   3.85,
+   4.7,
+   5.0
+  ],
+  "both": [
+   1.81,
+   4.31,
+   4.87,
+   5.0,
+   5.0
+  ],
+  "both, daily clocks re-estimated": [
+   1.8,
+   4.31,
+   4.87,
+   5.0,
+   5.0
+  ]
+ },
+ "mean squared standardized surprise": {
+  "GARCH-t": {
+   "reaction days, before 2016": 8.442,
+   "reaction days, 2016-2024": 11.807,
+   "day after, 2016-2024": 1.466,
+   "ordinary days, 2016-2024": 0.915
+  },
+  "the model (r122)": {
+   "reaction days, before 2016": 1.143,
+   "reaction days, 2016-2024": 1.272,
+   "day after, 2016-2024": 1.214,
+   "ordinary days, 2016-2024": 1.04
+  },
+  "scale term only": {
+   "reaction days, before 2016": 1.099,
+   "reaction days, 2016-2024": 1.247,
+   "day after, 2016-2024": 1.214,
+   "ordinary days, 2016-2024": 1.04
+  },
+  "common level only": {
+   "reaction days, before 2016": 1.068,
+   "reaction days, 2016-2024": 1.02,
+   "day after, 2016-2024": 1.214,
+   "ordinary days, 2016-2024": 1.04
+  },
+  "both": {
+   "reaction days, before 2016": 1.057,
+   "reaction days, 2016-2024": 1.093,
+   "day after, 2016-2024": 1.214,
+   "ordinary days, 2016-2024": 1.04
+  },
+  "both, level updated by the raw ratio": {
+   "reaction days, before 2016": 1.119,
+   "reaction days, 2016-2024": 1.125,
+   "day after, 2016-2024": 1.214,
+   "ordinary days, 2016-2024": 1.04
+  },
+  "both, level also on the day after": {
+   "reaction days, before 2016": 1.057,
+   "reaction days, 2016-2024": 1.093,
+   "day after, 2016-2024": 0.983,
+   "ordinary days, 2016-2024": 1.04
+  },
+  "both, daily clocks re-estimated": {
+   "reaction days, before 2016": 1.058,
+   "reaction days, 2016-2024": 1.093,
+   "day after, 2016-2024": 1.222,
+   "ordinary days, 2016-2024": 1.041
+  }
+ },
+ "mean z^2 on test reaction days by fifths of h / hbar within the quarter": {
+  "the model (r122)": [
+   0.998,
+   1.223,
+   1.287,
+   1.309,
+   1.543
+  ],
+  "scale term only": [
+   1.253,
+   1.305,
+   1.283,
+   1.202,
+   1.19
+  ],
+  "common level only": [
+   0.782,
+   0.955,
+   1.023,
+   1.064,
+   1.273
+  ],
+  "both": [
+   1.059,
+   1.122,
+   1.118,
+   1.074,
+   1.09
+  ],
+  "both, level updated by the raw ratio": [
+   1.075,
+   1.155,
+   1.153,
+   1.113,
+   1.129
+  ],
+  "both, level also on the day after": [
+   1.059,
+   1.122,
+   1.118,
+   1.074,
+   1.09
+  ],
+  "both, daily clocks re-estimated": [
+   1.067,
+   1.117,
+   1.116,
+   1.077,
+   1.091
+  ]
+ },
+ "ratio of realized to forecast announcement variance by quarter, 2016-2024": {
+  "the model (r122)": {
+   "quarters": 36,
+   "min, quartiles, max": [
+    0.63,
+    1.05,
+    1.14,
+    1.36,
+    1.6
+   ],
+   "standard deviation": 0.249,
+   "first autocorrelation": 0.46
+  },
+  "scale term only": {
+   "quarters": 36,
+   "min, quartiles, max": [
+    0.34,
+    0.97,
+    1.11,
+    1.28,
+    1.54
+   ],
+   "standard deviation": 0.274,
+   "first autocorrelation": 0.59
+  },
+  "common level only": {
+   "quarters": 36,
+   "min, quartiles, max": [
+    0.77,
+    0.84,
+    0.92,
+    0.99,
+    1.17
+   ],
+   "standard deviation": 0.103,
+   "first autocorrelation": 0.29
+  },
+  "both": {
+   "quarters": 36,
+   "min, quartiles, max": [
+    0.72,
+    0.85,
+    0.95,
+    1.04,
+    1.27
+   ],
+   "standard deviation": 0.142,
+   "first autocorrelation": 0.34
+  },
+  "both, level updated by the raw ratio": {
+   "quarters": 36,
+   "min, quartiles, max": [
+    0.48,
+    0.93,
+    0.98,
+    1.08,
+    1.3
+   ],
+   "standard deviation": 0.132,
+   "first autocorrelation": -0.08
+  },
+  "both, level also on the day after": {
+   "quarters": 36,
+   "min, quartiles, max": [
+    0.72,
+    0.85,
+    0.95,
+    1.04,
+    1.27
+   ],
+   "standard deviation": 0.142,
+   "first autocorrelation": 0.34
+  },
+  "both, daily clocks re-estimated": {
+   "quarters": 36,
+   "min, quartiles, max": [
+    0.72,
+    0.85,
+    0.95,
+    1.04,
+    1.27
+   ],
+   "standard deviation": 0.142,
+   "first autocorrelation": 0.34
+  }
+ },
+ "the same, before 2016": {
+  "the model (r122)": {
+   "quarters": 42,
+   "min, quartiles, max": [
+    0.51,
+    0.77,
+    0.88,
+    1.22,
+    2.43
+   ],
+   "standard deviation": 0.397,
+   "first autocorrelation": 0.61
+  },
+  "scale term only": {
+   "quarters": 42,
+   "min, quartiles, max": [
+    0.59,
+    0.84,
+    0.94,
+    1.1,
+    1.59
+   ],
+   "standard deviation": 0.224,
+   "first autocorrelation": 0.17
+  },
+  "common level only": {
+   "quarters": 42,
+   "min, quartiles, max": [
+    0.65,
+    0.81,
+    0.89,
+    0.98,
+    1.65
+   ],
+   "standard deviation": 0.173,
+   "first autocorrelation": 0.13
+  },
+  "both": {
+   "quarters": 42,
+   "min, quartiles, max": [
+    0.59,
+    0.81,
+    0.86,
+    0.97,
+    1.93
+   ],
+   "standard deviation": 0.206,
+   "first autocorrelation": 0.11
+  },
+  "both, level updated by the raw ratio": {
+   "quarters": 42,
+   "min, quartiles, max": [
+    0.65,
+    0.86,
+    0.95,
+    1.09,
+    1.77
+   ],
+   "standard deviation": 0.206,
+   "first autocorrelation": -0.14
+  },
+  "both, level also on the day after": {
+   "quarters": 42,
+   "min, quartiles, max": [
+    0.59,
+    0.81,
+    0.86,
+    0.97,
+    1.93
+   ],
+   "standard deviation": 0.206,
+   "first autocorrelation": 0.11
+  },
+  "both, daily clocks re-estimated": {
+   "quarters": 42,
+   "min, quartiles, max": [
+    0.58,
+    0.81,
+    0.87,
+    0.97,
+    1.93
+   ],
+   "standard deviation": 0.207,
+   "first autocorrelation": 0.11
+  }
+ },
+ "log predictive density, 2016-2024, over the model (r122)": {
+  "scale term only": {
+   "all days": 3e-05,
+   "DM": 0.97,
+   "reaction days": 0.0019,
+   "DM reaction days": 2.32
+  },
+  "common level only": {
+   "all days": 0.00024,
+   "DM": 7.74,
+   "reaction days": 0.0158,
+   "DM reaction days": 8.74
+  },
+  "both": {
+   "all days": 0.00027,
+   "DM": 8.7,
+   "reaction days": 0.0173,
+   "DM reaction days": 9.06
+  },
+  "both, level updated by the raw ratio": {
+   "all days": 0.00025,
+   "DM": 7.76,
+   "reaction days": 0.0164,
+   "DM reaction days": 8.19
+  },
+  "both, level also on the day after": {
+   "all days": 0.0004,
+   "DM": 8.25,
+   "reaction days": 0.0173,
+   "DM reaction days": 9.06
+  },
+  "both, daily clocks re-estimated": {
+   "all days": 0.00033,
+   "DM": 9.7,
+   "reaction days": 0.0173,
+   "DM reaction days": 9.03
+  }
+ },
+ "0.025": {
+  "gain_over_garch_t_pct": {
+   "the model (r122)": {
+    "gain": 8.24,
+    "DM": 14.99
+   },
+   "scale term only": {
+    "gain": 8.25,
+    "DM": 14.82
+   },
+   "common level only": {
+    "gain": 8.36,
+    "DM": 14.93
+   },
+   "both": {
+    "gain": 8.39,
+    "DM": 14.92
+   },
+   "both, level updated by the raw ratio": {
+    "gain": 8.37,
+    "DM": 14.86
+   },
+   "both, level also on the day after": {
+    "gain": 8.41,
+    "DM": 14.93
+   },
+   "both, daily clocks re-estimated": {
+    "gain": 8.41,
+    "DM": 14.94
+   }
+  },
+  "over the model (r122), points of GARCH-t's loss": {
+   "scale term only": {
+    "points": 0.003,
+    "DM": 0.14,
+    "reaction days, percent of the model's loss there": 0.06,
+    "DM reaction days": 1.87,
+    "day after, percent": 0.0
+   },
+   "common level only": {
+    "points": 0.116,
+    "DM": 5.38,
+    "reaction days, percent of the model's loss there": 2.64,
+    "DM reaction days": 5.16,
+    "day after, percent": 0.0
+   },
+   "both": {
+    "points": 0.145,
+    "DM": 6.0,
+    "reaction days, percent of the model's loss there": 3.27,
+    "DM reaction days": 4.38,
+    "day after, percent": 0.0
+   },
+   "both, level updated by the raw ratio": {
+    "points": 0.123,
+    "DM": 4.97,
+    "reaction days, percent of the model's loss there": 2.79,
+    "DM reaction days": 4.18,
+    "day after, percent": 0.0
+   },
+   "both, level also on the day after": {
+    "points": 0.17,
+    "DM": 6.09,
+    "reaction days, percent of the model's loss there": 3.27,
+    "DM reaction days": 4.38,
+    "day after, percent": 1.31
+   },
+   "both, daily clocks re-estimated": {
+    "points": 0.166,
+    "DM": 6.67,
+    "reaction days, percent of the model's loss there": 3.27,
+    "DM reaction days": 4.36,
+    "day after, percent": 0.07
+   }
+  },
+  "breach_pct, lower tail": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "ordinary days": 2.11
+   },
+   "the model (r122)": {
+    "all days": 2.56,
+    "reaction days": 3.67,
+    "day after": 3.42,
+    "ordinary days": 2.53
+   },
+   "scale term only": {
+    "all days": 2.56,
+    "reaction days": 3.73,
+    "day after": 3.42,
+    "ordinary days": 2.53
+   },
+   "common level only": {
+    "all days": 2.55,
+    "reaction days": 2.67,
+    "day after": 3.42,
+    "ordinary days": 2.53
+   },
+   "both": {
+    "all days": 2.55,
+    "reaction days": 3.01,
+    "day after": 3.42,
+    "ordinary days": 2.53
+   },
+   "both, level updated by the raw ratio": {
+    "all days": 2.55,
+    "reaction days": 3.16,
+    "day after": 3.42,
+    "ordinary days": 2.53
+   },
+   "both, level also on the day after": {
+    "all days": 2.54,
+    "reaction days": 3.01,
+    "day after": 2.46,
+    "ordinary days": 2.53
+   },
+   "both, daily clocks re-estimated": {
+    "all days": 2.56,
+    "reaction days": 3.02,
+    "day after": 3.43,
+    "ordinary days": 2.54
+   }
+  },
+  "breach_pct, reaction days before 2016": {
+   "the model (r122)": 2.83,
+   "scale term only": 2.67,
+   "common level only": 2.51,
+   "both": 2.46,
+   "both, level updated by the raw ratio": 2.69,
+   "both, level also on the day after": 2.46,
+   "both, daily clocks re-estimated": 2.46
+  },
+  "breach_pct on reaction days by year": {
+   "the model (r122)": {
+    "2016": 3.7,
+    "2017": 3.42,
+    "2018": 4.18,
+    "2019": 3.61,
+    "2020": 2.25,
+    "2021": 2.1,
+    "2022": 5.01,
+    "2023": 4.87,
+    "2024": 4.15
+   },
+   "both": {
+    "2016": 2.89,
+    "2017": 2.88,
+    "2018": 3.3,
+    "2019": 2.95,
+    "2020": 1.9,
+    "2021": 2.37,
+    "2022": 3.64,
+    "2023": 3.85,
+    "2024": 3.58
+   },
+   "both, daily clocks re-estimated": {
+    "2016": 2.9,
+    "2017": 2.88,
+    "2018": 3.28,
+    "2019": 2.93,
+    "2020": 1.93,
+    "2021": 2.38,
+    "2022": 3.64,
+    "2023": 3.86,
+    "2024": 3.58
+   }
+  },
+  "share of stocks rejected at 5% (asymptotic critical values)": {
+   "GARCH-t": {
+    "unconditional coverage": 0.224,
+    "conditional coverage": 0.263,
+    "date terms": 0.876
+   },
+   "the model (r122)": {
+    "unconditional coverage": 0.251,
+    "conditional coverage": 0.262,
+    "date terms": 0.158
+   },
+   "both": {
+    "unconditional coverage": 0.245,
+    "conditional coverage": 0.257,
+    "date terms": 0.134
+   },
+   "both, daily clocks re-estimated": {
+    "unconditional coverage": 0.249,
+    "conditional coverage": 0.252,
+    "date terms": 0.131
+   }
+  },
+  "stocks tested": 1830
+ },
+ "0.01": {
+  "gain_over_garch_t_pct": {
+   "the model (r122)": {
+    "gain": 13.14,
+    "DM": 14.87
+   },
+   "scale term only": {
+    "gain": 13.18,
+    "DM": 14.75
+   },
+   "common level only": {
+    "gain": 13.31,
+    "DM": 14.8
+   },
+   "both": {
+    "gain": 13.33,
+    "DM": 14.8
+   },
+   "both, level updated by the raw ratio": {
+    "gain": 13.32,
+    "DM": 14.78
+   },
+   "both, level also on the day after": {
+    "gain": 13.36,
+    "DM": 14.83
+   },
+   "both, daily clocks re-estimated": {
+    "gain": 13.35,
+    "DM": 14.79
+   }
+  },
+  "over the model (r122), points of GARCH-t's loss": {
+   "scale term only": {
+    "points": 0.032,
+    "DM": 0.99,
+    "reaction days, percent of the model's loss there": 0.77,
+    "DM reaction days": 1.68,
+    "day after, percent": -0.0
+   },
+   "common level only": {
+    "points": 0.164,
+    "DM": 4.99,
+    "reaction days, percent of the model's loss there": 3.98,
+    "DM reaction days": 4.23,
+    "day after, percent": -0.0
+   },
+   "both": {
+    "points": 0.186,
+    "DM": 5.25,
+    "reaction days, percent of the model's loss there": 4.51,
+    "DM reaction days": 3.76,
+    "day after, percent": -0.0
+   },
+   "both, level updated by the raw ratio": {
+    "points": 0.171,
+    "DM": 4.95,
+    "reaction days, percent of the model's loss there": 4.16,
+    "DM reaction days": 3.55,
+    "day after, percent": -0.0
+   },
+   "both, level also on the day after": {
+    "points": 0.213,
+    "DM": 5.6,
+    "reaction days, percent of the model's loss there": 4.51,
+    "DM reaction days": 3.76,
+    "day after, percent": 1.56
+   },
+   "both, daily clocks re-estimated": {
+    "points": 0.204,
+    "DM": 5.46,
+    "reaction days, percent of the model's loss there": 4.51,
+    "DM reaction days": 3.75,
+    "day after, percent": 0.11
+   }
+  },
+  "breach_pct, lower tail": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "ordinary days": 0.78
+   },
+   "the model (r122)": {
+    "all days": 1.06,
+    "reaction days": 1.66,
+    "day after": 1.49,
+    "ordinary days": 1.04
+   },
+   "scale term only": {
+    "all days": 1.06,
+    "reaction days": 1.61,
+    "day after": 1.49,
+    "ordinary days": 1.04
+   },
+   "common level only": {
+    "all days": 1.05,
+    "reaction days": 1.11,
+    "day after": 1.49,
+    "ordinary days": 1.04
+   },
+   "both": {
+    "all days": 1.05,
+    "reaction days": 1.22,
+    "day after": 1.49,
+    "ordinary days": 1.04
+   },
+   "both, level updated by the raw ratio": {
+    "all days": 1.05,
+    "reaction days": 1.33,
+    "day after": 1.49,
+    "ordinary days": 1.04
+   },
+   "both, level also on the day after": {
+    "all days": 1.04,
+    "reaction days": 1.22,
+    "day after": 0.97,
+    "ordinary days": 1.04
+   },
+   "both, daily clocks re-estimated": {
+    "all days": 1.06,
+    "reaction days": 1.24,
+    "day after": 1.51,
+    "ordinary days": 1.05
+   }
+  },
+  "breach_pct, reaction days before 2016": {
+   "the model (r122)": 1.26,
+   "scale term only": 1.14,
+   "common level only": 1.05,
+   "both": 1.02,
+   "both, level updated by the raw ratio": 1.15,
+   "both, level also on the day after": 1.02,
+   "both, daily clocks re-estimated": 1.02
+  },
+  "breach_pct on reaction days by year": {
+   "the model (r122)": {
+    "2016": 1.92,
+    "2017": 1.41,
+    "2018": 1.92,
+    "2019": 1.78,
+    "2020": 0.88,
+    "2021": 0.72,
+    "2022": 2.38,
+    "2023": 2.2,
+    "2024": 1.76
+   },
+   "both": {
+    "2016": 1.17,
+    "2017": 1.17,
+    "2018": 1.29,
+    "2019": 1.44,
+    "2020": 0.59,
+    "2021": 0.9,
+    "2022": 1.51,
+    "2023": 1.72,
+    "2024": 1.32
+   },
+   "both, daily clocks re-estimated": {
+    "2016": 1.17,
+    "2017": 1.17,
+    "2018": 1.3,
+    "2019": 1.5,
+    "2020": 0.59,
+    "2021": 0.92,
+    "2022": 1.51,
+    "2023": 1.72,
+    "2024": 1.32
+   }
+  },
+  "share of stocks rejected at 5% (asymptotic critical values)": {
+   "GARCH-t": {
+    "unconditional coverage": 0.192,
+    "conditional coverage": 0.174,
+    "date terms": 0.88
+   },
+   "the model (r122)": {
+    "unconditional coverage": 0.256,
+    "conditional coverage": 0.225,
+    "date terms": 0.179
+   },
+   "both": {
+    "unconditional coverage": 0.254,
+    "conditional coverage": 0.221,
+    "date terms": 0.147
+   },
+   "both, daily clocks re-estimated": {
+    "unconditional coverage": 0.263,
+    "conditional coverage": 0.224,
+    "date terms": 0.144
+   }
+  },
+  "stocks tested": 1830
+ }
+}

@@ -1,0 +1,915 @@
+{
+ "universe": "the rows of r122: 1,830 stocks, estimated before 2016, scored 2016-2024; no model is fitted here",
+ "predictions_written_before_run": "see the script header (G1-G6)",
+ "unit-variance Student-t quantile at 2.5% for nu = 4, 5, 6, 8, 10": [
+  -1.963,
+  -1.991,
+  -1.998,
+  -1.997,
+  -1.993
+ ],
+ "the same at 1%": [
+  -2.649,
+  -2.606,
+  -2.566,
+  -2.508,
+  -2.472
+ ],
+ "reaction days": {
+  "before 2016": {
+   "rows": 74349,
+   "mean_z2": 1.143,
+   "mean_z2_winsorized_at_25": 1.107,
+   "mean_z": 0.047,
+   "lower_2.5": 2.83,
+   "upper_2.5": 3.62,
+   "lower_1": 1.26,
+   "upper_1": 1.65
+  },
+  "2016-2024": {
+   "rows": 57004,
+   "mean_z2": 1.272,
+   "mean_z2_winsorized_at_25": 1.235,
+   "mean_z": 0.011,
+   "lower_2.5": 3.67,
+   "upper_2.5": 3.63,
+   "lower_1": 1.66,
+   "upper_1": 1.45
+  },
+  "pit before 2016": {
+   "0-1%": {
+    "share_pct": 1.26,
+    "nominal_pct": 1.0
+   },
+   "1-2.5%": {
+    "share_pct": 1.57,
+    "nominal_pct": 1.5
+   },
+   "2.5-10%": {
+    "share_pct": 6.97,
+    "nominal_pct": 7.5
+   },
+   "10-25%": {
+    "share_pct": 13.67,
+    "nominal_pct": 15.0
+   },
+   "25-50%": {
+    "share_pct": 25.77,
+    "nominal_pct": 25.0
+   },
+   "50-75%": {
+    "share_pct": 24.69,
+    "nominal_pct": 25.0
+   },
+   "75-90%": {
+    "share_pct": 14.16,
+    "nominal_pct": 15.0
+   },
+   "90-97.5%": {
+    "share_pct": 8.29,
+    "nominal_pct": 7.5
+   },
+   "97.5-99%": {
+    "share_pct": 1.97,
+    "nominal_pct": 1.5
+   },
+   "99-100%": {
+    "share_pct": 1.65,
+    "nominal_pct": 1.0
+   }
+  },
+  "pit 2016-2024": {
+   "0-1%": {
+    "share_pct": 1.66,
+    "nominal_pct": 1.0
+   },
+   "1-2.5%": {
+    "share_pct": 2.01,
+    "nominal_pct": 1.5
+   },
+   "2.5-10%": {
+    "share_pct": 8.71,
+    "nominal_pct": 7.5
+   },
+   "10-25%": {
+    "share_pct": 14.4,
+    "nominal_pct": 15.0
+   },
+   "25-50%": {
+    "share_pct": 22.61,
+    "nominal_pct": 25.0
+   },
+   "50-75%": {
+    "share_pct": 22.75,
+    "nominal_pct": 25.0
+   },
+   "75-90%": {
+    "share_pct": 14.89,
+    "nominal_pct": 15.0
+   },
+   "90-97.5%": {
+    "share_pct": 9.33,
+    "nominal_pct": 7.5
+   },
+   "97.5-99%": {
+    "share_pct": 2.18,
+    "nominal_pct": 1.5
+   },
+   "99-100%": {
+    "share_pct": 1.45,
+    "nominal_pct": 1.0
+   }
+  }
+ },
+ "day after": {
+  "before 2016": {
+   "rows": 74355,
+   "mean_z2": 1.042,
+   "mean_z2_winsorized_at_25": 1.0,
+   "mean_z": -0.011,
+   "lower_2.5": 2.57,
+   "upper_2.5": 2.82,
+   "lower_1": 1.06,
+   "upper_1": 1.17
+  },
+  "2016-2024": {
+   "rows": 56999,
+   "mean_z2": 1.214,
+   "mean_z2_winsorized_at_25": 1.182,
+   "mean_z": -0.002,
+   "lower_2.5": 3.42,
+   "upper_2.5": 3.45,
+   "lower_1": 1.49,
+   "upper_1": 1.48
+  },
+  "pit before 2016": {
+   "0-1%": {
+    "share_pct": 1.06,
+    "nominal_pct": 1.0
+   },
+   "1-2.5%": {
+    "share_pct": 1.51,
+    "nominal_pct": 1.5
+   },
+   "2.5-10%": {
+    "share_pct": 7.46,
+    "nominal_pct": 7.5
+   },
+   "10-25%": {
+    "share_pct": 15.25,
+    "nominal_pct": 15.0
+   },
+   "25-50%": {
+    "share_pct": 26.49,
+    "nominal_pct": 25.0
+   },
+   "50-75%": {
+    "share_pct": 24.44,
+    "nominal_pct": 25.0
+   },
+   "75-90%": {
+    "share_pct": 13.66,
+    "nominal_pct": 15.0
+   },
+   "90-97.5%": {
+    "share_pct": 7.33,
+    "nominal_pct": 7.5
+   },
+   "97.5-99%": {
+    "share_pct": 1.65,
+    "nominal_pct": 1.5
+   },
+   "99-100%": {
+    "share_pct": 1.17,
+    "nominal_pct": 1.0
+   }
+  },
+  "pit 2016-2024": {
+   "0-1%": {
+    "share_pct": 1.49,
+    "nominal_pct": 1.0
+   },
+   "1-2.5%": {
+    "share_pct": 1.94,
+    "nominal_pct": 1.5
+   },
+   "2.5-10%": {
+    "share_pct": 8.54,
+    "nominal_pct": 7.5
+   },
+   "10-25%": {
+    "share_pct": 14.96,
+    "nominal_pct": 15.0
+   },
+   "25-50%": {
+    "share_pct": 23.79,
+    "nominal_pct": 25.0
+   },
+   "50-75%": {
+    "share_pct": 22.6,
+    "nominal_pct": 25.0
+   },
+   "75-90%": {
+    "share_pct": 14.64,
+    "nominal_pct": 15.0
+   },
+   "90-97.5%": {
+    "share_pct": 8.59,
+    "nominal_pct": 7.5
+   },
+   "97.5-99%": {
+    "share_pct": 1.98,
+    "nominal_pct": 1.5
+   },
+   "99-100%": {
+    "share_pct": 1.48,
+    "nominal_pct": 1.0
+   }
+  }
+ },
+ "ordinary days": {
+  "before 2016": {
+   "rows": 4565030,
+   "mean_z2": 1.016,
+   "mean_z2_winsorized_at_25": 0.967,
+   "mean_z": -0.001,
+   "lower_2.5": 2.35,
+   "upper_2.5": 2.61,
+   "lower_1": 0.86,
+   "upper_1": 1.03
+  },
+  "2016-2024": {
+   "rows": 3587367,
+   "mean_z2": 1.04,
+   "mean_z2_winsorized_at_25": 0.954,
+   "mean_z": -0.004,
+   "lower_2.5": 2.53,
+   "upper_2.5": 2.31,
+   "lower_1": 1.04,
+   "upper_1": 0.9
+  },
+  "pit before 2016": {
+   "0-1%": {
+    "share_pct": 0.86,
+    "nominal_pct": 1.0
+   },
+   "1-2.5%": {
+    "share_pct": 1.48,
+    "nominal_pct": 1.5
+   },
+   "2.5-10%": {
+    "share_pct": 7.79,
+    "nominal_pct": 7.5
+   },
+   "10-25%": {
+    "share_pct": 15.01,
+    "nominal_pct": 15.0
+   },
+   "25-50%": {
+    "share_pct": 25.71,
+    "nominal_pct": 25.0
+   },
+   "50-75%": {
+    "share_pct": 24.54,
+    "nominal_pct": 25.0
+   },
+   "75-90%": {
+    "share_pct": 14.3,
+    "nominal_pct": 15.0
+   },
+   "90-97.5%": {
+    "share_pct": 7.69,
+    "nominal_pct": 7.5
+   },
+   "97.5-99%": {
+    "share_pct": 1.58,
+    "nominal_pct": 1.5
+   },
+   "99-100%": {
+    "share_pct": 1.03,
+    "nominal_pct": 1.0
+   }
+  },
+  "pit 2016-2024": {
+   "0-1%": {
+    "share_pct": 1.04,
+    "nominal_pct": 1.0
+   },
+   "1-2.5%": {
+    "share_pct": 1.49,
+    "nominal_pct": 1.5
+   },
+   "2.5-10%": {
+    "share_pct": 7.39,
+    "nominal_pct": 7.5
+   },
+   "10-25%": {
+    "share_pct": 14.67,
+    "nominal_pct": 15.0
+   },
+   "25-50%": {
+    "share_pct": 25.75,
+    "nominal_pct": 25.0
+   },
+   "50-75%": {
+    "share_pct": 25.22,
+    "nominal_pct": 25.0
+   },
+   "75-90%": {
+    "share_pct": 14.7,
+    "nominal_pct": 15.0
+   },
+   "90-97.5%": {
+    "share_pct": 7.42,
+    "nominal_pct": 7.5
+   },
+   "97.5-99%": {
+    "share_pct": 1.41,
+    "nominal_pct": 1.5
+   },
+   "99-100%": {
+    "share_pct": 0.9,
+    "nominal_pct": 1.0
+   }
+  }
+ },
+ "reaction days by year": {
+  "2005": {
+   "rows": 3148,
+   "mean_z2": 1.163,
+   "mean_z2_winsorized_at_25": 1.118,
+   "mean_z": 0.088,
+   "lower_2.5": 2.89,
+   "upper_2.5": 4.22,
+   "lower_1": 1.56,
+   "upper_1": 2.29
+  },
+  "2006": {
+   "rows": 6504,
+   "mean_z2": 1.092,
+   "mean_z2_winsorized_at_25": 1.065,
+   "mean_z": 0.072,
+   "lower_2.5": 2.78,
+   "upper_2.5": 3.97,
+   "lower_1": 1.18,
+   "upper_1": 1.85
+  },
+  "2007": {
+   "rows": 6806,
+   "mean_z2": 1.196,
+   "mean_z2_winsorized_at_25": 1.147,
+   "mean_z": 0.004,
+   "lower_2.5": 3.38,
+   "upper_2.5": 3.85,
+   "lower_1": 1.48,
+   "upper_1": 1.65
+  },
+  "2008": {
+   "rows": 7127,
+   "mean_z2": 1.568,
+   "mean_z2_winsorized_at_25": 1.531,
+   "mean_z": 0.074,
+   "lower_2.5": 4.8,
+   "upper_2.5": 5.72,
+   "lower_1": 2.27,
+   "upper_1": 2.75
+  },
+  "2009": {
+   "rows": 7247,
+   "mean_z2": 1.493,
+   "mean_z2_winsorized_at_25": 1.385,
+   "mean_z": 0.097,
+   "lower_2.5": 3.34,
+   "upper_2.5": 5.09,
+   "lower_1": 1.48,
+   "upper_1": 2.46
+  },
+  "2010": {
+   "rows": 7251,
+   "mean_z2": 0.883,
+   "mean_z2_winsorized_at_25": 0.852,
+   "mean_z": 0.016,
+   "lower_2.5": 1.88,
+   "upper_2.5": 2.39,
+   "lower_1": 0.69,
+   "upper_1": 1.16
+  },
+  "2011": {
+   "rows": 7245,
+   "mean_z2": 1.049,
+   "mean_z2_winsorized_at_25": 1.02,
+   "mean_z": 0.03,
+   "lower_2.5": 2.33,
+   "upper_2.5": 3.09,
+   "lower_1": 1.1,
+   "upper_1": 1.41
+  },
+  "2012": {
+   "rows": 7249,
+   "mean_z2": 1.024,
+   "mean_z2_winsorized_at_25": 1.012,
+   "mean_z": 0.028,
+   "lower_2.5": 2.43,
+   "upper_2.5": 2.87,
+   "lower_1": 1.06,
+   "upper_1": 1.31
+  },
+  "2013": {
+   "rows": 7231,
+   "mean_z2": 0.92,
+   "mean_z2_winsorized_at_25": 0.892,
+   "mean_z": 0.067,
+   "lower_2.5": 1.74,
+   "upper_2.5": 2.66,
+   "lower_1": 0.62,
+   "upper_1": 1.06
+  },
+  "2014": {
+   "rows": 7271,
+   "mean_z2": 0.937,
+   "mean_z2_winsorized_at_25": 0.918,
+   "mean_z": 0.044,
+   "lower_2.5": 2.1,
+   "upper_2.5": 2.71,
+   "lower_1": 0.8,
+   "upper_1": 0.95
+  },
+  "2015": {
+   "rows": 7270,
+   "mean_z2": 1.265,
+   "mean_z2_winsorized_at_25": 1.248,
+   "mean_z": 0.025,
+   "lower_2.5": 3.56,
+   "upper_2.5": 3.67,
+   "lower_1": 1.79,
+   "upper_1": 1.66
+  },
+  "2016": {
+   "rows": 7277,
+   "mean_z2": 1.265,
+   "mean_z2_winsorized_at_25": 1.231,
+   "mean_z": 0.001,
+   "lower_2.5": 3.7,
+   "upper_2.5": 3.3,
+   "lower_1": 1.92,
+   "upper_1": 1.13
+  },
+  "2017": {
+   "rows": 7286,
+   "mean_z2": 1.164,
+   "mean_z2_winsorized_at_25": 1.151,
+   "mean_z": -0.001,
+   "lower_2.5": 3.42,
+   "upper_2.5": 3.43,
+   "lower_1": 1.41,
+   "upper_1": 1.35
+  },
+  "2018": {
+   "rows": 6918,
+   "mean_z2": 1.392,
+   "mean_z2_winsorized_at_25": 1.354,
+   "mean_z": 0.017,
+   "lower_2.5": 4.18,
+   "upper_2.5": 4.05,
+   "lower_1": 1.92,
+   "upper_1": 1.63
+  },
+  "2019": {
+   "rows": 6517,
+   "mean_z2": 1.256,
+   "mean_z2_winsorized_at_25": 1.204,
+   "mean_z": 0.042,
+   "lower_2.5": 3.61,
+   "upper_2.5": 3.58,
+   "lower_1": 1.78,
+   "upper_1": 1.23
+  },
+  "2020": {
+   "rows": 6270,
+   "mean_z2": 1.104,
+   "mean_z2_winsorized_at_25": 1.07,
+   "mean_z": 0.048,
+   "lower_2.5": 2.25,
+   "upper_2.5": 3.54,
+   "lower_1": 0.88,
+   "upper_1": 1.58
+  },
+  "2021": {
+   "rows": 6003,
+   "mean_z2": 0.946,
+   "mean_z2_winsorized_at_25": 0.913,
+   "mean_z": 0.002,
+   "lower_2.5": 2.1,
+   "upper_2.5": 2.28,
+   "lower_1": 0.72,
+   "upper_1": 0.9
+  },
+  "2022": {
+   "rows": 5749,
+   "mean_z2": 1.431,
+   "mean_z2_winsorized_at_25": 1.368,
+   "mean_z": -0.023,
+   "lower_2.5": 5.01,
+   "upper_2.5": 3.43,
+   "lower_1": 2.38,
+   "upper_1": 1.48
+  },
+  "2023": {
+   "rows": 5590,
+   "mean_z2": 1.487,
+   "mean_z2_winsorized_at_25": 1.437,
+   "mean_z": -0.013,
+   "lower_2.5": 4.87,
+   "upper_2.5": 4.26,
+   "lower_1": 2.2,
+   "upper_1": 1.75
+  },
+  "2024": {
+   "rows": 5394,
+   "mean_z2": 1.459,
+   "mean_z2_winsorized_at_25": 1.432,
+   "mean_z": 0.019,
+   "lower_2.5": 4.15,
+   "upper_2.5": 5.02,
+   "lower_1": 1.76,
+   "upper_1": 2.15
+  }
+ },
+ "test reaction days by fifths of J / h": {
+  "fifth 1 (median 1.76)": {
+   "rows": 11401,
+   "mean_z2": 1.398,
+   "mean_z2_winsorized_at_25": 1.308,
+   "mean_z": 0.028,
+   "lower_2.5": 3.76,
+   "upper_2.5": 3.94,
+   "lower_1": 1.89,
+   "upper_1": 1.78
+  },
+  "fifth 2 (median 4.24)": {
+   "rows": 11401,
+   "mean_z2": 1.378,
+   "mean_z2_winsorized_at_25": 1.33,
+   "mean_z": 0.013,
+   "lower_2.5": 4.24,
+   "upper_2.5": 4.23,
+   "lower_1": 1.95,
+   "upper_1": 1.78
+  },
+  "fifth 3 (median 7.39)": {
+   "rows": 11400,
+   "mean_z2": 1.353,
+   "mean_z2_winsorized_at_25": 1.319,
+   "mean_z": 0.01,
+   "lower_2.5": 4.3,
+   "upper_2.5": 3.89,
+   "lower_1": 2.0,
+   "upper_1": 1.62
+  },
+  "fifth 4 (median 12.4)": {
+   "rows": 11401,
+   "mean_z2": 1.222,
+   "mean_z2_winsorized_at_25": 1.216,
+   "mean_z": -0.013,
+   "lower_2.5": 3.68,
+   "upper_2.5": 3.53,
+   "lower_1": 1.6,
+   "upper_1": 1.21
+  },
+  "fifth 5 (median 24.3)": {
+   "rows": 11401,
+   "mean_z2": 1.008,
+   "mean_z2_winsorized_at_25": 0.999,
+   "mean_z": 0.016,
+   "lower_2.5": 2.39,
+   "upper_2.5": 2.56,
+   "lower_1": 0.86,
+   "upper_1": 0.84
+  }
+ },
+ "test reaction days by fifths of h / hbar": {
+  "fifth 1 (median 0.254)": {
+   "rows": 11401,
+   "mean_z2": 0.991,
+   "mean_z2_winsorized_at_25": 0.975,
+   "mean_z": 0.022,
+   "lower_2.5": 2.68,
+   "upper_2.5": 2.57,
+   "lower_1": 1.03,
+   "upper_1": 1.0
+  },
+  "fifth 2 (median 0.419)": {
+   "rows": 11401,
+   "mean_z2": 1.235,
+   "mean_z2_winsorized_at_25": 1.21,
+   "mean_z": 0.001,
+   "lower_2.5": 3.49,
+   "upper_2.5": 3.43,
+   "lower_1": 1.49,
+   "upper_1": 1.27
+  },
+  "fifth 3 (median 0.579)": {
+   "rows": 11400,
+   "mean_z2": 1.286,
+   "mean_z2_winsorized_at_25": 1.258,
+   "mean_z": 0.018,
+   "lower_2.5": 3.65,
+   "upper_2.5": 3.78,
+   "lower_1": 1.68,
+   "upper_1": 1.52
+  },
+  "fifth 4 (median 0.826)": {
+   "rows": 11401,
+   "mean_z2": 1.412,
+   "mean_z2_winsorized_at_25": 1.351,
+   "mean_z": 0.009,
+   "lower_2.5": 4.24,
+   "upper_2.5": 4.09,
+   "lower_1": 1.98,
+   "upper_1": 1.6
+  },
+  "fifth 5 (median 1.59)": {
+   "rows": 11401,
+   "mean_z2": 1.436,
+   "mean_z2_winsorized_at_25": 1.379,
+   "mean_z": 0.003,
+   "lower_2.5": 4.3,
+   "upper_2.5": 4.27,
+   "lower_1": 2.11,
+   "upper_1": 1.85
+  }
+ },
+ "estimation reaction days by fifths of J / h": {
+  "fifth 1 (median 1.4)": {
+   "rows": 14870,
+   "mean_z2": 1.544,
+   "mean_z2_winsorized_at_25": 1.437,
+   "mean_z": 0.049,
+   "lower_2.5": 4.04,
+   "upper_2.5": 5.27,
+   "lower_1": 1.84,
+   "upper_1": 2.7
+  },
+  "fifth 2 (median 3.76)": {
+   "rows": 14870,
+   "mean_z2": 1.272,
+   "mean_z2_winsorized_at_25": 1.226,
+   "mean_z": 0.048,
+   "lower_2.5": 3.28,
+   "upper_2.5": 4.24,
+   "lower_1": 1.56,
+   "upper_1": 2.11
+  },
+  "fifth 3 (median 6.46)": {
+   "rows": 14869,
+   "mean_z2": 1.153,
+   "mean_z2_winsorized_at_25": 1.14,
+   "mean_z": 0.046,
+   "lower_2.5": 3.22,
+   "upper_2.5": 3.69,
+   "lower_1": 1.49,
+   "upper_1": 1.57
+  },
+  "fifth 4 (median 10.6)": {
+   "rows": 14870,
+   "mean_z2": 0.976,
+   "mean_z2_winsorized_at_25": 0.969,
+   "mean_z": 0.049,
+   "lower_2.5": 2.17,
+   "upper_2.5": 3.07,
+   "lower_1": 0.93,
+   "upper_1": 1.2
+  },
+  "fifth 5 (median 20.6)": {
+   "rows": 14870,
+   "mean_z2": 0.769,
+   "mean_z2_winsorized_at_25": 0.761,
+   "mean_z": 0.045,
+   "lower_2.5": 1.45,
+   "upper_2.5": 1.84,
+   "lower_1": 0.48,
+   "upper_1": 0.65
+  }
+ },
+ "estimation reaction days by fifths of h / hbar": {
+  "fifth 1 (median 0.279)": {
+   "rows": 14870,
+   "mean_z2": 0.784,
+   "mean_z2_winsorized_at_25": 0.754,
+   "mean_z": 0.031,
+   "lower_2.5": 1.52,
+   "upper_2.5": 2.06,
+   "lower_1": 0.67,
+   "upper_1": 0.84
+  },
+  "fifth 2 (median 0.458)": {
+   "rows": 14870,
+   "mean_z2": 0.995,
+   "mean_z2_winsorized_at_25": 0.98,
+   "mean_z": 0.026,
+   "lower_2.5": 2.48,
+   "upper_2.5": 2.85,
+   "lower_1": 1.0,
+   "upper_1": 1.2
+  },
+  "fifth 3 (median 0.633)": {
+   "rows": 14869,
+   "mean_z2": 1.153,
+   "mean_z2_winsorized_at_25": 1.115,
+   "mean_z": 0.038,
+   "lower_2.5": 2.65,
+   "upper_2.5": 3.46,
+   "lower_1": 1.17,
+   "upper_1": 1.57
+  },
+  "fifth 4 (median 0.907)": {
+   "rows": 14870,
+   "mean_z2": 1.333,
+   "mean_z2_winsorized_at_25": 1.295,
+   "mean_z": 0.046,
+   "lower_2.5": 3.77,
+   "upper_2.5": 4.43,
+   "lower_1": 1.78,
+   "upper_1": 2.17
+  },
+  "fifth 5 (median 1.92)": {
+   "rows": 14870,
+   "mean_z2": 1.45,
+   "mean_z2_winsorized_at_25": 1.391,
+   "mean_z": 0.096,
+   "lower_2.5": 3.74,
+   "upper_2.5": 5.31,
+   "lower_1": 1.68,
+   "upper_1": 2.47
+  }
+ },
+ "F, added after A to E were seen": {
+  "estimation reaction days, fifths of h / hbar within the calendar quarter": {
+   "fifth 1 within the quarter": {
+    "rows": 14888,
+    "mean_z2": 0.88,
+    "mean_z2_winsorized_at_25": 0.84,
+    "mean_z": 0.032,
+    "lower_2.5": 1.93,
+    "upper_2.5": 2.43,
+    "lower_1": 0.87,
+    "upper_1": 1.12
+   },
+   "fifth 2 within the quarter": {
+    "rows": 14860,
+    "mean_z2": 1.08,
+    "mean_z2_winsorized_at_25": 1.055,
+    "mean_z": 0.016,
+    "lower_2.5": 2.79,
+    "upper_2.5": 3.16,
+    "lower_1": 1.24,
+    "upper_1": 1.33
+   },
+   "fifth 3 within the quarter": {
+    "rows": 14863,
+    "mean_z2": 1.195,
+    "mean_z2_winsorized_at_25": 1.172,
+    "mean_z": 0.031,
+    "lower_2.5": 3.18,
+    "upper_2.5": 3.59,
+    "lower_1": 1.39,
+    "upper_1": 1.66
+   },
+   "fifth 4 within the quarter": {
+    "rows": 14860,
+    "mean_z2": 1.301,
+    "mean_z2_winsorized_at_25": 1.253,
+    "mean_z": 0.069,
+    "lower_2.5": 3.3,
+    "upper_2.5": 4.29,
+    "lower_1": 1.51,
+    "upper_1": 2.07
+   },
+   "fifth 5 within the quarter": {
+    "rows": 14878,
+    "mean_z2": 1.259,
+    "mean_z2_winsorized_at_25": 1.214,
+    "mean_z": 0.088,
+    "lower_2.5": 2.95,
+    "upper_2.5": 4.62,
+    "lower_1": 1.28,
+    "upper_1": 2.07
+   }
+  },
+  "test reaction days, fifths of h / hbar within the calendar quarter": {
+   "fifth 1 within the quarter": {
+    "rows": 11415,
+    "mean_z2": 0.998,
+    "mean_z2_winsorized_at_25": 0.98,
+    "mean_z": 0.022,
+    "lower_2.5": 2.8,
+    "upper_2.5": 2.58,
+    "lower_1": 1.02,
+    "upper_1": 1.02
+   },
+   "fifth 2 within the quarter": {
+    "rows": 11395,
+    "mean_z2": 1.223,
+    "mean_z2_winsorized_at_25": 1.203,
+    "mean_z": 0.009,
+    "lower_2.5": 3.32,
+    "upper_2.5": 3.44,
+    "lower_1": 1.5,
+    "upper_1": 1.31
+   },
+   "fifth 3 within the quarter": {
+    "rows": 11392,
+    "mean_z2": 1.287,
+    "mean_z2_winsorized_at_25": 1.249,
+    "mean_z": 0.026,
+    "lower_2.5": 3.38,
+    "upper_2.5": 3.88,
+    "lower_1": 1.6,
+    "upper_1": 1.51
+   },
+   "fifth 4 within the quarter": {
+    "rows": 11395,
+    "mean_z2": 1.309,
+    "mean_z2_winsorized_at_25": 1.272,
+    "mean_z": 0.003,
+    "lower_2.5": 4.0,
+    "upper_2.5": 3.73,
+    "lower_1": 1.76,
+    "upper_1": 1.58
+   },
+   "fifth 5 within the quarter": {
+    "rows": 11407,
+    "mean_z2": 1.543,
+    "mean_z2_winsorized_at_25": 1.468,
+    "mean_z": -0.008,
+    "lower_2.5": 4.86,
+    "upper_2.5": 4.51,
+    "lower_1": 2.4,
+    "upper_1": 1.82
+   }
+  },
+  "quarterly common level, before 2016": {
+   "quarters": 42,
+   "ratio of realized to forecast announcement variance, by quarter: min, quartiles, max": [
+    0.51,
+    0.772,
+    0.878,
+    1.224,
+    2.426
+   ],
+   "first autocorrelation of that ratio": 0.613,
+   "second": 0.303,
+   "fourth": 0.146,
+   "mean z^2 by quarter: min, quartiles, max": [
+    0.78,
+    0.914,
+    1.054,
+    1.304,
+    2.103
+   ],
+   "first autocorrelation of quarterly mean z^2": 0.608
+  },
+  "quarterly common level, 2016-2024": {
+   "quarters": 36,
+   "ratio of realized to forecast announcement variance, by quarter: min, quartiles, max": [
+    0.625,
+    1.045,
+    1.138,
+    1.357,
+    1.599
+   ],
+   "first autocorrelation of that ratio": 0.459,
+   "second": 0.328,
+   "fourth": 0.227,
+   "mean z^2 by quarter: min, quartiles, max": [
+    0.801,
+    1.139,
+    1.281,
+    1.43,
+    1.858
+   ],
+   "first autocorrelation of quarterly mean z^2": 0.47
+  },
+  "quarterly common level, all years": {
+   "quarters": 78,
+   "ratio of realized to forecast announcement variance, by quarter: min, quartiles, max": [
+    0.51,
+    0.805,
+    1.064,
+    1.293,
+    2.426
+   ],
+   "first autocorrelation of that ratio": 0.598,
+   "second": 0.339,
+   "fourth": 0.192,
+   "mean z^2 by quarter: min, quartiles, max": [
+    0.78,
+    0.985,
+    1.176,
+    1.4,
+    2.103
+   ],
+   "first autocorrelation of quarterly mean z^2": 0.595
+  }
+ }
+}
