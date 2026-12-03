@@ -3657,5 +3657,46 @@ The two numbers hardly depend on which of the three samples they are estimated o
 165 to 179 announcements), and the breach rate on reaction days is within 0.05 points of nominal at both levels in
 all three scored periods. The day after is unchanged (3.34% and 3.07% at 2.5% in the two splits).
 
-What is not yet done for this form: the published designs carrying this announcement variance in place of Section
-39's (Section 41), and the panels outside the United States.
+What is not yet done for this form: the panels outside the United States, the realized-measure designs and the
+portfolios. The published designs are in Section 46.
+
+## 46. The published designs with the level, against the model with the level (`tools/r128_designs_with_the_level.py`)
+
+Section 41 gave the asymmetric CAViaR and the one-factor score-driven design the announcement clock of Section 39
+and scored them against that model. The model of Section 45 has a level the designs were not given, so the
+comparison is repeated like for like: on a reaction day each design's forecast is scaled with the announcement
+variance of Section 45 (second run, both terms, daily clocks re-estimated) in the same way as before, and nothing
+is chosen for the designs. Predictions Y1 to Y3 were written before the run and committed before its results
+existed.
+
+| 2016 to 2024 | Model of Section 39 | Model of Section 45 | CAViaR, clock of Section 39 | CAViaR, variance of Section 45 | Score-driven, clock of Section 39 | Score-driven, variance of Section 45 |
+|---|---|---|---|---|---|---|
+| Gain over GARCH-t at 2.5% | 8.24% | 8.42% | 8.79% | 9.01% | 6.14% | 6.39% |
+| Gain over GARCH-t at 1% | 13.14% | 13.36% | 12.82% | 13.16% | 8.06% | 8.35% |
+| Breached on reaction days, 2.5% | 3.67% | 2.54% | 4.19% | 2.98% | 4.39% | 3.08% |
+| Breached on reaction days, 1% | 1.66% | 1.00% | 2.11% | 1.32% | 1.94% | 1.19% |
+| Breached on ordinary days, 2.5% | 2.53% | 2.54% | 2.73% | 2.73% | 2.66% | 2.66% |
+
+**The level is a property of the announcement day and not of the model.** It lowers CAViaR's loss by 0.22 points
+of GARCH-t's loss at 2.5% (DM 6.2) and 0.34 at 1% (DM 6.6), and the score-driven design's by 0.25 and 0.29 (DM 6.7
+and 6.1), which is more than it did for the model it was estimated in (0.17 and 0.21). On reaction days it is
+worth 4.9% and 7.9% of CAViaR's loss and 5.4% and 6.6% of the score-driven design's, and their breach rates there
+fall from 4.2% and 4.4% to 3.0% and 3.1% at 2.5%.
+
+**With the level in both, CAViaR and the model cannot be told apart on any kind of day.** Over all days CAViaR's
+loss is 0.65% lower at 2.5% (DM 1.96) and 0.23% higher at 1% (DM -0.4). The model's lead on reaction days, which
+was 1.7% and 4.7% in Section 41 (DM -4.3 and -2.7), is gone: 0.25% (DM -0.0) and 1.27% (DM -1.8). CAViaR keeps its
+lead on ordinary days at 2.5% (0.70%, DM 2.1). The score-driven design is 2.2% and 5.8% behind (DM -3.0 and -5.0),
+and behind in the joint loss for VaR and ES (DM 4.6 and 5.3), as before.
+
+| | Prediction | Result |
+|---|---|---|
+| Y1 | The new announcement variance raises each design's gain by 0.08 to 0.30 points at 2.5% and 0.10 to 0.35 at 1%, and brings its breach rate on reaction days at 2.5% to 2.8% to 3.6% (CAViaR) and 2.9% to 3.8% (score-driven) | Holds (0.22 and 0.34; 0.25 and 0.29; 2.98% and 3.08%) |
+| Y2 | CAViaR against the model of Section 45 over all days: between -0.3% and +0.8% at 2.5% and between -0.8% and +0.3% at 1%, DM below 2.5 in absolute value; on reaction days the model has the lower loss, DM beyond 2 | The first part holds (0.65%, DM 1.96; -0.23%, DM -0.4). The second **fails**: on reaction days the two are level (DM -0.0 and -1.8) |
+| Y3 | The score-driven design is behind by 2.0% to 2.8% at 2.5% and 5.4% to 6.5% at 1% | Holds (2.22%, 5.78%) |
+
+What this says about the paper's claim. The part of the model that is worth something to a forecaster is the
+announcement variance (the firm's clock, the scale term and the common level): it can be handed to a design that
+was not built with it, and it improves that design by as much as or more than it improves the model. The daily
+recursion around it matters little: an asymmetric CAViaR with this announcement variance has the highest gain at
+2.5% of anything in this note (9.01%), not distinguishable from the model's 8.42% at the usual level.
