@@ -45,6 +45,13 @@
 # to do with the calendar and which a model fixed in 2015 cannot follow; the paper says so and reports what tracking
 # costs. If Q1 removes them, the cause is the shape of the tail and the paper should use an empirical quantile. If
 # no remedy brings the share under 20%, the cause stays unknown and the limit stands as written.
+# ADDED AFTER THE RESULTS WERE SEEN (2026-12-03; no predictions). The moving quantile Q2 removed the rejections (3%
+# of stocks in place of 24%) at no cost in loss, which H4 had not expected, and the fixed quantile and the level
+# corrections did not. Three more columns, to see whether that is robust and what it says about the test:
+#   Q2 with windows of 500 and of 2,000 ordinary days;
+#   GARCH-t with the same moving quantile (its own standardized residuals over the last 1,000 days, all days, since
+#   it has no day types): if it then passes unconditional coverage while its VaR is still breached on a fifth of
+#   reaction days, the test is passed or failed for reasons that have nothing to do with the calendar.
 # Usage: python tools/r137_coverage_by_stock.py   (needs r116rows.npz and r127rows_wide.npz under data/panels/crsp_universe/)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, math, time, warnings; warnings.filterwarnings("ignore")
@@ -77,11 +84,14 @@ if __name__ == "__main__":
     def spread(vals):   # a value known on ordinary rows, carried to the scheduled rows that follow
         f = pd.Series(np.nan, index=np.arange(len(y))); f.iloc[io] = vals; return f.groupby(nid).ffill().values
     def level(win): f = spread(z2o.transform(lambda x: x.shift(1).rolling(win, min_periods=win // 2).mean()).values) / pm; return np.where(np.isfinite(f), f, 1.0)
-    F = {"GARCH-t": {}, "the model": {}, "Q1": {}, "Q2": {}, "L250": {}, "L750": {}}; LV = {250: level(250), 750: level(750)}; nr = ~r0
+    EX = ("Q2, 500 days (added after)", "Q2, 2,000 days (added after)", "GARCH-t with a moving quantile (added after)"); z0 = (y - mu0) / sig; g0 = pd.Series(z0).groupby(nid)
+    F = {"GARCH-t": {}, "the model": {}, "Q1": {}, "Q2": {}, "L250": {}, "L750": {}, **{k: {} for k in EX}}; LV = {250: level(250), 750: level(750)}; nr = ~r0
     for a in AL:
         tqa = M.tq(a, nu); c1 = pd.Series(np.where(o & pre, z, np.nan)).groupby(nid).quantile(a).values[nid]; c2 = spread(g.transform(lambda x: x.shift(1).rolling(1000, min_periods=500).quantile(a)).values); c2 = np.where(np.isfinite(c2), c2, c1)
         F["GARCH-t"][a] = mu0 + sig * M.tq(a, nu0); F["the model"][a] = mu + np.sqrt(v) * tqa; F["Q1"][a] = mu + np.sqrt(v) * np.where(nr, c1, tqa); F["Q2"][a] = mu + np.sqrt(v) * np.where(nr, c2, tqa)
         for w in (250, 750): F["L%d" % w][a] = mu + np.sqrt(np.where(nr, v * LV[w], v)) * tqa
+        for k_, w in zip(EX[:2], (500, 2000)): cw = spread(g.transform(lambda x: x.shift(1).rolling(w, min_periods=w // 2).quantile(a)).values); F[k_][a] = mu + np.sqrt(v) * np.where(nr, np.where(np.isfinite(cw), cw, c1), tqa)
+        cg = g0.transform(lambda x: x.shift(1).rolling(1000, min_periods=500).quantile(a)).values; cg1 = pd.Series(np.where(pre, z0, np.nan)).groupby(nid).quantile(a).values[nid]; F[EX[2]][a] = mu0 + sig * np.where(np.isfinite(cg), cg, cg1)
     K = list(F); CELL = (("all days", np.ones(len(y), bool)), ("reaction days", r0), ("day after", r1), ("ordinary days", o)); OUT["mean level factor on the variance, 2016-2024"] = {str(w): R(LV[w][te].mean()) for w in LV}
     for a in AL:
         L = {k: M.pin(y, F[k][a], a) for k in K}; tot = L["GARCH-t"][te].sum(); OUT[str(a)] = {"gain_over_garch_t_pct": {k: R(100 * (L["GARCH-t"] - L[k])[te].sum() / tot, 2) for k in K[1:]}, "breach_pct": {k: {lab: R(100 * (y <= F[k][a])[te & c_].mean(), 2) for lab, c_ in CELL} for k in K},

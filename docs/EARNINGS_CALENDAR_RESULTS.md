@@ -4333,3 +4333,91 @@ model with kappa_1 h as the model of the main tables and reports the day-after s
 improves calibration on the day after (2.8% in place of 3.5% in the United States, 2.6% in place of 3.2% in
 thirteen other markets, 2.75% and 2.60% in the two other split dates), with these results as the evidence that
 nothing else depends on the choice.
+
+## 55. Why unconditional coverage rejects the model for a quarter of stocks (`tools/r137_coverage_by_stock.py`)
+
+The model's 2.5% VaR is breached on 2.54% of ordinary days pooled over the 1,830 stocks, and stock by stock the
+test of unconditional coverage rejects it for 24% of them with simulated critical values (Section 47), as it does
+GARCH-t for 22%. Sections 42 and 47 listed that as a limit without a cause. Two causes were possible: the shape of
+a stock's left tail, which a symmetric Student-t does not fit and which would be a property of the stock, or a
+drift in the level of its ordinary variance after the parameters are fixed. This pass measures both on the model's
+saved rows with nothing re-estimated, and tries four remedies that use only past data and leave the reaction day
+as it is: the stock's own empirical quantile of standardized ordinary-day surprises before 2016, fixed (Q1); the
+same quantile over its last 1,000 ordinary days, moving through the test period (Q2); and the daily clock times
+the stock's mean squared standardized surprise over its last 250 or 750 ordinary days relative to its mean before
+2016 (L250, L750). Six predictions (H1 to H6) were committed before the run. They said the cause was drift in the
+level and that the level corrections would be the remedy, and most of them failed.
+
+| Ordinary days, per stock | 2.5% | 1% |
+|---|---|---|
+| Stocks rejected by unconditional coverage (asymptotic), before 2016 / 2016 to 2024 | 12.9% / 25.2% | 15.5% / 25.3% |
+| Pooled breach rate, before 2016 / 2016 to 2024 | 2.35% / 2.54% | 0.87% / 1.05% |
+| Standard deviation of the breach rate across stocks, before 2016 / 2016 to 2024 | 0.37 / 0.62 points | 0.22 / 0.38 |
+| The same in 2016 to 2024 if breaches were independent at the nominal rate | 0.37 | 0.23 |
+| Rank correlation across stocks, breach rate before 2016 with 2016 to 2024 | 0.44 | 0.47 |
+| Rank correlation, 2016 to 2019 with 2020 to 2024 | 0.47 | 0.52 |
+| Rank correlation of the 2016 to 2024 rate with the log change in the stock's ordinary variance | 0.48 | 0.36 |
+
+| 2016 to 2024, simulated critical values | Unconditional coverage, 2.5% / 1% | Conditional coverage | Date test | Loss against the model, points of GARCH-t's loss, 2.5% (DM) / 1% (DM) | Breach, ordinary days / reaction days, 2.5% |
+|---|---|---|---|---|---|
+| GARCH-t | 22.1% / 17.3% | 29.0% / 21.6% | 87.2% / 85.1% | | 2.11% / 22.3% |
+| The model | 24.1% / 24.1% | 27.4% / 27.4% | 10.5% / 9.1% | | 2.54% / 2.54% |
+| Q1, the stock's quantile before 2016 | 24.6% / 26.1% | 28.4% / 30.4% | 9.9% / 8.0% | +0.17 (1.4) / +0.28 (0.8) | 2.72% / 2.54% |
+| Q2, the stock's quantile over its last 1,000 ordinary days | 3.2% / 3.8% | 10.7% / 10.0% | 9.8% / 6.6% | -0.03 (-0.4) / +0.02 (0.0) | 2.64% / 2.54% |
+| L250 | 17.7% / 18.9% | 24.1% / 23.9% | 10.9% / 8.6% | -2.54 (-10.6) / -2.43 (-9.2) | 2.77% / 2.54% |
+| L750 | 18.3% / 18.5% | 25.2% / 23.2% | 10.7% / 8.4% | -1.32 (-7.9) / -1.29 (-5.4) | 2.72% / 2.54% |
+| Added after: Q2 with 500 days | 1.7% / 4.9% | 8.9% / 11.7% | 9.6% / 6.4% | -0.40 (-1.4) / -0.69 (-2.2) | 2.68% / 2.54% |
+| Added after: Q2 with 2,000 days | 8.1% / 7.4% | 15.0% / 14.4% | 9.8% / 7.5% | +0.13 (1.0) / +0.26 (1.0) | 2.69% / 2.54% |
+| Added after: GARCH-t with a moving quantile | 2.7% / 2.6% | 13.4% / 8.6% | 86.7% / 84.8% | | 2.30% / 22.7% |
+
+In the loss column a positive number is a lower loss than the model's.
+
+What it shows.
+
+1. **The rejections are neither of the two causes as they were written down.** A stock's breach rate on ordinary
+   days is persistent, which drift alone would not give: the rank correlation between the rate before 2016 and the
+   rate after is 0.44, and between the two halves of the test period 0.47. But it is not a fixed property of the
+   stock's tail either, because giving each stock its own quantile from before 2016 leaves the rejections where
+   they were (24.6% against 24.1%) and the dispersion of breach rates across stocks unchanged (0.61 points against
+   0.62, where independent breaches at the nominal rate would give 0.37). The model is not exactly calibrated per
+   stock even where it was fitted, with 12.9% of stocks rejected before 2016, and the miscalibration is larger
+   after and related to how the stock's variance moved (rank correlation 0.48 with the log change in its ordinary
+   variance, which fell in the median stock by 18%).
+2. **A quantile that moves removes them at no cost.** With the stock's empirical quantile over its last 1,000
+   ordinary days in place of the Student-t quantile, unconditional coverage rejects for 3.2% of stocks at 2.5% and
+   3.8% at 1%, conditional coverage for 10.7% and 10.0% in place of 27.4%, and the loss over all days is the same
+   as the model's (0.03 points higher at 2.5%, DM -0.4; 0.02 lower at 1%). The reaction day is untouched and the
+   date test is as before (9.8%). Added afterwards: a window of 500 days rejects for 1.7% and costs 0.4 points; one
+   of 2,000 days rejects for 8.1% and is 0.13 points better than the model, not significantly. The rejection rate
+   under Q2 is below the test's 5% size and the dispersion of breach rates (0.31 points) is below what independent
+   breaches would give, which is what a quantile that widens after each breach must produce; it should be read as
+   a remedy for the level of each stock's breach rate and not as evidence about anything else.
+3. **Tracking the level of the variance is the wrong remedy.** L250 and L750 lower the rejections only to 18% and
+   raise the loss by 2.5 and 1.3 points of GARCH-t's loss (DM -10.6 and -7.9): a trailing mean of squared
+   standardized surprises is too noisy an estimate with tails this heavy. This was the remedy H4 and H5 expected to
+   work.
+4. **Unconditional coverage per stock says nothing about the calendar (added afterwards).** GARCH-t given the same
+   moving quantile on its own standardized residuals passes unconditional coverage for all but 2.7% of stocks at
+   2.5% and 2.6% at 1%. Its VaR is still breached on 22.7% of reaction days and on 2.30% of ordinary ones, and the
+   date test still rejects it for 86.7% and 84.8% of stocks: the moving quantile brings each stock's total breach
+   rate near the nominal one and leaves the days on which the breaches fall where they were. A model can therefore pass the test with the announcement failure intact, and fail it, as the model does
+   for a quarter of stocks, for a reason that is not the announcement.
+
+| | Prediction | Result |
+|---|---|---|
+| H1 | In the estimation sample unconditional coverage is rejected for 4% to 9% of stocks at 2.5% | **Fails** (12.9%) |
+| H2 | Drift and not shape: rank correlation of the breach rate before 2016 with the rate after below 0.15; with the log change in ordinary variance above 0.35 | The first **fails** (0.44); the second holds (0.48) |
+| H3 | Q1 leaves the share rejected within 3 points of the model's | Holds (24.6% against 24.1%) |
+| H4 | Q2 lowers it to 12% to 19%, L250 to 8% to 15%, L750 to 12% to 19% | Q2 **fails** on the favourable side (3.2%); L250 **fails** (17.7%); L750 holds (18.3%) |
+| H5 | L250 raises the loss by 1.0 to 2.5 points at 2.5% and L750 by 0.2 to 1.2; Q2 moves it by less than 0.3; pooled ordinary-day breach 2.7% to 2.95% with L250 and 2.45% to 2.65% with Q2 | L250 and L750 **fail** narrowly (2.54 and 1.32 points); the rest holds (0.03; 2.77%; 2.64%) |
+| H6 | The date test rejects for 8% to 13% of stocks with every remedy | Holds (9.8% to 10.9%) |
+
+**Reading.** None of the three readings written in the script header applies as stated: the cause is not a drift
+in the level that tracking the variance can follow, it is not a fixed shape of the tail, and it is not unknown,
+since a quantile estimated on the stock's recent standardized surprises removes the rejections. What the paper can
+say is narrower and firmer than before. The rejections come from the mapping between the stock's standardized
+surprise and its quantile, which differs across stocks and moves over the years; a moving empirical quantile on
+ordinary days repairs it without changing the loss or anything on the scheduled days; and the same repair applied
+to GARCH-t shows that unconditional coverage can be passed with the announcement failure intact. The model of the
+main tables keeps the Student-t quantile, and this is reported as a remedy for a limit and as one more piece of
+evidence that the usual backtests do not see the date.
