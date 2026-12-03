@@ -73,4 +73,4 @@ if __name__ == "__main__":
                "points_of_garch_t_loss, extreme-value tail over Student-t in the two-clock model": round(100 * float((L[K[2]] - L[K[3]])[te].sum() / ref[te].sum()), 2),
                "fz0": {"rows_used_share": round(float(okz.sum() / te.sum()), 5), "mean_loss": {k: round(float(F[k][okz].mean()), 4) for k in K}, "DM with the date over without (GARCH-EVT)": dm(F[K[1]] - F[K[3]], okz), "DM GARCH-EVT over GARCH-t": dm(F[K[0]] - F[K[1]], okz), "DM extreme-value tail over Student-t in the two-clock model": dm(F[K[2]] - F[K[3]], okz)}}
         OUT[str(a)] = row; lg("%s%%: %s" % (100 * a, json.dumps(row)))
-    OUT["rows of the model with the date"] = RW; json.dump(OUT, open(os.path.join(OUTD, "universe.json" if RW == "r122rows.npz" else "universe_model_with_level.json"), "w"), indent=1); lg("wrote the result file")
+    OUT["rows of the model with the date"] = RW; json.dump(OUT, open(os.path.join(OUTD, {"r122rows.npz": "universe.json", "r127rows_wide.npz": "universe_model_with_level.json"}.get(RW, "universe_day_after.json")), "w"), indent=1); lg("wrote the result file")

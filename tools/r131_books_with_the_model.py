@@ -59,7 +59,9 @@ if __name__ == "__main__":
     okv = np.isfinite(S2[use]).all(0); full = full[okv]; S2 = S2[:, okv]; Rf, F0f, F1f, S2f = R[use][:, full], F0[use][:, full], F1[use][:, full], S2[use]; du = dates[use]; pre = np.asarray(du < B6.TEST0); te = ~pre
     # ---- the model's announcement variance by firm and day, from the saved rows (dates as days since 1970)
     A = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); names = A["names"]; nid, dd, typ = A["nid"], A["d"], A["typ"]; dayno = ((du.values.astype("datetime64[D]") - np.datetime64("1970-01-01")).astype(np.int64)); dpos = pd.Series(np.arange(len(du)), index=dayno)
-    rowsets = {"model of r122": np.load(os.path.join(UD, "r122rows.npz")), "model of r127": np.load(os.path.join(UD, "r127rows_wide.npz"))}; EXm = {k: np.zeros(Rf.shape) for k in rowsets}; inm = np.zeros(len(full), bool); k1 = {}
+    rowsets = {"model of r122": np.load(os.path.join(UD, "r122rows.npz")), "model of r127": np.load(os.path.join(UD, "r127rows_wide.npz"))}; XR = os.environ.get("R131_EXTRA_ROWS")   # r136: R131_EXTRA_ROWS=r134rows.npz adds the model with the day-after share
+    if XR: rowsets["model with the day-after share"] = np.load(os.path.join(UD, XR)); VAR = VAR + ("model with the day-after share",)
+    EXm = {k: np.zeros(Rf.shape) for k in rowsets}; inm = np.zeros(len(full), bool); k1 = {}
     for k, Wr in rowsets.items():
         v = Wr["v"].astype(float); h = Wr["h"].astype(float); ex = np.where(typ != 2, v - h, 0.0); k1[k] = round(float(np.median((v / h)[typ == 1])), 3)
         for c, j in enumerate(full):
@@ -86,9 +88,10 @@ if __name__ == "__main__":
                 OUT["books"][tag][kind][str(N)] = row
             lg("%-14s %-10s gain at 2.5%%: %s | heaviest days informed: %s" % (tag, kind, {N: OUT["books"][tag][kind][str(N)]["0.025"]["gain_pct"] for N in SZ}, {N: OUT["books"][tag][kind][str(N)]["0.025"]["breach_top5_informed"] for N in SZ}))
     # paired differences: the same draws under each announcement variance
-    OUT["paired, the model of r127 less the fixed ratio, gain in points"] = {}; OUT["paired, the model of r127 less the model of r122, gain in points"] = {}
+    OUT["paired, the model of r127 less the fixed ratio, gain in points"] = {}; OUT["paired, the model of r127 less the model of r122, gain in points"] = {}; PAIRED = [("paired, the model of r127 less the fixed ratio, gain in points", "model of r127", "fixed ratio"), ("paired, the model of r127 less the model of r122, gain in points", "model of r127", "model of r122")]
+    if XR: PAIRED += [("paired, the model with the day-after share less the model of r127, gain in points", "model with the day-after share", "model of r127"), ("paired, the model with the day-after share less the fixed ratio, gain in points", "model with the day-after share", "fixed ratio")]; OUT[PAIRED[2][0]] = {}; OUT[PAIRED[3][0]] = {}
     for kind in ("hedged", "long-short"):
-        for lab, t1, t2 in (("paired, the model of r127 less the fixed ratio, gain in points", "model of r127", "fixed ratio"), ("paired, the model of r127 less the model of r122, gain in points", "model of r127", "model of r122")):
+        for lab, t1, t2 in PAIRED:
             OUT[lab][kind] = {}
             for N in SZ:
                 for a in AL:
@@ -110,4 +113,4 @@ if __name__ == "__main__":
             o_[k] = {"breach_pct 2.5%": round(100 * float((z <= _st.t.ppf(0.025, nu_) / np.sqrt(nu_ / (nu_ - 2)))[c_].mean()), 2), "breach_pct 1%": round(100 * float((z <= _st.t.ppf(0.01, nu_) / np.sqrt(nu_ / (nu_ - 2)))[c_].mean()), 2), "upper 2.5%": round(100 * float((z >= -_st.t.ppf(0.025, nu_) / np.sqrt(nu_ / (nu_ - 2)))[c_].mean()), 2), "mean z^2": round(float((z ** 2)[c_].mean()), 3), "mean z^2 before 2016": round(float((z ** 2)[msk & ~tem & r0].mean()), 3)}
         OUT["S, single names on their reaction days 2016-2024 (added after the results)"][lab] = o_
     lg("S: %s" % json.dumps(OUT["S, single names on their reaction days 2016-2024 (added after the results)"]))
-    json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("paired: %s" % json.dumps({k: v for k, v in OUT.items() if k.startswith("paired")})); lg("wrote the result file")
+    json.dump(OUT, open(os.path.join(OUTD, "universe_day_after.json" if XR else "universe.json"), "w"), indent=1); lg("paired: %s" % json.dumps({k: v for k, v in OUT.items() if k.startswith("paired")})); lg("wrote the result file")

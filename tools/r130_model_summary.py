@@ -36,7 +36,8 @@ def tes(a, nu): x = stats.t.ppf(a, nu); return -(stats.t.pdf(x, nu) / a) * (nu +
 fz0 = lambda y, v, e, a: -(1.0 / (a * e)) * (y <= v) * (v - y) + v / e + np.log(-e) - 1.0
 Fs = lambda x, nu: stats.t.cdf(x * np.sqrt(nu / (nu - 2)), nu)
 if __name__ == "__main__":
-    A = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); B = np.load(os.path.join(UD, "r122rows.npz")); W = np.load(os.path.join(UD, "r127rows_wide.npz")); nid, dd, typ, te = A["nid"], A["d"], A["typ"], A["te"]; y, sig, mu, nu = (A[k].astype(float) for k in ("y", "sig", "mu", "nu")); pre = ~te; o = typ == 2; r0 = typ == 0; r1 = typ == 1; dm = T.dmf(dd)
+    A = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); B = np.load(os.path.join(UD, "r122rows.npz")); RW = os.environ.get("R130_ROWS", "r127rows_wide.npz"); W = np.load(os.path.join(UD, RW));   # R130_ROWS=r134rows.npz: the model with the day-after share (r136); it is then the model labelled "of r127" in the output
+    nid, dd, typ, te = A["nid"], A["d"], A["typ"], A["te"]; y, sig, mu, nu = (A[k].astype(float) for k in ("y", "sig", "mu", "nu")); pre = ~te; o = typ == 2; r0 = typ == 0; r1 = typ == 1; dm = T.dmf(dd)
     G, M2, M7, SA = "GARCH-t", "the model of r122", "the model of r127", "GARCH-t with two multiples per stock"; F = {G: (mu, sig, nu), M2: (B["mu"].astype(float), np.sqrt(B["v"].astype(float)), B["nu"].astype(float)), M7: (W["mu"].astype(float), np.sqrt(W["v"].astype(float)), W["nu"].astype(float))}; H = {M2: B["h"].astype(float), M7: W["h"].astype(float)}
     st = T.stage(y, typ, te, nid, None, 1.0); F[SA] = (st["mu"], np.sqrt(st["v"]), st["nu"]); lg("stage A refitted"); K = list(F); OUT = {"universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024", "expectations_written_before_run": "see the script header (M1-M3)"}
     # A
@@ -68,4 +69,4 @@ if __name__ == "__main__":
         OUT["C, share of stocks rejected at 5%"][str(a)] = {}
         for m_ in F:
             ob = np.array([res[k][a]["obs"][m_] for k in res]); cr = np.array([res[k][a]["crit"] for k in res]); fin = np.isfinite(ob); OUT["C, share of stocks rejected at 5%"][str(a)][m_] = {t_: {"asymptotic": R(np.mean(np.where(fin[:, j], ob[:, j] > C95[j], False))), "simulated critical value": R(np.mean(np.where(fin[:, j], ob[:, j] > cr[:, j], False)))} for j, t_ in enumerate(TN)}
-    lg("C: %s" % json.dumps(OUT["C, share of stocks rejected at 5%"])); json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")
+    lg("C: %s" % json.dumps(OUT["C, share of stocks rejected at 5%"])); OUT["rows of the model labelled r127"] = RW; json.dump(OUT, open(os.path.join(OUTD, "universe.json" if RW == "r127rows_wide.npz" else "universe_day_after.json"), "w"), indent=1); lg("wrote the result file")

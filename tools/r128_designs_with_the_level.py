@@ -33,10 +33,12 @@ AL = (0.025, 0.01); t0 = time.time(); lg = lambda s: print("%5.0fs %s" % (time.t
 def tes(a, nu): x = stats.t.ppf(a, nu); return -(stats.t.pdf(x, nu) / a) * (nu + x * x) / (nu - 1) * np.sqrt((nu - 2) / nu)
 fz0 = lambda y, v, e, a: -(1.0 / (a * e)) * (y <= v) * (v - y) + v / e + np.log(-e) - 1.0
 if __name__ == "__main__":
-    A = np.load(DP("r116rows.npz")); B = np.load(DP("r122rows.npz")); D = np.load(DP("r119rows.npz")); W = np.load(DP("r127rows_wide.npz")); nid, dd, typ, te = A["nid"], A["d"], A["typ"], A["te"]; assert np.array_equal(nid, B["nid"]) and len(D["cav_0"]) == len(nid) == len(W["v"])
+    A = np.load(DP("r116rows.npz")); B = np.load(DP("r122rows.npz")); D = np.load(DP("r119rows.npz")); RW = os.environ.get("R128_ROWS", "r127rows_wide.npz"); W = np.load(DP(RW));   # R128_ROWS=r134rows.npz: the model with the day-after share (r136), labelled "of r127" in the output
+    nid, dd, typ, te = A["nid"], A["d"], A["typ"], A["te"]; assert np.array_equal(nid, B["nid"]) and len(D["cav_0"]) == len(nid) == len(W["v"])
     y, sig, mu, nu = (A[k].astype(float) for k in ("y", "sig", "mu", "nu")); v2, mu2, nu2, J2 = (B[k].astype(float) for k in ("v", "mu", "nu", "J")); v7, mu7, nu7, h7 = (W[k].astype(float) for k in ("v", "mu", "nu", "h")); N = int(nid.max()) + 1
     pre = ~te; o = typ == 2; r0 = typ == 0; r1 = typ == 1; J7 = np.where(r0, v7 - h7, 0.0); P119 = RES("r119")["parameters_pre_2016"]; m_ = pre & o; ysq = np.bincount(nid[m_], y[m_] ** 2, N) / np.bincount(nid[m_], minlength=N)
-    def clock(q, d1, J): k2 = np.bincount(nid[m_], q[m_] ** 2, N) / np.bincount(nid[m_], minlength=N) / ysq; s2 = q ** 2 / k2[nid]; return np.where(r0, np.sqrt(1 + J / s2), np.where(r1, d1, 1.0))
+    def clock(q, d1, J, X1=None): k2 = np.bincount(nid[m_], q[m_] ** 2, N) / np.bincount(nid[m_], minlength=N) / ysq; s2 = q ** 2 / k2[nid]; return np.where(r0, np.sqrt(1 + J / s2), np.where(r1, d1 if X1 is None else np.sqrt(1 + X1 / s2), 1.0))   # X1: the model's excess variance on the day after, used in place of the design's own multiplier (r136)
+    X7 = np.where(r1, v7 - h7, 0.0); AFT = " and its day-after variance"
     def dm(d, m):
         s = pd.Series(d[m]).groupby(dd[m]).mean().values; x = s - s.mean(); v = np.mean(x * x)
         for k in range(1, 11): v += 2 * (1 - k / 11) * np.mean(x[k:] * x[:-k])
@@ -56,6 +58,11 @@ if __name__ == "__main__":
         cav0, gv0 = D["cav_%d" % li].astype(float), D["gv_%d" % li].astype(float); row["the date with the announcement variance of r127, percent of the design's own loss without the date (added after the results)"] = {}
         for d_, q0 in (("CAViaR", cav0), ("score-driven", gv0)):
             l0 = pin(y, q0, a); row["the date with the announcement variance of r127, percent of the design's own loss without the date (added after the results)"][d_] = {"gain_pct": round(100 * float((l0 - L[d_ + NEW])[te].sum() / l0[te].sum()), 2), "DM": dm(l0 - L[d_ + NEW], te), "breach on reaction days without the date": round(100 * float((y <= q0)[te & r0].mean()), 2)}
+        if RW != "r127rows_wide.npz":   # r136: each design also with the model's day-after variance in place of its own multiplier
+            row["with the model's day-after variance (r136)"] = {}
+            for d_, q_, c1_ in (("CAViaR", cavm, c1c), ("score-driven", gvm, c1g)):
+                qa = q_ * clock(q_, c1_, J7, X7); la = pin(y, qa, a); row["with the model's day-after variance (r136)"][d_] = {"gain_over_garch_t_pct": round(100 * float((L[G0] - la)[te].sum() / tot), 2), "DM": dm(L[G0] - la, te), "breach_pct": {lab: round(100 * float((y <= qa)[te & c_].mean()), 2) for lab, c_ in CELL}, "against the same design with its own day-after multiplier, points of GARCH-t's loss": round(100 * float((L[d_ + NEW] - la)[te].sum() / tot), 3), "DM against it": dm(L[d_ + NEW] - la, te),
+                    "against the model (positive: the design has the lower loss; percent of the model's loss)": {lab: {"gain_pct": round(100 * float((L[M7] - la)[te & c_].sum() / L[M7][te & c_].sum()), 2), "DM": dm(L[M7] - la, te & c_)} for lab, c_ in CELL}}
         OUT[str(a)] = row; lg("%s%%: %s" % (100 * a, json.dumps(row)))
         assert abs(row["gain_over_garch_t_pct"]["CAViaR" + OLD]["all days"] - RES("r123")[str(a)]["gain_over_garch_t_pct"]["CAViaR with the date and the model's announcement clock"]["all days"]) < 0.011, "CAViaR with r122's clock does not reproduce r123"
-    json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")
+    OUT["rows of the model labelled r127"] = RW; json.dump(OUT, open(os.path.join(OUTD, "universe.json" if RW == "r127rows_wide.npz" else "universe_day_after.json"), "w"), indent=1); lg("wrote the result file")
