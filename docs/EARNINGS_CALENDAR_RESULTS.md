@@ -4019,3 +4019,76 @@ was added after the results, the United States cannot confirm it; Section 52 tes
 | F1 | K1: delta between 0.2 and 0.7, breach on days after 2.4% to 3.0% | **Fails** (0.95; 2.06%) |
 | F2 | K3 has the highest likelihood before 2016 and the lowest loss on days after at both levels; lower than K0 by 1% to 5%, DM above 3; breach 2.3% to 3.1% | The likelihood part **fails** (K1 is higher, +132.7 against +4.0). The rest holds among the four forms written beforehand (4.2% and 3.9%, DM 4.9 and 3.2; 2.71%) |
 | F3 | No form moves the gain over GARCH-t over all days by more than 0.10 points | Holds (at most 0.08) |
+
+## 52. The day-after form with daily clocks re-estimated, and in thirteen other markets (`tools/r134_day_after_confirmed.py`)
+
+Section 51 ended with a day-after variance of kappa' h + c J0, a multiple of the daily clock plus a share of the
+reaction day's announcement variance, chosen by the likelihood before 2016 but added after results had been seen.
+Two checks, with predictions U1 to U3 and I1 to I3 committed before the run (a code test on 40 Swiss firms was
+seen first and is disclosed in the script header).
+
+**United States, daily clocks re-estimated.** The day after's standardized return enters each stock's recursion,
+so the daily clocks were estimated again given the new variance, and then the five numbers of the announcement
+variance and the two of the day after. Nothing moves: theta 3.09, phi 0.113, rho 0.876, gamma 0.472, lambda
+0.00419; kappa' 1.44 and c 0.044 (first pass 1.45 and 0.042); median alpha, beta and nu unchanged.
+
+| 2016 to 2024, 1,830 stocks | The model (kappa_1 h) | With the day-after form, clocks re-estimated |
+|---|---|---|
+| Gain over GARCH-t, 2.5% / 1% | 8.42% / 13.36% | 8.49% / 13.44% |
+| Against the model, points of GARCH-t's loss (DM) | | 0.068 (8.0) / 0.083 (7.2) |
+| Loss on days after, against the model (DM) | | 3.6% lower (7.1) / 4.0% lower (5.1) |
+| Breached on days after, 2.5% / 1% | 3.46% / 1.53% | 2.80% / 1.16% |
+| Breached on reaction days | 2.54% / 1.00% | 2.54% / 1.01% |
+| Breached on ordinary days | 2.54% / 1.05% | 2.55% / 1.05% |
+| Mean squared surprise on days after, before 2016 / after | 1.04 / 1.23 | 1.03 / 1.10 |
+| Date test, simulated critical values, 2.5% / 1% | 10.5% / 9.1% | 7.3% / 6.3% |
+| Unconditional coverage, simulated, 2.5% / 1% | 24.1% / 24.1% | 24.5% / 23.3% |
+
+With simulated critical values the date test's rejections fall from 10.5% to 7.3% of stocks at 2.5% and from 9.1%
+to 6.3% at 1%, where chance gives 5%. With asymptotic critical values they are 8.5% and 9.5%, against a size of
+6.0% and 8.7% for a correctly specified forecast on these calendars (Section 42).
+Unconditional coverage does not move: what it rejects is on ordinary days.
+
+**Thirteen other markets, which did not choose the form.** Each country's model is that of Section 49 (its last
+pass); kappa' and c are then estimated on the country's days after before 2016 with its daily clocks left as
+they are, and scored against the country's own kappa_1. 167,009 days after in 2016 to 2024.
+
+| | Stocks | kappa_1 | kappa' | c | Breach on days after, 2.5%: kappa_1 | Day-after form | Loss on days after lower by (DM) | Breach at 1%: kappa_1 / form |
+|---|---|---|---|---|---|---|---|---|
+| Japan | 1,670 | 1.60 | 1.36 | 0.070 | 3.88% | 2.85% | 3.0% (2.2) | 1.63% / 1.10% |
+| China | 1,247 | 1.15 | 0.96 | 0.418 | 2.38% | 2.00% | 1.1% (2.1) | 0.96% / 0.68% |
+| India | 570 | 1.51 | 1.30 | 0.109 | 2.05% | 1.78% | -0.4% (-0.3) | 0.67% / 0.57% |
+| Korea | 551 | 1.17 | 1.05 | 0.194 | 2.87% | 2.47% | 0.7% (2.3) | 0.99% / 0.81% |
+| Taiwan | 507 | 1.09 | 1.08 | 0.020 | 2.42% | 2.37% | 0.1% (1.1) | 1.00% / 0.98% |
+| United Kingdom | 281 | 1.66 | 1.39 | 0.049 | 4.74% | 3.81% | 4.2% (4.0) | 1.91% / 1.49% |
+| Germany | 202 | 1.32 | 1.19 | 0.064 | 3.82% | 3.52% | 1.4% (3.8) | 2.07% / 1.77% |
+| France | 193 | 1.98 | 1.98 | 0.000 | 2.99% | 2.99% | 0.0% (0.0) | 1.03% / 1.03% |
+| Hong Kong | 168 | 1.90 | 1.46 | 0.187 | 2.34% | 2.06% | -0.3% (-0.3) | 0.79% / 0.76% |
+| Australia | 142 | 1.83 | 1.28 | 0.193 | 4.57% | 2.12% | 7.0% (1.4) | 2.33% / 0.72% |
+| Italy | 125 | 1.59 | 1.49 | 0.081 | 3.85% | 3.70% | 1.3% (2.0) | 1.78% / 1.49% |
+| Sweden | 121 | 1.76 | 1.40 | 0.061 | 3.93% | 3.18% | 2.7% (2.0) | 1.74% / 1.41% |
+| Switzerland | 105 | 1.57 | 1.36 | 0.058 | 4.71% | 3.68% | 3.5% (2.4) | 1.62% / 1.12% |
+| All thirteen | 5,882 | | | | 3.16% | 2.56% | 1.7% (3.8) | 1.29% / 0.96% |
+
+Pooled, the breach rate on days after goes from 3.16% to 2.56% at 2.5% and from 1.29% to 0.96% at 1%, the mean
+squared surprise from 1.17 to 1.02, and the loss on days after falls by 1.7% (DM 3.8) and 2.3% (DM 3.2). The rate
+is closer to 2.5% in eight of the nine countries where kappa_1 left it above 2.8%; in the ninth, France, the
+likelihood sets c to zero and nothing changes. In China, India, Taiwan and Hong Kong, where it was already below
+2.5%, the form lowers it further (to 1.8% to 2.4%). The loss on days after is lower in ten countries, significantly in the United
+Kingdom and Germany and with a Diebold-Mariano statistic of 2.0 to 2.4 in six more. kappa' is below kappa_1 in
+twelve countries. The share c is less stable than its US value suggests: 0.05 to 0.08 in six countries, near 0.19
+in Korea, Hong Kong and Australia, 0.42 in China.
+
+**Reading.** By the rule written in the script header, I1 and I2 hold, so the day after takes a share of the
+announcement variance in markets that had no part in choosing the form. It has not yet been made part of the
+model in the other sections of this note: the comparisons with other designs, the split dates, the international
+gains and the portfolios use kappa_1 h for the day after. The saved rows are `r134rows.npz`.
+
+| | Prediction | Result |
+|---|---|---|
+| U1 | US, clocks re-estimated: kappa' 1.30 to 1.60, c 0.03 to 0.06; breached on 2.6% to 3.0% of days after at 2.5% and 1.05% to 1.30% at 1%; on reaction days 2.4% to 2.7% | Holds (1.44, 0.044; 2.80%, 1.16%; 2.54%) |
+| U2 | US: loss over all days lower than the model's by 0.04 to 0.10 points at both levels, DM above 4 | Holds (0.068, DM 8.0; 0.083, DM 7.2) |
+| U3 | US: with simulated critical values the date test rejects for 7% to 10% of stocks at 2.5% | Holds (7.3%) |
+| I1 | Abroad, pooled: breached on 2.5% to 3.0% of days after at 2.5%; closer to 2.5% than with kappa_1 in at least 8 countries | Holds (2.56%; 8 of 13) |
+| I2 | Abroad, pooled: loss on days after lower by 0.5% to 4% at 2.5%, DM above 3; lower in at least 9 countries | Holds (1.7%, DM 3.8; 10 of 13) |
+| I3 | Abroad: c between 0.01 and 0.10 in at least 9 countries; kappa' below kappa_1 in at least 11 | The first part **fails** (7 of 13); the second holds (12) |

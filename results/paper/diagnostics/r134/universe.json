@@ -1,0 +1,333 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (U1-U3)",
+ "numbers": {
+  "first pass": {
+   "kappa_1 alone": 1.804,
+   "kappa'": 1.446,
+   "c": 0.0423,
+   "log-likelihood on days after before 2016, over kappa_1": 288.9
+  },
+  "second pass": {
+   "theta": 3.09,
+   "phi": 0.113,
+   "rho": 0.876,
+   "gamma": 0.472,
+   "lambda": 0.00419,
+   "kappa_1 alone": 1.806,
+   "kappa'": 1.438,
+   "c": 0.0435,
+   "log-likelihood on days after before 2016, over kappa_1": 304.8,
+   "daily clock medians": {
+    "alpha": 0.072,
+    "beta": 0.918,
+    "nu": 5.687
+   }
+  }
+ },
+ "mean squared standardized surprise": {
+  "the model": {
+   "before 2016, reaction days": 1.052,
+   "before 2016, day after": 1.041,
+   "before 2016, ordinary days": 1.018,
+   "2016-2024, reaction days": 0.987,
+   "2016-2024, day after": 1.23,
+   "2016-2024, ordinary days": 1.042
+  },
+  "with the day-after form, daily clocks of the model": {
+   "before 2016, reaction days": 1.052,
+   "before 2016, day after": 1.028,
+   "before 2016, ordinary days": 1.018,
+   "2016-2024, reaction days": 0.987,
+   "2016-2024, day after": 1.101,
+   "2016-2024, ordinary days": 1.042
+  },
+  "with the day-after form, daily clocks re-estimated": {
+   "before 2016, reaction days": 1.052,
+   "before 2016, day after": 1.029,
+   "before 2016, ordinary days": 1.019,
+   "2016-2024, reaction days": 0.987,
+   "2016-2024, day after": 1.098,
+   "2016-2024, ordinary days": 1.045
+  }
+ },
+ "0.025": {
+  "gain_over_garch_t_pct": {
+   "the model": {
+    "gain": 8.42,
+    "DM": 14.89
+   },
+   "with the day-after form, daily clocks of the model": {
+    "gain": 8.49,
+    "DM": 14.91
+   },
+   "with the day-after form, daily clocks re-estimated": {
+    "gain": 8.49,
+    "DM": 14.91
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "ordinary days": 2.11
+   },
+   "the model": {
+    "all days": 2.56,
+    "reaction days": 2.54,
+    "day after": 3.46,
+    "ordinary days": 2.54
+   },
+   "with the day-after form, daily clocks of the model": {
+    "all days": 2.55,
+    "reaction days": 2.54,
+    "day after": 2.81,
+    "ordinary days": 2.54
+   },
+   "with the day-after form, daily clocks re-estimated": {
+    "all days": 2.55,
+    "reaction days": 2.54,
+    "day after": 2.8,
+    "ordinary days": 2.55
+   }
+  },
+  "against the model (positive: lower loss)": {
+   "with the day-after form, daily clocks of the model": {
+    "all days": {
+     "points of GARCH-t's loss over all days": 0.069,
+     "DM": 7.48
+    },
+    "reaction days": {
+     "percent of the model's loss there": 0.0,
+     "DM": 1.18
+    },
+    "day after": {
+     "percent of the model's loss there": 3.567,
+     "DM": 7.22
+    },
+    "ordinary days": {
+     "percent of the model's loss there": 0.0,
+     "DM": 0.0
+    }
+   },
+   "with the day-after form, daily clocks re-estimated": {
+    "all days": {
+     "points of GARCH-t's loss over all days": 0.068,
+     "DM": 7.95
+    },
+    "reaction days": {
+     "percent of the model's loss there": 0.02,
+     "DM": 0.57
+    },
+    "day after": {
+     "percent of the model's loss there": 3.587,
+     "DM": 7.13
+    },
+    "ordinary days": {
+     "percent of the model's loss there": -0.002,
+     "DM": -0.59
+    }
+   }
+  }
+ },
+ "0.01": {
+  "gain_over_garch_t_pct": {
+   "the model": {
+    "gain": 13.36,
+    "DM": 14.75
+   },
+   "with the day-after form, daily clocks of the model": {
+    "gain": 13.43,
+    "DM": 14.77
+   },
+   "with the day-after form, daily clocks re-estimated": {
+    "gain": 13.44,
+    "DM": 14.77
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "ordinary days": 0.78
+   },
+   "the model": {
+    "all days": 1.06,
+    "reaction days": 1.0,
+    "day after": 1.53,
+    "ordinary days": 1.05
+   },
+   "with the day-after form, daily clocks of the model": {
+    "all days": 1.05,
+    "reaction days": 1.0,
+    "day after": 1.16,
+    "ordinary days": 1.05
+   },
+   "with the day-after form, daily clocks re-estimated": {
+    "all days": 1.05,
+    "reaction days": 1.01,
+    "day after": 1.16,
+    "ordinary days": 1.05
+   }
+  },
+  "against the model (positive: lower loss)": {
+   "with the day-after form, daily clocks of the model": {
+    "all days": {
+     "points of GARCH-t's loss over all days": 0.071,
+     "DM": 6.38
+    },
+    "reaction days": {
+     "percent of the model's loss there": 0.0,
+     "DM": 1.06
+    },
+    "day after": {
+     "percent of the model's loss there": 4.004,
+     "DM": 5.17
+    },
+    "ordinary days": {
+     "percent of the model's loss there": 0.0,
+     "DM": 0.0
+    }
+   },
+   "with the day-after form, daily clocks re-estimated": {
+    "all days": {
+     "points of GARCH-t's loss over all days": 0.083,
+     "DM": 7.2
+    },
+    "reaction days": {
+     "percent of the model's loss there": -0.004,
+     "DM": -0.05
+    },
+    "day after": {
+     "percent of the model's loss there": 4.048,
+     "DM": 5.09
+    },
+    "ordinary days": {
+     "percent of the model's loss there": 0.014,
+     "DM": 1.11
+    }
+   }
+  }
+ },
+ "share of stocks rejected at 5%": {
+  "stocks": 1830,
+  "0.025": {
+   "GARCH-t": {
+    "unconditional coverage": {
+     "asymptotic": 0.224,
+     "simulated critical value": 0.221
+    },
+    "conditional coverage": {
+     "asymptotic": 0.263,
+     "simulated critical value": 0.29
+    },
+    "date terms": {
+     "asymptotic": 0.876,
+     "simulated critical value": 0.872
+    }
+   },
+   "the model": {
+    "unconditional coverage": {
+     "asymptotic": 0.252,
+     "simulated critical value": 0.241
+    },
+    "conditional coverage": {
+     "asymptotic": 0.249,
+     "simulated critical value": 0.274
+    },
+    "date terms": {
+     "asymptotic": 0.119,
+     "simulated critical value": 0.105
+    }
+   },
+   "with the day-after form, daily clocks of the model": {
+    "unconditional coverage": {
+     "asymptotic": 0.249,
+     "simulated critical value": 0.237
+    },
+    "conditional coverage": {
+     "asymptotic": 0.251,
+     "simulated critical value": 0.273
+    },
+    "date terms": {
+     "asymptotic": 0.087,
+     "simulated critical value": 0.074
+    }
+   },
+   "with the day-after form, daily clocks re-estimated": {
+    "unconditional coverage": {
+     "asymptotic": 0.252,
+     "simulated critical value": 0.245
+    },
+    "conditional coverage": {
+     "asymptotic": 0.252,
+     "simulated critical value": 0.278
+    },
+    "date terms": {
+     "asymptotic": 0.085,
+     "simulated critical value": 0.073
+    }
+   }
+  },
+  "0.01": {
+   "GARCH-t": {
+    "unconditional coverage": {
+     "asymptotic": 0.192,
+     "simulated critical value": 0.173
+    },
+    "conditional coverage": {
+     "asymptotic": 0.174,
+     "simulated critical value": 0.216
+    },
+    "date terms": {
+     "asymptotic": 0.88,
+     "simulated critical value": 0.851
+    }
+   },
+   "the model": {
+    "unconditional coverage": {
+     "asymptotic": 0.262,
+     "simulated critical value": 0.241
+    },
+    "conditional coverage": {
+     "asymptotic": 0.227,
+     "simulated critical value": 0.274
+    },
+    "date terms": {
+     "asymptotic": 0.131,
+     "simulated critical value": 0.091
+    }
+   },
+   "with the day-after form, daily clocks of the model": {
+    "unconditional coverage": {
+     "asymptotic": 0.26,
+     "simulated critical value": 0.239
+    },
+    "conditional coverage": {
+     "asymptotic": 0.223,
+     "simulated critical value": 0.273
+    },
+    "date terms": {
+     "asymptotic": 0.095,
+     "simulated critical value": 0.063
+    }
+   },
+   "with the day-after form, daily clocks re-estimated": {
+    "unconditional coverage": {
+     "asymptotic": 0.254,
+     "simulated critical value": 0.233
+    },
+    "conditional coverage": {
+     "asymptotic": 0.219,
+     "simulated critical value": 0.272
+    },
+    "date terms": {
+     "asymptotic": 0.095,
+     "simulated critical value": 0.063
+    }
+   }
+  }
+ }
+}

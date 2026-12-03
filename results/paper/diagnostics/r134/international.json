@@ -1,0 +1,503 @@
+{
+ "universe": "the firms, rows and reaction days of r129; each country's model estimated on its rows before 2016 as in r129 (last pass), then (kappa', c) on its days after before 2016; scored 2016-2024",
+ "predictions_written_before_run": "see the script header (I1-I3)",
+ "countries": {
+  "JPN": {
+   "scored days after": 56022,
+   "mean z^2 on days after": {
+    "kappa_1": 1.338,
+    "day-after form": 1.099
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 3.88,
+     "day-after form": 2.85
+    },
+    "loss on days after, pct lower with the day-after form": 3.0,
+    "DM": 2.17,
+    "loss over all days, pct lower": 0.073,
+    "DM all days": 2.7
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 1.63,
+     "day-after form": 1.1
+    },
+    "loss on days after, pct lower with the day-after form": 3.46,
+    "DM": 1.5,
+    "loss over all days, pct lower": 0.083,
+    "DM all days": 1.91
+   },
+   "firms": 1670
+  },
+  "CHN": {
+   "scored days after": 30849,
+   "mean z^2 on days after": {
+    "kappa_1": 0.954,
+    "day-after form": 0.815
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 2.38,
+     "day-after form": 2.0
+    },
+    "loss on days after, pct lower with the day-after form": 1.06,
+    "DM": 2.07,
+    "loss over all days, pct lower": 0.014,
+    "DM all days": 0.57
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 0.96,
+     "day-after form": 0.68
+    },
+    "loss on days after, pct lower with the day-after form": 3.65,
+    "DM": 1.99,
+    "loss over all days, pct lower": 0.046,
+    "DM all days": 1.17
+   },
+   "firms": 1247
+  },
+  "IND": {
+   "scored days after": 18973,
+   "mean z^2 on days after": {
+    "kappa_1": 0.959,
+    "day-after form": 0.888
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 2.05,
+     "day-after form": 1.78
+    },
+    "loss on days after, pct lower with the day-after form": -0.4,
+    "DM": -0.3,
+    "loss over all days, pct lower": -0.007,
+    "DM all days": -1.78
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 0.67,
+     "day-after form": 0.57
+    },
+    "loss on days after, pct lower with the day-after form": -0.96,
+    "DM": -1.51,
+    "loss over all days, pct lower": -0.017,
+    "DM all days": -3.07
+   },
+   "firms": 570
+  },
+  "KOR": {
+   "scored days after": 15374,
+   "mean z^2 on days after": {
+    "kappa_1": 1.107,
+    "day-after form": 1.009
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 2.87,
+     "day-after form": 2.47
+    },
+    "loss on days after, pct lower with the day-after form": 0.7,
+    "DM": 2.34,
+    "loss over all days, pct lower": 0.011,
+    "DM all days": 1.36
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 0.99,
+     "day-after form": 0.81
+    },
+    "loss on days after, pct lower with the day-after form": 0.75,
+    "DM": 1.93,
+    "loss over all days, pct lower": 0.011,
+    "DM all days": 0.99
+   },
+   "firms": 551
+  },
+  "TWN": {
+   "scored days after": 15036,
+   "mean z^2 on days after": {
+    "kappa_1": 1.025,
+    "day-after form": 1.02
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 2.42,
+     "day-after form": 2.37
+    },
+    "loss on days after, pct lower with the day-after form": 0.05,
+    "DM": 1.09,
+    "loss over all days, pct lower": 0.001,
+    "DM all days": 1.85
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 1.0,
+     "day-after form": 0.98
+    },
+    "loss on days after, pct lower with the day-after form": 0.07,
+    "DM": -0.03,
+    "loss over all days, pct lower": 0.001,
+    "DM all days": 1.45
+   },
+   "firms": 507
+  },
+  "GBR": {
+   "scored days after": 4828,
+   "mean z^2 on days after": {
+    "kappa_1": 1.341,
+    "day-after form": 1.169
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 4.74,
+     "day-after form": 3.81
+    },
+    "loss on days after, pct lower with the day-after form": 4.16,
+    "DM": 3.98,
+    "loss over all days, pct lower": 0.048,
+    "DM all days": 4.85
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 1.91,
+     "day-after form": 1.49
+    },
+    "loss on days after, pct lower with the day-after form": 3.52,
+    "DM": 2.59,
+    "loss over all days, pct lower": 0.038,
+    "DM all days": 2.79
+   },
+   "firms": 281
+  },
+  "DEU": {
+   "scored days after": 6388,
+   "mean z^2 on days after": {
+    "kappa_1": 1.252,
+    "day-after form": 1.161
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 3.82,
+     "day-after form": 3.52
+    },
+    "loss on days after, pct lower with the day-after form": 1.39,
+    "DM": 3.75,
+    "loss over all days, pct lower": 0.026,
+    "DM all days": 4.37
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 2.07,
+     "day-after form": 1.77
+    },
+    "loss on days after, pct lower with the day-after form": 2.45,
+    "DM": 3.72,
+    "loss over all days, pct lower": 0.044,
+    "DM all days": 4.35
+   },
+   "firms": 202
+  },
+  "FRA": {
+   "scored days after": 4583,
+   "mean z^2 on days after": {
+    "kappa_1": 1.027,
+    "day-after form": 1.027
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 2.99,
+     "day-after form": 2.99
+    },
+    "loss on days after, pct lower with the day-after form": 0.0,
+    "DM": 0.0,
+    "loss over all days, pct lower": 0.0,
+    "DM all days": 0.0
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 1.03,
+     "day-after form": 1.03
+    },
+    "loss on days after, pct lower with the day-after form": 0.0,
+    "DM": 0.0,
+    "loss over all days, pct lower": 0.0,
+    "DM all days": 0.0
+   },
+   "firms": 193
+  },
+  "HKG": {
+   "scored days after": 2912,
+   "mean z^2 on days after": {
+    "kappa_1": 1.12,
+    "day-after form": 1.029
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 2.34,
+     "day-after form": 2.06
+    },
+    "loss on days after, pct lower with the day-after form": -0.35,
+    "DM": -0.26,
+    "loss over all days, pct lower": -0.004,
+    "DM all days": -0.53
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 0.79,
+     "day-after form": 0.76
+    },
+    "loss on days after, pct lower with the day-after form": -0.21,
+    "DM": -0.65,
+    "loss over all days, pct lower": -0.002,
+    "DM all days": -0.25
+   },
+   "firms": 168
+  },
+  "AUS": {
+   "scored days after": 2362,
+   "mean z^2 on days after": {
+    "kappa_1": 1.634,
+    "day-after form": 1.016
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 4.57,
+     "day-after form": 2.12
+    },
+    "loss on days after, pct lower with the day-after form": 7.03,
+    "DM": 1.35,
+    "loss over all days, pct lower": 0.085,
+    "DM all days": 1.98
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 2.33,
+     "day-after form": 0.72
+    },
+    "loss on days after, pct lower with the day-after form": 6.53,
+    "DM": 0.66,
+    "loss over all days, pct lower": 0.073,
+    "DM all days": 1.33
+   },
+   "firms": 142
+  },
+  "ITA": {
+   "scored days after": 3485,
+   "mean z^2 on days after": {
+    "kappa_1": 1.42,
+    "day-after form": 1.331
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 3.85,
+     "day-after form": 3.7
+    },
+    "loss on days after, pct lower with the day-after form": 1.27,
+    "DM": 1.99,
+    "loss over all days, pct lower": 0.027,
+    "DM all days": 2.96
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 1.78,
+     "day-after form": 1.49
+    },
+    "loss on days after, pct lower with the day-after form": 1.77,
+    "DM": 1.32,
+    "loss over all days, pct lower": 0.037,
+    "DM all days": 2.39
+   },
+   "firms": 125
+  },
+  "SWE": {
+   "scored days after": 3968,
+   "mean z^2 on days after": {
+    "kappa_1": 1.476,
+    "day-after form": 1.268
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 3.93,
+     "day-after form": 3.18
+    },
+    "loss on days after, pct lower with the day-after form": 2.68,
+    "DM": 1.97,
+    "loss over all days, pct lower": 0.063,
+    "DM all days": 2.92
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 1.74,
+     "day-after form": 1.41
+    },
+    "loss on days after, pct lower with the day-after form": 3.44,
+    "DM": 1.24,
+    "loss over all days, pct lower": 0.078,
+    "DM all days": 1.94
+   },
+   "firms": 121
+  },
+  "CHE": {
+   "scored days after": 2229,
+   "mean z^2 on days after": {
+    "kappa_1": 1.291,
+    "day-after form": 1.146
+   },
+   "0.025": {
+    "breach on days after, pct": {
+     "kappa_1": 4.71,
+     "day-after form": 3.68
+    },
+    "loss on days after, pct lower with the day-after form": 3.49,
+    "DM": 2.37,
+    "loss over all days, pct lower": 0.049,
+    "DM all days": 2.2
+   },
+   "0.01": {
+    "breach on days after, pct": {
+     "kappa_1": 1.62,
+     "day-after form": 1.12
+    },
+    "loss on days after, pct lower with the day-after form": 1.13,
+    "DM": 0.82,
+    "loss over all days, pct lower": 0.015,
+    "DM all days": 0.65
+   },
+   "firms": 105
+  }
+ },
+ "numbers": {
+  "JPN": {
+   "kappa_1": 1.605,
+   "kappa'": 1.364,
+   "c": 0.07,
+   "log-likelihood on days after before 2016, over kappa_1": 74.8,
+   "gamma": 0.478,
+   "lambda": 0.01328
+  },
+  "CHN": {
+   "kappa_1": 1.152,
+   "kappa'": 0.959,
+   "c": 0.4181,
+   "log-likelihood on days after before 2016, over kappa_1": 401.7,
+   "gamma": -0.582,
+   "lambda": 0.2
+  },
+  "IND": {
+   "kappa_1": 1.51,
+   "kappa'": 1.304,
+   "c": 0.1092,
+   "log-likelihood on days after before 2016, over kappa_1": 29.5,
+   "gamma": 0.449,
+   "lambda": 0.00784
+  },
+  "KOR": {
+   "kappa_1": 1.169,
+   "kappa'": 1.052,
+   "c": 0.194,
+   "log-likelihood on days after before 2016, over kappa_1": 32.9,
+   "gamma": 0.48,
+   "lambda": 0.11684
+  },
+  "TWN": {
+   "kappa_1": 1.092,
+   "kappa'": 1.084,
+   "c": 0.0197,
+   "log-likelihood on days after before 2016, over kappa_1": 0.1,
+   "gamma": 0.517,
+   "lambda": 0.0
+  },
+  "GBR": {
+   "kappa_1": 1.659,
+   "kappa'": 1.386,
+   "c": 0.0489,
+   "log-likelihood on days after before 2016, over kappa_1": 9.9,
+   "gamma": 0.371,
+   "lambda": 0.01355
+  },
+  "DEU": {
+   "kappa_1": 1.322,
+   "kappa'": 1.191,
+   "c": 0.0642,
+   "log-likelihood on days after before 2016, over kappa_1": 6.5,
+   "gamma": 0.429,
+   "lambda": 0.0102
+  },
+  "FRA": {
+   "kappa_1": 1.98,
+   "kappa'": 1.98,
+   "c": 0.0,
+   "log-likelihood on days after before 2016, over kappa_1": 0.0,
+   "gamma": 0.44,
+   "lambda": 0.01714
+  },
+  "HKG": {
+   "kappa_1": 1.903,
+   "kappa'": 1.456,
+   "c": 0.1866,
+   "log-likelihood on days after before 2016, over kappa_1": 14.2,
+   "gamma": 0.472,
+   "lambda": 0.0035
+  },
+  "AUS": {
+   "kappa_1": 1.827,
+   "kappa'": 1.281,
+   "c": 0.1925,
+   "log-likelihood on days after before 2016, over kappa_1": 30.5,
+   "gamma": 0.623,
+   "lambda": 0.0124
+  },
+  "ITA": {
+   "kappa_1": 1.589,
+   "kappa'": 1.489,
+   "c": 0.0805,
+   "log-likelihood on days after before 2016, over kappa_1": 1.9,
+   "gamma": 0.587,
+   "lambda": 0.01003
+  },
+  "SWE": {
+   "kappa_1": 1.764,
+   "kappa'": 1.401,
+   "c": 0.0613,
+   "log-likelihood on days after before 2016, over kappa_1": 16.8,
+   "gamma": 0.206,
+   "lambda": 0.00793
+  },
+  "CHE": {
+   "kappa_1": 1.572,
+   "kappa'": 1.363,
+   "c": 0.0575,
+   "log-likelihood on days after before 2016, over kappa_1": 5.9,
+   "gamma": 0.319,
+   "lambda": 0.01696
+  }
+ },
+ "pooled": {
+  "scored days after": 167009,
+  "mean z^2 on days after": {
+   "kappa_1": 1.168,
+   "day-after form": 1.017
+  },
+  "0.025": {
+   "breach on days after, pct": {
+    "kappa_1": 3.16,
+    "day-after form": 2.56
+   },
+   "loss on days after, pct lower with the day-after form": 1.7,
+   "DM": 3.75,
+   "loss over all days, pct lower": 0.029,
+   "DM all days": 2.67
+  },
+  "0.01": {
+   "breach on days after, pct": {
+    "kappa_1": 1.29,
+    "day-after form": 0.96
+   },
+   "loss on days after, pct lower with the day-after form": 2.26,
+   "DM": 3.21,
+   "loss over all days, pct lower": 0.038,
+   "DM all days": 2.19
+  }
+ }
+}
