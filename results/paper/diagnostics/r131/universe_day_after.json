@@ -1,0 +1,2094 @@
+{
+ "universe": "S&P 500 members with a return on every day 2005-2024 that are among the 1,830 stocks of r116",
+ "predictions_written_before_run": "see the script header (B1-B5)",
+ "firms": 424,
+ "test_days": 2264,
+ "variance_ratio_pre_test_fixed": {
+  "reaction day": 9.86,
+  "day after": 1.71
+ },
+ "share of firm-days on which the two calendars agree": 0.9992,
+ "mean announcement variance on test reaction days relative to the fixed ratio's": {
+  "model of r122": 0.784,
+  "model of r127": 1.086,
+  "model with the day-after share": 1.086
+ },
+ "books": {
+  "fixed ratio": {
+   "long": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.0342,
+     "0.01": {
+      "gain_pct": 0.075,
+      "se_across_books": 0.142,
+      "share_of_books_with_gain": 0.5,
+      "breach_top5_plain": 2.92,
+      "breach_top5_informed": 1.21,
+      "breach_plain": 1.49,
+      "breach_informed": 1.46
+     },
+     "0.025": {
+      "gain_pct": 0.162,
+      "se_across_books": 0.081,
+      "share_of_books_with_gain": 0.65,
+      "breach_top5_plain": 5.75,
+      "breach_top5_informed": 3.03,
+      "breach_plain": 3.12,
+      "breach_informed": 3.04
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.0187,
+     "0.01": {
+      "gain_pct": -0.129,
+      "se_across_books": 0.058,
+      "share_of_books_with_gain": 0.33,
+      "breach_top5_plain": 2.08,
+      "breach_top5_informed": 1.1,
+      "breach_plain": 1.57,
+      "breach_informed": 1.52
+     },
+     "0.025": {
+      "gain_pct": 0.07,
+      "se_across_books": 0.037,
+      "share_of_books_with_gain": 0.65,
+      "breach_top5_plain": 4.98,
+      "breach_top5_informed": 3.44,
+      "breach_plain": 3.36,
+      "breach_informed": 3.28
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.0084,
+     "0.01": {
+      "gain_pct": -0.036,
+      "se_across_books": 0.028,
+      "share_of_books_with_gain": 0.33,
+      "breach_top5_plain": 1.47,
+      "breach_top5_informed": 1.16,
+      "breach_plain": 1.57,
+      "breach_informed": 1.55
+     },
+     "0.025": {
+      "gain_pct": -0.006,
+      "se_across_books": 0.015,
+      "share_of_books_with_gain": 0.55,
+      "breach_top5_plain": 3.6,
+      "breach_top5_informed": 3.05,
+      "breach_plain": 3.29,
+      "breach_informed": 3.26
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.0042,
+     "0.01": {
+      "gain_pct": -0.024,
+      "se_across_books": 0.011,
+      "share_of_books_with_gain": 0.25,
+      "breach_top5_plain": 1.47,
+      "breach_top5_informed": 1.4,
+      "breach_plain": 1.54,
+      "breach_informed": 1.53
+     },
+     "0.025": {
+      "gain_pct": -0.021,
+      "se_across_books": 0.006,
+      "share_of_books_with_gain": 0.28,
+      "breach_top5_plain": 3.31,
+      "breach_top5_informed": 3.16,
+      "breach_plain": 3.34,
+      "breach_informed": 3.33
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.0021,
+     "0.01": {
+      "gain_pct": 0.0,
+      "se_across_books": 0.004,
+      "share_of_books_with_gain": 0.45,
+      "breach_top5_plain": 1.21,
+      "breach_top5_informed": 1.14,
+      "breach_plain": 1.55,
+      "breach_informed": 1.55
+     },
+     "0.025": {
+      "gain_pct": -0.005,
+      "se_across_books": 0.002,
+      "share_of_books_with_gain": 0.38,
+      "breach_top5_plain": 3.27,
+      "breach_top5_informed": 3.22,
+      "breach_plain": 3.36,
+      "breach_informed": 3.36
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.0011,
+     "0.01": {
+      "gain_pct": -0.007,
+      "se_across_books": 0.001,
+      "share_of_books_with_gain": 0.1,
+      "breach_top5_plain": 0.66,
+      "breach_top5_informed": 0.61,
+      "breach_plain": 1.56,
+      "breach_informed": 1.55
+     },
+     "0.025": {
+      "gain_pct": -0.0,
+      "se_across_books": 0.0,
+      "share_of_books_with_gain": 0.45,
+      "breach_top5_plain": 3.93,
+      "breach_top5_informed": 3.9,
+      "breach_plain": 3.39,
+      "breach_informed": 3.38
+     }
+    }
+   },
+   "hedged": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.2044,
+     "0.01": {
+      "gain_pct": 6.261,
+      "se_across_books": 0.611,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 5.72,
+      "breach_top5_informed": 0.86,
+      "breach_plain": 0.99,
+      "breach_informed": 1.01
+     },
+     "0.025": {
+      "gain_pct": 4.462,
+      "se_across_books": 0.382,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 10.13,
+      "breach_top5_informed": 2.43,
+      "breach_plain": 2.46,
+      "breach_informed": 2.75
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.2075,
+     "0.01": {
+      "gain_pct": 6.051,
+      "se_across_books": 0.652,
+      "share_of_books_with_gain": 0.85,
+      "breach_top5_plain": 4.96,
+      "breach_top5_informed": 1.03,
+      "breach_plain": 1.13,
+      "breach_informed": 1.15
+     },
+     "0.025": {
+      "gain_pct": 4.387,
+      "se_across_books": 0.369,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 8.97,
+      "breach_top5_informed": 2.35,
+      "breach_plain": 2.61,
+      "breach_informed": 2.85
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.1972,
+     "0.01": {
+      "gain_pct": 3.186,
+      "se_across_books": 0.359,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 3.4,
+      "breach_top5_informed": 0.81,
+      "breach_plain": 1.08,
+      "breach_informed": 1.15
+     },
+     "0.025": {
+      "gain_pct": 2.248,
+      "se_across_books": 0.204,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 6.73,
+      "breach_top5_informed": 1.89,
+      "breach_plain": 2.63,
+      "breach_informed": 2.86
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.2064,
+     "0.01": {
+      "gain_pct": 2.363,
+      "se_across_books": 0.477,
+      "share_of_books_with_gain": 0.8,
+      "breach_top5_plain": 3.4,
+      "breach_top5_informed": 0.99,
+      "breach_plain": 1.11,
+      "breach_informed": 1.26
+     },
+     "0.025": {
+      "gain_pct": 1.672,
+      "se_across_books": 0.321,
+      "share_of_books_with_gain": 0.85,
+      "breach_top5_plain": 6.93,
+      "breach_top5_informed": 2.06,
+      "breach_plain": 2.71,
+      "breach_informed": 3.01
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.2006,
+     "0.01": {
+      "gain_pct": 2.455,
+      "se_across_books": 0.398,
+      "share_of_books_with_gain": 0.82,
+      "breach_top5_plain": 3.77,
+      "breach_top5_informed": 0.99,
+      "breach_plain": 1.19,
+      "breach_informed": 1.25
+     },
+     "0.025": {
+      "gain_pct": 1.844,
+      "se_across_books": 0.245,
+      "share_of_books_with_gain": 0.85,
+      "breach_top5_plain": 7.0,
+      "breach_top5_informed": 2.68,
+      "breach_plain": 2.77,
+      "breach_informed": 3.0
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.2019,
+     "0.01": {
+      "gain_pct": 4.671,
+      "se_across_books": 0.509,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 4.89,
+      "breach_top5_informed": 0.9,
+      "breach_plain": 1.12,
+      "breach_informed": 1.13
+     },
+     "0.025": {
+      "gain_pct": 3.354,
+      "se_across_books": 0.387,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 8.57,
+      "breach_top5_informed": 2.57,
+      "breach_plain": 2.63,
+      "breach_informed": 2.93
+     }
+    }
+   },
+   "long-short": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.2089,
+     "0.01": {
+      "gain_pct": 6.756,
+      "se_across_books": 0.752,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 6.71,
+      "breach_top5_informed": 1.03,
+      "breach_plain": 1.11,
+      "breach_informed": 1.07
+     },
+     "0.025": {
+      "gain_pct": 5.278,
+      "se_across_books": 0.473,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 11.27,
+      "breach_top5_informed": 2.72,
+      "breach_plain": 2.64,
+      "breach_informed": 2.77
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.2092,
+     "0.01": {
+      "gain_pct": 4.872,
+      "se_across_books": 0.598,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 4.96,
+      "breach_top5_informed": 0.72,
+      "breach_plain": 1.07,
+      "breach_informed": 1.03
+     },
+     "0.025": {
+      "gain_pct": 3.823,
+      "se_across_books": 0.399,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 9.21,
+      "breach_top5_informed": 2.41,
+      "breach_plain": 2.57,
+      "breach_informed": 2.77
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.1989,
+     "0.01": {
+      "gain_pct": 3.197,
+      "se_across_books": 0.529,
+      "share_of_books_with_gain": 0.82,
+      "breach_top5_plain": 4.14,
+      "breach_top5_informed": 0.72,
+      "breach_plain": 1.15,
+      "breach_informed": 1.17
+     },
+     "0.025": {
+      "gain_pct": 2.404,
+      "se_across_books": 0.35,
+      "share_of_books_with_gain": 0.85,
+      "breach_top5_plain": 7.74,
+      "breach_top5_informed": 2.15,
+      "breach_plain": 2.69,
+      "breach_informed": 2.85
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.2022,
+     "0.01": {
+      "gain_pct": 2.477,
+      "se_across_books": 0.403,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 3.84,
+      "breach_top5_informed": 0.79,
+      "breach_plain": 1.14,
+      "breach_informed": 1.15
+     },
+     "0.025": {
+      "gain_pct": 1.968,
+      "se_across_books": 0.259,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 7.17,
+      "breach_top5_informed": 1.97,
+      "breach_plain": 2.63,
+      "breach_informed": 2.83
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.2002,
+     "0.01": {
+      "gain_pct": 1.752,
+      "se_across_books": 0.401,
+      "share_of_books_with_gain": 0.8,
+      "breach_top5_plain": 3.36,
+      "breach_top5_informed": 0.55,
+      "breach_plain": 1.1,
+      "breach_informed": 1.16
+     },
+     "0.025": {
+      "gain_pct": 1.646,
+      "se_across_books": 0.271,
+      "share_of_books_with_gain": 0.85,
+      "breach_top5_plain": 6.29,
+      "breach_top5_informed": 1.78,
+      "breach_plain": 2.6,
+      "breach_informed": 2.83
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.1954,
+     "0.01": {
+      "gain_pct": 1.664,
+      "se_across_books": 0.397,
+      "share_of_books_with_gain": 0.78,
+      "breach_top5_plain": 3.38,
+      "breach_top5_informed": 0.9,
+      "breach_plain": 1.19,
+      "breach_informed": 1.25
+     },
+     "0.025": {
+      "gain_pct": 1.442,
+      "se_across_books": 0.241,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 6.36,
+      "breach_top5_informed": 2.11,
+      "breach_plain": 2.69,
+      "breach_informed": 2.87
+     }
+    }
+   }
+  },
+  "model of r122": {
+   "long": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.0272,
+     "0.01": {
+      "gain_pct": 0.677,
+      "se_across_books": 0.195,
+      "share_of_books_with_gain": 0.7,
+      "breach_top5_plain": 3.07,
+      "breach_top5_informed": 0.96,
+      "breach_plain": 1.49,
+      "breach_informed": 1.4
+     },
+     "0.025": {
+      "gain_pct": 0.517,
+      "se_across_books": 0.102,
+      "share_of_books_with_gain": 0.8,
+      "breach_top5_plain": 6.27,
+      "breach_top5_informed": 2.68,
+      "breach_plain": 3.12,
+      "breach_informed": 2.98
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.0149,
+     "0.01": {
+      "gain_pct": 0.168,
+      "se_across_books": 0.074,
+      "share_of_books_with_gain": 0.62,
+      "breach_top5_plain": 2.11,
+      "breach_top5_informed": 0.99,
+      "breach_plain": 1.57,
+      "breach_informed": 1.5
+     },
+     "0.025": {
+      "gain_pct": 0.293,
+      "se_across_books": 0.047,
+      "share_of_books_with_gain": 0.85,
+      "breach_top5_plain": 4.96,
+      "breach_top5_informed": 3.2,
+      "breach_plain": 3.36,
+      "breach_informed": 3.25
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.0065,
+     "0.01": {
+      "gain_pct": 0.053,
+      "se_across_books": 0.023,
+      "share_of_books_with_gain": 0.62,
+      "breach_top5_plain": 1.43,
+      "breach_top5_informed": 1.23,
+      "breach_plain": 1.57,
+      "breach_informed": 1.54
+     },
+     "0.025": {
+      "gain_pct": 0.046,
+      "se_across_books": 0.014,
+      "share_of_books_with_gain": 0.7,
+      "breach_top5_plain": 3.31,
+      "breach_top5_informed": 2.57,
+      "breach_plain": 3.29,
+      "breach_informed": 3.24
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.0034,
+     "0.01": {
+      "gain_pct": 0.03,
+      "se_across_books": 0.01,
+      "share_of_books_with_gain": 0.6,
+      "breach_top5_plain": 1.03,
+      "breach_top5_informed": 0.9,
+      "breach_plain": 1.54,
+      "breach_informed": 1.52
+     },
+     "0.025": {
+      "gain_pct": 0.018,
+      "se_across_books": 0.005,
+      "share_of_books_with_gain": 0.65,
+      "breach_top5_plain": 2.87,
+      "breach_top5_informed": 2.72,
+      "breach_plain": 3.34,
+      "breach_informed": 3.32
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.0017,
+     "0.01": {
+      "gain_pct": 0.032,
+      "se_across_books": 0.004,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 1.32,
+      "breach_top5_informed": 1.25,
+      "breach_plain": 1.55,
+      "breach_informed": 1.55
+     },
+     "0.025": {
+      "gain_pct": 0.014,
+      "se_across_books": 0.002,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 2.92,
+      "breach_top5_informed": 2.89,
+      "breach_plain": 3.36,
+      "breach_informed": 3.36
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.0009,
+     "0.01": {
+      "gain_pct": 0.011,
+      "se_across_books": 0.001,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 0.77,
+      "breach_top5_informed": 0.75,
+      "breach_plain": 1.56,
+      "breach_informed": 1.55
+     },
+     "0.025": {
+      "gain_pct": 0.012,
+      "se_across_books": 0.0,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 3.84,
+      "breach_top5_informed": 3.71,
+      "breach_plain": 3.39,
+      "breach_informed": 3.38
+     }
+    }
+   },
+   "hedged": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.1624,
+     "0.01": {
+      "gain_pct": 7.392,
+      "se_across_books": 0.66,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 6.75,
+      "breach_top5_informed": 0.7,
+      "breach_plain": 0.99,
+      "breach_informed": 0.8
+     },
+     "0.025": {
+      "gain_pct": 5.597,
+      "se_across_books": 0.363,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 11.93,
+      "breach_top5_informed": 2.41,
+      "breach_plain": 2.46,
+      "breach_informed": 2.33
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.1651,
+     "0.01": {
+      "gain_pct": 7.515,
+      "se_across_books": 0.626,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 6.54,
+      "breach_top5_informed": 1.1,
+      "breach_plain": 1.13,
+      "breach_informed": 0.9
+     },
+     "0.025": {
+      "gain_pct": 5.778,
+      "se_across_books": 0.387,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 11.29,
+      "breach_top5_informed": 2.87,
+      "breach_plain": 2.61,
+      "breach_informed": 2.35
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.1542,
+     "0.01": {
+      "gain_pct": 3.963,
+      "se_across_books": 0.34,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 4.36,
+      "breach_top5_informed": 1.1,
+      "breach_plain": 1.08,
+      "breach_informed": 0.93
+     },
+     "0.025": {
+      "gain_pct": 3.147,
+      "se_across_books": 0.234,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 8.73,
+      "breach_top5_informed": 2.43,
+      "breach_plain": 2.63,
+      "breach_informed": 2.39
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.166,
+     "0.01": {
+      "gain_pct": 3.286,
+      "se_across_books": 0.387,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 4.06,
+      "breach_top5_informed": 0.77,
+      "breach_plain": 1.11,
+      "breach_informed": 0.98
+     },
+     "0.025": {
+      "gain_pct": 2.717,
+      "se_across_books": 0.273,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 8.42,
+      "breach_top5_informed": 2.24,
+      "breach_plain": 2.71,
+      "breach_informed": 2.48
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.1619,
+     "0.01": {
+      "gain_pct": 3.297,
+      "se_across_books": 0.364,
+      "share_of_books_with_gain": 0.82,
+      "breach_top5_plain": 4.67,
+      "breach_top5_informed": 1.05,
+      "breach_plain": 1.19,
+      "breach_informed": 0.99
+     },
+     "0.025": {
+      "gain_pct": 2.776,
+      "se_across_books": 0.233,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 8.07,
+      "breach_top5_informed": 3.16,
+      "breach_plain": 2.77,
+      "breach_informed": 2.52
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.1655,
+     "0.01": {
+      "gain_pct": 5.361,
+      "se_across_books": 0.427,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 5.9,
+      "breach_top5_informed": 0.81,
+      "breach_plain": 1.12,
+      "breach_informed": 0.9
+     },
+     "0.025": {
+      "gain_pct": 4.526,
+      "se_across_books": 0.36,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 10.37,
+      "breach_top5_informed": 2.54,
+      "breach_plain": 2.63,
+      "breach_informed": 2.45
+     }
+    }
+   },
+   "long-short": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.1629,
+     "0.01": {
+      "gain_pct": 8.26,
+      "se_across_books": 0.746,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 7.98,
+      "breach_top5_informed": 0.72,
+      "breach_plain": 1.11,
+      "breach_informed": 0.83
+     },
+     "0.025": {
+      "gain_pct": 6.773,
+      "se_across_books": 0.505,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 13.07,
+      "breach_top5_informed": 2.89,
+      "breach_plain": 2.64,
+      "breach_informed": 2.36
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.1646,
+     "0.01": {
+      "gain_pct": 6.14,
+      "se_across_books": 0.634,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 6.56,
+      "breach_top5_informed": 0.75,
+      "breach_plain": 1.07,
+      "breach_informed": 0.83
+     },
+     "0.025": {
+      "gain_pct": 5.227,
+      "se_across_books": 0.418,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 11.23,
+      "breach_top5_informed": 2.28,
+      "breach_plain": 2.57,
+      "breach_informed": 2.29
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.1558,
+     "0.01": {
+      "gain_pct": 4.455,
+      "se_across_books": 0.494,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 5.18,
+      "breach_top5_informed": 0.99,
+      "breach_plain": 1.15,
+      "breach_informed": 0.95
+     },
+     "0.025": {
+      "gain_pct": 3.615,
+      "se_across_books": 0.345,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 9.21,
+      "breach_top5_informed": 2.46,
+      "breach_plain": 2.69,
+      "breach_informed": 2.43
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.1625,
+     "0.01": {
+      "gain_pct": 3.399,
+      "se_across_books": 0.372,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 4.54,
+      "breach_top5_informed": 0.96,
+      "breach_plain": 1.14,
+      "breach_informed": 0.94
+     },
+     "0.025": {
+      "gain_pct": 2.915,
+      "se_across_books": 0.262,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 8.33,
+      "breach_top5_informed": 2.5,
+      "breach_plain": 2.63,
+      "breach_informed": 2.4
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.163,
+     "0.01": {
+      "gain_pct": 2.662,
+      "se_across_books": 0.374,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 3.95,
+      "breach_top5_informed": 0.79,
+      "breach_plain": 1.1,
+      "breach_informed": 0.96
+     },
+     "0.025": {
+      "gain_pct": 2.414,
+      "se_across_books": 0.251,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 7.15,
+      "breach_top5_informed": 2.28,
+      "breach_plain": 2.6,
+      "breach_informed": 2.38
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.1574,
+     "0.01": {
+      "gain_pct": 2.439,
+      "se_across_books": 0.355,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 3.79,
+      "breach_top5_informed": 0.79,
+      "breach_plain": 1.19,
+      "breach_informed": 1.01
+     },
+     "0.025": {
+      "gain_pct": 2.172,
+      "se_across_books": 0.211,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 7.11,
+      "breach_top5_informed": 2.21,
+      "breach_plain": 2.69,
+      "breach_informed": 2.44
+     }
+    }
+   }
+  },
+  "model of r127": {
+   "long": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.0365,
+     "0.01": {
+      "gain_pct": 0.512,
+      "se_across_books": 0.211,
+      "share_of_books_with_gain": 0.62,
+      "breach_top5_plain": 2.92,
+      "breach_top5_informed": 0.68,
+      "breach_plain": 1.49,
+      "breach_informed": 1.4
+     },
+     "0.025": {
+      "gain_pct": 0.458,
+      "se_across_books": 0.12,
+      "share_of_books_with_gain": 0.72,
+      "breach_top5_plain": 6.01,
+      "breach_top5_informed": 2.06,
+      "breach_plain": 3.12,
+      "breach_informed": 2.95
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.02,
+     "0.01": {
+      "gain_pct": 0.113,
+      "se_across_books": 0.089,
+      "share_of_books_with_gain": 0.5,
+      "breach_top5_plain": 2.21,
+      "breach_top5_informed": 0.79,
+      "breach_plain": 1.57,
+      "breach_informed": 1.48
+     },
+     "0.025": {
+      "gain_pct": 0.315,
+      "se_across_books": 0.055,
+      "share_of_books_with_gain": 0.78,
+      "breach_top5_plain": 5.2,
+      "breach_top5_informed": 2.87,
+      "breach_plain": 3.36,
+      "breach_informed": 3.21
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.0088,
+     "0.01": {
+      "gain_pct": 0.078,
+      "se_across_books": 0.031,
+      "share_of_books_with_gain": 0.62,
+      "breach_top5_plain": 1.45,
+      "breach_top5_informed": 1.07,
+      "breach_plain": 1.57,
+      "breach_informed": 1.53
+     },
+     "0.025": {
+      "gain_pct": 0.057,
+      "se_across_books": 0.018,
+      "share_of_books_with_gain": 0.7,
+      "breach_top5_plain": 3.29,
+      "breach_top5_informed": 2.5,
+      "breach_plain": 3.29,
+      "breach_informed": 3.24
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.0046,
+     "0.01": {
+      "gain_pct": 0.042,
+      "se_across_books": 0.014,
+      "share_of_books_with_gain": 0.65,
+      "breach_top5_plain": 1.27,
+      "breach_top5_informed": 1.1,
+      "breach_plain": 1.54,
+      "breach_informed": 1.52
+     },
+     "0.025": {
+      "gain_pct": 0.021,
+      "se_across_books": 0.007,
+      "share_of_books_with_gain": 0.72,
+      "breach_top5_plain": 2.81,
+      "breach_top5_informed": 2.61,
+      "breach_plain": 3.34,
+      "breach_informed": 3.31
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.0023,
+     "0.01": {
+      "gain_pct": 0.046,
+      "se_across_books": 0.005,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 1.49,
+      "breach_top5_informed": 1.45,
+      "breach_plain": 1.55,
+      "breach_informed": 1.54
+     },
+     "0.025": {
+      "gain_pct": 0.019,
+      "se_across_books": 0.002,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 3.27,
+      "breach_top5_informed": 3.22,
+      "breach_plain": 3.36,
+      "breach_informed": 3.36
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.0012,
+     "0.01": {
+      "gain_pct": 0.016,
+      "se_across_books": 0.001,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 0.83,
+      "breach_top5_informed": 0.81,
+      "breach_plain": 1.56,
+      "breach_informed": 1.55
+     },
+     "0.025": {
+      "gain_pct": 0.014,
+      "se_across_books": 0.0,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 3.97,
+      "breach_top5_informed": 3.84,
+      "breach_plain": 3.39,
+      "breach_informed": 3.38
+     }
+    }
+   },
+   "hedged": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.2177,
+     "0.01": {
+      "gain_pct": 7.305,
+      "se_across_books": 0.733,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 6.8,
+      "breach_top5_informed": 0.53,
+      "breach_plain": 0.99,
+      "breach_informed": 0.81
+     },
+     "0.025": {
+      "gain_pct": 5.644,
+      "se_across_books": 0.431,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 12.13,
+      "breach_top5_informed": 1.84,
+      "breach_plain": 2.46,
+      "breach_informed": 2.33
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.2225,
+     "0.01": {
+      "gain_pct": 7.747,
+      "se_across_books": 0.714,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 6.84,
+      "breach_top5_informed": 0.64,
+      "breach_plain": 1.13,
+      "breach_informed": 0.86
+     },
+     "0.025": {
+      "gain_pct": 6.054,
+      "se_across_books": 0.423,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 11.91,
+      "breach_top5_informed": 2.11,
+      "breach_plain": 2.61,
+      "breach_informed": 2.31
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.2076,
+     "0.01": {
+      "gain_pct": 3.957,
+      "se_across_books": 0.407,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 4.63,
+      "breach_top5_informed": 0.64,
+      "breach_plain": 1.08,
+      "breach_informed": 0.9
+     },
+     "0.025": {
+      "gain_pct": 3.236,
+      "se_across_books": 0.269,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 8.93,
+      "breach_top5_informed": 1.73,
+      "breach_plain": 2.63,
+      "breach_informed": 2.3
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.2234,
+     "0.01": {
+      "gain_pct": 3.077,
+      "se_across_books": 0.464,
+      "share_of_books_with_gain": 0.8,
+      "breach_top5_plain": 4.08,
+      "breach_top5_informed": 0.53,
+      "breach_plain": 1.11,
+      "breach_informed": 0.93
+     },
+     "0.025": {
+      "gain_pct": 2.606,
+      "se_across_books": 0.327,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 8.53,
+      "breach_top5_informed": 1.49,
+      "breach_plain": 2.71,
+      "breach_informed": 2.4
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.218,
+     "0.01": {
+      "gain_pct": 3.135,
+      "se_across_books": 0.407,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 5.02,
+      "breach_top5_informed": 0.75,
+      "breach_plain": 1.19,
+      "breach_informed": 0.93
+     },
+     "0.025": {
+      "gain_pct": 2.929,
+      "se_across_books": 0.274,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 8.71,
+      "breach_top5_informed": 2.21,
+      "breach_plain": 2.77,
+      "breach_informed": 2.37
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.224,
+     "0.01": {
+      "gain_pct": 5.418,
+      "se_across_books": 0.5,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 6.01,
+      "breach_top5_informed": 0.66,
+      "breach_plain": 1.12,
+      "breach_informed": 0.89
+     },
+     "0.025": {
+      "gain_pct": 4.524,
+      "se_across_books": 0.396,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 10.7,
+      "breach_top5_informed": 1.73,
+      "breach_plain": 2.63,
+      "breach_informed": 2.4
+     }
+    }
+   },
+   "long-short": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.2185,
+     "0.01": {
+      "gain_pct": 8.065,
+      "se_across_books": 0.793,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 8.31,
+      "breach_top5_informed": 0.33,
+      "breach_plain": 1.11,
+      "breach_informed": 0.83
+     },
+     "0.025": {
+      "gain_pct": 6.871,
+      "se_across_books": 0.55,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 13.66,
+      "breach_top5_informed": 1.89,
+      "breach_plain": 2.64,
+      "breach_informed": 2.35
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.2216,
+     "0.01": {
+      "gain_pct": 5.828,
+      "se_across_books": 0.679,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 6.56,
+      "breach_top5_informed": 0.48,
+      "breach_plain": 1.07,
+      "breach_informed": 0.81
+     },
+     "0.025": {
+      "gain_pct": 5.115,
+      "se_across_books": 0.46,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 11.49,
+      "breach_top5_informed": 1.54,
+      "breach_plain": 2.57,
+      "breach_informed": 2.25
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.2099,
+     "0.01": {
+      "gain_pct": 4.404,
+      "se_across_books": 0.561,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 5.44,
+      "breach_top5_informed": 0.72,
+      "breach_plain": 1.15,
+      "breach_informed": 0.9
+     },
+     "0.025": {
+      "gain_pct": 3.653,
+      "se_across_books": 0.367,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 9.74,
+      "breach_top5_informed": 1.8,
+      "breach_plain": 2.69,
+      "breach_informed": 2.35
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.2187,
+     "0.01": {
+      "gain_pct": 3.42,
+      "se_across_books": 0.453,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 4.5,
+      "breach_top5_informed": 0.57,
+      "breach_plain": 1.14,
+      "breach_informed": 0.9
+     },
+     "0.025": {
+      "gain_pct": 2.875,
+      "se_across_books": 0.313,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 8.62,
+      "breach_top5_informed": 1.62,
+      "breach_plain": 2.63,
+      "breach_informed": 2.3
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.2198,
+     "0.01": {
+      "gain_pct": 2.573,
+      "se_across_books": 0.406,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 4.32,
+      "breach_top5_informed": 0.5,
+      "breach_plain": 1.1,
+      "breach_informed": 0.92
+     },
+     "0.025": {
+      "gain_pct": 2.387,
+      "se_across_books": 0.316,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 7.63,
+      "breach_top5_informed": 1.43,
+      "breach_plain": 2.6,
+      "breach_informed": 2.27
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.2117,
+     "0.01": {
+      "gain_pct": 2.463,
+      "se_across_books": 0.451,
+      "share_of_books_with_gain": 0.82,
+      "breach_top5_plain": 4.1,
+      "breach_top5_informed": 0.59,
+      "breach_plain": 1.19,
+      "breach_informed": 0.96
+     },
+     "0.025": {
+      "gain_pct": 2.122,
+      "se_across_books": 0.268,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 7.46,
+      "breach_top5_informed": 1.84,
+      "breach_plain": 2.69,
+      "breach_informed": 2.33
+     }
+    }
+   }
+  },
+  "model with the day-after share": {
+   "long": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.0367,
+     "0.01": {
+      "gain_pct": 0.522,
+      "se_across_books": 0.209,
+      "share_of_books_with_gain": 0.62,
+      "breach_top5_plain": 2.89,
+      "breach_top5_informed": 0.66,
+      "breach_plain": 1.49,
+      "breach_informed": 1.39
+     },
+     "0.025": {
+      "gain_pct": 0.458,
+      "se_across_books": 0.12,
+      "share_of_books_with_gain": 0.75,
+      "breach_top5_plain": 6.01,
+      "breach_top5_informed": 2.04,
+      "breach_plain": 3.12,
+      "breach_informed": 2.95
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.0202,
+     "0.01": {
+      "gain_pct": 0.126,
+      "se_across_books": 0.089,
+      "share_of_books_with_gain": 0.5,
+      "breach_top5_plain": 2.13,
+      "breach_top5_informed": 0.72,
+      "breach_plain": 1.57,
+      "breach_informed": 1.48
+     },
+     "0.025": {
+      "gain_pct": 0.322,
+      "se_across_books": 0.055,
+      "share_of_books_with_gain": 0.82,
+      "breach_top5_plain": 5.13,
+      "breach_top5_informed": 2.83,
+      "breach_plain": 3.36,
+      "breach_informed": 3.2
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.0088,
+     "0.01": {
+      "gain_pct": 0.083,
+      "se_across_books": 0.031,
+      "share_of_books_with_gain": 0.62,
+      "breach_top5_plain": 1.45,
+      "breach_top5_informed": 1.05,
+      "breach_plain": 1.57,
+      "breach_informed": 1.53
+     },
+     "0.025": {
+      "gain_pct": 0.06,
+      "se_across_books": 0.018,
+      "share_of_books_with_gain": 0.7,
+      "breach_top5_plain": 3.29,
+      "breach_top5_informed": 2.5,
+      "breach_plain": 3.29,
+      "breach_informed": 3.24
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.0046,
+     "0.01": {
+      "gain_pct": 0.046,
+      "se_across_books": 0.014,
+      "share_of_books_with_gain": 0.68,
+      "breach_top5_plain": 1.32,
+      "breach_top5_informed": 1.14,
+      "breach_plain": 1.54,
+      "breach_informed": 1.52
+     },
+     "0.025": {
+      "gain_pct": 0.024,
+      "se_across_books": 0.007,
+      "share_of_books_with_gain": 0.72,
+      "breach_top5_plain": 2.87,
+      "breach_top5_informed": 2.65,
+      "breach_plain": 3.34,
+      "breach_informed": 3.31
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.0024,
+     "0.01": {
+      "gain_pct": 0.048,
+      "se_across_books": 0.005,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 1.54,
+      "breach_top5_informed": 1.49,
+      "breach_plain": 1.55,
+      "breach_informed": 1.54
+     },
+     "0.025": {
+      "gain_pct": 0.02,
+      "se_across_books": 0.002,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 3.27,
+      "breach_top5_informed": 3.22,
+      "breach_plain": 3.36,
+      "breach_informed": 3.36
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.0012,
+     "0.01": {
+      "gain_pct": 0.017,
+      "se_across_books": 0.001,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 0.94,
+      "breach_top5_informed": 0.92,
+      "breach_plain": 1.56,
+      "breach_informed": 1.55
+     },
+     "0.025": {
+      "gain_pct": 0.015,
+      "se_across_books": 0.0,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 4.06,
+      "breach_top5_informed": 3.93,
+      "breach_plain": 3.39,
+      "breach_informed": 3.38
+     }
+    }
+   },
+   "hedged": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.219,
+     "0.01": {
+      "gain_pct": 7.24,
+      "se_across_books": 0.733,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 6.89,
+      "breach_top5_informed": 0.53,
+      "breach_plain": 0.99,
+      "breach_informed": 0.8
+     },
+     "0.025": {
+      "gain_pct": 5.604,
+      "se_across_books": 0.431,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 12.26,
+      "breach_top5_informed": 1.91,
+      "breach_plain": 2.46,
+      "breach_informed": 2.3
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.224,
+     "0.01": {
+      "gain_pct": 7.739,
+      "se_across_books": 0.707,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 6.84,
+      "breach_top5_informed": 0.64,
+      "breach_plain": 1.13,
+      "breach_informed": 0.85
+     },
+     "0.025": {
+      "gain_pct": 6.048,
+      "se_across_books": 0.421,
+      "share_of_books_with_gain": 1.0,
+      "breach_top5_plain": 11.91,
+      "breach_top5_informed": 2.04,
+      "breach_plain": 2.61,
+      "breach_informed": 2.28
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.209,
+     "0.01": {
+      "gain_pct": 3.917,
+      "se_across_books": 0.407,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 4.52,
+      "breach_top5_informed": 0.64,
+      "breach_plain": 1.08,
+      "breach_informed": 0.89
+     },
+     "0.025": {
+      "gain_pct": 3.205,
+      "se_across_books": 0.271,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 8.86,
+      "breach_top5_informed": 1.69,
+      "breach_plain": 2.63,
+      "breach_informed": 2.29
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.2251,
+     "0.01": {
+      "gain_pct": 3.046,
+      "se_across_books": 0.464,
+      "share_of_books_with_gain": 0.8,
+      "breach_top5_plain": 4.14,
+      "breach_top5_informed": 0.55,
+      "breach_plain": 1.11,
+      "breach_informed": 0.92
+     },
+     "0.025": {
+      "gain_pct": 2.587,
+      "se_across_books": 0.324,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 8.53,
+      "breach_top5_informed": 1.51,
+      "breach_plain": 2.71,
+      "breach_informed": 2.38
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.2197,
+     "0.01": {
+      "gain_pct": 3.097,
+      "se_across_books": 0.404,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 5.0,
+      "breach_top5_informed": 0.7,
+      "breach_plain": 1.19,
+      "breach_informed": 0.92
+     },
+     "0.025": {
+      "gain_pct": 2.904,
+      "se_across_books": 0.272,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 8.62,
+      "breach_top5_informed": 2.11,
+      "breach_plain": 2.77,
+      "breach_informed": 2.36
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.2259,
+     "0.01": {
+      "gain_pct": 5.377,
+      "se_across_books": 0.498,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 5.96,
+      "breach_top5_informed": 0.66,
+      "breach_plain": 1.12,
+      "breach_informed": 0.88
+     },
+     "0.025": {
+      "gain_pct": 4.493,
+      "se_across_books": 0.395,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 10.68,
+      "breach_top5_informed": 1.64,
+      "breach_plain": 2.63,
+      "breach_informed": 2.38
+     }
+    }
+   },
+   "long-short": {
+    "10": {
+     "books": 40,
+     "variance_share_test": 0.2197,
+     "0.01": {
+      "gain_pct": 8.025,
+      "se_across_books": 0.784,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 8.31,
+      "breach_top5_informed": 0.33,
+      "breach_plain": 1.11,
+      "breach_informed": 0.82
+     },
+     "0.025": {
+      "gain_pct": 6.853,
+      "se_across_books": 0.546,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 13.68,
+      "breach_top5_informed": 1.8,
+      "breach_plain": 2.64,
+      "breach_informed": 2.33
+     }
+    },
+    "20": {
+     "books": 40,
+     "variance_share_test": 0.2231,
+     "0.01": {
+      "gain_pct": 5.769,
+      "se_across_books": 0.681,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 6.58,
+      "breach_top5_informed": 0.48,
+      "breach_plain": 1.07,
+      "breach_informed": 0.8
+     },
+     "0.025": {
+      "gain_pct": 5.086,
+      "se_across_books": 0.461,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 11.51,
+      "breach_top5_informed": 1.54,
+      "breach_plain": 2.57,
+      "breach_informed": 2.24
+     }
+    },
+    "50": {
+     "books": 40,
+     "variance_share_test": 0.2113,
+     "0.01": {
+      "gain_pct": 4.393,
+      "se_across_books": 0.562,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 5.46,
+      "breach_top5_informed": 0.72,
+      "breach_plain": 1.15,
+      "breach_informed": 0.9
+     },
+     "0.025": {
+      "gain_pct": 3.623,
+      "se_across_books": 0.364,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 9.71,
+      "breach_top5_informed": 1.84,
+      "breach_plain": 2.69,
+      "breach_informed": 2.33
+     }
+    },
+    "100": {
+     "books": 40,
+     "variance_share_test": 0.2204,
+     "0.01": {
+      "gain_pct": 3.376,
+      "se_across_books": 0.454,
+      "share_of_books_with_gain": 0.9,
+      "breach_top5_plain": 4.41,
+      "breach_top5_informed": 0.55,
+      "breach_plain": 1.14,
+      "breach_informed": 0.89
+     },
+     "0.025": {
+      "gain_pct": 2.842,
+      "se_across_books": 0.313,
+      "share_of_books_with_gain": 0.95,
+      "breach_top5_plain": 8.51,
+      "breach_top5_informed": 1.54,
+      "breach_plain": 2.63,
+      "breach_informed": 2.28
+     }
+    },
+    "200": {
+     "books": 40,
+     "variance_share_test": 0.2215,
+     "0.01": {
+      "gain_pct": 2.528,
+      "se_across_books": 0.403,
+      "share_of_books_with_gain": 0.88,
+      "breach_top5_plain": 4.3,
+      "breach_top5_informed": 0.5,
+      "breach_plain": 1.1,
+      "breach_informed": 0.9
+     },
+     "0.025": {
+      "gain_pct": 2.35,
+      "se_across_books": 0.316,
+      "share_of_books_with_gain": 0.93,
+      "breach_top5_plain": 7.7,
+      "breach_top5_informed": 1.34,
+      "breach_plain": 2.6,
+      "breach_informed": 2.25
+     }
+    },
+    "400": {
+     "books": 40,
+     "variance_share_test": 0.2133,
+     "0.01": {
+      "gain_pct": 2.427,
+      "se_across_books": 0.452,
+      "share_of_books_with_gain": 0.82,
+      "breach_top5_plain": 4.12,
+      "breach_top5_informed": 0.61,
+      "breach_plain": 1.19,
+      "breach_informed": 0.95
+     },
+     "0.025": {
+      "gain_pct": 2.098,
+      "se_across_books": 0.268,
+      "share_of_books_with_gain": 0.97,
+      "breach_top5_plain": 7.5,
+      "breach_top5_informed": 1.84,
+      "breach_plain": 2.69,
+      "breach_informed": 2.32
+     }
+    }
+   }
+  }
+ },
+ "paired, the model of r127 less the fixed ratio, gain in points": {
+  "hedged": {
+   "10 names, 0.01": {
+    "mean": 1.044,
+    "t": 2.63
+   },
+   "10 names, 0.025": {
+    "mean": 1.182,
+    "t": 4.04
+   },
+   "20 names, 0.01": {
+    "mean": 1.696,
+    "t": 5.77
+   },
+   "20 names, 0.025": {
+    "mean": 1.668,
+    "t": 8.03
+   },
+   "50 names, 0.01": {
+    "mean": 0.771,
+    "t": 2.93
+   },
+   "50 names, 0.025": {
+    "mean": 0.989,
+    "t": 4.88
+   },
+   "100 names, 0.01": {
+    "mean": 0.714,
+    "t": 2.45
+   },
+   "100 names, 0.025": {
+    "mean": 0.934,
+    "t": 4.4
+   },
+   "200 names, 0.01": {
+    "mean": 0.68,
+    "t": 3.16
+   },
+   "200 names, 0.025": {
+    "mean": 1.085,
+    "t": 8.11
+   },
+   "400 names, 0.01": {
+    "mean": 0.747,
+    "t": 3.32
+   },
+   "400 names, 0.025": {
+    "mean": 1.17,
+    "t": 7.1
+   }
+  },
+  "long-short": {
+   "10 names, 0.01": {
+    "mean": 1.31,
+    "t": 3.72
+   },
+   "10 names, 0.025": {
+    "mean": 1.593,
+    "t": 5.93
+   },
+   "20 names, 0.01": {
+    "mean": 0.956,
+    "t": 2.69
+   },
+   "20 names, 0.025": {
+    "mean": 1.291,
+    "t": 5.29
+   },
+   "50 names, 0.01": {
+    "mean": 1.208,
+    "t": 5.02
+   },
+   "50 names, 0.025": {
+    "mean": 1.249,
+    "t": 7.62
+   },
+   "100 names, 0.01": {
+    "mean": 0.942,
+    "t": 4.01
+   },
+   "100 names, 0.025": {
+    "mean": 0.907,
+    "t": 5.31
+   },
+   "200 names, 0.01": {
+    "mean": 0.821,
+    "t": 4.13
+   },
+   "200 names, 0.025": {
+    "mean": 0.74,
+    "t": 4.54
+   },
+   "400 names, 0.01": {
+    "mean": 0.798,
+    "t": 3.21
+   },
+   "400 names, 0.025": {
+    "mean": 0.68,
+    "t": 5.09
+   }
+  }
+ },
+ "paired, the model of r127 less the model of r122, gain in points": {
+  "hedged": {
+   "10 names, 0.01": {
+    "mean": -0.087,
+    "t": -0.62
+   },
+   "10 names, 0.025": {
+    "mean": 0.047,
+    "t": 0.47
+   },
+   "20 names, 0.01": {
+    "mean": 0.232,
+    "t": 1.43
+   },
+   "20 names, 0.025": {
+    "mean": 0.276,
+    "t": 2.77
+   },
+   "50 names, 0.01": {
+    "mean": -0.006,
+    "t": -0.05
+   },
+   "50 names, 0.025": {
+    "mean": 0.089,
+    "t": 0.89
+   },
+   "100 names, 0.01": {
+    "mean": -0.209,
+    "t": -1.78
+   },
+   "100 names, 0.025": {
+    "mean": -0.111,
+    "t": -1.38
+   },
+   "200 names, 0.01": {
+    "mean": -0.161,
+    "t": -1.54
+   },
+   "200 names, 0.025": {
+    "mean": 0.153,
+    "t": 2.46
+   },
+   "400 names, 0.01": {
+    "mean": 0.058,
+    "t": 0.35
+   },
+   "400 names, 0.025": {
+    "mean": -0.003,
+    "t": -0.03
+   }
+  },
+  "long-short": {
+   "10 names, 0.01": {
+    "mean": -0.195,
+    "t": -1.72
+   },
+   "10 names, 0.025": {
+    "mean": 0.098,
+    "t": 0.99
+   },
+   "20 names, 0.01": {
+    "mean": -0.312,
+    "t": -2.45
+   },
+   "20 names, 0.025": {
+    "mean": -0.112,
+    "t": -1.07
+   },
+   "50 names, 0.01": {
+    "mean": -0.051,
+    "t": -0.35
+   },
+   "50 names, 0.025": {
+    "mean": 0.038,
+    "t": 0.38
+   },
+   "100 names, 0.01": {
+    "mean": 0.021,
+    "t": 0.14
+   },
+   "100 names, 0.025": {
+    "mean": -0.04,
+    "t": -0.39
+   },
+   "200 names, 0.01": {
+    "mean": -0.089,
+    "t": -0.88
+   },
+   "200 names, 0.025": {
+    "mean": -0.027,
+    "t": -0.3
+   },
+   "400 names, 0.01": {
+    "mean": 0.024,
+    "t": 0.17
+   },
+   "400 names, 0.025": {
+    "mean": -0.05,
+    "t": -0.58
+   }
+  }
+ },
+ "paired, the model with the day-after share less the model of r127, gain in points": {
+  "hedged": {
+   "10 names, 0.01": {
+    "mean": -0.065,
+    "t": -3.35
+   },
+   "10 names, 0.025": {
+    "mean": -0.04,
+    "t": -2.95
+   },
+   "20 names, 0.01": {
+    "mean": -0.008,
+    "t": -0.39
+   },
+   "20 names, 0.025": {
+    "mean": -0.006,
+    "t": -0.44
+   },
+   "50 names, 0.01": {
+    "mean": -0.04,
+    "t": -3.8
+   },
+   "50 names, 0.025": {
+    "mean": -0.032,
+    "t": -3.78
+   },
+   "100 names, 0.01": {
+    "mean": -0.031,
+    "t": -2.26
+   },
+   "100 names, 0.025": {
+    "mean": -0.019,
+    "t": -1.78
+   },
+   "200 names, 0.01": {
+    "mean": -0.038,
+    "t": -3.48
+   },
+   "200 names, 0.025": {
+    "mean": -0.025,
+    "t": -3.83
+   },
+   "400 names, 0.01": {
+    "mean": -0.041,
+    "t": -2.12
+   },
+   "400 names, 0.025": {
+    "mean": -0.031,
+    "t": -2.33
+   }
+  },
+  "long-short": {
+   "10 names, 0.01": {
+    "mean": -0.04,
+    "t": -1.86
+   },
+   "10 names, 0.025": {
+    "mean": -0.017,
+    "t": -1.28
+   },
+   "20 names, 0.01": {
+    "mean": -0.059,
+    "t": -3.22
+   },
+   "20 names, 0.025": {
+    "mean": -0.029,
+    "t": -2.36
+   },
+   "50 names, 0.01": {
+    "mean": -0.012,
+    "t": -0.82
+   },
+   "50 names, 0.025": {
+    "mean": -0.03,
+    "t": -2.44
+   },
+   "100 names, 0.01": {
+    "mean": -0.044,
+    "t": -2.48
+   },
+   "100 names, 0.025": {
+    "mean": -0.033,
+    "t": -3.09
+   },
+   "200 names, 0.01": {
+    "mean": -0.045,
+    "t": -3.98
+   },
+   "200 names, 0.025": {
+    "mean": -0.037,
+    "t": -5.56
+   },
+   "400 names, 0.01": {
+    "mean": -0.036,
+    "t": -4.23
+   },
+   "400 names, 0.025": {
+    "mean": -0.025,
+    "t": -4.33
+   }
+  }
+ },
+ "paired, the model with the day-after share less the fixed ratio, gain in points": {
+  "hedged": {
+   "10 names, 0.01": {
+    "mean": 0.98,
+    "t": 2.44
+   },
+   "10 names, 0.025": {
+    "mean": 1.142,
+    "t": 3.84
+   },
+   "20 names, 0.01": {
+    "mean": 1.687,
+    "t": 5.67
+   },
+   "20 names, 0.025": {
+    "mean": 1.661,
+    "t": 7.92
+   },
+   "50 names, 0.01": {
+    "mean": 0.731,
+    "t": 2.77
+   },
+   "50 names, 0.025": {
+    "mean": 0.957,
+    "t": 4.67
+   },
+   "100 names, 0.01": {
+    "mean": 0.683,
+    "t": 2.29
+   },
+   "100 names, 0.025": {
+    "mean": 0.915,
+    "t": 4.21
+   },
+   "200 names, 0.01": {
+    "mean": 0.642,
+    "t": 2.9
+   },
+   "200 names, 0.025": {
+    "mean": 1.06,
+    "t": 7.76
+   },
+   "400 names, 0.01": {
+    "mean": 0.706,
+    "t": 3.05
+   },
+   "400 names, 0.025": {
+    "mean": 1.139,
+    "t": 6.67
+   }
+  },
+  "long-short": {
+   "10 names, 0.01": {
+    "mean": 1.269,
+    "t": 3.6
+   },
+   "10 names, 0.025": {
+    "mean": 1.575,
+    "t": 5.88
+   },
+   "20 names, 0.01": {
+    "mean": 0.897,
+    "t": 2.49
+   },
+   "20 names, 0.025": {
+    "mean": 1.262,
+    "t": 5.07
+   },
+   "50 names, 0.01": {
+    "mean": 1.196,
+    "t": 4.79
+   },
+   "50 names, 0.025": {
+    "mean": 1.219,
+    "t": 7.17
+   },
+   "100 names, 0.01": {
+    "mean": 0.899,
+    "t": 3.69
+   },
+   "100 names, 0.025": {
+    "mean": 0.874,
+    "t": 5.03
+   },
+   "200 names, 0.01": {
+    "mean": 0.776,
+    "t": 3.8
+   },
+   "200 names, 0.025": {
+    "mean": 0.703,
+    "t": 4.23
+   },
+   "400 names, 0.01": {
+    "mean": 0.762,
+    "t": 2.99
+   },
+   "400 names, 0.025": {
+    "mean": 0.655,
+    "t": 4.8
+   }
+  }
+ },
+ "S, single names on their reaction days 2016-2024 (added after the results)": {
+  "the S&P 500 firms of the books": {
+   "stocks": 424,
+   "reaction days": 15242,
+   "model of r122": {
+    "breach_pct 2.5%": 3.75,
+    "breach_pct 1%": 1.68,
+    "upper 2.5%": 3.17,
+    "mean z^2": 1.264,
+    "mean z^2 before 2016": 1.117
+   },
+   "model of r127": {
+    "breach_pct 2.5%": 2.53,
+    "breach_pct 1%": 1.0,
+    "upper 2.5%": 1.9,
+    "mean z^2": 0.981,
+    "mean z^2 before 2016": 1.038
+   },
+   "model with the day-after share": {
+    "breach_pct 2.5%": 2.53,
+    "breach_pct 1%": 1.0,
+    "upper 2.5%": 1.9,
+    "mean z^2": 0.982,
+    "mean z^2 before 2016": 1.038
+   }
+  },
+  "the other stocks of the 1,830": {
+   "stocks": 1406,
+   "reaction days": 41762,
+   "model of r122": {
+    "breach_pct 2.5%": 3.64,
+    "breach_pct 1%": 1.65,
+    "upper 2.5%": 3.8,
+    "mean z^2": 1.275,
+    "mean z^2 before 2016": 1.151
+   },
+   "model of r127": {
+    "breach_pct 2.5%": 2.54,
+    "breach_pct 1%": 1.01,
+    "upper 2.5%": 2.58,
+    "mean z^2": 0.989,
+    "mean z^2 before 2016": 1.056
+   },
+   "model with the day-after share": {
+    "breach_pct 2.5%": 2.55,
+    "breach_pct 1%": 1.01,
+    "upper 2.5%": 2.59,
+    "mean z^2": 0.99,
+    "mean z^2 before 2016": 1.057
+   }
+  }
+ }
+}

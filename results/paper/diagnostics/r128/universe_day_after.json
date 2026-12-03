@@ -1,0 +1,417 @@
+{
+ "universe": "the 1,830 stocks and rows of r116, r119, r122 and r127; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (Y1-Y3)",
+ "names": 1830,
+ "test_rows": 3701370,
+ "0.025": {
+  "gain_over_garch_t_pct": {
+   "the model of r122": {
+    "all days": 8.24,
+    "DM": 14.99
+   },
+   "the model of r127": {
+    "all days": 8.49,
+    "DM": 14.91
+   },
+   "CAViaR with the announcement clock of r122": {
+    "all days": 8.79,
+    "DM": 15.55
+   },
+   "CAViaR with the announcement variance of r127": {
+    "all days": 9.01,
+    "DM": 15.48
+   },
+   "score-driven with the announcement clock of r122": {
+    "all days": 6.14,
+    "DM": 7.74
+   },
+   "score-driven with the announcement variance of r127": {
+    "all days": 6.39,
+    "DM": 7.94
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "ordinary days": 2.11
+   },
+   "the model of r122": {
+    "all days": 2.56,
+    "reaction days": 3.67,
+    "day after": 3.42,
+    "ordinary days": 2.53
+   },
+   "the model of r127": {
+    "all days": 2.55,
+    "reaction days": 2.54,
+    "day after": 2.8,
+    "ordinary days": 2.55
+   },
+   "CAViaR with the announcement clock of r122": {
+    "all days": 2.77,
+    "reaction days": 4.19,
+    "day after": 3.44,
+    "ordinary days": 2.73
+   },
+   "CAViaR with the announcement variance of r127": {
+    "all days": 2.75,
+    "reaction days": 2.99,
+    "day after": 3.44,
+    "ordinary days": 2.73
+   },
+   "score-driven with the announcement clock of r122": {
+    "all days": 2.69,
+    "reaction days": 4.39,
+    "day after": 3.26,
+    "ordinary days": 2.66
+   },
+   "score-driven with the announcement variance of r127": {
+    "all days": 2.67,
+    "reaction days": 3.09,
+    "day after": 3.26,
+    "ordinary days": 2.66
+   }
+  },
+  "the new announcement variance in place of the old, points of GARCH-t's loss": {
+   "CAViaR": {
+    "points": 0.218,
+    "DM": 6.21,
+    "reaction days, percent of the loss there": 4.86,
+    "DM reaction days": 4.95
+   },
+   "score-driven": {
+    "points": 0.245,
+    "DM": 6.68,
+    "reaction days, percent of the loss there": 5.38,
+    "DM reaction days": 5.12
+   }
+  },
+  "against the model of r127 (positive: the design has the lower loss; percent of the model's loss)": {
+   "CAViaR with the announcement variance of r127": {
+    "all days": {
+     "gain_pct": 0.57,
+     "DM": 1.73
+    },
+    "reaction days": {
+     "gain_pct": -0.3,
+     "DM": -0.23
+    },
+    "day after": {
+     "gain_pct": -3.63,
+     "DM": -2.67
+    },
+    "ordinary days": {
+     "gain_pct": 0.71,
+     "DM": 2.06
+    }
+   },
+   "score-driven with the announcement variance of r127": {
+    "all days": {
+     "gain_pct": -2.29,
+     "DM": -3.07
+    },
+    "reaction days": {
+     "gain_pct": -0.92,
+     "DM": -2.1
+    },
+    "day after": {
+     "gain_pct": -5.78,
+     "DM": -3.78
+    },
+    "ordinary days": {
+     "gain_pct": -2.29,
+     "DM": -2.94
+    }
+   }
+  },
+  "fz0": {
+   "mean_loss": {
+    "the model of r127": 1.7372,
+    "score-driven with the announcement variance of r127": 1.7679
+   },
+   "DM the model of r127 against the score-driven design (positive: the model has the lower loss)": 4.76
+  },
+  "the date with the announcement variance of r127, percent of the design's own loss without the date (added after the results)": {
+   "CAViaR": {
+    "gain_pct": 7.53,
+    "DM": 13.4,
+    "breach on reaction days without the date": 22.84
+   },
+   "score-driven": {
+    "gain_pct": 8.01,
+    "DM": 14.68,
+    "breach on reaction days without the date": 22.23
+   }
+  },
+  "with the model's day-after variance (r136)": {
+   "CAViaR": {
+    "gain_over_garch_t_pct": 9.07,
+    "DM": 15.46,
+    "breach_pct": {
+     "all days": 2.74,
+     "reaction days": 2.99,
+     "day after": 3.08,
+     "ordinary days": 2.73
+    },
+    "against the same design with its own day-after multiplier, points of GARCH-t's loss": 0.064,
+    "DM against it": 7.13,
+    "against the model (positive: the design has the lower loss; percent of the model's loss)": {
+     "all days": {
+      "gain_pct": 0.64,
+      "DM": 1.95
+     },
+     "reaction days": {
+      "gain_pct": -0.3,
+      "DM": -0.23
+     },
+     "day after": {
+      "gain_pct": -0.19,
+      "DM": -0.52
+     },
+     "ordinary days": {
+      "gain_pct": 0.71,
+      "DM": 2.06
+     }
+    }
+   },
+   "score-driven": {
+    "gain_over_garch_t_pct": 6.47,
+    "DM": 8.03,
+    "breach_pct": {
+     "all days": 2.67,
+     "reaction days": 3.09,
+     "day after": 3.05,
+     "ordinary days": 2.66
+    },
+    "against the same design with its own day-after multiplier, points of GARCH-t's loss": 0.083,
+    "DM against it": 8.01,
+    "against the model (positive: the design has the lower loss; percent of the model's loss)": {
+     "all days": {
+      "gain_pct": -2.2,
+      "DM": -2.96
+     },
+     "reaction days": {
+      "gain_pct": -0.92,
+      "DM": -2.1
+     },
+     "day after": {
+      "gain_pct": -1.32,
+      "DM": -1.68
+     },
+     "ordinary days": {
+      "gain_pct": -2.29,
+      "DM": -2.94
+     }
+    }
+   }
+  }
+ },
+ "0.01": {
+  "gain_over_garch_t_pct": {
+   "the model of r122": {
+    "all days": 13.14,
+    "DM": 14.87
+   },
+   "the model of r127": {
+    "all days": 13.44,
+    "DM": 14.77
+   },
+   "CAViaR with the announcement clock of r122": {
+    "all days": 12.82,
+    "DM": 12.0
+   },
+   "CAViaR with the announcement variance of r127": {
+    "all days": 13.16,
+    "DM": 12.06
+   },
+   "score-driven with the announcement clock of r122": {
+    "all days": 8.06,
+    "DM": 5.93
+   },
+   "score-driven with the announcement variance of r127": {
+    "all days": 8.35,
+    "DM": 6.08
+   }
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "ordinary days": 0.78
+   },
+   "the model of r122": {
+    "all days": 1.06,
+    "reaction days": 1.66,
+    "day after": 1.49,
+    "ordinary days": 1.04
+   },
+   "the model of r127": {
+    "all days": 1.05,
+    "reaction days": 1.01,
+    "day after": 1.16,
+    "ordinary days": 1.05
+   },
+   "CAViaR with the announcement clock of r122": {
+    "all days": 1.26,
+    "reaction days": 2.11,
+    "day after": 1.65,
+    "ordinary days": 1.24
+   },
+   "CAViaR with the announcement variance of r127": {
+    "all days": 1.25,
+    "reaction days": 1.33,
+    "day after": 1.65,
+    "ordinary days": 1.24
+   },
+   "score-driven with the announcement clock of r122": {
+    "all days": 1.12,
+    "reaction days": 1.94,
+    "day after": 1.3,
+    "ordinary days": 1.1
+   },
+   "score-driven with the announcement variance of r127": {
+    "all days": 1.1,
+    "reaction days": 1.19,
+    "day after": 1.3,
+    "ordinary days": 1.1
+   }
+  },
+  "the new announcement variance in place of the old, points of GARCH-t's loss": {
+   "CAViaR": {
+    "points": 0.339,
+    "DM": 6.59,
+    "reaction days, percent of the loss there": 7.87,
+    "DM reaction days": 4.95
+   },
+   "score-driven": {
+    "points": 0.288,
+    "DM": 6.07,
+    "reaction days, percent of the loss there": 6.55,
+    "DM reaction days": 4.43
+   }
+  },
+  "against the model of r127 (positive: the design has the lower loss; percent of the model's loss)": {
+   "CAViaR with the announcement variance of r127": {
+    "all days": {
+     "gain_pct": -0.33,
+     "DM": -0.54
+    },
+    "reaction days": {
+     "gain_pct": -1.31,
+     "DM": -1.77
+    },
+    "day after": {
+     "gain_pct": -5.62,
+     "DM": -2.2
+    },
+    "ordinary days": {
+     "gain_pct": -0.17,
+     "DM": -0.29
+    }
+   },
+   "score-driven with the announcement variance of r127": {
+    "all days": {
+     "gain_pct": -5.88,
+     "DM": -5.04
+    },
+    "reaction days": {
+     "gain_pct": -4.64,
+     "DM": -4.4
+    },
+    "day after": {
+     "gain_pct": -10.33,
+     "DM": -2.53
+    },
+    "ordinary days": {
+     "gain_pct": -5.84,
+     "DM": -4.85
+    }
+   }
+  },
+  "fz0": {
+   "mean_loss": {
+    "the model of r127": 1.9835,
+    "score-driven with the announcement variance of r127": 2.0483
+   },
+   "DM the model of r127 against the score-driven design (positive: the model has the lower loss)": 5.34
+  },
+  "the date with the announcement variance of r127, percent of the design's own loss without the date (added after the results)": {
+   "CAViaR": {
+    "gain_pct": 12.45,
+    "DM": 12.85,
+    "breach on reaction days without the date": 17.91
+   },
+   "score-driven": {
+    "gain_pct": 12.94,
+    "DM": 15.17,
+    "breach on reaction days without the date": 16.13
+   }
+  },
+  "with the model's day-after variance (r136)": {
+   "CAViaR": {
+    "gain_over_garch_t_pct": 13.24,
+    "DM": 12.11,
+    "breach_pct": {
+     "all days": 1.25,
+     "reaction days": 1.33,
+     "day after": 1.41,
+     "ordinary days": 1.24
+    },
+    "against the same design with its own day-after multiplier, points of GARCH-t's loss": 0.081,
+    "DM against it": 6.08,
+    "against the model (positive: the design has the lower loss; percent of the model's loss)": {
+     "all days": {
+      "gain_pct": -0.23,
+      "DM": -0.4
+     },
+     "reaction days": {
+      "gain_pct": -1.31,
+      "DM": -1.77
+     },
+     "day after": {
+      "gain_pct": -0.89,
+      "DM": -0.88
+     },
+     "ordinary days": {
+      "gain_pct": -0.17,
+      "DM": -0.29
+     }
+    }
+   },
+   "score-driven": {
+    "gain_over_garch_t_pct": 8.45,
+    "DM": 6.16,
+    "breach_pct": {
+     "all days": 1.1,
+     "reaction days": 1.19,
+     "day after": 1.17,
+     "ordinary days": 1.1
+    },
+    "against the same design with its own day-after multiplier, points of GARCH-t's loss": 0.097,
+    "DM against it": 5.79,
+    "against the model (positive: the design has the lower loss; percent of the model's loss)": {
+     "all days": {
+      "gain_pct": -5.77,
+      "DM": -4.98
+     },
+     "reaction days": {
+      "gain_pct": -4.64,
+      "DM": -4.4
+     },
+     "day after": {
+      "gain_pct": -4.63,
+      "DM": -1.23
+     },
+     "ordinary days": {
+      "gain_pct": -5.84,
+      "DM": -4.85
+     }
+    }
+   }
+  }
+ },
+ "rows of the model labelled r127": "r134rows.npz"
+}

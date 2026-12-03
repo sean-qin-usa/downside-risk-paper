@@ -4257,3 +4257,79 @@ N4 holds in the corrected pass and not in the first, so the paper should say bot
 more about ordinary days than daily returns do, by about three points of GARCH-t's loss, and a realized model
 whose mapping from the measure to the close-to-close variance was fixed in 2015 does not deliver that unless its
 level is tracked. Neither changes the result about the date, which is the same size on every clock.
+
+## 54. The day-after share in every other result (`tools/r136_day_after_everywhere.py`)
+
+Section 52 confirmed that the day after an announcement takes a share of the announcement variance,
+v = kappa' h + c J of the day before, and left open what that does to the results that had used kappa_1 h for the
+day after. This pass repeats them with the rows Section 52 saved (United States, daily clocks re-estimated, kappa'
+1.44 and c 0.044) and changes nothing else: the model's summary statistics (Section 47), the published designs
+(Section 46), the extreme-value tail (Section 43.1), the portfolios (Section 48), the two other split dates
+(Section 45), and standard errors for the two new numbers. Eight predictions (D1 to D8) were committed before the
+runs, with a rule for what the paper should do: state one model throughout if the comparisons with other designs
+and the portfolios are unaffected, and otherwise keep the day-after share as an extension.
+
+| 2016 to 2024, 1,830 stocks unless stated | With kappa_1 h | With the day-after share |
+|---|---|---|
+| Gain over GARCH-t, 2.5% / 1% | 8.42% / 13.36% | 8.49% / 13.44% |
+| Breach on days after, 2.5% / 1% | 3.46% / 1.53% | 2.80% / 1.16% |
+| The model's probability that GARCH-t's VaR is breached on the day after (realized 4.59% / 1.86%) | 3.79% / 1.60% | 4.21% / 1.80% |
+| Date test with simulated critical values, share of stocks rejected, 2.5% / 1% | 10.5% / 9.1% | 7.3% / 6.3% |
+| Unconditional coverage, simulated critical values, 2.5% / 1% | 24.1% / 24.1% | 24.5% / 23.3% |
+| Joint loss, Diebold-Mariano against the firm-only case, 2.5% / 1% | 5.4 / 4.2 | 7.3 / 5.7 |
+| Over GARCH-t with two multiples per stock, points (DM), 2.5% / 1% | 0.62 (9.6) / 0.76 (9.2) | 0.68 (10.1) / 0.84 (9.8) |
+| With the extreme-value tail: gain over GARCH-t, 2.5% / 1% | 8.62% / 13.83% | 8.69% / 13.91% |
+| CAViaR against the model, percent of the model's loss (DM), 2.5% / 1% | +0.65% (2.0) / -0.23% (-0.4) | +0.64% (1.95) / -0.23% (-0.4) |
+| Score-driven design against the model, 2.5% / 1% | -2.22% (-3.0) / -5.78% (-5.0) | -2.20% (-3.0) / -5.77% (-5.0) |
+| Split at 2012: gain over GARCH-t, 2.5% / 1%; breach on days after at 2.5% | 8.39% / 13.17%; 3.34% | 8.44% / 13.22%; 2.75% |
+| Split at 2018: the same | 7.31% / 11.91%; 3.07% | 7.33% / 11.93%; 2.60% |
+| Hedged books of 10 / 20 / 50 / 100 / 200 / 400 S&P 500 names, gain at 2.5% | 5.64 / 6.05 / 3.24 / 2.61 / 2.93 / 4.52 | 5.60 / 6.05 / 3.21 / 2.59 / 2.90 / 4.49 |
+
+In the two rows for the published designs, the right-hand column gives each design the model's excess variance on
+the day after in the way it is given the reaction day's (its scale times the root of one plus the excess over its
+own implied variance), so that both sides of the comparison have the same information.
+
+What it shows.
+
+1. **For single stocks nothing changes but the day after, which improves everywhere it was checked.** The model's
+   statement about GARCH-t on the day after moves from 3.79% to 4.21% at 2.5% (realized 4.59%) and from 1.60% to
+   1.80% at 1% (realized 1.86%); on reaction days, in the nine days after and across stocks it is as it was
+   (22.49%, 1.65%, rank correlation 0.717 and 0.746). In the two other split dates kappa' is 1.38 and 1.45 and c is
+   0.043 and 0.049, and the breach rate on days after falls from 3.34% to 2.75% and from 3.07% to 2.60%; the loss
+   on days after is lower by 3.0% (DM 7.1) and 3.6% (DM 5.6). Over all days that is 0.054 points of GARCH-t's loss
+   in the 2012 split (DM 6.7) and 0.021 in the 2018 split, which is not significant (DM 1.6).
+2. **The other designs gain the same amount from it, so no comparison moves.** Given the model's day-after
+   variance in place of their own multiplier, CAViaR is breached on 3.08% of days after in place of 3.44% and the
+   score-driven design on 3.05% in place of 3.26%, and their losses fall by 0.064 and 0.083 points (DM 7.1 and
+   8.0), against 0.068 for the model. CAViaR against the model is +0.64% at 2.5% (DM 1.95) and -0.23% at 1%, as
+   before; the score-driven design stays 2.2% and 5.8% behind. With the extreme-value tail the model gains 8.69%
+   and 13.91% over GARCH-t, and the tail is worth what it was (0.22%, DM 2.7; 0.54%, DM 3.2).
+3. **In hedged portfolios the day-after share does not help, and this prediction failed.** The gain is lower with
+   it at every one of the six sizes, by 0.006 to 0.040 points at 2.5% (paired t statistics of -0.4 to -3.8 over the
+   same 40 books a cell); long-short books show the same (-0.017 to -0.037). The differences are a hundredth of the
+   gains themselves (2.6 to 6.0 points), and against the fixed ratio the model is ahead by what it was (0.92 to
+   1.66 points, t of 3.8 to 7.9). The portfolio sample is 424 large firms, and the share c was estimated on all
+   1,830; whether the day after of a large firm takes a smaller share was not examined.
+4. **The two numbers are tightly estimated.** A bootstrap over the 42 quarters of the estimation sample (1,000
+   replications, daily clocks and the reaction day's announcement variance taken as known) gives a standard
+   deviation of 0.053 for kappa' (95% interval 1.34 to 1.55) and 0.0029 for c (0.038 to 0.049), with a correlation
+   of -0.32; c is at zero in no replication.
+
+| | Prediction | Result |
+|---|---|---|
+| D1 | Summary: the model's probability of a breach of GARCH-t's VaR on the day after rises to 4.0% to 4.6% at 2.5% and 1.65% to 1.95% at 1%; reaction days stay at 22.2% to 22.8%; rank correlation at least 0.70; joint-loss DM against GARCH-t above 12 | Holds (4.21%, 1.80%; 22.49%; 0.717 and 0.746; 13.9 and 13.5) |
+| D2 | Designs with their own day-after multiplier: gains within 0.05 points of Section 46's and reaction-day breach within 0.1 point | Holds (9.01%, 13.16%, 6.39%, 8.35%; 2.99%, 3.09%) |
+| D3 | Designs with the model's day-after variance: breach on days after falls to 2.6% to 3.1% (CAViaR) and 2.5% to 3.0% (score-driven); loss lower by 0.03 to 0.10 points, DM above 3 | CAViaR holds (3.08%; 0.064, DM 7.1); the score-driven design's breach rate **fails** narrowly (3.05%); its loss holds (0.083, DM 8.0) |
+| D4 | CAViaR against the model: +0.3% to +0.9% at 2.5% with DM between 1 and 2.6, -0.8% to +0.3% at 1% with DM under 2 in absolute value; score-driven behind by 1.9% to 2.6% and 5.3% to 6.3% | Holds (+0.64%, DM 1.95; -0.23%, DM -0.4; 2.20% and 5.77%) |
+| D5 | Extreme-value tail: gains of 8.6% to 8.8% and 13.8% to 14.0%; the tail worth 0.15% to 0.30% at 2.5% (DM above 2) and 0.4% to 0.7% at 1% (above 2.5) | Holds (8.69%, 13.91%; 0.22%, DM 2.7; 0.54%, DM 3.2) |
+| D6 | Hedged books at 2.5%: gain within 0.15 points of the model's at every size; paired difference between -0.05 and +0.20; positive at four or more of six sizes | The first two hold; the third **fails**: the difference is negative at all six (-0.006 to -0.040) |
+| D7 | Split dates: kappa' 1.25 to 1.70, c 0.02 to 0.07; breach on days after falls to 2.6% to 3.0% (2012) and 2.4% to 2.9% (2018); loss lower by 0.03 to 0.12 points at 2.5%, DM above 3; reaction-day breach moves by less than 0.1 | Holds for 2012 (1.38, 0.043; 2.75%; 0.054, DM 6.7). For 2018 the loss part **fails** (0.021 points, DM 1.6); the rest holds (1.45, 0.049; 2.60%) |
+| D8 | Bootstrap standard deviation of kappa' 0.03 to 0.08 and of c 0.004 to 0.015; the interval of c excludes zero; correlation below -0.4 | kappa' holds (0.053) and the interval excludes zero (0.038 to 0.049); c is more tightly estimated than predicted (0.0029) and the correlation is -0.32, so those two parts **fail** |
+
+**Reading.** No comparison changes sign or significance, which was the condition for stating one model
+throughout. But D6 did not hold as written: the day-after share is a property of single stocks that does nothing
+for a hedged book, and in the 2018 split its gain over all days is not significant. The note therefore keeps the
+model with kappa_1 h as the model of the main tables and reports the day-after share as an extension that
+improves calibration on the day after (2.8% in place of 3.5% in the United States, 2.6% in place of 3.2% in
+thirteen other markets, 2.75% and 2.60% in the two other split dates), with these results as the evidence that
+nothing else depends on the choice.
