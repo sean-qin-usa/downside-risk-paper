@@ -1,0 +1,435 @@
+{
+ "universe": "S&P 500 firms of r107 that are among the 1,830 stocks, reaction days with the two nearest listed expiries at the previous close; fitted before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (P1-P5)",
+ "firms matched": 425,
+ "firms used": 424,
+ "share of the matched firms' reaction days with two expiries": 0.9732,
+ "reaction days used, before 2016 / 2016-2024": [
+  17005,
+  15172
+ ],
+ "median calendar days to the nearest expiry, before 2016 / 2016-2024": [
+  22.0,
+  7.0
+ ],
+ "the option-implied announcement variance": {
+  "one expiry": {
+   "share not positive": 0.0752,
+   "median relative to the model's J, before 2016 / 2016-2024": [
+    1.353,
+    1.106
+   ],
+   "rank correlation with the model's J, 2016-2024": 0.711,
+   "rank correlation with the squared surprise, 2016-2024": 0.351
+  },
+  "two expiries": {
+   "share not positive": 0.0375,
+   "median relative to the model's J, before 2016 / 2016-2024": [
+    1.295,
+    1.097
+   ],
+   "rank correlation with the model's J, 2016-2024": 0.812,
+   "rank correlation with the squared surprise, 2016-2024": 0.368
+  },
+  "the model's J: rank correlation with the squared surprise, 2016-2024": 0.381
+ },
+ "numbers fitted before 2016": {
+  "O(one expiry)": {
+   "s": 0.715,
+   "log-likelihood before 2016 less the model's": -753.0
+  },
+  "O+(one expiry)": {
+   "b": 1.331,
+   "s": 0.519,
+   "log-likelihood before 2016 less the model's": -185.3
+  },
+  "O(two expiries)": {
+   "s": 0.772,
+   "log-likelihood before 2016 less the model's": -844.5
+  },
+  "O+(two expiries)": {
+   "b": 1.361,
+   "s": 0.544,
+   "log-likelihood before 2016 less the model's": -214.0
+  },
+  "both": {
+   "estimate": "one expiry",
+   "a": 0.598,
+   "s": 0.283,
+   "log-likelihood before 2016 less the model's": 267.7
+  }
+ },
+ "estimate with the higher likelihood before 2016": "one expiry",
+ "mean squared standardized surprise on reaction days, before 2016 / 2016-2024": {
+  "the model": [
+   1.036,
+   0.982
+  ],
+  "O(one expiry)": [
+   1.309,
+   1.251
+  ],
+  "O+(one expiry)": [
+   1.029,
+   1.129
+  ],
+  "O(two expiries)": [
+   1.323,
+   1.201
+  ],
+  "O+(two expiries)": [
+   1.01,
+   1.096
+  ],
+  "both": [
+   0.957,
+   0.994
+  ]
+ },
+ "log density per reaction day 2016-2024, less the model's": {
+  "O(one expiry)": {
+   "difference": -0.0219,
+   "DM": -2.8
+  },
+  "O+(one expiry)": {
+   "difference": -0.0158,
+   "DM": -3.38
+  },
+  "O(two expiries)": {
+   "difference": -0.0213,
+   "DM": -3.2
+  },
+  "O+(two expiries)": {
+   "difference": -0.0154,
+   "DM": -3.77
+  },
+  "both": {
+   "difference": 0.0073,
+   "DM": 3.52
+  }
+ },
+ "added after the results were seen": {
+  "numbers fitted before 2016 by days to the nearest expiry": {
+   "nearest expiry within 7 days": {
+    "reaction days before 2016": 3834,
+    "O: s": 0.667,
+    "both: a": 0.331,
+    "both: s": 0.426
+   },
+   "8 to 21 days": {
+    "reaction days before 2016": 4571,
+    "O: s": 0.77,
+    "both: a": 0.538,
+    "both: s": 0.353
+   },
+   "more than 21 days": {
+    "reaction days before 2016": 8600,
+    "O: s": 0.711,
+    "both: a": 0.669,
+    "both: s": 0.234
+   }
+  },
+  "mean squared standardized surprise on reaction days, before 2016 / 2016-2024": {
+   "O(one expiry), scale by days to expiry": [
+    1.308,
+    1.27
+   ],
+   "both, numbers by days to expiry": [
+    0.955,
+    1.039
+   ]
+  },
+  "log density per reaction day 2016-2024, less the model's": {
+   "O(one expiry), scale by days to expiry": {
+    "difference": -0.0242,
+    "DM": -3.19
+   },
+   "both, numbers by days to expiry": {
+    "difference": 0.0069,
+    "DM": 1.57
+   }
+  },
+  "0.025": {
+   "breach on reaction days, pct": {
+    "O(one expiry), scale by days to expiry": 3.88,
+    "both, numbers by days to expiry": 2.81
+   },
+   "loss on reaction days against the model, pct (positive: lower than the model's)": {
+    "O(one expiry), scale by days to expiry": {
+     "pct": -1.13,
+     "DM": -0.55,
+     "points of GARCH-t's loss over all days of these firms": -0.047
+    },
+    "both, numbers by days to expiry": {
+     "pct": 2.73,
+     "DM": 1.71,
+     "points of GARCH-t's loss over all days of these firms": 0.113
+    }
+   },
+   "both by days to expiry against the option form by days to expiry, pct of its loss": {
+    "pct": 3.81,
+    "DM": 3.0
+   },
+   "by days to the nearest expiry, against the model, pct (DM)": {
+    "nearest expiry within 7 days": {
+     "O(one expiry)": [
+      4.88,
+      1.44
+     ],
+     "both": [
+      3.59,
+      3.73
+     ],
+     "O(one expiry), scale by days to expiry": [
+      4.0,
+      1.01
+     ],
+     "both, numbers by days to expiry": [
+      4.42,
+      2.38
+     ]
+    },
+    "8 to 21 days": {
+     "O(one expiry)": [
+      -3.55,
+      -1.45
+     ],
+     "both": [
+      1.4,
+      0.5
+     ],
+     "O(one expiry), scale by days to expiry": [
+      -3.0,
+      -1.42
+     ],
+     "both, numbers by days to expiry": [
+      1.43,
+      0.38
+     ]
+    },
+    "more than 21 days": {
+     "O(one expiry)": [
+      -10.57,
+      -2.39
+     ],
+     "both": [
+      0.35,
+      0.1
+     ],
+     "O(one expiry), scale by days to expiry": [
+      -10.6,
+      -2.38
+     ],
+     "both, numbers by days to expiry": [
+      0.47,
+      0.17
+     ]
+    }
+   }
+  },
+  "0.01": {
+   "breach on reaction days, pct": {
+    "O(one expiry), scale by days to expiry": 1.62,
+    "both, numbers by days to expiry": 1.11
+   },
+   "loss on reaction days against the model, pct (positive: lower than the model's)": {
+    "O(one expiry), scale by days to expiry": {
+     "pct": -1.62,
+     "DM": -0.26,
+     "points of GARCH-t's loss over all days of these firms": -0.062
+    },
+    "both, numbers by days to expiry": {
+     "pct": 3.29,
+     "DM": 1.21,
+     "points of GARCH-t's loss over all days of these firms": 0.125
+    }
+   },
+   "both by days to expiry against the option form by days to expiry, pct of its loss": {
+    "pct": 4.83,
+    "DM": 1.93
+   },
+   "by days to the nearest expiry, against the model, pct (DM)": {
+    "nearest expiry within 7 days": {
+     "O(one expiry)": [
+      5.19,
+      0.58
+     ],
+     "both": [
+      3.97,
+      1.99
+     ],
+     "O(one expiry), scale by days to expiry": [
+      4.73,
+      0.47
+     ],
+     "both, numbers by days to expiry": [
+      5.21,
+      1.42
+     ]
+    },
+    "8 to 21 days": {
+     "O(one expiry)": [
+      -4.24,
+      -0.55
+     ],
+     "both": [
+      1.9,
+      1.09
+     ],
+     "O(one expiry), scale by days to expiry": [
+      -3.7,
+      -0.6
+     ],
+     "both, numbers by days to expiry": [
+      1.64,
+      0.89
+     ]
+    },
+    "more than 21 days": {
+     "O(one expiry)": [
+      -13.2,
+      -1.82
+     ],
+     "both": [
+      0.95,
+      0.34
+     ],
+     "O(one expiry), scale by days to expiry": [
+      -13.25,
+      -1.81
+     ],
+     "both, numbers by days to expiry": [
+      1.06,
+      0.36
+     ]
+    }
+   }
+  }
+ },
+ "0.025": {
+  "breach on reaction days, pct": {
+   "the model": 2.53,
+   "O(one expiry)": 3.76,
+   "O+(one expiry)": 3.16,
+   "O(two expiries)": 3.45,
+   "O+(two expiries)": 3.05,
+   "both": 2.56
+  },
+  "breach on reaction days, GARCH-t, pct": 24.22,
+  "loss on reaction days against the model, pct (positive: lower than the model's)": {
+   "O(one expiry)": {
+    "pct": -0.83,
+    "DM": -0.26,
+    "points of GARCH-t's loss over all days of these firms": -0.035
+   },
+   "O+(one expiry)": {
+    "pct": -0.64,
+    "DM": -0.81,
+    "points of GARCH-t's loss over all days of these firms": -0.026
+   },
+   "O(two expiries)": {
+    "pct": -0.58,
+    "DM": -0.2,
+    "points of GARCH-t's loss over all days of these firms": -0.024
+   },
+   "O+(two expiries)": {
+    "pct": -0.61,
+    "DM": -0.83,
+    "points of GARCH-t's loss over all days of these firms": -0.025
+   },
+   "both": {
+    "pct": 2.28,
+    "DM": 2.78,
+    "points of GARCH-t's loss over all days of these firms": 0.095
+   }
+  },
+  "both against the best option form, pct of its loss": {
+   "pct": 3.08,
+   "DM": 1.83
+  },
+  "by period, loss of the best option form against the model, pct": {
+   "2016-2019": -1.22,
+   "2020-2024": -0.53
+  },
+  "by days to the nearest expiry, loss of the best option form and of both against the model, pct (reaction days)": {
+   "nearest expiry within 7 days": {
+    "reaction days": 7654,
+    "option form": 4.88,
+    "both": 3.59
+   },
+   "8 to 21 days": {
+    "reaction days": 3906,
+    "option form": -3.55,
+    "both": 1.4
+   },
+   "more than 21 days": {
+    "reaction days": 3612,
+    "option form": -10.57,
+    "both": 0.35
+   }
+  }
+ },
+ "0.01": {
+  "breach on reaction days, pct": {
+   "the model": 1.0,
+   "O(one expiry)": 1.59,
+   "O+(one expiry)": 1.34,
+   "O(two expiries)": 1.48,
+   "O+(two expiries)": 1.25,
+   "both": 1.01
+  },
+  "breach on reaction days, GARCH-t, pct": 18.88,
+  "loss on reaction days against the model, pct (positive: lower than the model's)": {
+   "O(one expiry)": {
+    "pct": -1.53,
+    "DM": -0.17,
+    "points of GARCH-t's loss over all days of these firms": -0.058
+   },
+   "O+(one expiry)": {
+    "pct": -0.48,
+    "DM": 0.14,
+    "points of GARCH-t's loss over all days of these firms": -0.018
+   },
+   "O(two expiries)": {
+    "pct": -1.28,
+    "DM": -0.28,
+    "points of GARCH-t's loss over all days of these firms": -0.049
+   },
+   "O+(two expiries)": {
+    "pct": -0.35,
+    "DM": 0.05,
+    "points of GARCH-t's loss over all days of these firms": -0.013
+   },
+   "both": {
+    "pct": 2.72,
+    "DM": 1.85,
+    "points of GARCH-t's loss over all days of these firms": 0.104
+   }
+  },
+  "both against the best option form, pct of its loss": {
+   "pct": 4.18,
+   "DM": 1.18
+  },
+  "by period, loss of the best option form against the model, pct": {
+   "2016-2019": -1.1,
+   "2020-2024": -1.85
+  },
+  "by days to the nearest expiry, loss of the best option form and of both against the model, pct (reaction days)": {
+   "nearest expiry within 7 days": {
+    "reaction days": 7654,
+    "option form": 5.19,
+    "both": 3.97
+   },
+   "8 to 21 days": {
+    "reaction days": 3906,
+    "option form": -4.24,
+    "both": 1.9
+   },
+   "more than 21 days": {
+    "reaction days": 3612,
+    "option form": -13.2,
+    "both": 0.95
+   }
+  }
+ }
+}

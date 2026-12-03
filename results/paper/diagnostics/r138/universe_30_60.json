@@ -1,0 +1,144 @@
+{
+ "universe": "S&P 500 firms of r107 that are among the 1,830 stocks, reaction days with standardized 10-, 30- and 60-day at-the-money implied volatilities at the previous close; fitted before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (F1-F4, written after the 31-firm run was seen and before this one)",
+ "pairs of maturities": [
+  "30/60"
+ ],
+ "firms matched": 425,
+ "firms used": 424,
+ "share of the matched firms' reaction days with the two implied volatilities": 0.9911,
+ "reaction days used, before 2016 / 2016-2024": [
+  17574,
+  15195
+ ],
+ "the option-implied announcement variance": {
+  "30/60": {
+   "share not positive": 0.0829,
+   "median relative to the model's J, before 2016 / 2016-2024": [
+    0.842,
+    0.792
+   ],
+   "rank correlation with the model's J, 2016-2024": 0.615,
+   "rank correlation with the squared surprise, 2016-2024": 0.281
+  },
+  "the model's J: rank correlation with the squared surprise, 2016-2024": 0.384
+ },
+ "numbers fitted before 2016": {
+  "O(30/60)": {
+   "s": 1.152,
+   "log-likelihood before 2016 less the model's": -3062.0
+  },
+  "O+(30/60)": {
+   "b": 2.783,
+   "s": 0.472,
+   "log-likelihood before 2016 less the model's": -734.6
+  },
+  "both": {
+   "pair": "30/60",
+   "a": 0.869,
+   "s": 0.159,
+   "log-likelihood before 2016 less the model's": 75.3
+  }
+ },
+ "pair with the highest likelihood before 2016": "30/60",
+ "mean squared standardized surprise on reaction days, before 2016 / 2016-2024": {
+  "the model": [
+   1.036,
+   0.983
+  ],
+  "O(30/60)": [
+   1.981,
+   1.782
+  ],
+  "O+(30/60)": [
+   1.05,
+   1.189
+  ],
+  "both": [
+   0.976,
+   0.954
+  ]
+ },
+ "log density per reaction day 2016-2024, less the model's": {
+  "O(30/60)": {
+   "difference": -0.1344,
+   "DM": -10.69
+  },
+  "O+(30/60)": {
+   "difference": -0.0535,
+   "DM": -9.43
+  },
+  "both": {
+   "difference": 0.0015,
+   "DM": 2.16
+  }
+ },
+ "0.025": {
+  "breach on reaction days, pct": {
+   "the model": 2.54,
+   "O(30/60)": 4.77,
+   "O+(30/60)": 3.49,
+   "both": 2.38
+  },
+  "breach on reaction days, GARCH-t, pct": 24.19,
+  "loss on reaction days against the model, pct (positive: lower than the model's)": {
+   "O(30/60)": {
+    "pct": -17.7,
+    "DM": -5.93,
+    "points of GARCH-t's loss over all days of these firms": -0.734
+   },
+   "O+(30/60)": {
+    "pct": -8.12,
+    "DM": -4.24,
+    "points of GARCH-t's loss over all days of these firms": -0.337
+   },
+   "both": {
+    "pct": 0.57,
+    "DM": 1.67,
+    "points of GARCH-t's loss over all days of these firms": 0.024
+   }
+  },
+  "both against the best option form, pct of its loss": {
+   "pct": 15.52,
+   "DM": 6.49
+  },
+  "by period, loss of the best option form against the model, pct": {
+   "2016-2019": -12.84,
+   "2020-2024": -21.4
+  }
+ },
+ "0.01": {
+  "breach on reaction days, pct": {
+   "the model": 1.0,
+   "O(30/60)": 2.74,
+   "O+(30/60)": 1.59,
+   "both": 0.87
+  },
+  "breach on reaction days, GARCH-t, pct": 18.85,
+  "loss on reaction days against the model, pct (positive: lower than the model's)": {
+   "O(30/60)": {
+    "pct": -28.32,
+    "DM": -5.44,
+    "points of GARCH-t's loss over all days of these firms": -1.078
+   },
+   "O+(30/60)": {
+    "pct": -10.73,
+    "DM": -2.88,
+    "points of GARCH-t's loss over all days of these firms": -0.408
+   },
+   "both": {
+    "pct": 0.94,
+    "DM": 2.08,
+    "points of GARCH-t's loss over all days of these firms": 0.036
+   }
+  },
+  "both against the best option form, pct of its loss": {
+   "pct": 22.8,
+   "DM": 5.88
+  },
+  "by period, loss of the best option form against the model, pct": {
+   "2016-2019": -20.86,
+   "2020-2024": -34.04
+  }
+ }
+}

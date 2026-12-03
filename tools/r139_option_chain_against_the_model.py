@@ -40,6 +40,17 @@
 # model (above 2.5), options are the better source for the size where they are liquid and the model is what a
 # forecaster has elsewhere. If the model beats every option form (beyond -2.5), the paper says so and says that the
 # earlier finding for large firms does not survive the current model. In every case the option forms use the date.
+#
+# ADDED AFTER THE RESULTS WERE SEEN (2026-12-03). The run showed the option forms level with the model on quantile
+# loss (0.8% and 0.6% higher at 2.5%, DM -0.3 and -0.2), behind it on log density (-2.8) and breached more often
+# (3.8% against 2.5%), and "both" ahead of the model by 2.3% (2.8) with 0.60 on J and 0.28 on the options. It also
+# showed that the nearest expiry is a median 22 calendar days away before 2016 and 7 days after, and that the
+# option form is 4.9% ahead of the model where the expiry is within 7 days and 10.6% behind where it is more than
+# 21 days away. One scale fitted before 2016 is therefore fitted mostly on monthly expiries and scored mostly on
+# weekly ones, which is not the best the options can do. Two things are added under the key "added after the
+# results were seen", with no prediction: Diebold-Mariano statistics for the three groups by days to the nearest
+# expiry, and the forms O and "both" with their numbers fitted before 2016 separately in each of the three groups
+# (three and six numbers).
 # Usage: python tools/r139_option_chain_against_the_model.py
 #        (needs r116rows.npz and r127rows_wide.npz under data/panels/crsp_universe/ and data/panels/sp500/optionm_chain.pkl)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -68,6 +79,18 @@ if __name__ == "__main__":
     PAR["both"] = {"estimate": best, "a": R(rb.x[0]), "s": R(rb.x[1]), "log-likelihood before 2016 less the model's": R(-rb.fun - ll(V["the model"], P), 1)}; OUT["numbers fitted before 2016"] = PAR; OUT["estimate with the higher likelihood before 2016"] = best; lg("fitted: %s" % json.dumps(PAR)); K = list(V); BO = "O(%s)" % best
     OUT["mean squared standardized surprise on reaction days, before 2016 / 2016-2024"] = {k: [R((e ** 2 / V[k])[P].mean()), R((e ** 2 / V[k])[Tm].mean())] for k in K}; OUT["log density per reaction day 2016-2024, less the model's"] = {k: {"difference": R((M.ldens(e, V[k], nn) - M.ldens(e, V["the model"], nn))[Tm].mean(), 4), "DM": dm(M.ldens(e, V[k], nn) - M.ldens(e, V["the model"], nn), Tm)} for k in K[1:]}
     fm = np.isin(nid, np.unique(nid[ri])) & te; Lg_all = {a: M.pin(y, mu0 + sig * M.tq(a, nu0), a)[fm].sum() for a in AL}; GR = (("nearest expiry within 7 days", T1 <= 7), ("8 to 21 days", (T1 > 7) & (T1 <= 21)), ("more than 21 days", T1 > 21))
+    G3 = np.where(T1 <= 7, 0, np.where(T1 <= 21, 1, 2)); VO = np.empty(len(ri)); VB = np.empty(len(ri)); A1 = Ap["one expiry"]; PG = {}
+    for g, (lab, m_) in enumerate(GR):
+        mp = P & m_; r1_ = optimize.minimize_scalar(lambda s: -ll(hh + s * A1, mp), bounds=(0.01, 20.0), method="bounded"); rb_ = optimize.minimize(lambda q: -ll(hh + q[0] * J + q[1] * A1, mp), [0.5, 0.3], method="L-BFGS-B", bounds=[(0.0, 5.0), (0.0, 20.0)]); VO[m_] = (hh + r1_.x * A1)[m_]; VB[m_] = (hh + rb_.x[0] * J + rb_.x[1] * A1)[m_]
+        PG[lab] = {"reaction days before 2016": int(mp.sum()), "O: s": R(r1_.x), "both: a": R(rb_.x[0]), "both: s": R(rb_.x[1])}
+    V["O(one expiry), scale by days to expiry"] = VO; V["both, numbers by days to expiry"] = VB; XK = list(V)[-2:]; ADD = {"numbers fitted before 2016 by days to the nearest expiry": PG, "mean squared standardized surprise on reaction days, before 2016 / 2016-2024": {k: [R((e ** 2 / V[k])[P].mean()), R((e ** 2 / V[k])[Tm].mean())] for k in XK},
+           "log density per reaction day 2016-2024, less the model's": {k: {"difference": R((M.ldens(e, V[k], nn) - M.ldens(e, V["the model"], nn))[Tm].mean(), 4), "DM": dm(M.ldens(e, V[k], nn) - M.ldens(e, V["the model"], nn), Tm)} for k in XK}}
+    for a in AL:
+        q = {k: mu[ri] + np.sqrt(V[k]) * M.tq(a, nn) for k in XK + ["the model", BO, "both"]}; L = {k: M.pin(y[ri], q[k], a) for k in q}; LM = L["the model"]
+        ADD[str(a)] = {"breach on reaction days, pct": {k: R(100 * (y[ri] <= q[k])[Tm].mean(), 2) for k in XK}, "loss on reaction days against the model, pct (positive: lower than the model's)": {k: {"pct": R(100 * (LM - L[k])[Tm].sum() / LM[Tm].sum(), 2), "DM": dm(LM - L[k], Tm), "points of GARCH-t's loss over all days of these firms": R(100 * (LM - L[k])[Tm].sum() / Lg_all[a], 3)} for k in XK},
+                       "both by days to expiry against the option form by days to expiry, pct of its loss": {"pct": R(100 * (L[XK[0]] - L[XK[1]])[Tm].sum() / L[XK[0]][Tm].sum(), 2), "DM": dm(L[XK[0]] - L[XK[1]], Tm)},
+                       "by days to the nearest expiry, against the model, pct (DM)": {lab: {k: [R(100 * (LM - L[k])[Tm & m_].sum() / LM[Tm & m_].sum(), 2), dm(LM - L[k], Tm & m_)] for k in (BO, "both") + tuple(XK)} for lab, m_ in GR}}
+    OUT["added after the results were seen"] = ADD; lg("added after: %s" % json.dumps(ADD)); K = [k for k in K]
     for a in AL:
         q = {k: mu[ri] + np.sqrt(V[k]) * M.tq(a, nn) for k in K}; L = {k: M.pin(y[ri], q[k], a) for k in K}; LM = L["the model"]; row = {"breach on reaction days, pct": {k: R(100 * (y[ri] <= q[k])[Tm].mean(), 2) for k in K}, "breach on reaction days, GARCH-t, pct": R(100 * (y[ri] <= mu0[ri] + sig[ri] * M.tq(a, nu0[ri]))[Tm].mean(), 2),
                "loss on reaction days against the model, pct (positive: lower than the model's)": {k: {"pct": R(100 * (LM - L[k])[Tm].sum() / LM[Tm].sum(), 2), "DM": dm(LM - L[k], Tm), "points of GARCH-t's loss over all days of these firms": R(100 * (LM - L[k])[Tm].sum() / Lg_all[a], 3)} for k in K[1:]},

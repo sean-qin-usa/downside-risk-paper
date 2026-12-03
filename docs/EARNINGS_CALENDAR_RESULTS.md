@@ -4421,3 +4421,110 @@ ordinary days repairs it without changing the loss or anything on the scheduled 
 to GARCH-t shows that unconditional coverage can be passed with the announcement failure intact. The model of the
 main tables keeps the Student-t quantile, and this is reported as a remedy for a limit and as one more piece of
 evidence that the usual backtests do not see the date.
+
+## 56. Option prices against the model (`tools/r138_options_against_the_model.py`, `tools/r139_option_chain_against_the_model.py`)
+
+Options price the date, so the announcement variance they imply at the close before a report is the natural rival
+to the model's. The earlier comparison (Section 9.3) was on 186 stocks and against the eight-announcement form.
+This one is against the model, on the S&P 500 firms of Section 25 that are among the 1,830 stocks, and it took two
+runs, because the first measured the options badly.
+
+**The first run (r138) and why it is not the answer.** It used OptionMetrics' standardized at-the-money options
+of 10, 30 and 60 calendar days and the term-structure formula of Dubinsky, Johannes, Kaeck and Seeger (2019) for
+each pair. Five predictions (O1 to O5) were committed first. The 10-day column turned out to be empty before 2010
+and present on under half of the days afterwards, so the run as written used 31 firms and 24% of the reaction days;
+I had looked at the columns' names and not at how full they were. A follow-up with the 30/60 pair alone, with four
+predictions (F1 to F4) written after the 31-firm run and before it, uses 424 firms and 99% of their reaction days.
+On those the option form loses to the model by a wide margin (table below). That result is about the measurement:
+standardized volatilities are interpolations between listed expiries, Section 9.3 had already found them too
+crude and replaced them by estimates from the chain itself, and I did not carry that over when r138 was written.
+
+**The second run (r139).** For every reaction day and the close before it, the two nearest listed expiries on or
+after the reaction day and, for each, the mean implied volatility of the call and the put with delta nearest 0.5
+(`code/panels/download_optionm_chain_sp500.py`; 98.9% of 33,100 reaction days have the nearest expiry and 97.3%
+two). Two estimates of the announcement variance: *one expiry*, the implied variance to the nearest expiry less
+the model's ordinary variance for the trading days to it; and *two expiries*, the term-structure formula with the
+actual expiries. The forms are those of r138: O puts one scale on the estimate, O+ adds an intercept in units of
+the firm's ordinary variance, and "both" is a J + s A with the model's J and the estimate that had the higher
+likelihood before 2016. Every number is fitted on reaction days before 2016 (17,005) and scored on those of 2016
+to 2024 (15,172), with the model's daily clock, mean and tail in every form. Five predictions (P1 to P5) were
+committed before the run.
+
+| 424 firms, reaction days of 2016 to 2024 | Breach, 2.5% / 1% | Loss against the model, 2.5% (DM) | 1% (DM) | Log density less the model's (DM) | Rank correlation with the squared surprise |
+|---|---|---|---|---|---|
+| GARCH-t | 24.2% / 18.9% | | | | |
+| The model | 2.53% / 1.00% | | | | 0.381 |
+| Standardized 30/60 (r138 follow-up), O | 4.77% / 2.74% | -17.7% (-5.9) | -28.3% (-5.4) | -0.134 (-10.7) | 0.281 |
+| Standardized 30/60, O+ | 3.49% / 1.59% | -8.1% (-4.2) | -10.7% (-2.9) | -0.054 (-9.4) | |
+| Standardized 30/60, both (a 0.87, s 0.16) | 2.38% / 0.87% | +0.6% (1.7) | +0.9% (2.1) | +0.0015 (2.2) | |
+| Chain, one expiry, O | 3.76% / 1.59% | -0.8% (-0.3) | -1.5% (-0.2) | -0.022 (-2.8) | 0.351 |
+| Chain, one expiry, O+ | 3.16% / 1.34% | -0.6% (-0.8) | -0.5% (0.1) | -0.016 (-3.4) | |
+| Chain, two expiries, O | 3.45% / 1.48% | -0.6% (-0.2) | -1.3% (-0.3) | -0.021 (-3.2) | 0.368 |
+| Chain, two expiries, O+ | 3.05% / 1.25% | -0.6% (-0.8) | -0.4% (0.1) | -0.015 (-3.8) | |
+| Chain, both (a 0.60, s 0.28, one expiry) | 2.56% / 1.01% | +2.3% (2.8) | +2.7% (1.9) | +0.0073 (3.5) | |
+
+A positive number in the loss columns is a lower loss than the model's on reaction days. The two blocks differ by
+2% of reaction days (15,195 and 15,172), and the model's own numbers are the same to the second decimal in both.
+
+| Chain estimates, by calendar days to the nearest expiry (2.5%, against the model; DM added after the results) | Reaction days | O, one expiry | Both |
+|---|---|---|---|
+| Within 7 days | 7,654 | +4.9% (1.4) | +3.6% (3.7) |
+| 8 to 21 days | 3,906 | -3.6% (-1.5) | +1.4% (0.5) |
+| More than 21 days | 3,612 | -10.6% (-2.4) | +0.4% (0.1) |
+
+What it shows.
+
+1. **How the options are measured decides the comparison.** On the same firms and nearly the same days, the
+   standardized 30/60-day pair is 17.7% behind the model and the chain's nearest expiry is 0.8% behind, which is
+   nothing (DM -0.3). The standardized estimate has a rank correlation of 0.28 with the squared surprise, the
+   chain's 0.35 to 0.37, the model's announcement variance 0.38. The r138 follow-up should not be cited as
+   evidence against option prices.
+2. **Measured from the chain, the options and the model are level on quantile loss, and the model is the better
+   calibrated of the two.** Each of the four option forms is within 0.4% to 1.5% of the model's loss at both
+   levels with no statistic beyond 0.9 in absolute value. On the log density the option forms are behind (DM -2.8
+   to -3.8), and their 2.5% VaR is breached on 3.1% to 3.8% of reaction days against the model's 2.53%. A
+   forecaster with past returns and the calendar is therefore not behind the market's own price of the announcement
+   on these 424 large firms, which is the firms for which that price is best.
+3. **Each carries something the other lacks.** The combination puts 0.60 on the model's announcement variance
+   and 0.28 on the options', is breached on 2.56% and 1.01% of reaction days, and lowers the model's loss by 2.3%
+   at 2.5% (DM 2.8) and 2.7% at 1% (1.9), with the log density higher (3.5). Over all days of these firms that is
+   0.10 points of GARCH-t's loss at both levels, against the 8 to 13 points that the date and the model are worth.
+   It beats the option form alone by 3.1% and 4.2%, which falls short of significance (DM 1.8 and 1.2).
+4. **The options help where an expiry is close.** The nearest listed expiry was a median 22 calendar days from
+   the close before the report until 2015 and is 7 days since, weekly options having spread. Where it is within a
+   week, half of the test days, the option form alone is 4.9% ahead of the model, not significantly (DM 1.4), and
+   the combination 3.6% ahead (3.7); where it is more than three weeks away the option form is 10.6% behind
+   (-2.4) and the combination adds nothing. Added after the results: fitting the numbers separately in the three
+   groups gives weights on the model of 0.33, 0.54 and 0.67 and on the options of 0.43, 0.35 and 0.23, and does
+   not improve on the pooled forms out of sample (the option form 1.1% behind the model, DM -0.6; the combination
+   2.7% ahead, DM 1.7, breached on 2.81%), so the pooled combination is the one to report.
+
+The grades.
+
+| | Prediction | Outcome |
+|---|---|---|
+| O1 | At least 400 firms and 85% of reaction days with the three standardized volatilities | **Fails**: 31 firms, 24% |
+| O2 | Each one-number form between 4% lower and 8% higher than the model's loss; best pair under 2.5; 30/60 the worst pair | On 31 firms: 6.2% and 7.7% higher hold, 10/60 **fails** (10.4%); the statistic holds (-1.2); 30/60 is not the worst (**fails**) |
+| O3 | Best pair breached on 2.0% to 3.4%; mean squared standardized surprise within 0.12 across periods | Holds (2.53%); **fails** narrowly (0.13) |
+| O4 | Both coefficients positive, a in 0.3 to 0.8, 1% to 5% better than the model (above 2.5) and better than the option form (above 2.5) | Positive; a **fails** (0.86); the gain **fails** (0.8%, DM 0.6); against the option form **fails** (7.9%, DM 1.9) |
+| O5 | "Both" ahead by 0.05 to 0.35 points over all days | **Fails** (0.03) |
+| F1 | 30/60 on 424 firms: 3% to 12% higher loss than the model's, beyond -2.5; with the intercept between 4% higher and 1% lower | **Fails** on the size (17.7%), the statistic holds (-5.9); the intercept form **fails** (8.1% higher) |
+| F2 | Breached on 2.5% to 4.0%; mean squared standardized surprise within 0.15 across periods | **Fails** (4.77%); **fails** (0.20) |
+| F3 | a in 0.6 to 0.95, s in 0.1 to 0.5; 0.2% to 2% better than the model (above 2); 4% to 12% better than the option form (above 2.5) | Holds (0.87, 0.16); the gain holds (0.6%) and its statistic **fails** (1.7); against the option form the size **fails** (15.5%) and the statistic holds (6.5) |
+| F4 | "Both" ahead by 0.01 to 0.08 points over all days | Holds (0.024) |
+| P1 | Chain, one expiry: between 6% higher and 4% lower than the model's, under 2.5; two expiries 3% to 15% higher (beyond -2); one expiry has the higher likelihood before 2016 | Holds (0.8% higher, -0.3); two expiries **fails** in the options' favour (0.6% higher, -0.2); holds |
+| P2 | One expiry breached on 2.0% to 3.6%; mean squared standardized surprise within 0.15 across periods | **Fails** narrowly (3.76%); holds (0.06) |
+| P3 | Rank correlation of the one-expiry estimate with the squared surprise 0.33 to 0.42 | Holds (0.351) |
+| P4 | a in 0.3 to 0.8, s positive; 1% to 5% better than the model (above 2.5); better than the option form (above 2.5) | Holds (0.60, 0.28); holds (2.3%, DM 2.8); against the option form **fails** (3.1%, DM 1.8) |
+| P5 | "Both" ahead by 0.04 to 0.25 points over all days | Holds (0.095) |
+
+**Reading.** By the rule written before the runs, P4 holding means the paper says that for firms with liquid
+options the option-implied announcement variance adds to the model's and neither replaces the other. Two things
+qualify that. The gain is 2.3% of the reaction-day loss and a tenth of a point over all days, significant at 2.5%
+and on the log density and not at 1%; and it comes from the days with a listed expiry within a week. The sentence
+of Section 9.3 that options are the better source for the largest firms, with a weight of 0.9 in the combination,
+was against the eight-announcement form and does not survive the model, which takes 0.60. What does survive is
+that the date is needed either way: every option form here is evaluated the evening before a known reaction day.
+The firms are S&P 500 members with a return on every day from 2005 to 2024, so they are large and they are
+survivors, and nothing here speaks for firms with thin options, where Section 9.3 found the option-implied
+variance 24% worse than the firm's own history.
