@@ -3880,8 +3880,8 @@ firms was seen first and is disclosed in the script header.
 | All thirteen | 5,882 | 13.4% | 2.77% / 4.19% | 2.84% (14.7) / 4.21% | 3.64% | 2.40% | 2.40% | | |
 
 **The shortfall of the firm-only form is not a US fact, and the level removes it abroad as well.** With the
-firm-only form the 2.5% VaR is breached on 3.64% of reaction days pooled (1.50% at 1%) and on more than 3.2% in
-twelve of the thirteen countries; the mean squared surprise on reaction days is 1.30. With the level and the scale
+firm-only form the 2.5% VaR is breached on 3.64% of reaction days pooled (1.50% at 1%) and on more than 2.9% in
+twelve of the thirteen countries (India is the exception, at 2.33%); the mean squared surprise on reaction days is 1.30. With the level and the scale
 term the pooled rates are 2.40% and 0.89% and the mean square is 1.01, and the rate is closer to 2.5% in twelve
 countries. It is not uniformly right: the model over-covers in India (1.61%), Japan (1.80%) and Sweden (1.97%),
 and is still breached too often in Taiwan (3.50%) and China (3.16%), a range of 1.6% to 3.5% across countries
@@ -3892,8 +3892,9 @@ the pooled breach rate is 2.40% and the loss differs from the country-by-country
 GARCH-t's loss at 2.5% (DM -1.1) and 0.011 at 1% (DM -1.5). Where the announcement matters the country's own
 estimate of gamma is close to the US one: between 0.21 and 0.62 in the ten countries above China in the table,
 0.37 to 0.48 in six of them. The level's half-life is shorter than in the United States (40 to 90 announcements in
-nine of those ten against 165), as it should be if it tracks calendar time: these countries have a tenth to a
-half as many firms reporting per season. In China, Korea and Taiwan the announcement day carries little excess
+nine of those ten against 165). Fewer firms report per season in most of these countries, which would shorten a
+half-life counted in announcements, but Japan has nearly as many firms as the US sample and a half-life of 52, so
+that is not the whole reason and we do not have one. In China, Korea and Taiwan the announcement day carries little excess
 variance and the two numbers are not identified (a negative exponent in China, a half-life of six announcements
 in Korea, no level in Taiwan).
 
