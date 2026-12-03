@@ -1,0 +1,186 @@
+{
+ "note": "every model estimated again at the end of each year 2015-2023 on all data to that date (expanding window); each year's forecasts from the parameters of the year before; predictions U1-U4 in the script header",
+ "scored_rows": 3701370,
+ "universe_numbers_by_forecast_year": {
+  "2016": {
+   "theta": 4.47,
+   "a": 0.131,
+   "b": 0.847,
+   "kappa_1": 1.8,
+   "median nu, the model": 5.676,
+   "median nu, GARCH-t": 4.309
+  },
+  "2017": {
+   "theta": 4.75,
+   "a": 0.124,
+   "b": 0.858,
+   "kappa_1": 1.82,
+   "median nu, the model": 5.597,
+   "median nu, GARCH-t": 4.256
+  },
+  "2018": {
+   "theta": 5.07,
+   "a": 0.119,
+   "b": 0.866,
+   "kappa_1": 1.89,
+   "median nu, the model": 5.502,
+   "median nu, GARCH-t": 4.149
+  },
+  "2019": {
+   "theta": 5.36,
+   "a": 0.119,
+   "b": 0.866,
+   "kappa_1": 1.93,
+   "median nu, the model": 5.476,
+   "median nu, GARCH-t": 4.104
+  },
+  "2020": {
+   "theta": 5.58,
+   "a": 0.116,
+   "b": 0.87,
+   "kappa_1": 1.97,
+   "median nu, the model": 5.492,
+   "median nu, GARCH-t": 4.095
+  },
+  "2021": {
+   "theta": 4.94,
+   "a": 0.115,
+   "b": 0.871,
+   "kappa_1": 1.95,
+   "median nu, the model": 5.395,
+   "median nu, GARCH-t": 4.116
+  },
+  "2022": {
+   "theta": 4.93,
+   "a": 0.112,
+   "b": 0.874,
+   "kappa_1": 1.95,
+   "median nu, the model": 5.46,
+   "median nu, GARCH-t": 4.152
+  },
+  "2023": {
+   "theta": 4.96,
+   "a": 0.108,
+   "b": 0.877,
+   "kappa_1": 1.96,
+   "median nu, the model": 5.529,
+   "median nu, GARCH-t": 4.196
+  },
+  "2024": {
+   "theta": 5.14,
+   "a": 0.106,
+   "b": 0.879,
+   "kappa_1": 1.98,
+   "median nu, the model": 5.524,
+   "median nu, GARCH-t": 4.176
+  }
+ },
+ "0.025": {
+  "gain_over_garch_t_pct": {
+   "GARCH-t with two multiples per stock": {
+    "gain": 7.89,
+    "DM": 14.25
+   },
+   "the model": {
+    "gain": 8.17,
+    "DM": 14.66
+   }
+  },
+  "the model over the two-multiple GARCH-t": {
+   "points_of_garch_t_loss": 0.28,
+   "DM": 4.41
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.5,
+    "reaction days": 22.35,
+    "day after": 4.56,
+    "ordinary days": 2.15
+   },
+   "GARCH-t with two multiples per stock": {
+    "all days": 2.62,
+    "reaction days": 4.19,
+    "day after": 3.14,
+    "ordinary days": 2.58
+   },
+   "the model": {
+    "all days": 2.61,
+    "reaction days": 3.63,
+    "day after": 3.19,
+    "ordinary days": 2.59
+   }
+  },
+  "share_of_stocks_rejected_at_5pct_asymptotic": {
+   "GARCH-t": {
+    "unconditional coverage": 0.185,
+    "conditional coverage": 0.216,
+    "date terms": 0.874
+   },
+   "GARCH-t with two multiples per stock": {
+    "unconditional coverage": 0.212,
+    "conditional coverage": 0.206,
+    "date terms": 0.178
+   },
+   "the model": {
+    "unconditional coverage": 0.217,
+    "conditional coverage": 0.223,
+    "date terms": 0.137
+   }
+  },
+  "stocks_tested": 1830
+ },
+ "0.01": {
+  "gain_over_garch_t_pct": {
+   "GARCH-t with two multiples per stock": {
+    "gain": 12.8,
+    "DM": 14.02
+   },
+   "the model": {
+    "gain": 13.1,
+    "DM": 14.3
+   }
+  },
+  "the model over the two-multiple GARCH-t": {
+   "points_of_garch_t_loss": 0.3,
+   "DM": 3.98
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.07,
+    "day after": 1.82,
+    "ordinary days": 0.78
+   },
+   "GARCH-t with two multiples per stock": {
+    "all days": 1.08,
+    "reaction days": 2.02,
+    "day after": 1.32,
+    "ordinary days": 1.06
+   },
+   "the model": {
+    "all days": 1.07,
+    "reaction days": 1.64,
+    "day after": 1.37,
+    "ordinary days": 1.06
+   }
+  },
+  "share_of_stocks_rejected_at_5pct_asymptotic": {
+   "GARCH-t": {
+    "unconditional coverage": 0.163,
+    "conditional coverage": 0.14,
+    "date terms": 0.884
+   },
+   "GARCH-t with two multiples per stock": {
+    "unconditional coverage": 0.217,
+    "conditional coverage": 0.181,
+    "date terms": 0.202
+   },
+   "the model": {
+    "unconditional coverage": 0.221,
+    "conditional coverage": 0.186,
+    "date terms": 0.165
+   }
+  },
+  "stocks_tested": 1830
+ }
+}

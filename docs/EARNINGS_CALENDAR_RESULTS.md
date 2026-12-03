@@ -3361,9 +3361,42 @@ of Sections 29 and 39 therefore stand nearly unchanged with simulated critical v
 The date test rejects GARCH-t for 85% to 87% of stocks and the model for 13% to 14%, and the announcement clock is
 what takes a per-stock two-multiple GARCH-t from 20% to 24% down to that. And the model is rejected for more
 stocks than a correct model would be on every test: about a quarter under unconditional coverage, as GARCH-t is.
-That is misspecification, not the tests' size; whether it is the nine-year freeze of the parameters is what the
-run of 42.4 asks. (Here a date statistic that is undefined because a series has no breach counts as no rejection;
+That is misspecification, not the tests' size; 42.4 asks whether it is the nine-year freeze of the parameters, and
+finds that it is not. (Here a date statistic that is undefined because a series has no breach counts as no rejection;
 Sections 29 and 39 left such stocks out, which moves the shares by a few tenths.)
+
+### 42.4 Parameters updated every year
+
+Added after 42.1 (for 2015 and 2012), 42.2 and 42.3 were seen; predictions U1 to U4 were written before it ran. In
+every earlier result the parameters of every model are frozen at the end of 2015 for nine years. Here GARCH-t, the
+per-stock two-multiple GARCH-t and the model are estimated again at the end of each year from 2015 to 2023 on all
+data to that date, and each year's forecasts come from the parameters of the year before (3.70 million scored
+rows, the same as Section 39).
+
+| 2016 to 2024, parameters updated yearly (frozen in 2015 in parentheses) | GARCH-t | Two multiples per stock | The model |
+|---|---|---|---|
+| Gain over GARCH-t at 2.5% | | 7.89% (7.80%) | 8.17% (8.24%) |
+| Gain over GARCH-t at 1% | | 12.80% (12.60%) | 13.10% (13.14%) |
+| Breached on reaction days, 2.5% | 22.35% (22.27%) | 4.19% (4.87%) | 3.63% (3.67%) |
+| Breached on reaction days, 1% | 17.07% (17.03%) | 2.02% (2.52%) | 1.64% (1.66%) |
+| Breached on the day after, 2.5% | 4.56% (4.59%) | 3.14% (3.37%) | 3.19% (3.42%) |
+| Breached on ordinary days, 2.5% | 2.15% (2.11%) | 2.58% (2.52%) | 2.59% (2.53%) |
+| Rejected, unconditional coverage, 2.5% / 1% | 18.5% / 16.3% (22.4% / 19.2%) | 21.2% / 21.7% | 21.7% / 22.1% (25.1% / 25.6%) |
+| Rejected, date terms, 2.5% / 1% | 87.4% / 88.4% (87.6% / 88.0%) | 17.8% / 20.2% | 13.7% / 16.5% (15.8% / 17.9%) |
+
+The model is ahead of the updated two-multiple GARCH-t by 0.28 points at 2.5% (DM 4.4) and 0.30 at 1% (DM 4.0).
+The universe numbers drift as the window grows: theta from 4.47 (forecasts for 2016) to 5.58 (2020) and 5.14
+(2024), kappa_1 from 1.80 to 1.98, the persistence of the announcement clock between 0.978 and 0.986.
+
+The freeze is not the explanation. Updating every year leaves the gains where they were, does not give GARCH-t the
+date (22.4% of reaction days), and leaves the model's own miscalibration almost untouched: 3.63% of reaction days
+against 3.67%, and rejection under unconditional coverage for 22% of stocks against 25%. An expanding window moves
+theta by 15% while the variance ratio of reaction days rose by 37%, so it adapts too slowly to matter, and the
+model was already breached on 2.83% of reaction days inside its estimation sample. What does improve with updating
+is the per-stock two-multiple GARCH-t, whose multiples are estimated on about 40 announcements per stock (4.19%
+against 4.87%), which halves the model's lead over it. Why the model's VaR is breached on about 3.6% of reaction
+days at a nominal 2.5% is not explained by anything in this section: not the tail shape, not the tests' size,
+not the freeze.
 
 | | Prediction | Result |
 |---|---|---|
@@ -3378,7 +3411,12 @@ Sections 29 and 39 left such stocks out, which moves the shares by a few tenths.
 | Z1 | True size of the date test 7% to 15% at 2.5% and 8% to 20% at 1%; unconditional coverage 4% to 7%; conditional 3% to 9% | The date test at 2.5% **fails** on the low side (6.0%); the rest holds |
 | Z2 | With simulated critical values the date test rejects GARCH-t for at least 80% and the model for 8% to 20%; the model under unconditional coverage 18% to 28% | Holds |
 | Z3 | The model with the tail of 42.2 is rejected by the date test for 1 to 5 points fewer stocks | Holds (1.4 and 1.3) |
+| U1 | Updated yearly, GARCH-t is breached on 20% to 24% of reaction days at 2.5% and 15% to 19% at 1% | Holds (22.35%, 17.07%) |
+| U2 | The model gains 7.5% to 9.5% and 12% to 15%, and is ahead of the updated two-multiple GARCH-t by 0.3 to 0.8 points (DM above 4) | The gains hold (8.17%, 13.10%). The lead **fails** narrowly (0.28 and 0.30; DM 4.4 and 4.0) |
+| U3 | The model's reaction-day breach rate falls to 2.8% to 3.4% at 2.5% and 1.2% to 1.5% at 1%; the day after to 2.7% to 3.2% | **Fails** on reaction days (3.63%, 1.64%). Holds for the day after (3.19%) |
+| U4 | Unconditional coverage rejects 8% to 16% of stocks for GARCH-t and for the model; the date test rejects GARCH-t for at least 80% and the model for 7% to 13% | **Fails** for unconditional coverage (18.5% and 21.7%) and narrowly for the model's date test (13.7%). Holds for GARCH-t's date test (87.4%) |
 
 The failures have one reading. I expected the model's shortfall on the announcement day to be a matter of tail
-shape and of tests that over-reject in short samples. Neither is so: a common tail parameter is rejected by the
-estimation sample itself, and the tests are close to nominal size.
+shape, of tests that over-reject in short samples, or of parameters frozen for nine years. None is so: a common
+tail parameter is rejected by the estimation sample itself, the tests are close to nominal size, and yearly
+updating changes almost nothing. The shortfall is unexplained.
