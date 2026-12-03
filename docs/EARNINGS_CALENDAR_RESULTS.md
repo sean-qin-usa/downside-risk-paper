@@ -3470,6 +3470,29 @@ model. The model keeps its Student-t quantile; the extreme-value tail is reporte
 The one failure is on the side of the benchmark: at 1% a tail estimated from the data is worth 0.44 points of
 GARCH-t's loss more than the Student-t inside the model, where I expected at most 0.3.
 
+### 43.1 The same with the model of Section 45 (second mode, `R125_ROWS=r127rows_wide.npz`)
+
+Run on 3 December after Sections 45 and 47, so that the design "GARCH-EVT with the date" uses the model with the
+common level. Predictions E6 to E8 were committed before the run.
+
+| 2016 to 2024 | The model (Student-t) | The model with an extreme-value tail |
+|---|---|---|
+| Gain over GARCH-t, 2.5% / 1% | 8.42% / 13.36% | 8.62% / 13.83% |
+| Breached on reaction days, 2.5% / 1% | 2.54% / 1.00% | 2.67% / 1.09% |
+| Breached on ordinary days, 2.5% / 1% | 2.54% / 1.05% | 2.64% / 1.11% |
+
+The date adds 8.40% (DM 14.4) and 13.54% (DM 14.6) of GARCH-EVT's own loss. Inside the model the extreme-value
+tail lowers quantile loss by 0.22% at 2.5% (DM 2.6) and 0.54% at 1% (DM 3.2), on ordinary days only (0.25% and
+0.59%, DM 2.9 and 3.4); on reaction days the difference is -0.07% (DM -0.8) and 0.12% (DM -0.7), and on the day
+after -0.41% and -0.63%. In the joint loss the two tails cannot be told apart (DM 1.9 and 1.8). The median tail
+index is 0.148 on GARCH-t's residuals and 0.062 on the model's surprises.
+
+| | Prediction | Result |
+|---|---|---|
+| E6 | Inside the model the extreme-value tail lowers loss by 0.1% to 0.4% at 2.5% and 0.3% to 0.7% at 1% over all days, and not on reaction days | Holds (0.22%, 0.54%; reaction days DM -0.8 and -0.7) |
+| E7 | Joint loss: DM of the extreme-value tail over the Student-t under 2.5 at both levels | Holds (1.9, 1.8) |
+| E8 | With the extreme-value tail the model is breached on 2.3% to 2.9% of reaction days at 2.5% | Holds (2.67%) |
+
 ## 44. Where the model's shortfall on reaction days comes from (`tools/r126_reaction_day_shortfall.py`)
 
 Section 42 left one thing unexplained: the model's 2.5% VaR is breached on 3.67% of reaction days in 2016 to 2024
@@ -3828,3 +3851,65 @@ not read more into it; it is recorded as a failed prediction.
 | B3 | Hedged: with the model the gain at 2.5% is higher than with the fixed ratio at every size from 10 to 200, by 0.1 to 1.2 points | The direction holds at every size; the size **fails** at 20 names (1.67 points) |
 | B4 | Hedged: the model gains at least as much as the firm-only form at four or more of the sizes 10 to 200, difference under 0.4 points at each | Holds (four of five; -0.11 to +0.28) |
 | B5 | Hedged, heaviest 5% of days: with the model the VaR is breached on 2.0% to 3.6% of them at every size from 10 to 200 | **Fails** (1.84%, 2.11%, 1.73%, 1.49%, 2.21%) |
+
+## 49. The model outside the United States (`tools/r129_international_model.py`)
+
+Section 38 measured the calendar in thirteen other markets with two pooled multiples per country. Here each
+country gets the model, estimated on its own data to the end of 2015 by the stages of Sections 39 and 45, with
+Section 38's firms and its timed reaction-day rule: GARCH-t, the firm-only form, the model (common level and
+scale term, daily clocks re-estimated), and the model with the two new numbers fixed at their US values (gamma
+0.471, lambda 0.0042) so that nothing new is chosen abroad. 5,882 firms, 167,427 reaction days in 2016 to 2024; no
+firm was dropped for a failed fit. Predictions Q1 to Q7 were committed before the run; a code test on 40 Swiss
+firms was seen first and is disclosed in the script header.
+
+| 2016 to 2024 | Stocks | GARCH-t breach, reaction days, 2.5% | Firm-only form: gain 2.5% / 1% | The model: gain 2.5% (DM) / 1% | Breach on reaction days at 2.5%: firm-only | the model | US numbers | gamma | Half-life of the level |
+|---|---|---|---|---|---|---|---|---|---|
+| Sweden | 121 | 21.9% | 7.61% / 11.35% | 7.72% (10.0) / 11.35% | 3.40% | 1.97% | 2.07% | 0.21 | 87 |
+| Japan | 1,670 | 20.5% | 6.70% / 10.03% | 6.85% (11.5) / 10.03% | 3.97% | 1.80% | 1.82% | 0.48 | 52 |
+| United Kingdom | 281 | 20.4% | 3.03% / 4.96% | 3.14% (11.5) / 5.08% | 4.66% | 2.80% | 2.92% | 0.37 | 51 |
+| Australia | 142 | 19.6% | 3.14% / 5.24% | 3.35% (6.6) / 5.51% | 5.72% | 2.92% | 3.22% | 0.62 | 56 |
+| Switzerland | 105 | 18.2% | 2.85% / 4.53% | 2.96% (8.9) / 4.61% | 4.58% | 2.65% | 2.96% | 0.32 | 41 |
+| France | 193 | 15.5% | 2.62% / 4.09% | 2.65% (8.4) / 4.09% | 4.45% | 2.68% | 2.77% | 0.44 | 40 |
+| Germany | 202 | 12.4% | 1.96% / 2.82% | 2.00% (10.9) / 2.85% | 3.69% | 2.69% | 2.80% | 0.43 | 68 |
+| Hong Kong | 168 | 12.1% | 1.56% / 2.37% | 1.61% (9.0) / 2.40% | 3.23% | 2.88% | 2.88% | 0.47 | 198 |
+| India | 570 | 11.1% | 1.84% / 2.32% | 1.82% (12.5) / 2.25% | 2.33% | 1.61% | 1.60% | 0.45 | 88 |
+| Italy | 125 | 9.6% | 1.43% / 2.18% | 1.61% (7.5) / 2.43% | 3.90% | 2.52% | 2.75% | 0.59 | 69 |
+| China | 1,247 | 6.7% | 0.38% / 0.56% | 0.41% (6.3) / 0.59% | 3.66% | 3.16% | 3.38% | not identified | |
+| Taiwan | 507 | 6.3% | 0.51% / 0.79% | 0.53% (9.3) / 0.76% | 3.70% | 3.50% | 2.77% | 0.52 | none (lambda 0) |
+| Korea | 551 | 5.7% | 0.50% / 0.68% | 0.52% (9.8) / 0.74% | 2.98% | 2.47% | 2.35% | 0.48 | 6 |
+| All thirteen | 5,882 | 13.4% | 2.77% / 4.19% | 2.84% (14.7) / 4.21% | 3.64% | 2.40% | 2.40% | | |
+
+**The shortfall of the firm-only form is not a US fact, and the level removes it abroad as well.** With the
+firm-only form the 2.5% VaR is breached on 3.64% of reaction days pooled (1.50% at 1%) and on more than 3.2% in
+twelve of the thirteen countries; the mean squared surprise on reaction days is 1.30. With the level and the scale
+term the pooled rates are 2.40% and 0.89% and the mean square is 1.01, and the rate is closer to 2.5% in twelve
+countries. It is not uniformly right: the model over-covers in India (1.61%), Japan (1.80%) and Sweden (1.97%),
+and is still breached too often in Taiwan (3.50%) and China (3.16%), a range of 1.6% to 3.5% across countries
+where the firm-only form's was 2.3% to 5.7%.
+
+**The two numbers estimated in the United States work abroad.** With gamma and lambda fixed at their US values
+the pooled breach rate is 2.40% and the loss differs from the country-by-country estimate by 0.006 points of
+GARCH-t's loss at 2.5% (DM -1.1) and 0.011 at 1% (DM -1.5). Where the announcement matters the country's own
+estimate of gamma is close to the US one: between 0.21 and 0.62 in the ten countries above China in the table,
+0.37 to 0.48 in six of them. The level's half-life is shorter than in the United States (40 to 90 announcements in
+nine of those ten against 165), as it should be if it tracks calendar time: these countries have a tenth to a
+half as many firms reporting per season. In China, Korea and Taiwan the announcement day carries little excess
+variance and the two numbers are not identified (a negative exponent in China, a half-life of six announcements
+in Korea, no level in Taiwan).
+
+**In loss the level is worth less abroad than in the United States, and nothing at 1%.** It lowers the pooled loss
+by 0.071 points of GARCH-t's at 2.5% (DM 5.4; 0.17 in the United States), positive in twelve countries, and by
+0.023 at 1% (DM 1.6), where it is negative in India (-0.07, DM -3.6) and zero in Japan. The model's gain over
+GARCH-t is 2.84% and 4.21% pooled, against 2.4% at 2.5% for the two pooled multiples of Section 38: 7.7% in
+Sweden and 6.9% in Japan, 3.0% to 3.4% in the United Kingdom, Australia and Switzerland, and about half a percent
+in China, Taiwan and Korea.
+
+| | Prediction | Result |
+|---|---|---|
+| Q1 | (check) Pooled, GARCH-t is breached on 12.5% to 14.5% of reaction days at 2.5% and 8.0% to 9.7% at 1% | Holds (13.39%, 8.81%) |
+| Q2 | Pooled, the firm-only form gains 2.6% to 3.4% at 2.5% and 3.9% to 5.2% at 1% | Holds (2.77%, 4.19%) |
+| Q3 | Pooled, the firm-only form is breached on 3.3% to 4.8% of reaction days at 2.5% and 1.3% to 2.0% at 1%; above 4% in each of Japan, the United Kingdom and Sweden | The pooled part holds (3.64%, 1.50%). The country part **fails**: United Kingdom 4.66%, Japan 3.97%, Sweden 3.40% |
+| Q4 | With the level and the scale term the pooled rate is 2.3% to 3.1% at 2.5% and 0.90% to 1.35% at 1%, and closer to 2.5% than the firm-only form's in at least 10 countries | Holds at 2.5% (2.40%) and for the count (12 of 13); **fails** narrowly at 1% (0.89%) |
+| Q5 | It lowers the pooled loss by 0.05 to 0.30 points at 2.5% and 0.08 to 0.40 at 1%, DM above 3, and lowers the loss at 2.5% in at least 10 countries | Holds at 2.5% (0.071, DM 5.4; 12 of 13); **fails** at 1% (0.023, DM 1.6) |
+| Q6 | gamma between 0.2 and 0.8 and half-life between 50 and 600 announcements in at least 9 countries | **Fails**: 8 of 13. gamma is in the range in 12; the half-life is 40 and 41 in France and Switzerland and is not identified in China, Korea and Taiwan |
+| Q7 | With the US numbers the pooled rate is 2.3% to 3.2% at 2.5% and the pooled loss within 0.05 points of the country-by-country estimate | Holds (2.40%; 0.006 and 0.011 points) |
