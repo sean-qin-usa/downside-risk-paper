@@ -1,0 +1,510 @@
+{
+ "universe": "the 1,830 stocks of r116; every form estimated on days before 2016 and scored on 2016-2024",
+ "predictions_written_before_run": "see the script header (R1-R6)",
+ "stocks": 1830,
+ "stock-days before 2016 in the pooled fits": 4699094,
+ "stock-days scored": 3701370,
+ "tree settings": {
+  "max_iter": 250,
+  "max_depth": 3,
+  "learning_rate": 0.06
+ },
+ "inputs": [
+  "logsig",
+  "zl1",
+  "absz5",
+  "zstd21",
+  "fracdn5"
+ ],
+ "calendar inputs": [
+  "r0",
+  "r1",
+  "ds"
+ ],
+ "0.025": {
+  "gain over GARCH-t, all days, pct (DM)": {
+   "the model": [
+    8.42,
+    14.89
+   ],
+   "trees": [
+    2.07,
+    9.03
+   ],
+   "trees, calendar inputs": [
+    8.61,
+    15.28
+   ],
+   "trees on the robust scale": [
+    2.8,
+    12.08
+   ],
+   "trees on the robust scale, calendar inputs": [
+    9.31,
+    17.63
+   ],
+   "trees on the model's scale": [
+    9.71,
+    17.64
+   ],
+   "trees on the model's scale, calendar inputs": [
+    9.56,
+    15.66
+   ]
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "days after": 4.59,
+    "ordinary days": 2.11
+   },
+   "the model": {
+    "all days": 2.56,
+    "reaction days": 2.54,
+    "days after": 3.46,
+    "ordinary days": 2.54
+   },
+   "trees": {
+    "all days": 2.66,
+    "reaction days": 22.7,
+    "days after": 4.5,
+    "ordinary days": 2.31
+   },
+   "trees, calendar inputs": {
+    "all days": 2.63,
+    "reaction days": 4.58,
+    "days after": 3.13,
+    "ordinary days": 2.59
+   },
+   "trees on the robust scale": {
+    "all days": 2.68,
+    "reaction days": 22.79,
+    "days after": 4.56,
+    "ordinary days": 2.33
+   },
+   "trees on the robust scale, calendar inputs": {
+    "all days": 2.65,
+    "reaction days": 4.63,
+    "days after": 3.08,
+    "ordinary days": 2.61
+   },
+   "trees on the model's scale": {
+    "all days": 2.66,
+    "reaction days": 3.47,
+    "days after": 3.8,
+    "ordinary days": 2.63
+   },
+   "trees on the model's scale, calendar inputs": {
+    "all days": 2.66,
+    "reaction days": 2.81,
+    "days after": 3.24,
+    "ordinary days": 2.65
+   }
+  },
+  "against the model, pct of the model's loss (DM); positive: lower loss than the model's": {
+   "trees": {
+    "all days": [
+     -6.93,
+     -9.9
+    ],
+    "reaction days": [
+     -164.68,
+     -21.75
+    ],
+    "days after": [
+     -2.96,
+     -2.15
+    ],
+    "ordinary days": [
+     0.86,
+     2.41
+    ]
+   },
+   "trees, calendar inputs": {
+    "all days": [
+     0.21,
+     0.5
+    ],
+    "reaction days": [
+     -15.67,
+     -7.07
+    ],
+    "days after": [
+     1.22,
+     -0.51
+    ],
+    "ordinary days": [
+     0.98,
+     2.41
+    ]
+   },
+   "trees on the robust scale": {
+    "all days": [
+     -6.13,
+     -9.2
+    ],
+    "reaction days": [
+     -165.04,
+     -21.9
+    ],
+    "days after": [
+     -1.36,
+     -1.33
+    ],
+    "ordinary days": [
+     1.69,
+     5.96
+    ]
+   },
+   "trees on the robust scale, calendar inputs": {
+    "all days": [
+     0.97,
+     3.49
+    ],
+    "reaction days": [
+     -15.99,
+     -6.89
+    ],
+    "days after": [
+     3.23,
+     1.23
+    ],
+    "ordinary days": [
+     1.77,
+     6.41
+    ]
+   },
+   "trees on the model's scale": {
+    "all days": [
+     1.42,
+     6.55
+    ],
+    "reaction days": [
+     -0.47,
+     -1.08
+    ],
+    "days after": [
+     0.35,
+     -0.51
+    ],
+    "ordinary days": [
+     1.53,
+     7.02
+    ]
+   },
+   "trees on the model's scale, calendar inputs": {
+    "all days": [
+     1.25,
+     3.25
+    ],
+    "reaction days": [
+     0.72,
+     -0.01
+    ],
+    "days after": [
+     1.49,
+     -0.01
+    ],
+    "ordinary days": [
+     1.27,
+     3.24
+    ]
+   }
+  },
+  "calendar inputs, points of GARCH-t's loss (DM)": {
+   "trees": [
+    6.54,
+    12.82
+   ],
+   "trees on the robust scale": [
+    6.51,
+    12.93
+   ],
+   "trees on the model's scale": [
+    -0.15,
+    -0.63
+   ]
+  },
+  "gain over GARCH-t by kind of day, pct": {
+   "the model": {
+    "reaction days": 61.5,
+    "days after": 4.05,
+    "ordinary days": 1.76
+   },
+   "trees": {
+    "reaction days": -1.9,
+    "days after": 1.2,
+    "ordinary days": 2.6
+   },
+   "trees, calendar inputs": {
+    "reaction days": 55.47,
+    "days after": 5.22,
+    "ordinary days": 2.72
+   },
+   "trees on the robust scale": {
+    "reaction days": -2.04,
+    "days after": 2.74,
+    "ordinary days": 3.42
+   },
+   "trees on the robust scale, calendar inputs": {
+    "reaction days": 55.34,
+    "days after": 7.15,
+    "ordinary days": 3.49
+   },
+   "trees on the model's scale": {
+    "reaction days": 61.32,
+    "days after": 4.38,
+    "ordinary days": 3.26
+   },
+   "trees on the model's scale, calendar inputs": {
+    "reaction days": 61.78,
+    "days after": 5.47,
+    "ordinary days": 3.01
+   }
+  }
+ },
+ "0.01": {
+  "gain over GARCH-t, all days, pct (DM)": {
+   "the model": [
+    13.36,
+    14.75
+   ],
+   "trees": [
+    2.44,
+    5.77
+   ],
+   "trees, calendar inputs": [
+    13.97,
+    14.12
+   ],
+   "trees on the robust scale": [
+    3.38,
+    11.54
+   ],
+   "trees on the robust scale, calendar inputs": [
+    14.7,
+    16.97
+   ],
+   "trees on the model's scale": [
+    15.15,
+    16.59
+   ],
+   "trees on the model's scale, calendar inputs": [
+    15.05,
+    14.76
+   ]
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "days after": 1.86,
+    "ordinary days": 0.78
+   },
+   "the model": {
+    "all days": 1.06,
+    "reaction days": 1.0,
+    "days after": 1.53,
+    "ordinary days": 1.05
+   },
+   "trees": {
+    "all days": 1.18,
+    "reaction days": 17.81,
+    "days after": 2.02,
+    "ordinary days": 0.9
+   },
+   "trees, calendar inputs": {
+    "all days": 1.13,
+    "reaction days": 2.17,
+    "days after": 1.33,
+    "ordinary days": 1.12
+   },
+   "trees on the robust scale": {
+    "all days": 1.18,
+    "reaction days": 17.82,
+    "days after": 2.0,
+    "ordinary days": 0.9
+   },
+   "trees on the robust scale, calendar inputs": {
+    "all days": 1.14,
+    "reaction days": 2.26,
+    "days after": 1.31,
+    "ordinary days": 1.12
+   },
+   "trees on the model's scale": {
+    "all days": 1.16,
+    "reaction days": 1.52,
+    "days after": 1.8,
+    "ordinary days": 1.14
+   },
+   "trees on the model's scale, calendar inputs": {
+    "all days": 1.16,
+    "reaction days": 1.04,
+    "days after": 1.49,
+    "ordinary days": 1.16
+   }
+  },
+  "against the model, pct of the model's loss (DM); positive: lower loss than the model's": {
+   "trees": {
+    "all days": [
+     -12.6,
+     -10.43
+    ],
+    "reaction days": [
+     -302.85,
+     -20.43
+    ],
+    "days after": [
+     -3.98,
+     -2.21
+    ],
+    "ordinary days": [
+     1.27,
+     2.34
+    ]
+   },
+   "trees, calendar inputs": {
+    "all days": [
+     0.71,
+     1.12
+    ],
+    "reaction days": [
+     -17.9,
+     -5.54
+    ],
+    "days after": [
+     0.65,
+     -1.0
+    ],
+    "ordinary days": [
+     1.62,
+     2.61
+    ]
+   },
+   "trees on the robust scale": {
+    "all days": [
+     -11.51,
+     -9.79
+    ],
+    "reaction days": [
+     -303.66,
+     -20.51
+    ],
+    "days after": [
+     -1.89,
+     -1.24
+    ],
+    "ordinary days": [
+     2.42,
+     5.49
+    ]
+   },
+   "trees on the robust scale, calendar inputs": {
+    "all days": [
+     1.56,
+     4.17
+    ],
+    "reaction days": [
+     -19.25,
+     -5.71
+    ],
+    "days after": [
+     3.58,
+     0.65
+    ],
+    "ordinary days": [
+     2.52,
+     6.93
+    ]
+   },
+   "trees on the model's scale": {
+    "all days": [
+     2.07,
+     6.03
+    ],
+    "reaction days": [
+     -0.24,
+     -1.17
+    ],
+    "days after": [
+     -0.56,
+     -1.08
+    ],
+    "ordinary days": [
+     2.24,
+     6.38
+    ]
+   },
+   "trees on the model's scale, calendar inputs": {
+    "all days": [
+     1.95,
+     3.55
+    ],
+    "reaction days": [
+     1.7,
+     0.69
+    ],
+    "days after": [
+     1.07,
+     -0.54
+    ],
+    "ordinary days": [
+     1.98,
+     3.52
+    ]
+   }
+  },
+  "calendar inputs, points of GARCH-t's loss (DM)": {
+   "trees": [
+    11.53,
+    12.75
+   ],
+   "trees on the robust scale": [
+    11.32,
+    12.53
+   ],
+   "trees on the model's scale": [
+    -0.11,
+    -0.42
+   ]
+  },
+  "gain over GARCH-t by kind of day, pct": {
+   "the model": {
+    "reaction days": 73.86,
+    "days after": 4.56,
+    "ordinary days": 2.64
+   },
+   "trees": {
+    "reaction days": -5.3,
+    "days after": 0.77,
+    "ordinary days": 3.87
+   },
+   "trees, calendar inputs": {
+    "reaction days": 69.18,
+    "days after": 5.18,
+    "ordinary days": 4.21
+   },
+   "trees on the robust scale": {
+    "reaction days": -5.51,
+    "days after": 2.76,
+    "ordinary days": 5.0
+   },
+   "trees on the robust scale, calendar inputs": {
+    "reaction days": 68.83,
+    "days after": 7.98,
+    "ordinary days": 5.09
+   },
+   "trees on the model's scale": {
+    "reaction days": 73.8,
+    "days after": 4.02,
+    "ordinary days": 4.82
+   },
+   "trees on the model's scale, calendar inputs": {
+    "reaction days": 74.3,
+    "days after": 5.58,
+    "ordinary days": 4.57
+   }
+  }
+ }
+}
