@@ -93,8 +93,8 @@ def clock_factory(LIB, y, nid, dd, typ, te, MLO, MHI):   # the class below, for 
             s.h, s.cen, s.nu = h, cen, nu; s.SB = np.ascontiguousarray(pd.Series(np.where(o & pre, h, np.nan)).groupby(nid).mean().values); s.e = (y - cen)[rs]; s.hh = np.ascontiguousarray(h[rs]); s.x = np.ascontiguousarray(s.e ** 2 - s.hh); s.lr = np.ascontiguousarray(np.log(s.hh / s.SB[fi])); s.nn = np.ascontiguousarray(nu[rs])
         def path(s, th, a, b, gam, lam, raw=0):
             J = np.empty(len(rs)); md = np.empty(ng + 1); LIB.aclock(fi.ctypes.data, s.x.ctypes.data, s.hh.ctypes.data, s.lr.ctypes.data, s.nn.ctypes.data, gs.ctypes.data, ng, s.SB.ctypes.data, nf, th, a, b, gam, lam, raw, MLO, MHI, J.ctypes.data, md.ctypes.data); return J, md
-        def fit(s, free_gam, free_lam, x0, raw=0):   # likelihood on reaction days before 2016
-            def unpack(p): return p[0], p[1], p[2], (p[3] if free_gam else 0.0), (math.exp(p[3 + free_gam]) if free_lam else 0.0)
+        def fit(s, free_gam, free_lam, x0, raw=0, fixed=(0.0, 0.0)):   # likelihood on reaction days of the estimation period; fixed: gamma and lambda where they are not free (r129)
+            def unpack(p): return p[0], p[1], p[2], (p[3] if free_gam else fixed[0]), (math.exp(p[3 + free_gam]) if free_lam else fixed[1])
             def f(p):
                 th, a, b, gam, lam = unpack(p)
                 if th <= 0 or a < 0 or b < 0 or a + b >= 0.999 or abs(gam) > 1.5 or lam > 0.2: return 1e12
