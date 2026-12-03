@@ -3718,6 +3718,10 @@ and behind in the joint loss for VaR and ES (DM 4.6 and 5.3), as before.
 | Y2 | CAViaR against the model of Section 45 over all days: between -0.3% and +0.8% at 2.5% and between -0.8% and +0.3% at 1%, DM below 2.5 in absolute value; on reaction days the model has the lower loss, DM beyond 2 | The first part holds (0.65%, DM 1.96; -0.23%, DM -0.4). The second **fails**: on reaction days the two are level (DM -0.0 and -1.8) |
 | Y3 | The score-driven design is behind by 2.0% to 2.8% at 2.5% and 5.4% to 6.5% at 1% | Holds (2.22%, 5.78%) |
 
+Added after the results, for the table of designs: against the same design without the date, the date with the
+announcement variance of Section 45 lowers CAViaR's own loss by 7.53% at 2.5% (DM 13.4) and 12.45% at 1% (DM
+12.9), and the score-driven design's by 8.01% (DM 14.7) and 12.94% (DM 15.2).
+
 What this says about the paper's claim. The part of the model that is worth something to a forecaster is the
 announcement variance (the firm's clock, the scale term and the common level): it can be handed to a design that
 was not built with it, and it improves that design by as much as or more than it improves the model. The daily
