@@ -2735,8 +2735,8 @@ The measure. Two were available on the day of the run, both from the WRDS Intrad
 variance from the high and low trade price of the trading session (1,662 stocks have it on at least 97% of days),
 and the variance of one-second quote-midpoint returns (1,631 stocks). A five-minute realized variance from the
 trade files, the measure the literature uses, takes about a day of server time to build
-(`code/panels/download_taq_rv5.py`, running when this was written); the script takes it as a third measure and
-this section will be extended when it is done. The main table is the range.
+(`code/panels/download_taq_rv5.py`, running when this was written); the script takes it as a third measure, and
+Section 36.1 reports it. The table that follows is the range.
 
 | 2016 to 2024, range as the measure | Breach on reaction days, 2.5% / 1% | Breach on days 2 to 10 after, 2.5% | Gain over GARCH-t, 2.5% (DM) | 1% (DM) |
 |---|---|---|---|---|
@@ -2808,6 +2808,82 @@ The measure should not be used as a volatility measure for a broad universe and 
 | M6 | The date alone is at least 60% of the combined gain at 2.5% and 70% at 1% | Holds trivially (more than all of it); 81% and 89% in the follow-up |
 | M7 | HAR as published breached on 20% to 27% of reaction days; scheduled days out plus multipliers gains 5.5% to 9.5% over it | Holds (20.9%; 6.50%) |
 | M8 | The two-clock formula predicts the published forms' reaction-day breach within 2 points at 2.5% and 3 at 1% | Holds (0.7 and 0.6 points at 2.5%; 0.2 and 0.3 at 1%) |
+
+### 36.1 The five-minute measure (added 2026-12-03)
+
+The pull of five-minute realized variance from the trade files finished on 3 December 2026: 4,781 trading days from
+2006 to 2024 and 1,918 stocks, the sum of squared five-minute log returns of the last trade price over regular
+trading hours (up to 78 a day), kept on days with at least twenty such returns. 1,413 of the 1,830 stocks have it on at least 97% of
+days and 1,000 days before 2016 (1,662 had the range, so the two tables are not on the same stocks), and the scored
+sample is 2.89 million stock-days. The models, the four forms and the rule for every number are those above.
+Predictions M1 to M8 stand as written and are graded again; five more (V1 to V5) were written on 2 December, after
+the range run and before any model was fitted to this measure, and say what was expected to differ.
+
+| 2016 to 2024, five-minute realized variance | Breach on reaction days, 2.5% / 1% | Breach on days 2 to 10 after, 2.5% | Gain over GARCH-t, 2.5% (DM) | 1% (DM) |
+|---|---|---|---|---|
+| GARCH-t | 24.0% / 18.6% | 1.79% | | |
+| C1 | 5.4% / 2.9% | 2.82% | 8.36% (14.4) | 13.71% (14.4) |
+| C2 | 3.9% / 1.8% | 2.82% | 9.01% (14.6) | 14.46% (14.5) |
+| Realized GARCH, as published | 21.8% / 16.6% | 1.33% | 1.34% (1.4) | 2.19% (1.65) |
+| Realized GARCH, two multipliers | 4.5% / 2.0% | 1.33% | 7.39% (6.8) | 12.33% (7.7) |
+| Realized GARCH, scheduled days out, two multipliers | 4.6% / 2.4% | 2.11% | 8.21% (8.5) | 13.65% (10.3) |
+| Realized GARCH, scheduled days out, firm's announcement variance | 3.6% / 1.6% | 2.11% | 8.64% (8.8) | 14.11% (10.4) |
+| HAR, as published | 21.9% / 16.7% | 1.55% | 1.29% (3.25) | 1.87% (3.8) |
+| HAR, scheduled days out, firm's announcement variance | 3.7% / 1.7% | 2.22% | 8.49% (12.5) | 13.61% (12.4) |
+
+What it shows.
+
+1. **The better measure does not carry the date either.** On five-minute realized variance Realized GARCH as
+   published is breached on 21.8% of reaction days at 2.5% and 16.6% at 1%, and HAR on 21.9% and 16.7%, against 24.0%
+   and 18.6% for GARCH-t on the same rows. The measure is given more weight than the range was (the median
+   coefficient on the lagged measure in Realized GARCH is 0.30 against 0.19, and HAR's coefficient on yesterday is
+   0.29 against 0.19), and it is 3.7 times its ordinary level on reaction days where the squared return is 8.3
+   times; none of that is known the evening before.
+2. **The date adds as much to it.** With the firm's announcement variance the date adds 7.3 points of GARCH-t's
+   loss to Realized GARCH at 2.5% (DM 13.5) and 11.9 at 1% (DM 12.6), and 7.2 and 11.7 to HAR; with two multipliers
+   alone it adds 6.0 and 10.2. The two-clock formula of Section 35 predicts the published forms' breach rate on
+   reaction days at 22.2% and 22.1% (realized 21.8% and 21.9%) and at 16.2% and 16.1% at the 1% level (16.6% and
+   16.7%).
+3. **As the models are, the measure is worth little on ordinary days, as with the range, and M2 fails again.**
+   Outside the two-day window Realized GARCH gains 0.18% over GARCH-t at 2.5% (DM 0.2) and 0.28% at 1%. Its VaR is
+   too wide after 2015: breached on 1.88% of those days at a nominal 2.5%, with a mean squared standardized return
+   on ordinary days of 0.91 before 2016 and 0.84 after (0.90 and 0.89 for GARCH-t). The drift is smaller than the
+   range's (0.90 to 0.78) and has the same sign. With the date and the firm's variance Realized GARCH is 0.4 points
+   behind C2 and the difference is not significant (DM -0.5).
+4. **With the level tracked from past data, the measure adds to the date.** Under the correction of the follow-up
+   above, applied to every model, Realized GARCH as published gains 4.80% over GARCH-t at 2.5% (DM 6.2), and with
+   the date and the firm's variance it is the lowest-loss model, 2.77 points of GARCH-t's loss ahead of C2 at 2.5%
+   (DM 5.0) and 2.82 at 1% (DM 4.1). The date is 76% of what the two give together at 2.5% and 84% at 1%.
+
+| Level-corrected, 2016 to 2024, five-minute measure | 2.5% (DM) | 1% (DM) |
+|---|---|---|
+| Realized GARCH as published over GARCH-t | 4.80% (6.2) | 5.83% (5.6) |
+| C2 over GARCH-t | 8.93% (14.1) | 14.63% (14.5) |
+| Realized GARCH with the date and the firm's variance over GARCH-t | 11.70% (13.4) | 17.45% (14.4) |
+| The date added to Realized GARCH, points of GARCH-t's loss | 6.89 (12.8) | 11.62 (12.1) |
+| The measure added once the date is in (Realized GARCH with both over C2), points | 2.77 (5.0) | 2.82 (4.1) |
+| Breach on reaction days, Realized GARCH as published | 23.2% | 18.1% |
+
+| | Prediction | Result (five-minute measure) |
+|---|---|---|
+| M1 | Realized GARCH as published breached on 20% to 27% of reaction days at 2.5% and 15% to 22% at 1%, not more than 2 points below GARCH-t | Ranges hold (21.8%, 16.6%); it is 2.1 points below GARCH-t at 2.5%, so the second part **fails** narrowly there, and 2.0 at 1% |
+| M2 | Realized GARCH gains 1.5% to 5% over GARCH-t outside the two-day window at 2.5%, DM above 3, and is ahead at 1% | **Fails** (0.18%, DM 0.2; 0.28% at 1%). With the level corrected: 4.71% (DM 5.4) and 5.71% (DM 4.6) |
+| M3 | Scheduled days out plus multipliers gains 5.5% to 9.5% over the published form at 2.5% and 9% to 15% at 1% | Holds (6.96%, 11.73%) |
+| M4 | Scheduled days out beats two multipliers for Realized GARCH, DM above 2; published form breached on at most 1.9% of days 2 to 10 after | Holds (0.89%, DM 3.9; 1.33%) |
+| M5 | Realized GARCH with both inputs is the lowest-loss model, 1% to 5% ahead of C2 (DM above 3), within 1.5 points of the sum of the two separate gains | **Fails**: C2 is lowest and Realized GARCH with both is 0.4% behind (DM -0.5); the sum is 10.35% against 8.64% together. With the level corrected it is lowest and 2.77 points ahead (DM 5.0) |
+| M6 | The date alone is at least 60% of the combined gain at 2.5% and 70% at 1% | Holds trivially (more than all of it); 76% and 84% with the level corrected |
+| M7 | HAR as published breached on 20% to 27% of reaction days; scheduled days out plus multipliers gains 5.5% to 9.5% over it | Holds (21.9%; 6.87%) |
+| M8 | The two-clock formula predicts the published forms' reaction-day breach within 2 points at 2.5% and 3 at 1% | Holds (0.3 and 0.2 points at 2.5%; 0.4 and 0.6 at 1%) |
+| V1 | Realized GARCH on the five-minute measure, as published, breached on 19% to 24% of reaction days at 2.5% and 14% to 19% at 1% | Holds (21.8%, 16.6%) |
+| V2 | The date adds 6 to 8 points of GARCH-t's loss to it at 2.5% and 10 to 13 at 1% | Holds (7.3, 11.9) |
+| V3 | As published it gains 0% to 4% over GARCH-t at 2.5%, above the range's 0.6%; with the level correction 4% to 8% over the corrected GARCH-t, above the range's 3.7% | Holds (1.34%; 4.80%) |
+| V4 | With both inputs and the level correction it is ahead of C2 by 2 to 6 points (DM above 3) | Holds (2.77, DM 5.0) |
+| V5 | C2's gain over GARCH-t is at least 55% of the gain of Realized GARCH with both inputs at 2.5%, corrected | Holds (76%) |
+
+**Reading.** By the rule written in the script header, M1 and M3 hold on the measure the literature uses, so
+intraday data do not substitute for the date and the claim covers realized-measure models. The two failures of the
+range run repeat in the same form: without a correction for the drift in its level, a realized model fixed in 2015
+is no better than GARCH-t on ordinary days of 2016 to 2024.
 
 ## 37. Two published tail-risk designs, written from their equations, with and without the date (`tools/r119_published_designs.py`)
 
@@ -4092,3 +4168,92 @@ gains and the portfolios use kappa_1 h for the day after. The saved rows are `r1
 | I1 | Abroad, pooled: breached on 2.5% to 3.0% of days after at 2.5%; closer to 2.5% than with kappa_1 in at least 8 countries | Holds (2.56%; 8 of 13) |
 | I2 | Abroad, pooled: loss on days after lower by 0.5% to 4% at 2.5%, DM above 3; lower in at least 9 countries | Holds (1.7%, DM 3.8; 10 of 13) |
 | I3 | Abroad: c between 0.01 and 0.10 in at least 9 countries; kappa' below kappa_1 in at least 11 | The first part **fails** (7 of 13); the second holds (12) |
+
+## 53. The model on a daily clock built from five-minute prices (`tools/r135_model_on_an_intraday_clock.py`)
+
+The model's ordinary variance has been a GARCH on daily returns, and nothing in the model needs that: the
+announcement clock takes any daily clock. Section 36.1 gave two published realized-measure models an earlier form
+of the announcement variance (the firm's last eight announcements). Here the two-clock form of each, driven by
+five-minute realized variance, is the model's daily clock, and the announcement variance of Section 45 is put on it
+in three ways: (A) the paper's announcement variance taken from its saved rows as it is, with nothing chosen; (B)
+the model's announcement clock run on the intraday daily clock with the paper's five pooled numbers (theta 3.10,
+phi 0.113, rho 0.876, gamma 0.471, lambda 0.0042), where only kappa_1 is fitted; (C) the five numbers re-estimated
+before 2016 on this clock. For a like-for-like comparison, (D) is the same re-estimation on the paper's GARCH daily
+clocks using only these stocks and rows, since the intraday file starts in 2006 and every announcement clock here
+starts there. The sample is the 1,413 stocks of Section 36.1, 45,542 reaction days in 2016 to 2024. Each comparison
+is made twice: as the models are, and with the level correction of Section 36 applied to each daily clock before
+the announcement clock is run on it, so that the announcement variance is not rescaled. Six predictions (N1 to N6)
+were committed before the run, with Section 36.1 known and after two code tests on a handful of stocks with the
+range, which the script header discloses.
+
+| 2016 to 2024, 1,413 stocks | Breach on reaction days, 2.5% / 1% | Mean z^2 on reaction days, before 2016 / after | Gain over GARCH-t, 2.5% (DM) | 1% (DM) | Level-corrected clock: gain, 2.5% (DM) | 1% (DM) |
+|---|---|---|---|---|---|---|
+| GARCH-t | 24.0% / 18.6% | 9.24 / 12.74 | | | | |
+| The paper's model (Section 45) as it is | 2.61% / 1.05% | 1.07 / 1.00 | 9.47% (14.6) | 14.97% (14.4) | 9.36% (14.2) | 15.06% (14.4) |
+| D: GARCH clock, re-estimated on this sample | 2.56% / 1.03% | 1.01 / 0.98 | 9.48% (14.6) | 14.99% (14.5) | 9.38% (14.2) | 15.09% (14.4) |
+| Realized GARCH as published | 21.8% / 16.6% | 8.32 / 10.45 | 1.34% (1.4) | 2.19% (1.65) | 4.80% (6.2) | 5.83% (5.6) |
+| Realized GARCH clock, two multipliers (Section 36.1) | 4.62% / 2.37% | 1.16 / 1.41 | 8.21% (8.5) | 13.65% (10.3) | 11.29% (13.2) | 16.97% (14.3) |
+| Realized GARCH clock, eight-announcement variance (Section 36.1) | 3.60% / 1.64% | 1.07 / 1.21 | 8.64% (8.8) | 14.11% (10.4) | 11.70% (13.4) | 17.45% (14.4) |
+| A: Realized GARCH clock, the paper's announcement variance as it is | 2.46% / 1.01% | 1.05 / 0.97 | 8.96% (9.0) | 14.48% (10.5) | 12.31% (13.6) | 18.18% (14.4) |
+| B: Realized GARCH clock, the paper's five numbers | 2.54% / 1.04% | 1.03 / 0.99 | 8.97% (9.0) | 14.48% (10.6) | 12.33% (13.6) | 18.19% (14.4) |
+| C: Realized GARCH clock, re-estimated | 2.56% / 1.04% | 1.02 / 0.99 | 8.98% (9.0) | 14.49% (10.6) | 12.34% (13.6) | 18.21% (14.4) |
+| HAR as published | 21.9% / 16.7% | 8.35 / 10.32 | 1.29% (3.25) | 1.87% (3.8) | 4.43% (11.4) | 5.21% (11.8) |
+| HAR clock, the paper's five numbers | 2.57% / 1.06% | 1.03 / 0.99 | 8.82% (12.5) | 14.00% (12.4) | 11.81% (15.7) | 17.38% (14.4) |
+| HAR clock, re-estimated | 2.59% / 1.07% | 1.02 / 0.99 | 8.82% (12.5) | 14.01% (12.4) | 11.82% (15.8) | 17.39% (14.4) |
+
+The breach rates and the mean squared surprises are for the models as they are; with the level-corrected clocks
+the reaction-day breach rates of B and C are 2.52% and 2.53% at 2.5% and 1.07% and 1.05% at 1%. In the last two
+columns each gain is over the level-corrected GARCH-t.
+
+What it shows.
+
+1. **The announcement clock carries to an intraday daily clock with nothing re-estimated.** Realized GARCH on
+   five-minute data is breached on 21.8% of reaction days as published. On its two-clock form with the paper's five
+   numbers, which were estimated on GARCH clocks and a sample that begins a decade earlier, it is breached on 2.54%
+   at 2.5% and 1.04% at 1%, and the mean squared surprise on reaction days is 1.03 before 2016 and 0.99 after.
+   With the paper's announcement variance pasted on unchanged it is 2.46% and 1.01%. HAR gives 2.57% and 1.06%.
+   The two forms of Section 36.1 on the same clocks are breached on 4.6% (two multipliers) and 3.6% (the firm's
+   last eight announcements), and their mean squared surprise rises to 1.41 and 1.21 after 2015, the same failure
+   to follow the level that Section 45 found on the GARCH clock.
+2. **Re-estimating on the intraday clock changes almost nothing.** On the Realized GARCH clock the five numbers
+   come out at theta 4.45, phi 0.095, rho 0.899, gamma 0.454 and lambda 0.0036 (a half-life of 191 announcements);
+   on the GARCH clock of the same sample at 5.00, 0.096, 0.899, 0.438 and 0.0047. Theta is higher than the paper's
+   3.10 on both clocks, so the difference comes with the sample, which begins in 2006, and not with the measure; the
+   loss with the re-estimated numbers is within 0.006 points of GARCH-t's loss of the loss with the paper's.
+3. **Against the earlier forms on the same clock the gain is 0.8 and 0.3 points.** The model's announcement clock
+   lowers the loss of Realized GARCH with two multipliers by 0.77 points of GARCH-t's loss at 2.5% (DM 10.6) and
+   0.84 at 1% (DM 9.3), and that of the eight-announcement form by 0.33 (DM 7.7) and 0.38 (DM 6.0). Against the
+   published form the date now adds 7.64 points at 2.5% (DM 13.5) and 12.31 at 1% (DM 12.6).
+4. **What five-minute data add once the model has the date depends on tracking the measure's level.** As the
+   models are, the model on the Realized GARCH clock is 0.50 points behind the model on the GARCH clock at both
+   levels, not significantly (DM -0.7 and -0.5), for the reason in Section 36.1: the realized models' ordinary-day
+   variance is too high after 2015. With the level-corrected clocks it is ahead by 2.96 points at 2.5% (DM 5.4) and
+   3.12 at 1% (DM 4.5), and by 0.015 in log predictive density per day (DM 11.5), and it is the lowest-loss model
+   of the sixteen at both levels; HAR's clock is ahead by 2.44 (DM 4.5) and 2.30 (DM 3.1). All of it is on ordinary
+   days: on reaction days the two clocks differ by 0.02 to 0.04 points (DM under 1), because most of the variance
+   there is announcement variance and that is nearly the same on both.
+5. **The date is still the larger part.** With the corrected clocks the model on the GARCH clock gains 9.38% over
+   GARCH-t at 2.5% and the model on the Realized GARCH clock 12.34%, so the date is 76% of the two together (83% at
+   1%).
+6. **Two things the correction does not fix.** With the corrected clocks every model here is breached on about 2.8%
+   of ordinary days at a nominal 2.5% (2.84% on the GARCH clock, 2.77% on Realized GARCH's), because the correction
+   is itself a noisy estimate; as the models are, the rates are 2.64% and 2.23%. And the day after is not helped
+   by the intraday clock once levels are aligned: 3.69% on the Realized GARCH clock and 3.68% on the GARCH clock
+   with the correction (2.85% and 3.45% without it, where the lower figure is the too-wide level again). The
+   day-after form of Section 52 has not been run on these clocks.
+
+| | Prediction | Result |
+|---|---|---|
+| N1 | B breached on 2.2% to 3.0% of reaction days at 2.5% and 0.8% to 1.3% at 1% as the models are; A on 2.0% to 3.0%; with the corrected clock B on 2.3% to 3.2% and 0.85% to 1.4% | Holds (2.54%, 1.04%; 2.46%; 2.52%, 1.07%) |
+| N2 | Re-estimated on the intraday clock: gamma 0.30 to 0.60, half-life 60 to 400 announcements, phi + rho at least 0.97, loss within 0.05 points of B's | Holds (0.454; 191; 0.994; 0.005 and 0.006 points) |
+| N3 | C lower in loss than two multipliers by 0.55 to 1.1 points at 2.5% (DM above 4) and than the eight-announcement variance by 0.15 to 0.6 (above 2.5) | Holds (0.77, DM 10.6; 0.33, DM 7.7) |
+| N4 | C against D: as the models are, -1.0 to +0.3 points at 2.5% with DM under 2 in absolute value; corrected, ahead by 2.0 to 3.5 points at 2.5% (above 4) and 2.0 to 4.0 at 1% (above 3); under 0.15 points apart on reaction days in both passes | Holds (-0.50, DM -0.7; 2.96, DM 5.4; 3.12, DM 4.5; 0.02 to 0.04) |
+| N5 | Corrected: the gain of D over GARCH-t is 70% to 85% of the gain of C at 2.5% | Holds (76%) |
+| N6 | HAR clock with the paper's five numbers breached on 2.2% to 3.0% of reaction days at 2.5% as the models are; corrected, its re-estimated form ahead of D by 1.5 to 3.0 points at 2.5% (DM above 3) | Holds (2.57%; 2.44, DM 4.5) |
+
+**Reading.** By the rule written in the script header, N1 and N3 hold, so the announcement clock is a component
+that sits on any daily clock and the intraday comparison should use it in place of the eight-announcement form.
+N4 holds in the corrected pass and not in the first, so the paper should say both things: five-minute data know
+more about ordinary days than daily returns do, by about three points of GARCH-t's loss, and a realized model
+whose mapping from the measure to the close-to-close variance was fixed in 2015 does not deliver that unless its
+level is tracked. Neither changes the result about the date, which is the same size on every clock.

@@ -1,0 +1,2567 @@
+{
+ "universe": "the stocks of the 1,830 with the five-minute measure on at least 97% of days (r118), rows from 2006 after r118's warm-up; estimated before 2016, scored 2016-2024",
+ "realized_measure": "rv5",
+ "predictions_written_before_run": "see the script header (N1-N6)",
+ "names": 1413,
+ "test_rows": 2888338,
+ "reaction days 2016-2024": 45542,
+ "the paper's five numbers (r127, from r132's file)": {
+  "theta": 3.09997,
+  "phi": 0.11309,
+  "rho": 0.876,
+  "gamma": 0.4705,
+  "lambda": 0.0042
+ },
+ "as the models are": {
+  "parameters": {
+   "the model's GARCH clock on this sample": {
+    "kappa_1": 1.845,
+    "re-estimated": {
+     "theta": 5.002,
+     "phi": 0.096,
+     "rho": 0.899,
+     "gamma": 0.438,
+     "lambda": 0.00473,
+     "half-life of the level in announcements": 146.0
+    },
+    "log-likelihood on reaction days before 2016, re-estimated less the model's five numbers": 25.1,
+    "range of the common level 2016-2024": [
+     1.22,
+     6.41
+    ]
+   },
+   "Realized GARCH clock": {
+    "kappa_1": 1.692,
+    "re-estimated": {
+     "theta": 4.454,
+     "phi": 0.095,
+     "rho": 0.899,
+     "gamma": 0.454,
+     "lambda": 0.00363,
+     "half-life of the level in announcements": 191.0
+    },
+    "log-likelihood on reaction days before 2016, re-estimated less the model's five numbers": 21.2,
+    "range of the common level 2016-2024": [
+     1.25,
+     6.22
+    ]
+   },
+   "HAR clock": {
+    "kappa_1": 1.686,
+    "re-estimated": {
+     "theta": 4.7,
+     "phi": 0.095,
+     "rho": 0.898,
+     "gamma": 0.489,
+     "lambda": 0.00389,
+     "half-life of the level in announcements": 178.0
+    },
+    "log-likelihood on reaction days before 2016, re-estimated less the model's five numbers": 19.4,
+    "range of the common level 2016-2024": [
+     1.21,
+     6.01
+    ]
+   }
+  },
+  "mean squared standardized return, before 2016 / 2016-2024": {
+   "GARCH-t": {
+    "reaction days": [
+     9.238,
+     12.743
+    ],
+    "day after": [
+     1.39,
+     1.456
+    ],
+    "ordinary days": [
+     0.9,
+     0.891
+    ]
+   },
+   "the model": {
+    "reaction days": [
+     1.068,
+     0.996
+    ],
+    "day after": [
+     1.063,
+     1.236
+    ],
+    "ordinary days": [
+     1.024,
+     1.034
+    ]
+   },
+   "the model's GARCH clock on this sample, the model's five numbers": {
+    "reaction days": [
+     1.018,
+     0.983
+    ],
+    "day after": [
+     1.04,
+     1.208
+    ],
+    "ordinary days": [
+     1.024,
+     1.034
+    ]
+   },
+   "the model's GARCH clock on this sample, re-estimated": {
+    "reaction days": [
+     1.011,
+     0.981
+    ],
+    "day after": [
+     1.04,
+     1.208
+    ],
+    "ordinary days": [
+     1.024,
+     1.034
+    ]
+   },
+   "Realized GARCH as published": {
+    "reaction days": [
+     8.324,
+     10.446
+    ],
+    "day after": [
+     1.11,
+     1.04
+    ],
+    "ordinary days": [
+     0.907,
+     0.841
+    ]
+   },
+   "Realized GARCH, two clocks, two multipliers (r118)": {
+    "reaction days": [
+     1.155,
+     1.408
+    ],
+    "day after": [
+     1.051,
+     1.089
+    ],
+    "ordinary days": [
+     1.016,
+     0.943
+    ]
+   },
+   "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+    "reaction days": [
+     1.073,
+     1.207
+    ],
+    "day after": [
+     1.051,
+     1.089
+    ],
+    "ordinary days": [
+     1.016,
+     0.943
+    ]
+   },
+   "Realized GARCH clock, A: the model's announcement variance as it is": {
+    "reaction days": [
+     1.048,
+     0.966
+    ],
+    "day after": [
+     1.051,
+     1.089
+    ],
+    "ordinary days": [
+     1.016,
+     0.943
+    ]
+   },
+   "Realized GARCH clock, the model's five numbers": {
+    "reaction days": [
+     1.028,
+     0.992
+    ],
+    "day after": [
+     1.05,
+     1.087
+    ],
+    "ordinary days": [
+     1.016,
+     0.943
+    ]
+   },
+   "Realized GARCH clock, re-estimated": {
+    "reaction days": [
+     1.023,
+     0.992
+    ],
+    "day after": [
+     1.05,
+     1.087
+    ],
+    "ordinary days": [
+     1.016,
+     0.943
+    ]
+   },
+   "HAR as published": {
+    "reaction days": [
+     8.348,
+     10.316
+    ],
+    "day after": [
+     1.067,
+     0.96
+    ],
+    "ordinary days": [
+     0.914,
+     0.846
+    ]
+   },
+   "HAR, two clocks, two multipliers (r118)": {
+    "reaction days": [
+     1.142,
+     1.386
+    ],
+    "day after": [
+     1.048,
+     1.077
+    ],
+    "ordinary days": [
+     1.02,
+     0.946
+    ]
+   },
+   "HAR, two clocks, eight-announcement variance (r118)": {
+    "reaction days": [
+     1.093,
+     1.232
+    ],
+    "day after": [
+     1.048,
+     1.077
+    ],
+    "ordinary days": [
+     1.02,
+     0.946
+    ]
+   },
+   "HAR clock, A: the model's announcement variance as it is": {
+    "reaction days": [
+     1.051,
+     0.966
+    ],
+    "day after": [
+     1.048,
+     1.077
+    ],
+    "ordinary days": [
+     1.02,
+     0.946
+    ]
+   },
+   "HAR clock, the model's five numbers": {
+    "reaction days": [
+     1.029,
+     0.994
+    ],
+    "day after": [
+     1.051,
+     1.079
+    ],
+    "ordinary days": [
+     1.02,
+     0.946
+    ]
+   },
+   "HAR clock, re-estimated": {
+    "reaction days": [
+     1.023,
+     0.993
+    ],
+    "day after": [
+     1.051,
+     1.079
+    ],
+    "ordinary days": [
+     1.02,
+     0.946
+    ]
+   }
+  },
+  "0.025": {
+   "gain_over_garch_t_pct": {
+    "the model": {
+     "all days": 9.47,
+     "DM": 14.59,
+     "ordinary days": 1.96,
+     "DM ordinary": 7.05
+    },
+    "the model's GARCH clock on this sample, the model's five numbers": {
+     "all days": 9.47,
+     "DM": 14.59,
+     "ordinary days": 1.96,
+     "DM ordinary": 7.05
+    },
+    "the model's GARCH clock on this sample, re-estimated": {
+     "all days": 9.48,
+     "DM": 14.6,
+     "ordinary days": 1.96,
+     "DM ordinary": 7.05
+    },
+    "Realized GARCH as published": {
+     "all days": 1.34,
+     "DM": 1.42,
+     "ordinary days": 0.18,
+     "DM ordinary": 0.17
+    },
+    "Realized GARCH, two clocks, two multipliers (r118)": {
+     "all days": 8.21,
+     "DM": 8.53,
+     "ordinary days": 1.3,
+     "DM ordinary": 1.49
+    },
+    "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+     "all days": 8.64,
+     "DM": 8.82,
+     "ordinary days": 1.3,
+     "DM ordinary": 1.49
+    },
+    "Realized GARCH clock, A: the model's announcement variance as it is": {
+     "all days": 8.96,
+     "DM": 8.99,
+     "ordinary days": 1.3,
+     "DM ordinary": 1.49
+    },
+    "Realized GARCH clock, the model's five numbers": {
+     "all days": 8.97,
+     "DM": 9.0,
+     "ordinary days": 1.3,
+     "DM ordinary": 1.49
+    },
+    "Realized GARCH clock, re-estimated": {
+     "all days": 8.98,
+     "DM": 9.01,
+     "ordinary days": 1.3,
+     "DM ordinary": 1.49
+    },
+    "HAR as published": {
+     "all days": 1.29,
+     "DM": 3.25,
+     "ordinary days": 0.17,
+     "DM ordinary": 0.47
+    },
+    "HAR, two clocks, two multipliers (r118)": {
+     "all days": 8.08,
+     "DM": 12.35,
+     "ordinary days": 1.11,
+     "DM ordinary": 2.93
+    },
+    "HAR, two clocks, eight-announcement variance (r118)": {
+     "all days": 8.49,
+     "DM": 12.49,
+     "ordinary days": 1.11,
+     "DM ordinary": 2.93
+    },
+    "HAR clock, A: the model's announcement variance as it is": {
+     "all days": 8.81,
+     "DM": 12.51,
+     "ordinary days": 1.11,
+     "DM ordinary": 2.93
+    },
+    "HAR clock, the model's five numbers": {
+     "all days": 8.82,
+     "DM": 12.54,
+     "ordinary days": 1.11,
+     "DM ordinary": 2.93
+    },
+    "HAR clock, re-estimated": {
+     "all days": 8.82,
+     "DM": 12.54,
+     "ordinary days": 1.11,
+     "DM ordinary": 2.93
+    }
+   },
+   "breach_pct": {
+    "GARCH-t": {
+     "all days": 2.53,
+     "reaction days": 23.95,
+     "day after": 4.69,
+     "ordinary days": 2.14
+    },
+    "the model": {
+     "all days": 2.65,
+     "reaction days": 2.61,
+     "day after": 3.58,
+     "ordinary days": 2.64
+    },
+    "the model's GARCH clock on this sample, the model's five numbers": {
+     "all days": 2.65,
+     "reaction days": 2.58,
+     "day after": 3.45,
+     "ordinary days": 2.64
+    },
+    "the model's GARCH clock on this sample, re-estimated": {
+     "all days": 2.65,
+     "reaction days": 2.56,
+     "day after": 3.45,
+     "ordinary days": 2.64
+    },
+    "Realized GARCH as published": {
+     "all days": 2.2,
+     "reaction days": 21.83,
+     "day after": 2.58,
+     "ordinary days": 1.88
+    },
+    "Realized GARCH, two clocks, two multipliers (r118)": {
+     "all days": 2.28,
+     "reaction days": 4.62,
+     "day after": 2.86,
+     "ordinary days": 2.23
+    },
+    "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+     "all days": 2.26,
+     "reaction days": 3.6,
+     "day after": 2.86,
+     "ordinary days": 2.23
+    },
+    "Realized GARCH clock, A: the model's announcement variance as it is": {
+     "all days": 2.24,
+     "reaction days": 2.46,
+     "day after": 2.86,
+     "ordinary days": 2.23
+    },
+    "Realized GARCH clock, the model's five numbers": {
+     "all days": 2.24,
+     "reaction days": 2.54,
+     "day after": 2.85,
+     "ordinary days": 2.23
+    },
+    "Realized GARCH clock, re-estimated": {
+     "all days": 2.24,
+     "reaction days": 2.56,
+     "day after": 2.85,
+     "ordinary days": 2.23
+    },
+    "HAR as published": {
+     "all days": 2.24,
+     "reaction days": 21.89,
+     "day after": 2.24,
+     "ordinary days": 1.93
+    },
+    "HAR, two clocks, two multipliers (r118)": {
+     "all days": 2.32,
+     "reaction days": 4.56,
+     "day after": 2.84,
+     "ordinary days": 2.27
+    },
+    "HAR, two clocks, eight-announcement variance (r118)": {
+     "all days": 2.3,
+     "reaction days": 3.69,
+     "day after": 2.84,
+     "ordinary days": 2.27
+    },
+    "HAR clock, A: the model's announcement variance as it is": {
+     "all days": 2.28,
+     "reaction days": 2.48,
+     "day after": 2.84,
+     "ordinary days": 2.27
+    },
+    "HAR clock, the model's five numbers": {
+     "all days": 2.29,
+     "reaction days": 2.57,
+     "day after": 2.85,
+     "ordinary days": 2.27
+    },
+    "HAR clock, re-estimated": {
+     "all days": 2.29,
+     "reaction days": 2.59,
+     "day after": 2.85,
+     "ordinary days": 2.27
+    }
+   },
+   "pairs (positive: the first has the lower loss)": {
+    "the intraday clock in place of the GARCH clock, both re-estimated on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": -0.5,
+      "percent of the second's loss there": -0.55,
+      "DM": -0.67
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.02,
+      "percent of the second's loss there": 0.46,
+      "DM": 0.67
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.047,
+      "percent of the second's loss there": 2.42,
+      "DM": 0.46
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.567,
+      "percent of the second's loss there": -0.67,
+      "DM": -0.78
+     }
+    },
+    "Realized GARCH clock re-estimated against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": -0.488,
+      "percent of the second's loss there": -0.54,
+      "DM": -0.66
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.029,
+      "percent of the second's loss there": 0.64,
+      "DM": 0.89
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.051,
+      "percent of the second's loss there": 2.62,
+      "DM": 0.66
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.567,
+      "percent of the second's loss there": -0.67,
+      "DM": -0.78
+     }
+    },
+    "Realized GARCH clock with the model's five numbers against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": -0.493,
+      "percent of the second's loss there": -0.54,
+      "DM": -0.66
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.024,
+      "percent of the second's loss there": 0.53,
+      "DM": 0.45
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.051,
+      "percent of the second's loss there": 2.62,
+      "DM": 0.66
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.567,
+      "percent of the second's loss there": -0.67,
+      "DM": -0.78
+     }
+    },
+    "Realized GARCH clock, A, against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": -0.502,
+      "percent of the second's loss there": -0.56,
+      "DM": -0.68
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.014,
+      "percent of the second's loss there": 0.31,
+      "DM": 1.17
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.051,
+      "percent of the second's loss there": 2.62,
+      "DM": 0.65
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.567,
+      "percent of the second's loss there": -0.67,
+      "DM": -0.78
+     }
+    },
+    "Realized GARCH clock: re-estimated against the model's five numbers": {
+     "all days": {
+      "points of GARCH-t's loss": 0.005,
+      "percent of the second's loss there": 0.01,
+      "DM": 1.71
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.005,
+      "percent of the second's loss there": 0.11,
+      "DM": 1.48
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the model's announcement clock in place of two multipliers": {
+     "all days": {
+      "points of GARCH-t's loss": 0.767,
+      "percent of the second's loss there": 0.84,
+      "DM": 10.6
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.767,
+      "percent of the second's loss there": 14.71,
+      "DM": 8.48
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 1.79
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the model's announcement clock in place of the eight-announcement variance": {
+     "all days": {
+      "points of GARCH-t's loss": 0.334,
+      "percent of the second's loss there": 0.37,
+      "DM": 7.73
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.334,
+      "percent of the second's loss there": 6.99,
+      "DM": 4.53
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 1.79
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the date with the model's announcement clock against the published form": {
+     "all days": {
+      "points of GARCH-t's loss": 7.636,
+      "percent of the second's loss there": 7.74,
+      "DM": 13.48
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 6.723,
+      "percent of the second's loss there": 60.18,
+      "DM": 20.85
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.048,
+      "percent of the second's loss there": -2.63,
+      "DM": -3.81
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.961,
+      "percent of the second's loss there": 1.12,
+      "DM": 4.59
+     }
+    },
+    "HAR clock in place of the GARCH clock, both re-estimated on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": -0.654,
+      "percent of the second's loss there": -0.72,
+      "DM": -1.48
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.024,
+      "percent of the second's loss there": 0.54,
+      "DM": 0.84
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.052,
+      "percent of the second's loss there": 2.69,
+      "DM": 0.88
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.731,
+      "percent of the second's loss there": -0.87,
+      "DM": -1.66
+     }
+    },
+    "HAR: the date with the model's announcement clock against the published form": {
+     "all days": {
+      "points of GARCH-t's loss": 7.53,
+      "percent of the second's loss there": 7.63,
+      "DM": 12.94
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 6.772,
+      "percent of the second's loss there": 60.38,
+      "DM": 20.89
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.048,
+      "percent of the second's loss there": -2.61,
+      "DM": -2.83
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.806,
+      "percent of the second's loss there": 0.94,
+      "DM": 3.04
+     }
+    },
+    "the paper's model against its re-estimation on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": -0.012,
+      "percent of the second's loss there": -0.01,
+      "DM": -2.69
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": -0.008,
+      "percent of the second's loss there": -0.18,
+      "DM": -1.05
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.004,
+      "percent of the second's loss there": -0.21,
+      "DM": -3.62
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "the date in the model on the GARCH clock of this sample, against GARCH-t": {
+     "all days": {
+      "points of GARCH-t's loss": 9.479,
+      "percent of the second's loss there": 9.48,
+      "DM": 14.6
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 7.723,
+      "percent of the second's loss there": 63.35,
+      "DM": 21.46
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.075,
+      "percent of the second's loss there": 3.74,
+      "DM": 3.15
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 1.681,
+      "percent of the second's loss there": 1.96,
+      "DM": 7.05
+     }
+    }
+   },
+   "lowest_loss_model": "the model's GARCH clock on this sample, re-estimated"
+  },
+  "0.01": {
+   "gain_over_garch_t_pct": {
+    "the model": {
+     "all days": 14.97,
+     "DM": 14.44,
+     "ordinary days": 2.9,
+     "DM ordinary": 7.8
+    },
+    "the model's GARCH clock on this sample, the model's five numbers": {
+     "all days": 14.98,
+     "DM": 14.45,
+     "ordinary days": 2.9,
+     "DM ordinary": 7.8
+    },
+    "the model's GARCH clock on this sample, re-estimated": {
+     "all days": 14.99,
+     "DM": 14.45,
+     "ordinary days": 2.9,
+     "DM ordinary": 7.8
+    },
+    "Realized GARCH as published": {
+     "all days": 2.19,
+     "DM": 1.65,
+     "ordinary days": 0.28,
+     "DM ordinary": 0.16
+    },
+    "Realized GARCH, two clocks, two multipliers (r118)": {
+     "all days": 13.65,
+     "DM": 10.27,
+     "ordinary days": 2.21,
+     "DM ordinary": 1.98
+    },
+    "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+     "all days": 14.11,
+     "DM": 10.42,
+     "ordinary days": 2.21,
+     "DM ordinary": 1.98
+    },
+    "Realized GARCH clock, A: the model's announcement variance as it is": {
+     "all days": 14.48,
+     "DM": 10.54,
+     "ordinary days": 2.21,
+     "DM ordinary": 1.98
+    },
+    "Realized GARCH clock, the model's five numbers": {
+     "all days": 14.48,
+     "DM": 10.55,
+     "ordinary days": 2.21,
+     "DM ordinary": 1.98
+    },
+    "Realized GARCH clock, re-estimated": {
+     "all days": 14.49,
+     "DM": 10.55,
+     "ordinary days": 2.21,
+     "DM ordinary": 1.98
+    },
+    "HAR as published": {
+     "all days": 1.87,
+     "DM": 3.82,
+     "ordinary days": 0.01,
+     "DM ordinary": 0.06
+    },
+    "HAR, two clocks, two multipliers (r118)": {
+     "all days": 13.2,
+     "DM": 12.27,
+     "ordinary days": 1.6,
+     "DM ordinary": 2.59
+    },
+    "HAR, two clocks, eight-announcement variance (r118)": {
+     "all days": 13.61,
+     "DM": 12.37,
+     "ordinary days": 1.6,
+     "DM ordinary": 2.59
+    },
+    "HAR clock, A: the model's announcement variance as it is": {
+     "all days": 13.99,
+     "DM": 12.37,
+     "ordinary days": 1.6,
+     "DM ordinary": 2.59
+    },
+    "HAR clock, the model's five numbers": {
+     "all days": 14.0,
+     "DM": 12.39,
+     "ordinary days": 1.6,
+     "DM ordinary": 2.59
+    },
+    "HAR clock, re-estimated": {
+     "all days": 14.01,
+     "DM": 12.39,
+     "ordinary days": 1.6,
+     "DM ordinary": 2.59
+    }
+   },
+   "breach_pct": {
+    "GARCH-t": {
+     "all days": 1.1,
+     "reaction days": 18.55,
+     "day after": 1.91,
+     "ordinary days": 0.81
+    },
+    "the model": {
+     "all days": 1.13,
+     "reaction days": 1.05,
+     "day after": 1.6,
+     "ordinary days": 1.12
+    },
+    "the model's GARCH clock on this sample, the model's five numbers": {
+     "all days": 1.13,
+     "reaction days": 1.01,
+     "day after": 1.52,
+     "ordinary days": 1.12
+    },
+    "the model's GARCH clock on this sample, re-estimated": {
+     "all days": 1.13,
+     "reaction days": 1.03,
+     "day after": 1.52,
+     "ordinary days": 1.12
+    },
+    "Realized GARCH as published": {
+     "all days": 0.98,
+     "reaction days": 16.58,
+     "day after": 0.9,
+     "ordinary days": 0.73
+    },
+    "Realized GARCH, two clocks, two multipliers (r118)": {
+     "all days": 0.99,
+     "reaction days": 2.37,
+     "day after": 1.16,
+     "ordinary days": 0.96
+    },
+    "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+     "all days": 0.97,
+     "reaction days": 1.64,
+     "day after": 1.16,
+     "ordinary days": 0.96
+    },
+    "Realized GARCH clock, A: the model's announcement variance as it is": {
+     "all days": 0.97,
+     "reaction days": 1.01,
+     "day after": 1.16,
+     "ordinary days": 0.96
+    },
+    "Realized GARCH clock, the model's five numbers": {
+     "all days": 0.97,
+     "reaction days": 1.04,
+     "day after": 1.16,
+     "ordinary days": 0.96
+    },
+    "Realized GARCH clock, re-estimated": {
+     "all days": 0.97,
+     "reaction days": 1.04,
+     "day after": 1.16,
+     "ordinary days": 0.96
+    },
+    "HAR as published": {
+     "all days": 1.0,
+     "reaction days": 16.72,
+     "day after": 0.81,
+     "ordinary days": 0.75
+    },
+    "HAR, two clocks, two multipliers (r118)": {
+     "all days": 1.0,
+     "reaction days": 2.35,
+     "day after": 1.13,
+     "ordinary days": 0.98
+    },
+    "HAR, two clocks, eight-announcement variance (r118)": {
+     "all days": 0.99,
+     "reaction days": 1.71,
+     "day after": 1.13,
+     "ordinary days": 0.98
+    },
+    "HAR clock, A: the model's announcement variance as it is": {
+     "all days": 0.98,
+     "reaction days": 1.02,
+     "day after": 1.13,
+     "ordinary days": 0.98
+    },
+    "HAR clock, the model's five numbers": {
+     "all days": 0.98,
+     "reaction days": 1.06,
+     "day after": 1.13,
+     "ordinary days": 0.98
+    },
+    "HAR clock, re-estimated": {
+     "all days": 0.98,
+     "reaction days": 1.07,
+     "day after": 1.13,
+     "ordinary days": 0.98
+    }
+   },
+   "pairs (positive: the first has the lower loss)": {
+    "the intraday clock in place of the GARCH clock, both re-estimated on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": -0.501,
+      "percent of the second's loss there": -0.59,
+      "DM": -0.49
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.021,
+      "percent of the second's loss there": 0.51,
+      "DM": 0.75
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.042,
+      "percent of the second's loss there": 2.37,
+      "DM": 0.32
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.564,
+      "percent of the second's loss there": -0.71,
+      "DM": -0.58
+     }
+    },
+    "Realized GARCH clock re-estimated against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": -0.484,
+      "percent of the second's loss there": -0.57,
+      "DM": -0.48
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.033,
+      "percent of the second's loss there": 0.81,
+      "DM": 0.75
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.047,
+      "percent of the second's loss there": 2.67,
+      "DM": 0.49
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.564,
+      "percent of the second's loss there": -0.71,
+      "DM": -0.58
+     }
+    },
+    "Realized GARCH clock with the model's five numbers against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": -0.489,
+      "percent of the second's loss there": -0.58,
+      "DM": -0.48
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.027,
+      "percent of the second's loss there": 0.66,
+      "DM": 0.61
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.047,
+      "percent of the second's loss there": 2.67,
+      "DM": 0.49
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.564,
+      "percent of the second's loss there": -0.71,
+      "DM": -0.58
+     }
+    },
+    "Realized GARCH clock, A, against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": -0.499,
+      "percent of the second's loss there": -0.59,
+      "DM": -0.49
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.018,
+      "percent of the second's loss there": 0.44,
+      "DM": 1.66
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.047,
+      "percent of the second's loss there": 2.67,
+      "DM": 0.49
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.564,
+      "percent of the second's loss there": -0.71,
+      "DM": -0.58
+     }
+    },
+    "Realized GARCH clock: re-estimated against the model's five numbers": {
+     "all days": {
+      "points of GARCH-t's loss": 0.006,
+      "percent of the second's loss there": 0.01,
+      "DM": 1.4
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.006,
+      "percent of the second's loss there": 0.15,
+      "DM": 0.62
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the model's announcement clock in place of two multipliers": {
+     "all days": {
+      "points of GARCH-t's loss": 0.836,
+      "percent of the second's loss there": 0.97,
+      "DM": 9.28
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.836,
+      "percent of the second's loss there": 17.11,
+      "DM": 6.43
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 1.8
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the model's announcement clock in place of the eight-announcement variance": {
+     "all days": {
+      "points of GARCH-t's loss": 0.38,
+      "percent of the second's loss there": 0.44,
+      "DM": 5.95
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.38,
+      "percent of the second's loss there": 8.58,
+      "DM": 3.45
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 1.8
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the date with the model's announcement clock against the published form": {
+     "all days": {
+      "points of GARCH-t's loss": 12.305,
+      "percent of the second's loss there": 12.58,
+      "DM": 12.58
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 10.77,
+      "percent of the second's loss there": 72.67,
+      "DM": 18.91
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.04,
+      "percent of the second's loss there": -2.36,
+      "DM": -4.01
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 1.575,
+      "percent of the second's loss there": 1.94,
+      "DM": 3.74
+     }
+    },
+    "HAR clock in place of the GARCH clock, both re-estimated on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": -0.982,
+      "percent of the second's loss there": -1.16,
+      "DM": -1.79
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.031,
+      "percent of the second's loss there": 0.77,
+      "DM": 1.09
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.048,
+      "percent of the second's loss there": 2.75,
+      "DM": 0.53
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -1.062,
+      "percent of the second's loss there": -1.34,
+      "DM": -1.95
+     }
+    },
+    "HAR: the date with the model's announcement clock against the published form": {
+     "all days": {
+      "points of GARCH-t's loss": 12.136,
+      "percent of the second's loss there": 12.37,
+      "DM": 11.5
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 10.868,
+      "percent of the second's loss there": 72.9,
+      "DM": 19.13
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.028,
+      "percent of the second's loss there": -1.66,
+      "DM": -1.29
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 1.296,
+      "percent of the second's loss there": 1.59,
+      "DM": 2.27
+     }
+    },
+    "the paper's model against its re-estimation on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": -0.018,
+      "percent of the second's loss there": -0.02,
+      "DM": -2.78
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": -0.012,
+      "percent of the second's loss there": -0.3,
+      "DM": -0.23
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.005,
+      "percent of the second's loss there": -0.3,
+      "DM": -2.65
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "the date in the model on the GARCH clock of this sample, against GARCH-t": {
+     "all days": {
+      "points of GARCH-t's loss": 14.991,
+      "percent of the second's loss there": 14.99,
+      "DM": 14.45
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 12.548,
+      "percent of the second's loss there": 75.51,
+      "DM": 19.75
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.077,
+      "percent of the second's loss there": 4.19,
+      "DM": 2.2
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 2.366,
+      "percent of the second's loss there": 2.9,
+      "DM": 7.8
+     }
+    }
+   },
+   "lowest_loss_model": "the model's GARCH clock on this sample, re-estimated"
+  },
+  "log density per day 2016-2024": {
+   "the model": {
+    "over GARCH-t": 0.0288,
+    "DM": 16.43
+   },
+   "the model's GARCH clock on this sample, the model's five numbers": {
+    "over GARCH-t": 0.0288,
+    "DM": 16.43
+   },
+   "the model's GARCH clock on this sample, re-estimated": {
+    "over GARCH-t": 0.0288,
+    "DM": 16.44
+   },
+   "Realized GARCH as published": {
+    "over GARCH-t": 0.0098,
+    "DM": 5.36
+   },
+   "Realized GARCH, two clocks, two multipliers (r118)": {
+    "over GARCH-t": 0.027,
+    "DM": 11.98
+   },
+   "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+    "over GARCH-t": 0.0279,
+    "DM": 12.13
+   },
+   "Realized GARCH clock, A: the model's announcement variance as it is": {
+    "over GARCH-t": 0.0285,
+    "DM": 12.25
+   },
+   "Realized GARCH clock, the model's five numbers": {
+    "over GARCH-t": 0.0286,
+    "DM": 12.26
+   },
+   "Realized GARCH clock, re-estimated": {
+    "over GARCH-t": 0.0286,
+    "DM": 12.26
+   },
+   "HAR as published": {
+    "over GARCH-t": 0.01,
+    "DM": 7.55
+   },
+   "HAR, two clocks, two multipliers (r118)": {
+    "over GARCH-t": 0.0268,
+    "DM": 13.93
+   },
+   "HAR, two clocks, eight-announcement variance (r118)": {
+    "over GARCH-t": 0.0276,
+    "DM": 14.01
+   },
+   "HAR clock, A: the model's announcement variance as it is": {
+    "over GARCH-t": 0.0282,
+    "DM": 14.08
+   },
+   "HAR clock, the model's five numbers": {
+    "over GARCH-t": 0.0283,
+    "DM": 14.09
+   },
+   "HAR clock, re-estimated": {
+    "over GARCH-t": 0.0283,
+    "DM": 14.09
+   }
+  },
+  "log density, the intraday clock less the GARCH clock, both re-estimated on this sample": {
+   "all days": {
+    "per day": -0.0002,
+    "DM": 0.07
+   },
+   "reaction days": {
+    "per day": 0.0044,
+    "DM": 2.9
+   },
+   "day after": {
+    "per day": 0.012,
+    "DM": 2.7
+   },
+   "ordinary days": {
+    "per day": -0.0005,
+    "DM": -0.05
+   }
+  }
+ },
+ "with the level-corrected daily clock": {
+  "parameters": {
+   "the model's GARCH clock on this sample": {
+    "kappa_1": 1.896,
+    "re-estimated": {
+     "theta": 4.481,
+     "phi": 0.097,
+     "rho": 0.896,
+     "gamma": 0.393,
+     "lambda": 0.00485,
+     "half-life of the level in announcements": 143.0
+    },
+    "log-likelihood on reaction days before 2016, re-estimated less the model's five numbers": 35.9,
+    "range of the common level 2016-2024": [
+     1.17,
+     6.55
+    ]
+   },
+   "Realized GARCH clock": {
+    "kappa_1": 1.743,
+    "re-estimated": {
+     "theta": 4.196,
+     "phi": 0.093,
+     "rho": 0.901,
+     "gamma": 0.41,
+     "lambda": 0.00355,
+     "half-life of the level in announcements": 195.0
+    },
+    "log-likelihood on reaction days before 2016, re-estimated less the model's five numbers": 33.0,
+    "range of the common level 2016-2024": [
+     1.35,
+     6.42
+    ]
+   },
+   "HAR clock": {
+    "kappa_1": 1.744,
+    "re-estimated": {
+     "theta": 4.362,
+     "phi": 0.093,
+     "rho": 0.901,
+     "gamma": 0.436,
+     "lambda": 0.00382,
+     "half-life of the level in announcements": 181.0
+    },
+    "log-likelihood on reaction days before 2016, re-estimated less the model's five numbers": 27.3,
+    "range of the common level 2016-2024": [
+     1.25,
+     6.37
+    ]
+   }
+  },
+  "mean squared standardized return, before 2016 / 2016-2024": {
+   "GARCH-t": {
+    "reaction days": [
+     9.882,
+     14.451
+    ],
+    "day after": [
+     1.468,
+     1.594
+    ],
+    "ordinary days": [
+     0.974,
+     0.952
+    ]
+   },
+   "the model": {
+    "reaction days": [
+     1.065,
+     0.992
+    ],
+    "day after": [
+     1.119,
+     1.313
+    ],
+    "ordinary days": [
+     1.092,
+     1.078
+    ]
+   },
+   "the model's GARCH clock on this sample, the model's five numbers": {
+    "reaction days": [
+     1.02,
+     0.983
+    ],
+    "day after": [
+     1.065,
+     1.25
+    ],
+    "ordinary days": [
+     1.092,
+     1.078
+    ]
+   },
+   "the model's GARCH clock on this sample, re-estimated": {
+    "reaction days": [
+     1.013,
+     0.98
+    ],
+    "day after": [
+     1.065,
+     1.25
+    ],
+    "ordinary days": [
+     1.092,
+     1.078
+    ]
+   },
+   "Realized GARCH as published": {
+    "reaction days": [
+     8.795,
+     12.788
+    ],
+    "day after": [
+     1.167,
+     1.268
+    ],
+    "ordinary days": [
+     0.944,
+     0.967
+    ]
+   },
+   "Realized GARCH, two clocks, two multipliers (r118)": {
+    "reaction days": [
+     1.213,
+     1.717
+    ],
+    "day after": [
+     1.106,
+     1.319
+    ],
+    "ordinary days": [
+     1.056,
+     1.083
+    ]
+   },
+   "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+    "reaction days": [
+     1.111,
+     1.515
+    ],
+    "day after": [
+     1.106,
+     1.319
+    ],
+    "ordinary days": [
+     1.056,
+     1.083
+    ]
+   },
+   "Realized GARCH clock, A: the model's announcement variance as it is": {
+    "reaction days": [
+     1.048,
+     0.98
+    ],
+    "day after": [
+     1.106,
+     1.319
+    ],
+    "ordinary days": [
+     1.056,
+     1.083
+    ]
+   },
+   "Realized GARCH clock, the model's five numbers": {
+    "reaction days": [
+     1.03,
+     0.992
+    ],
+    "day after": [
+     1.072,
+     1.279
+    ],
+    "ordinary days": [
+     1.056,
+     1.083
+    ]
+   },
+   "Realized GARCH clock, re-estimated": {
+    "reaction days": [
+     1.024,
+     0.99
+    ],
+    "day after": [
+     1.072,
+     1.279
+    ],
+    "ordinary days": [
+     1.056,
+     1.083
+    ]
+   },
+   "HAR as published": {
+    "reaction days": [
+     8.814,
+     12.711
+    ],
+    "day after": [
+     1.12,
+     1.177
+    ],
+    "ordinary days": [
+     0.95,
+     0.975
+    ]
+   },
+   "HAR, two clocks, two multipliers (r118)": {
+    "reaction days": [
+     1.206,
+     1.702
+    ],
+    "day after": [
+     1.107,
+     1.313
+    ],
+    "ordinary days": [
+     1.059,
+     1.089
+    ]
+   },
+   "HAR, two clocks, eight-announcement variance (r118)": {
+    "reaction days": [
+     1.131,
+     1.547
+    ],
+    "day after": [
+     1.107,
+     1.313
+    ],
+    "ordinary days": [
+     1.059,
+     1.089
+    ]
+   },
+   "HAR clock, A: the model's announcement variance as it is": {
+    "reaction days": [
+     1.049,
+     0.979
+    ],
+    "day after": [
+     1.107,
+     1.313
+    ],
+    "ordinary days": [
+     1.059,
+     1.089
+    ]
+   },
+   "HAR clock, the model's five numbers": {
+    "reaction days": [
+     1.03,
+     0.994
+    ],
+    "day after": [
+     1.073,
+     1.272
+    ],
+    "ordinary days": [
+     1.059,
+     1.089
+    ]
+   },
+   "HAR clock, re-estimated": {
+    "reaction days": [
+     1.024,
+     0.992
+    ],
+    "day after": [
+     1.073,
+     1.272
+    ],
+    "ordinary days": [
+     1.059,
+     1.089
+    ]
+   }
+  },
+  "0.025": {
+   "gain_over_garch_t_pct": {
+    "the model": {
+     "all days": 9.36,
+     "DM": 14.15,
+     "ordinary days": 1.77,
+     "DM ordinary": 5.98
+    },
+    "the model's GARCH clock on this sample, the model's five numbers": {
+     "all days": 9.36,
+     "DM": 14.13,
+     "ordinary days": 1.77,
+     "DM ordinary": 5.98
+    },
+    "the model's GARCH clock on this sample, re-estimated": {
+     "all days": 9.38,
+     "DM": 14.15,
+     "ordinary days": 1.77,
+     "DM ordinary": 5.98
+    },
+    "Realized GARCH as published": {
+     "all days": 4.8,
+     "DM": 6.23,
+     "ordinary days": 4.71,
+     "DM ordinary": 5.43
+    },
+    "Realized GARCH, two clocks, two multipliers (r118)": {
+     "all days": 11.29,
+     "DM": 13.23,
+     "ordinary days": 5.13,
+     "DM ordinary": 6.71
+    },
+    "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+     "all days": 11.7,
+     "DM": 13.4,
+     "ordinary days": 5.13,
+     "DM ordinary": 6.71
+    },
+    "Realized GARCH clock, A: the model's announcement variance as it is": {
+     "all days": 12.31,
+     "DM": 13.61,
+     "ordinary days": 5.13,
+     "DM ordinary": 6.71
+    },
+    "Realized GARCH clock, the model's five numbers": {
+     "all days": 12.33,
+     "DM": 13.61,
+     "ordinary days": 5.13,
+     "DM ordinary": 6.71
+    },
+    "Realized GARCH clock, re-estimated": {
+     "all days": 12.34,
+     "DM": 13.61,
+     "ordinary days": 5.13,
+     "DM ordinary": 6.71
+    },
+    "HAR as published": {
+     "all days": 4.43,
+     "DM": 11.44,
+     "ordinary days": 4.34,
+     "DM ordinary": 9.79
+    },
+    "HAR, two clocks, two multipliers (r118)": {
+     "all days": 10.76,
+     "DM": 15.72,
+     "ordinary days": 4.52,
+     "DM ordinary": 8.66
+    },
+    "HAR, two clocks, eight-announcement variance (r118)": {
+     "all days": 11.17,
+     "DM": 15.7,
+     "ordinary days": 4.52,
+     "DM ordinary": 8.66
+    },
+    "HAR clock, A: the model's announcement variance as it is": {
+     "all days": 11.79,
+     "DM": 15.73,
+     "ordinary days": 4.52,
+     "DM ordinary": 8.66
+    },
+    "HAR clock, the model's five numbers": {
+     "all days": 11.81,
+     "DM": 15.74,
+     "ordinary days": 4.52,
+     "DM ordinary": 8.66
+    },
+    "HAR clock, re-estimated": {
+     "all days": 11.82,
+     "DM": 15.75,
+     "ordinary days": 4.52,
+     "DM ordinary": 8.66
+    }
+   },
+   "breach_pct": {
+    "GARCH-t": {
+     "all days": 2.79,
+     "reaction days": 24.36,
+     "day after": 5.3,
+     "ordinary days": 2.4
+    },
+    "the model": {
+     "all days": 2.85,
+     "reaction days": 2.6,
+     "day after": 3.94,
+     "ordinary days": 2.84
+    },
+    "the model's GARCH clock on this sample, the model's five numbers": {
+     "all days": 2.84,
+     "reaction days": 2.55,
+     "day after": 3.68,
+     "ordinary days": 2.84
+    },
+    "the model's GARCH clock on this sample, re-estimated": {
+     "all days": 2.84,
+     "reaction days": 2.54,
+     "day after": 3.68,
+     "ordinary days": 2.84
+    },
+    "Realized GARCH as published": {
+     "all days": 2.71,
+     "reaction days": 23.17,
+     "day after": 3.62,
+     "ordinary days": 2.36
+    },
+    "Realized GARCH, two clocks, two multipliers (r118)": {
+     "all days": 2.84,
+     "reaction days": 5.73,
+     "day after": 3.87,
+     "ordinary days": 2.77
+    },
+    "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+     "all days": 2.82,
+     "reaction days": 4.78,
+     "day after": 3.87,
+     "ordinary days": 2.77
+    },
+    "Realized GARCH clock, A: the model's announcement variance as it is": {
+     "all days": 2.79,
+     "reaction days": 2.5,
+     "day after": 3.87,
+     "ordinary days": 2.77
+    },
+    "Realized GARCH clock, the model's five numbers": {
+     "all days": 2.78,
+     "reaction days": 2.52,
+     "day after": 3.69,
+     "ordinary days": 2.77
+    },
+    "Realized GARCH clock, re-estimated": {
+     "all days": 2.78,
+     "reaction days": 2.53,
+     "day after": 3.69,
+     "ordinary days": 2.77
+    },
+    "HAR as published": {
+     "all days": 2.79,
+     "reaction days": 23.32,
+     "day after": 3.27,
+     "ordinary days": 2.45
+    },
+    "HAR, two clocks, two multipliers (r118)": {
+     "all days": 2.92,
+     "reaction days": 5.75,
+     "day after": 3.9,
+     "ordinary days": 2.86
+    },
+    "HAR, two clocks, eight-announcement variance (r118)": {
+     "all days": 2.91,
+     "reaction days": 4.94,
+     "day after": 3.9,
+     "ordinary days": 2.86
+    },
+    "HAR clock, A: the model's announcement variance as it is": {
+     "all days": 2.87,
+     "reaction days": 2.53,
+     "day after": 3.9,
+     "ordinary days": 2.86
+    },
+    "HAR clock, the model's five numbers": {
+     "all days": 2.87,
+     "reaction days": 2.6,
+     "day after": 3.72,
+     "ordinary days": 2.86
+    },
+    "HAR clock, re-estimated": {
+     "all days": 2.87,
+     "reaction days": 2.58,
+     "day after": 3.72,
+     "ordinary days": 2.86
+    }
+   },
+   "pairs (positive: the first has the lower loss)": {
+    "the intraday clock in place of the GARCH clock, both re-estimated on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": 2.964,
+      "percent of the second's loss there": 3.27,
+      "DM": 5.41
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.04,
+      "percent of the second's loss there": 0.91,
+      "DM": 0.89
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.048,
+      "percent of the second's loss there": 2.47,
+      "DM": -0.42
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 2.876,
+      "percent of the second's loss there": 3.41,
+      "DM": 5.41
+     }
+    },
+    "Realized GARCH clock re-estimated against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": 2.985,
+      "percent of the second's loss there": 3.29,
+      "DM": 5.43
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.051,
+      "percent of the second's loss there": 1.17,
+      "DM": 1.04
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.057,
+      "percent of the second's loss there": 2.9,
+      "DM": -0.13
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 2.876,
+      "percent of the second's loss there": 3.41,
+      "DM": 5.41
+     }
+    },
+    "Realized GARCH clock with the model's five numbers against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": 2.971,
+      "percent of the second's loss there": 3.28,
+      "DM": 5.4
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.038,
+      "percent of the second's loss there": 0.86,
+      "DM": 0.43
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.057,
+      "percent of the second's loss there": 2.9,
+      "DM": -0.13
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 2.876,
+      "percent of the second's loss there": 3.41,
+      "DM": 5.41
+     }
+    },
+    "Realized GARCH clock, A, against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": 2.954,
+      "percent of the second's loss there": 3.26,
+      "DM": 5.38
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.026,
+      "percent of the second's loss there": 0.6,
+      "DM": 1.74
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.051,
+      "percent of the second's loss there": 2.59,
+      "DM": -0.38
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 2.876,
+      "percent of the second's loss there": 3.41,
+      "DM": 5.41
+     }
+    },
+    "Realized GARCH clock: re-estimated against the model's five numbers": {
+     "all days": {
+      "points of GARCH-t's loss": 0.014,
+      "percent of the second's loss there": 0.02,
+      "DM": 4.13
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.014,
+      "percent of the second's loss there": 0.32,
+      "DM": 2.29
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the model's announcement clock in place of two multipliers": {
+     "all days": {
+      "points of GARCH-t's loss": 1.053,
+      "percent of the second's loss there": 1.19,
+      "DM": 11.15
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 1.047,
+      "percent of the second's loss there": 19.45,
+      "DM": 10.22
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.006,
+      "percent of the second's loss there": 0.32,
+      "DM": 3.85
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the model's announcement clock in place of the eight-announcement variance": {
+     "all days": {
+      "points of GARCH-t's loss": 0.643,
+      "percent of the second's loss there": 0.73,
+      "DM": 9.76
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.637,
+      "percent of the second's loss there": 12.81,
+      "DM": 6.27
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.006,
+      "percent of the second's loss there": 0.32,
+      "DM": 3.85
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the date with the model's announcement clock against the published form": {
+     "all days": {
+      "points of GARCH-t's loss": 7.536,
+      "percent of the second's loss there": 7.92,
+      "DM": 12.89
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 7.218,
+      "percent of the second's loss there": 62.46,
+      "DM": 21.25
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.042,
+      "percent of the second's loss there": -2.24,
+      "DM": -2.52
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.359,
+      "percent of the second's loss there": 0.44,
+      "DM": 1.94
+     }
+    },
+    "HAR clock in place of the GARCH clock, both re-estimated on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": 2.444,
+      "percent of the second's loss there": 2.7,
+      "DM": 4.51
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.041,
+      "percent of the second's loss there": 0.94,
+      "DM": 1.03
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.043,
+      "percent of the second's loss there": 2.21,
+      "DM": -0.47
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 2.36,
+      "percent of the second's loss there": 2.8,
+      "DM": 4.49
+     }
+    },
+    "HAR: the date with the model's announcement clock against the published form": {
+     "all days": {
+      "points of GARCH-t's loss": 7.39,
+      "percent of the second's loss there": 7.73,
+      "DM": 12.35
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 7.281,
+      "percent of the second's loss there": 62.67,
+      "DM": 21.09
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.054,
+      "percent of the second's loss there": -2.88,
+      "DM": -2.69
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.162,
+      "percent of the second's loss there": 0.2,
+      "DM": 0.71
+     }
+    },
+    "the paper's model against its re-estimation on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": -0.02,
+      "percent of the second's loss there": -0.02,
+      "DM": -3.03
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": -0.012,
+      "percent of the second's loss there": -0.27,
+      "DM": -0.75
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.009,
+      "percent of the second's loss there": -0.44,
+      "DM": -3.05
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.0,
+      "percent of the second's loss there": -0.0,
+      "DM": -0.0
+     }
+    },
+    "the date in the model on the GARCH clock of this sample, against GARCH-t": {
+     "all days": {
+      "points of GARCH-t's loss": 9.376,
+      "percent of the second's loss there": 9.38,
+      "DM": 14.15
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 7.754,
+      "percent of the second's loss there": 63.92,
+      "DM": 21.46
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.1,
+      "percent of the second's loss there": 4.87,
+      "DM": 3.61
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 1.522,
+      "percent of the second's loss there": 1.77,
+      "DM": 5.98
+     }
+    }
+   },
+   "lowest_loss_model": "Realized GARCH clock, re-estimated"
+  },
+  "0.01": {
+   "gain_over_garch_t_pct": {
+    "the model": {
+     "all days": 15.06,
+     "DM": 14.43,
+     "ordinary days": 2.77,
+     "DM ordinary": 7.87
+    },
+    "the model's GARCH clock on this sample, the model's five numbers": {
+     "all days": 15.06,
+     "DM": 14.43,
+     "ordinary days": 2.77,
+     "DM ordinary": 7.87
+    },
+    "the model's GARCH clock on this sample, re-estimated": {
+     "all days": 15.09,
+     "DM": 14.43,
+     "ordinary days": 2.77,
+     "DM ordinary": 7.87
+    },
+    "Realized GARCH as published": {
+     "all days": 5.83,
+     "DM": 5.58,
+     "ordinary days": 5.71,
+     "DM ordinary": 4.64
+    },
+    "Realized GARCH, two clocks, two multipliers (r118)": {
+     "all days": 16.97,
+     "DM": 14.33,
+     "ordinary days": 6.51,
+     "DM ordinary": 6.97
+    },
+    "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+     "all days": 17.45,
+     "DM": 14.38,
+     "ordinary days": 6.51,
+     "DM ordinary": 6.97
+    },
+    "Realized GARCH clock, A: the model's announcement variance as it is": {
+     "all days": 18.18,
+     "DM": 14.43,
+     "ordinary days": 6.51,
+     "DM ordinary": 6.97
+    },
+    "Realized GARCH clock, the model's five numbers": {
+     "all days": 18.19,
+     "DM": 14.44,
+     "ordinary days": 6.51,
+     "DM ordinary": 6.97
+    },
+    "Realized GARCH clock, re-estimated": {
+     "all days": 18.21,
+     "DM": 14.44,
+     "ordinary days": 6.51,
+     "DM ordinary": 6.97
+    },
+    "HAR as published": {
+     "all days": 5.21,
+     "DM": 11.81,
+     "ordinary days": 5.11,
+     "DM ordinary": 9.66
+    },
+    "HAR, two clocks, two multipliers (r118)": {
+     "all days": 16.14,
+     "DM": 14.3,
+     "ordinary days": 5.5,
+     "DM ordinary": 6.64
+    },
+    "HAR, two clocks, eight-announcement variance (r118)": {
+     "all days": 16.61,
+     "DM": 14.33,
+     "ordinary days": 5.5,
+     "DM ordinary": 6.64
+    },
+    "HAR clock, A: the model's announcement variance as it is": {
+     "all days": 17.35,
+     "DM": 14.34,
+     "ordinary days": 5.5,
+     "DM ordinary": 6.64
+    },
+    "HAR clock, the model's five numbers": {
+     "all days": 17.38,
+     "DM": 14.36,
+     "ordinary days": 5.5,
+     "DM ordinary": 6.64
+    },
+    "HAR clock, re-estimated": {
+     "all days": 17.39,
+     "DM": 14.36,
+     "ordinary days": 5.5,
+     "DM ordinary": 6.64
+    }
+   },
+   "breach_pct": {
+    "GARCH-t": {
+     "all days": 1.24,
+     "reaction days": 19.18,
+     "day after": 2.35,
+     "ordinary days": 0.93
+    },
+    "the model": {
+     "all days": 1.23,
+     "reaction days": 1.05,
+     "day after": 1.82,
+     "ordinary days": 1.22
+    },
+    "the model's GARCH clock on this sample, the model's five numbers": {
+     "all days": 1.23,
+     "reaction days": 1.03,
+     "day after": 1.68,
+     "ordinary days": 1.22
+    },
+    "the model's GARCH clock on this sample, re-estimated": {
+     "all days": 1.23,
+     "reaction days": 1.04,
+     "day after": 1.68,
+     "ordinary days": 1.22
+    },
+    "Realized GARCH as published": {
+     "all days": 1.21,
+     "reaction days": 18.12,
+     "day after": 1.45,
+     "ordinary days": 0.93
+    },
+    "Realized GARCH, two clocks, two multipliers (r118)": {
+     "all days": 1.25,
+     "reaction days": 3.17,
+     "day after": 1.7,
+     "ordinary days": 1.21
+    },
+    "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+     "all days": 1.23,
+     "reaction days": 2.44,
+     "day after": 1.7,
+     "ordinary days": 1.21
+    },
+    "Realized GARCH clock, A: the model's announcement variance as it is": {
+     "all days": 1.21,
+     "reaction days": 1.01,
+     "day after": 1.7,
+     "ordinary days": 1.21
+    },
+    "Realized GARCH clock, the model's five numbers": {
+     "all days": 1.21,
+     "reaction days": 1.07,
+     "day after": 1.6,
+     "ordinary days": 1.21
+    },
+    "Realized GARCH clock, re-estimated": {
+     "all days": 1.21,
+     "reaction days": 1.05,
+     "day after": 1.6,
+     "ordinary days": 1.21
+    },
+    "HAR as published": {
+     "all days": 1.24,
+     "reaction days": 18.19,
+     "day after": 1.27,
+     "ordinary days": 0.96
+    },
+    "HAR, two clocks, two multipliers (r118)": {
+     "all days": 1.29,
+     "reaction days": 3.14,
+     "day after": 1.73,
+     "ordinary days": 1.25
+    },
+    "HAR, two clocks, eight-announcement variance (r118)": {
+     "all days": 1.28,
+     "reaction days": 2.52,
+     "day after": 1.73,
+     "ordinary days": 1.25
+    },
+    "HAR clock, A: the model's announcement variance as it is": {
+     "all days": 1.25,
+     "reaction days": 1.03,
+     "day after": 1.73,
+     "ordinary days": 1.25
+    },
+    "HAR clock, the model's five numbers": {
+     "all days": 1.25,
+     "reaction days": 1.08,
+     "day after": 1.66,
+     "ordinary days": 1.25
+    },
+    "HAR clock, re-estimated": {
+     "all days": 1.25,
+     "reaction days": 1.06,
+     "day after": 1.66,
+     "ordinary days": 1.25
+    }
+   },
+   "pairs (positive: the first has the lower loss)": {
+    "the intraday clock in place of the GARCH clock, both re-estimated on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": 3.124,
+      "percent of the second's loss there": 3.68,
+      "DM": 4.51
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.036,
+      "percent of the second's loss there": 0.9,
+      "DM": 0.97
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.042,
+      "percent of the second's loss there": 2.34,
+      "DM": -0.36
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 3.046,
+      "percent of the second's loss there": 3.85,
+      "DM": 4.54
+     }
+    },
+    "Realized GARCH clock re-estimated against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": 3.149,
+      "percent of the second's loss there": 3.71,
+      "DM": 4.53
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.048,
+      "percent of the second's loss there": 1.2,
+      "DM": 0.79
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.054,
+      "percent of the second's loss there": 3.03,
+      "DM": -0.13
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 3.046,
+      "percent of the second's loss there": 3.85,
+      "DM": 4.54
+     }
+    },
+    "Realized GARCH clock with the model's five numbers against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": 3.131,
+      "percent of the second's loss there": 3.69,
+      "DM": 4.51
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.031,
+      "percent of the second's loss there": 0.77,
+      "DM": 0.53
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.054,
+      "percent of the second's loss there": 3.03,
+      "DM": -0.13
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 3.046,
+      "percent of the second's loss there": 3.85,
+      "DM": 4.54
+     }
+    },
+    "Realized GARCH clock, A, against the paper's model": {
+     "all days": {
+      "points of GARCH-t's loss": 3.118,
+      "percent of the second's loss there": 3.67,
+      "DM": 4.5
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.025,
+      "percent of the second's loss there": 0.62,
+      "DM": 1.86
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.047,
+      "percent of the second's loss there": 2.6,
+      "DM": -0.28
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 3.046,
+      "percent of the second's loss there": 3.85,
+      "DM": 4.54
+     }
+    },
+    "Realized GARCH clock: re-estimated against the model's five numbers": {
+     "all days": {
+      "points of GARCH-t's loss": 0.017,
+      "percent of the second's loss there": 0.02,
+      "DM": 3.53
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.017,
+      "percent of the second's loss there": 0.44,
+      "DM": 1.12
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the model's announcement clock in place of two multipliers": {
+     "all days": {
+      "points of GARCH-t's loss": 1.245,
+      "percent of the second's loss there": 1.5,
+      "DM": 9.93
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 1.237,
+      "percent of the second's loss there": 23.89,
+      "DM": 8.16
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.008,
+      "percent of the second's loss there": 0.44,
+      "DM": 3.22
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the model's announcement clock in place of the eight-announcement variance": {
+     "all days": {
+      "points of GARCH-t's loss": 0.761,
+      "percent of the second's loss there": 0.92,
+      "DM": 7.89
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.754,
+      "percent of the second's loss there": 16.05,
+      "DM": 4.33
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.008,
+      "percent of the second's loss there": 0.44,
+      "DM": 3.22
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.0,
+      "percent of the second's loss there": 0.0,
+      "DM": 0.0
+     }
+    },
+    "Realized GARCH: the date with the model's announcement clock against the published form": {
+     "all days": {
+      "points of GARCH-t's loss": 12.385,
+      "percent of the second's loss there": 13.15,
+      "DM": 12.12
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 11.786,
+      "percent of the second's loss there": 74.93,
+      "DM": 19.57
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.049,
+      "percent of the second's loss there": -2.92,
+      "DM": -1.74
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.649,
+      "percent of the second's loss there": 0.85,
+      "DM": 1.73
+     }
+    },
+    "HAR clock in place of the GARCH clock, both re-estimated on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": 2.304,
+      "percent of the second's loss there": 2.71,
+      "DM": 3.14
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 0.044,
+      "percent of the second's loss there": 1.11,
+      "DM": 1.32
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.036,
+      "percent of the second's loss there": 2.02,
+      "DM": -0.62
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 2.223,
+      "percent of the second's loss there": 2.81,
+      "DM": 3.12
+     }
+    },
+    "HAR: the date with the model's announcement clock against the published form": {
+     "all days": {
+      "points of GARCH-t's loss": 12.18,
+      "percent of the second's loss there": 12.85,
+      "DM": 11.19
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 11.928,
+      "percent of the second's loss there": 75.2,
+      "DM": 19.56
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.063,
+      "percent of the second's loss there": -3.74,
+      "DM": -1.99
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 0.314,
+      "percent of the second's loss there": 0.41,
+      "DM": 0.66
+     }
+    },
+    "the paper's model against its re-estimation on this sample": {
+     "all days": {
+      "points of GARCH-t's loss": -0.025,
+      "percent of the second's loss there": -0.03,
+      "DM": -2.65
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": -0.012,
+      "percent of the second's loss there": -0.31,
+      "DM": 0.08
+     },
+     "day after": {
+      "points of GARCH-t's loss": -0.013,
+      "percent of the second's loss there": -0.71,
+      "DM": -2.72
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": -0.0,
+      "percent of the second's loss there": -0.0,
+      "DM": -0.0
+     }
+    },
+    "the date in the model on the GARCH clock of this sample, against GARCH-t": {
+     "all days": {
+      "points of GARCH-t's loss": 15.087,
+      "percent of the second's loss there": 15.09,
+      "DM": 14.43
+     },
+     "reaction days": {
+      "points of GARCH-t's loss": 12.721,
+      "percent of the second's loss there": 76.18,
+      "DM": 19.97
+     },
+     "day after": {
+      "points of GARCH-t's loss": 0.114,
+      "percent of the second's loss there": 6.01,
+      "DM": 2.62
+     },
+     "ordinary days": {
+      "points of GARCH-t's loss": 2.252,
+      "percent of the second's loss there": 2.77,
+      "DM": 7.87
+     }
+    }
+   },
+   "lowest_loss_model": "Realized GARCH clock, re-estimated"
+  },
+  "log density per day 2016-2024": {
+   "the model": {
+    "over GARCH-t": 0.0274,
+    "DM": 14.95
+   },
+   "the model's GARCH clock on this sample, the model's five numbers": {
+    "over GARCH-t": 0.0275,
+    "DM": 14.93
+   },
+   "the model's GARCH clock on this sample, re-estimated": {
+    "over GARCH-t": 0.0275,
+    "DM": 14.94
+   },
+   "Realized GARCH as published": {
+    "over GARCH-t": 0.0226,
+    "DM": 14.21
+   },
+   "Realized GARCH, two clocks, two multipliers (r118)": {
+    "over GARCH-t": 0.0403,
+    "DM": 18.62
+   },
+   "Realized GARCH, two clocks, eight-announcement variance (r118)": {
+    "over GARCH-t": 0.0411,
+    "DM": 18.63
+   },
+   "Realized GARCH clock, A: the model's announcement variance as it is": {
+    "over GARCH-t": 0.0424,
+    "DM": 18.62
+   },
+   "Realized GARCH clock, the model's five numbers": {
+    "over GARCH-t": 0.0425,
+    "DM": 18.61
+   },
+   "Realized GARCH clock, re-estimated": {
+    "over GARCH-t": 0.0425,
+    "DM": 18.62
+   },
+   "HAR as published": {
+    "over GARCH-t": 0.0229,
+    "DM": 20.29
+   },
+   "HAR, two clocks, two multipliers (r118)": {
+    "over GARCH-t": 0.0401,
+    "DM": 20.72
+   },
+   "HAR, two clocks, eight-announcement variance (r118)": {
+    "over GARCH-t": 0.0409,
+    "DM": 20.62
+   },
+   "HAR clock, A: the model's announcement variance as it is": {
+    "over GARCH-t": 0.0421,
+    "DM": 20.47
+   },
+   "HAR clock, the model's five numbers": {
+    "over GARCH-t": 0.0422,
+    "DM": 20.45
+   },
+   "HAR clock, re-estimated": {
+    "over GARCH-t": 0.0422,
+    "DM": 20.45
+   }
+  },
+  "log density, the intraday clock less the GARCH clock, both re-estimated on this sample": {
+   "all days": {
+    "per day": 0.015,
+    "DM": 11.51
+   },
+   "reaction days": {
+    "per day": 0.0057,
+    "DM": 4.07
+   },
+   "day after": {
+    "per day": 0.0089,
+    "DM": 0.35
+   },
+   "ordinary days": {
+    "per day": 0.0153,
+    "DM": 11.52
+   }
+  }
+ }
+}
