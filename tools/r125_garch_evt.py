@@ -22,6 +22,16 @@
 #  E4. The date adds 7% to 9% of GARCH-EVT's own loss at 2.5% and 11% to 14% at 1%, Diebold-Mariano above 12.
 #  E5. In the joint loss for VaR and ES (FZ0) the version with the date is ahead of the version without it with a
 #      Diebold-Mariano statistic above 10 at both levels.
+# SECOND MODE, added on 2026-12-03 after r127 and r130 (R125_ROWS=r127rows_wide.npz): the same two forecasts with the
+# model of r127 (common level and scale term) in place of the model of r122, so that the row of the paper's table
+# that gives GARCH-EVT the date uses the paper's model. Written to universe_model_with_level.json. Known beforehand:
+# everything above for r122 (the extreme-value tail lowers the model's loss by 0.21% and 0.51%, DM 2.5 and 3.0, is
+# worse on reaction days, and the joint loss cannot tell the two tails apart, DM 1.9 and 1.8).
+# PREDICTIONS FOR THE SECOND MODE, WRITTEN BEFORE ITS RUN:
+#  E6. Inside the model of r127 the extreme-value tail lowers quantile loss by 0.1% to 0.4% of the model's at 2.5% and
+#      by 0.3% to 0.7% at 1% over all days, and does not lower it on reaction days (difference negative or DM under 2).
+#  E7. In the joint loss the DM statistic of the extreme-value tail over the Student-t is under 2.5 at both levels.
+#  E8. With the extreme-value tail the model of r127 is breached on 2.3% to 2.9% of reaction days at 2.5%.
 # How to read it. If E1 fails on the low side (under 15% at 2.5%), a tail estimated from the data partly substitutes
 # for the date and the paper must say so. If E1 and E4 hold, the classical benchmark the earlier designs left out
 # behaves as they do.
@@ -42,7 +52,7 @@ def gpd(z):   # z: standardized residuals of the estimation sample; returns (xi,
 def work(job): key, z1, z2 = job; return key, gpd(z1), gpd(z2)
 
 if __name__ == "__main__":
-    A = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); B = np.load(os.path.join(UD, "r122rows.npz")); nid, dd, typ, te = A["nid"], A["d"], A["typ"], A["te"]; assert np.array_equal(B["nid"], nid)
+    A = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); RW = os.environ.get("R125_ROWS", "r122rows.npz"); B = np.load(os.path.join(UD, RW)); nid, dd, typ, te = A["nid"], A["d"], A["typ"], A["te"]; assert len(B["v"]) == len(nid)
     y, sig, mu, nu = (A[k].astype(float) for k in ("y", "sig", "mu", "nu")); v2, mu2, nu2 = (B[k].astype(float) for k in ("v", "mu", "nu")); s2 = np.sqrt(v2); pre = ~te; o = typ == 2; r0 = typ == 0; r1 = typ == 1; N = int(nid.max()) + 1
     z1 = (y - mu) / sig; z2 = (y - mu2) / s2; cut = np.flatnonzero(np.diff(nid)) + 1; st = np.concatenate([[0], cut]); en = np.concatenate([cut, [len(y)]]); jobs = [(i, z1[s:e][pre[s:e]], z2[s:e][pre[s:e]]) for i, (s, e) in enumerate(zip(st, en))]
     with Pool(8) as pool: res = dict((k, (a_, b_)) for k, a_, b_ in pool.map(work, jobs, chunksize=16))
@@ -63,4 +73,4 @@ if __name__ == "__main__":
                "points_of_garch_t_loss, extreme-value tail over Student-t in the two-clock model": round(100 * float((L[K[2]] - L[K[3]])[te].sum() / ref[te].sum()), 2),
                "fz0": {"rows_used_share": round(float(okz.sum() / te.sum()), 5), "mean_loss": {k: round(float(F[k][okz].mean()), 4) for k in K}, "DM with the date over without (GARCH-EVT)": dm(F[K[1]] - F[K[3]], okz), "DM GARCH-EVT over GARCH-t": dm(F[K[0]] - F[K[1]], okz), "DM extreme-value tail over Student-t in the two-clock model": dm(F[K[2]] - F[K[3]], okz)}}
         OUT[str(a)] = row; lg("%s%%: %s" % (100 * a, json.dumps(row)))
-    json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")
+    OUT["rows of the model with the date"] = RW; json.dump(OUT, open(os.path.join(OUTD, "universe.json" if RW == "r122rows.npz" else "universe_model_with_level.json"), "w"), indent=1); lg("wrote the result file")
