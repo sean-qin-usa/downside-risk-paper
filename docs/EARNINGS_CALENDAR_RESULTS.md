@@ -3918,3 +3918,52 @@ in China, Taiwan and Korea.
 | Q5 | It lowers the pooled loss by 0.05 to 0.30 points at 2.5% and 0.08 to 0.40 at 1%, DM above 3, and lowers the loss at 2.5% in at least 10 countries | Holds at 2.5% (0.071, DM 5.4; 12 of 13); **fails** at 1% (0.023, DM 1.6) |
 | Q6 | gamma between 0.2 and 0.8 and half-life between 50 and 600 announcements in at least 9 countries | **Fails**: 8 of 13. gamma is in the range in 12; the half-life is 40 and 41 in France and Switzerland and is not identified in China, Korea and Taiwan |
 | Q7 | With the US numbers the pooled rate is 2.3% to 3.2% at 2.5% and the pooled loss within 0.05 points of the country-by-country estimate | Holds (2.40%; 0.006 and 0.011 points) |
+
+## 50. Standard errors for the pooled parameters (`tools/r132_pooled_standard_errors.py`)
+
+The pooled numbers of the announcement variance were reported without standard errors, because the pooled
+likelihood treats reaction days as independent across firms and reporting seasons cluster them. Two estimates of
+the sampling error, both with the daily clocks taken as known: a sandwich with scores summed within calendar
+dates (2,546 clusters) or calendar quarters (42 clusters), from numerical scores and Hessian; and, added after
+the first run, a bootstrap over the 42 quarters in which each reaction day's log-likelihood is weighted by the
+number of times its quarter is drawn and the parameters are estimated again (1,000 replications; the recursions
+run over the actual history in each). Predictions S1 to S4 were committed before the first run and are about the
+sandwich.
+
+| The model, estimated to 2015 | Estimate | Sandwich, by date | Sandwich, by quarter | Bootstrap over quarters: standard deviation | 95% interval |
+|---|---|---|---|---|---|
+| theta | 3.10 | 0.62 | 1.03 | 1.16 | 0.88 to 4.04 |
+| phi | 0.113 | not stable | not stable | 0.011 | 0.093 to 0.135 |
+| rho | 0.876 | not stable | not stable | 0.013 | 0.851 to 0.899 |
+| phi + rho | 0.989 | not stable | not stable | 0.0027 | 0.983 to 0.993 |
+| gamma | 0.471 | 0.017 | 0.031 | 0.030 | 0.41 to 0.53 |
+| lambda | 0.0042 | 0.0010 | 0.0011 | 0.0014 | 0.0012 to 0.0062 |
+| half-life of the level, announcements | 165 | 102 to 267 | 99 to 276 | | 111 to 558 |
+| kappa_1 | 1.80 | 0.029 | 0.057 | 0.058 | 1.70 to 1.92 |
+
+**The sandwich is not usable for phi and rho.** With numerical steps twice as large their quarter-clustered
+standard errors change from 0.0065 and 0.0071 to 0.070 and 0.086. The two estimates have a correlation of -0.98
+and the likelihood has kinks where a firm's level meets its floor, so that block of the Hessian is not reliable
+numerically. For theta, gamma, lambda and kappa_1 the larger steps move the standard errors by under a quarter
+(1.03 to 1.02, 0.031 to 0.026, 0.0011 to 0.0012), and the bootstrap agrees with them (1.16, 0.030, 0.0014, 0.058).
+The bootstrap is what should be quoted.
+
+**What is pinned down and what is not.** The exponent is: 0.47 with a standard error of 0.03, an interval of 0.41
+to 0.53, far from both the firm-only case (0) and the proportional case (1). The firm level's persistence is:
+0.989, interval 0.983 to 0.993. The weight of an announcement in the common level is positive (interval 0.0012 to
+0.0062), but its speed is known only to a factor of about two either way: a half-life between 111 and 558
+announcements. The long-run level theta is not: 3.10 with an interval from 0.9 to 4.0, which is as expected,
+since theta is in units of the common level, which has no anchor of its own, and a different sample of quarters
+moves the two against each other. For the firm-only case, on its own daily clocks: theta 4.47 (bootstrap standard
+deviation 0.56, interval 3.73 to 5.96), phi 0.131 (0.015), rho 0.847 (0.019), phi + rho 0.978 (0.0063, interval
+0.964 to 0.989), kappa_1 1.80 (0.057).
+
+What these are not: the five numbers of each stock's daily clock are taken as known, so first-step estimation
+error is not included, and 42 quarters is a small number of clusters.
+
+| | Prediction | Result |
+|---|---|---|
+| S1 | Clustered by date, the standard errors are: gamma 0.010 to 0.050; lambda 0.0004 to 0.0025; phi 0.004 to 0.020; rho 0.006 to 0.040; theta 0.15 to 0.90 | Holds for gamma (0.017), lambda (0.0010) and theta (0.62). For phi and rho the sandwich gives 0.0026 and 0.0033, below the ranges, and is not numerically stable: **fails** as a prediction about the sandwich (the bootstrap over quarters gives 0.011 and 0.013) |
+| S2 | Clustered by quarter, the standard errors of theta and lambda are 1.2 to 4 times those by date | Holds for theta (1.66); **fails** for lambda (1.07) |
+| S3 | With quarter clusters gamma is more than five standard errors from 0 and from 1, and lambda more than 2.5 from 0 | Holds (15.0 and 16.9; 3.8). Bootstrap: 15.9 and 17.9; 3.1 |
+| S4 | With quarter clusters 1 - phi - rho is between 2 and 8 standard errors from 0 | 6.9 by the sandwich, which is not stable for this quantity; 4.1 by the bootstrap. Holds on the bootstrap |

@@ -1,0 +1,320 @@
+{
+ "universe": "the 1,830 stocks of r116; reaction days and days after before 2016",
+ "predictions_written_before_run": "see the script header (S1-S4)",
+ "reaction days before 2016": 74349,
+ "note": "daily clocks taken as known; numerical scores and Hessian; clusters by calendar date and by calendar quarter",
+ "the model": {
+  "estimate": {
+   "theta": 3.09997,
+   "phi": 0.11309,
+   "rho": 0.876,
+   "gamma": 0.4705,
+   "lambda": 0.0042
+  },
+  "gradient at the estimate, in standard errors": [
+   0.0,
+   -0.003,
+   -0.003,
+   -0.0,
+   0.0
+  ],
+  "Hessian eigenvalues positive": true,
+  "standard errors, independence": {
+   "theta": 0.375,
+   "phi": 0.00229,
+   "rho": 0.00282,
+   "gamma": 0.0142,
+   "lambda": 0.000471
+  },
+  "derived, independence": {
+   "1 - phi - rho": {
+    "value": 0.0109,
+    "se": 0.00101,
+    "t against 0.0": 10.79
+   },
+   "gamma (against 1)": {
+    "value": 0.4705,
+    "se": 0.0142,
+    "t against 1.0": -37.32
+   }
+  },
+  "standard errors, clustered by date": {
+   "theta": 0.62,
+   "phi": 0.00263,
+   "rho": 0.00326,
+   "gamma": 0.0172,
+   "lambda": 0.00103
+  },
+  "derived, clustered by date": {
+   "1 - phi - rho": {
+    "value": 0.0109,
+    "se": 0.00137,
+    "t against 0.0": 7.94
+   },
+   "gamma (against 1)": {
+    "value": 0.4705,
+    "se": 0.0172,
+    "t against 1.0": -30.78
+   }
+  },
+  "standard errors, clustered by quarter": {
+   "theta": 1.03,
+   "phi": 0.00652,
+   "rho": 0.00713,
+   "gamma": 0.0314,
+   "lambda": 0.0011
+  },
+  "derived, clustered by quarter": {
+   "1 - phi - rho": {
+    "value": 0.0109,
+    "se": 0.00158,
+    "t against 0.0": 6.92
+   },
+   "gamma (against 1)": {
+    "value": 0.4705,
+    "se": 0.0314,
+    "t against 1.0": -16.86
+   }
+  },
+  "clusters, clustered by date": 2546,
+  "clusters, clustered by quarter": 42,
+  "check, steps twice as large: standard errors clustered by quarter": {
+   "theta": 1.02,
+   "phi": 0.0696,
+   "rho": 0.0856,
+   "gamma": 0.0256,
+   "lambda": 0.00121
+  },
+  "correlation of the estimates, clustered by quarter": {
+   "phi, theta": -0.18,
+   "rho, theta": 0.2,
+   "rho, phi": -0.98,
+   "gamma, theta": 0.23,
+   "gamma, phi": 0.55,
+   "gamma, rho": -0.55,
+   "lambda, theta": 0.49,
+   "lambda, phi": -0.33,
+   "lambda, rho": 0.33,
+   "lambda, gamma": -0.02
+  },
+  "half-life of the level in announcements, 95% interval from log(lambda)": {
+   "clustered by date": [
+    102.0,
+    267.0
+   ],
+   "clustered by quarter": [
+    99.0,
+    276.0
+   ]
+  },
+  "kappa_1": {
+   "estimate": {
+    "kappa_1": 1.80397
+   },
+   "gradient at the estimate, in standard errors": [
+    0.0
+   ],
+   "Hessian eigenvalues positive": true,
+   "standard errors, independence": {
+    "kappa_1": 0.0117
+   },
+   "standard errors, clustered by date": {
+    "kappa_1": 0.0293
+   },
+   "standard errors, clustered by quarter": {
+    "kappa_1": 0.0568
+   },
+   "clusters, clustered by date": 2547,
+   "clusters, clustered by quarter": 42,
+   "days after before 2016": 74355
+  },
+  "bootstrap over quarters (added after the first run)": {
+   "replications": 1000,
+   "quarters": 42,
+   "replications that reached the iteration limit": 0,
+   "share of replications with phi + rho above 0.999": 0.0,
+   "by parameter": {
+    "theta": {
+     "standard deviation": 1.16,
+     "2.5%": 0.8835,
+     "median": 3.037,
+     "97.5%": 4.039
+    },
+    "phi": {
+     "standard deviation": 0.0109,
+     "2.5%": 0.0928,
+     "median": 0.1118,
+     "97.5%": 0.135
+    },
+    "rho": {
+     "standard deviation": 0.0129,
+     "2.5%": 0.8512,
+     "median": 0.8772,
+     "97.5%": 0.8992
+    },
+    "gamma": {
+     "standard deviation": 0.0296,
+     "2.5%": 0.4116,
+     "median": 0.4652,
+     "97.5%": 0.5282
+    },
+    "lambda": {
+     "standard deviation": 0.00135,
+     "2.5%": 0.001243,
+     "median": 0.003906,
+     "97.5%": 0.006226
+    },
+    "kappa_1": {
+     "standard deviation": 0.0581,
+     "2.5%": 1.696,
+     "median": 1.802,
+     "97.5%": 1.918
+    },
+    "1 - phi - rho": {
+     "standard deviation": 0.00268,
+     "2.5%": 0.0069,
+     "median": 0.01089,
+     "97.5%": 0.01746
+    },
+    "phi + rho": {
+     "standard deviation": 0.00268,
+     "2.5%": 0.9825,
+     "median": 0.9891,
+     "97.5%": 0.9931
+    },
+    "half-life of the level in announcements": {
+     "standard deviation": 119.0,
+     "2.5%": 111.3,
+     "median": 177.4,
+     "97.5%": 557.7
+    }
+   }
+  }
+ },
+ "the firm-only case": {
+  "estimate": {
+   "theta": 4.4701,
+   "phi": 0.13071,
+   "rho": 0.84677
+  },
+  "gradient at the estimate, in standard errors": [
+   0.0,
+   0.145,
+   0.104
+  ],
+  "Hessian eigenvalues positive": true,
+  "standard errors, independence": {
+   "theta": 0.101,
+   "phi": 0.00398,
+   "rho": 0.00538
+  },
+  "derived, independence": {
+   "1 - phi - rho": {
+    "value": 0.0225,
+    "se": 0.0019,
+    "t against 0.0": 11.86
+   }
+  },
+  "standard errors, clustered by date": {
+   "theta": 0.171,
+   "phi": 0.00871,
+   "rho": 0.0119
+  },
+  "derived, clustered by date": {
+   "1 - phi - rho": {
+    "value": 0.0225,
+    "se": 0.00378,
+    "t against 0.0": 5.97
+   }
+  },
+  "standard errors, clustered by quarter": {
+   "theta": 0.479,
+   "phi": 0.0209,
+   "rho": 0.0276
+  },
+  "derived, clustered by quarter": {
+   "1 - phi - rho": {
+    "value": 0.0225,
+    "se": 0.00798,
+    "t against 0.0": 2.82
+   }
+  },
+  "clusters, clustered by date": 2546,
+  "clusters, clustered by quarter": 42,
+  "check, steps twice as large: standard errors clustered by quarter": {
+   "theta": 0.509,
+   "phi": 0.00812,
+   "rho": 0.0101
+  },
+  "correlation of the estimates, clustered by quarter": {
+   "phi, theta": -0.17,
+   "rho, theta": 0.26,
+   "rho, phi": -0.98
+  },
+  "kappa_1": {
+   "estimate": {
+    "kappa_1": 1.79589
+   },
+   "gradient at the estimate, in standard errors": [
+    -0.0
+   ],
+   "Hessian eigenvalues positive": true,
+   "standard errors, independence": {
+    "kappa_1": 0.0117
+   },
+   "standard errors, clustered by date": {
+    "kappa_1": 0.029
+   },
+   "standard errors, clustered by quarter": {
+    "kappa_1": 0.0553
+   },
+   "clusters, clustered by date": 2547,
+   "clusters, clustered by quarter": 42,
+   "days after before 2016": 74355
+  },
+  "bootstrap over quarters (added after the first run)": {
+   "replications": 1000,
+   "quarters": 42,
+   "replications that reached the iteration limit": 0,
+   "share of replications with phi + rho above 0.999": 0.0,
+   "by parameter": {
+    "theta": {
+     "standard deviation": 0.562,
+     "2.5%": 3.726,
+     "median": 4.473,
+     "97.5%": 5.957
+    },
+    "phi": {
+     "standard deviation": 0.0145,
+     "2.5%": 0.1017,
+     "median": 0.1312,
+     "97.5%": 0.1564
+    },
+    "rho": {
+     "standard deviation": 0.0187,
+     "2.5%": 0.8129,
+     "median": 0.8469,
+     "97.5%": 0.8849
+    },
+    "kappa_1": {
+     "standard deviation": 0.0565,
+     "2.5%": 1.687,
+     "median": 1.793,
+     "97.5%": 1.908
+    },
+    "1 - phi - rho": {
+     "standard deviation": 0.0063,
+     "2.5%": 0.01113,
+     "median": 0.02214,
+     "97.5%": 0.03586
+    },
+    "phi + rho": {
+     "standard deviation": 0.0063,
+     "2.5%": 0.9641,
+     "median": 0.9779,
+     "97.5%": 0.9889
+    }
+   }
+  }
+ }
+}
