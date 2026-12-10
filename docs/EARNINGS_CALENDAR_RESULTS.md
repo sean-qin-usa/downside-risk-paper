@@ -4528,3 +4528,95 @@ that the date is needed either way: every option form here is evaluated the even
 The firms are S&P 500 members with a return on every day from 2005 to 2024, so they are large and they are
 survivors, and nothing here speaks for firms with thin options, where Section 9.3 found the option-implied
 variance 24% worse than the firm's own history.
+
+## 57. The flexible models on the 1,830 stocks (`tools/r140_flexible_models_on_the_universe.py`)
+
+The paper's own flexible tail model is pooled gradient-boosted trees for the quantile of the standardized
+residual, with five inputs built from past returns, on the scale of GARCH-t or of Beta-t-EGARCH (the robust
+scale, the best flexible model of Sections 7 and 8). Until now it had been run on 186 stocks and on US large caps,
+with the announcement day and the next as the window, and never against the model. Here it is run on the
+universe under the model's protocol: everything is estimated on days before 2016 (4.70 million stock-days in each
+pooled fit, Beta-t-EGARCH fitted stock by stock) and scored on 2016 to 2024 (3.70 million). The trees are fitted
+without the date, with three calendar inputs (reaction day, day after, trading days since the last reaction
+day), and on the model's own scale. Six predictions (R1 to R6) were committed before the run. One form was added
+after the results, with three predictions (A1 to A3) written before it was run: the robust scale with the model's
+announcement variance, that is the Beta-t-EGARCH variance plus the model's J on a reaction day and times kappa_1
+on the day after. The second run reproduced every number of the first exactly.
+
+| 2016 to 2024, 1,830 stocks | Gain over GARCH-t, 2.5% (DM) | 1% (DM) | Breach at 2.5%: reaction day / day after / ordinary | Against the model, all days, 2.5% (DM) | Reaction days | Ordinary days |
+|---|---|---|---|---|---|---|
+| GARCH-t | | | 22.27% / 4.59% / 2.11% | | | |
+| The model | 8.42% (14.9) | 13.36% (14.8) | 2.54% / 3.46% / 2.54% | | | |
+| Trees, no date | 2.07% (9.0) | 2.44% (5.8) | 22.70% / 4.50% / 2.31% | -6.9% (-9.9) | -164.7% (-21.8) | +0.9% (2.4) |
+| Trees, calendar inputs | 8.61% (15.3) | 13.97% (14.1) | 4.58% / 3.13% / 2.59% | +0.2% (0.5) | -15.7% (-7.1) | +1.0% (2.4) |
+| Trees on the robust scale, no date | 2.80% (12.1) | 3.38% (11.5) | 22.79% / 4.56% / 2.33% | -6.1% (-9.2) | -165.0% (-21.9) | +1.7% (6.0) |
+| Trees on the robust scale, calendar inputs | 9.31% (17.6) | 14.70% (17.0) | 4.63% / 3.08% / 2.61% | +1.0% (3.5) | -16.0% (-6.9) | +1.8% (6.4) |
+| Trees on the model's scale | 9.71% (17.6) | 15.15% (16.6) | 3.47% / 3.80% / 2.63% | +1.4% (6.6) | -0.5% (-1.1) | +1.5% (7.0) |
+| Trees on the model's scale, calendar inputs | 9.56% (15.7) | 15.05% (14.8) | 2.81% / 3.24% / 2.65% | +1.3% (3.3) | +0.7% (0.0) | +1.3% (3.2) |
+| Added after: robust scale with the model's announcement variance | 9.90% (17.6) | 15.42% (17.4) | 4.04% / 3.08% / 2.60% | +1.6% (6.1) | -2.5% (-3.3) | +1.8% (6.7) |
+| Added after: the same with calendar inputs | 10.02% (17.4) | 15.59% (17.1) | 2.85% / 3.10% / 2.61% | +1.8% (6.7) | +0.4% (-0.8) | +1.8% (6.7) |
+
+The last three columns are in percent of the model's loss on those days, positive when the form has the lower
+loss. The percentage is a ratio of sums over stock-days and the statistic is on daily averages, so the two can
+differ in sign when the difference is small, as they do in two cells of the reaction-day column.
+
+What it shows.
+
+1. **Without the date a flexible model is as blind to it as GARCH-t.** The trees gain 2.1% and 2.8% over GARCH-t
+   at 2.5% (2.4% and 3.4% at 1%), which is the size the literature reports, and their 2.5% VaR is breached on
+   22.7% and 22.8% of reaction days against GARCH-t's 22.3%. On reaction days their loss is higher than GARCH-t's
+   by 2% at 2.5% and by 5% at 1%. The gain is on ordinary days (2.6% and 3.4% there).
+2. **The date is worth three times that to them.** The three calendar inputs lower the trees' loss by 6.5 points
+   of GARCH-t's loss at 2.5% on either scale (DM 12.8 and 12.9) and by 11.5 and 11.3 points at 1%. With them the
+   trees on GARCH-t's scale are level with the model over all days (8.61% against 8.42%, DM 0.5) and the trees on
+   the robust scale are ahead of it by 1.0% (3.5).
+3. **What the trees learn about the reaction day is worse than the model's announcement variance.** Given the
+   date, they are breached on 4.6% of reaction days against the model's 2.54%, and their loss there is 15.7% and
+   16.0% higher than the model's (DM -7.1 and -6.9; 17.9% and 19.3% at 1%). A pooled tree has the date and the
+   level of the stock's volatility; it does not have the firm's own announcement history or the common level.
+   Putting the model's announcement variance under the robust scale removes that gap: against the same trees with
+   calendar inputs the loss on reaction days falls by 11.6% (6.9) without calendar inputs and by 14.1% (8.4) with
+   them, and ordinary days are unchanged.
+4. **The remainder on ordinary days is real on the universe.** There the trees are ahead of the model by 1.0%
+   on GARCH-t's scale (DM 2.4), by 1.8% on the robust scale (6.4) and by 1.5% on the model's own scale (7.0); at
+   1% by 1.6%, 2.5% and 2.2%. The model's Student-t quantile on a GARCH clock is not the best description of an
+   ordinary day, as Sections 43.1 and 55 had already shown from the side of the tail and of the stock's own
+   quantile.
+5. **The two are additive, and the best forecaster in this note is not the model.** On the model's scale the
+   trees need no calendar inputs (they change the loss by -0.15 points, DM -0.6), are level with the model on
+   reaction days and gain 9.71% and 15.15% over GARCH-t, 1.4% and 2.1% better than the model (6.6 and 6.0). The
+   form added afterwards, the robust scale with the model's announcement variance and the calendar inputs, gains
+   10.02% and 15.59%, is 1.8% and 2.6% ahead of the model (6.7 and 7.1), level with it on reaction days (breached
+   on 2.85%), and ahead of the trees on the model's scale by 0.3% at 2.5% (3.0) and 0.5% at 1% (1.9). Without the
+   calendar inputs the added form is breached on 4.0% of reaction days and is 2.5% behind the model there (-3.3):
+   the tree's quantile, pooled over kinds of day, is too narrow for a reaction day unless it is told which day
+   it is.
+6. **No form here repairs the day after or the ordinary-day level entirely.** With calendar inputs the trees are
+   breached on 3.1% to 3.2% of days after (the model: 3.46%) and on 2.6% of ordinary days.
+
+The grades.
+
+| | Prediction | Outcome |
+|---|---|---|
+| R1 | Without the date the trees gain 0.8% to 2.5% at 2.5% on both scales, the robust scale more; breached on more than 18% of reaction days | Holds on GARCH-t's scale (2.07%); **fails** narrowly on the robust scale (2.80%); the order and the breach rates hold (22.7%, 22.8%) |
+| R2 | Calendar inputs worth 4 to 8 points (above 8); breach on reaction days 2.5% to 6% | Holds at 2.5% (6.5 points, DM 12.8 and 12.9; 11.5 and 11.3 points at 1%); holds (4.6%) |
+| R3 | On reaction days the model's loss is lower than that of the trees with calendar inputs by 2% to 10% (beyond 2.5) | The sign and the statistic hold (-7.1, -6.9); the size **fails** on the model's side (15.7%, 16.0%) |
+| R4 | Robust trees with calendar inputs ahead of the model by 0.5% to 2.5% on ordinary days (above 3); within 1.5% over all days | Holds (1.8%, DM 6.4); holds at 2.5% (1.0%) and is 1.6% at 1% |
+| R5 | Trees on the model's scale with calendar inputs ahead of the model by 0.5% to 2.5% at 2.5% (above 4) and 0.5% to 3% at 1%; within 1% on reaction days (under 2.5), breach 2.2% to 3.2% | The sizes hold (1.25%, 1.95%); the statistic **fails** (3.3); reaction days hold (0.7%, 2.81%) |
+| R6 | Every form with calendar inputs breached on less than 3.2% of days after | Holds for two (3.13%, 3.08%); **fails** narrowly on the model's scale (3.24%) |
+| A1 | Added form without calendar inputs: 9.6% to 10.3% over GARCH-t; ahead of the model by 1.2% to 2.2% (above 5); ahead of the trees on the model's scale | Holds (9.90%); holds (1.6%, DM 6.1); ahead by 0.2%, not significantly (1.5) |
+| A2 | Within 1.5% of the model on reaction days (under 2.5); breach 2.3% to 3.6% | **Fails** (2.5% behind, DM -3.3; 4.04%); with calendar inputs it is level (0.4%, 2.85%) |
+| A3 | On reaction days 10% to 18% better than the robust trees with calendar inputs (above 5) | Holds (11.6%, DM 6.9) |
+
+**Reading.** The rule written before the run said that if R3 and R5 hold, the date enters best through the
+model's announcement variance, a flexible model adds one to two percent on the other days whatever it is built
+on, the two are additive, and the best forecaster is the trees on the model's scale, which the paper must say.
+R3 holds in sign and significance and by more than predicted; R5 holds in size with a statistic of 3.3 where 4
+was predicted, and the same form without calendar inputs has 6.6. So that is the reading, with one amendment
+from the added form: the best forecaster found is the trees on the robust scale with the model's announcement
+variance and the calendar inputs, 10.0% and 15.6% better than GARCH-t. Three statements in the paper change.
+The flexible models have now been run on the universe and on the reaction day. A flexible model given three
+calendar inputs matches the model's loss over all days, so the model's advantage is on the scheduled days and
+not in the total. And the claim that the announcement variance is what a forecaster needs from this paper now
+has a sixth design behind it, the flexible one, in which it is worth 11.6% to 14.1% of the reaction-day loss
+over what the trees learn from the date alone.
