@@ -4594,6 +4594,16 @@ What it shows.
 6. **No form here repairs the day after or the ordinary-day level entirely.** With calendar inputs the trees are
    breached on 3.1% to 3.2% of days after (the model: 3.46%) and on 2.6% of ordinary days.
 
+Added on 9 December, with no prediction, for the paper's table of designs: what the date adds to each tree
+design in percent of the design's own loss without it. Calendar inputs alone add 6.68% on GARCH-t's scale and
+6.69% on the robust scale at 2.5% (DM 12.8 and 12.9; 11.82% and 11.72% at 1%). The model's scale in place of
+GARCH-t's adds 7.80% (13.7; 13.03% at 1%). The model's announcement variance on the robust scale adds 7.30%
+(13.6), and 7.43% with the calendar inputs as well (13.3; 12.63% at 1%, DM 13.0). These are the same order as
+the 7.5% to 8.4% that the date adds to the five published designs of Sections 46 and 53. A first attempt at this
+addition read the saved Beta-t-EGARCH scale in single precision in place of refitting, and the robust-scale
+forms moved in the second decimal (one statistic by 0.9); the committed results are from the full fit, which
+reproduced every earlier number exactly, and the script says how to take the quicker route.
+
 The grades.
 
 | | Prediction | Outcome |

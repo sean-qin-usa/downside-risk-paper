@@ -62,6 +62,12 @@
 #      breached on 2.3% to 3.6% of them.
 #  A3. On reaction days its loss is lower than that of the trees on the robust scale with calendar inputs by 10%
 #      to 18% (above 5).
+# A second addition (2026-12-09), with A1 to A3 graded and no prediction: for the paper's table of designs, what the
+# date adds to each tree design in percent of the design's own loss without it, with its Diebold-Mariano statistic
+# (key "what the date adds to each tree design"). The Beta-t-EGARCH scale is saved in
+# data/panels/crsp_universe/r140rows.npz in single precision; R140_SAVED_SCALE=1 reads it in place of refitting,
+# which is quicker and moves the results of the robust-scale forms in the second decimal (statistics by up to
+# 0.9), as a first attempt at this addition showed. The committed results are from the full fit.
 # Usage: python tools/r140_flexible_models_on_the_universe.py
 #        (needs r116rows.npz and r127rows_wide.npz under data/panels/crsp_universe/; R140_MAXN=40 R140_TEST=1 for a code test)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; os.environ.setdefault("GBC_PROJ", "."); HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "code", "case_studies"))
@@ -75,7 +81,9 @@ import nvda_engine_case as C
 ROOT = M.ROOT; OUTD = os.environ.get("R140_OUT") or os.path.join(ROOT, "results", "paper", "diagnostics", "r140"); os.makedirs(OUTD, exist_ok=True); UD = os.path.join(ROOT, "data", "panels", "crsp_universe"); AL = (0.025, 0.01); NW = int(os.environ.get("R140_WORKERS", "15")); t0 = time.time(); lg = lambda s: print("%5.0fs %s" % (time.time() - t0, s), flush=True); R = lambda x, k=3: round(float(x), k)
 G = {}; POOLS = {}
 def work(i):
-    m = slice(G["S"][i], G["S"][i + 1]); y = G["y"][m]; pre = ~G["te"][m]; n = len(y); x = C.fit_bteg(y[pre]); bmu, bom, phi, kap, bnu = C.bteg_unpack(x); bsd = np.exp(C._bteg_filter(y, bmu, bom, phi, kap, bnu)) * math.sqrt(bnu / (bnu - 2))
+    m = slice(G["S"][i], G["S"][i + 1]); y = G["y"][m]; pre = ~G["te"][m]; n = len(y); 
+    if "bsd" in G: bsd = G["bsd"][m]; bmu = float(G["bmu"][m][0])
+    else: x = C.fit_bteg(y[pre]); bmu, bom, phi, kap, bnu = C.bteg_unpack(x); bsd = np.exp(C._bteg_filter(y, bmu, bom, phi, kap, bnu)) * math.sqrt(bnu / (bnu - 2))
     r0 = G["typ"][m] == 0; last = np.maximum.accumulate(np.where(r0, np.arange(n), -1)); lastp = np.concatenate([[-1], last[:-1]]); ds = np.minimum(np.where(lastp >= 0, np.arange(n) - lastp, 63), 63); o = {"cal": np.column_stack([r0, G["typ"][m] == 1, ds]).astype(np.float32), "bsd": bsd.astype(np.float32), "bmu": np.full(n, bmu, np.float32)}
     bj = np.sqrt(np.where(r0, bsd ** 2 + (G["v"][m] - G["h"][m]), bsd ** 2 * G["v"][m] / G["h"][m])); o["bj"] = bj.astype(np.float32)   # added after: the robust scale with the model's announcement variance
     for lab, sc, mu_ in (("g", G["sig"][m], G["mu0"][m]), ("b", bsd, bmu), ("m", np.sqrt(G["v"][m]), G["mu"][m]), ("j", bj, bmu)):
@@ -87,17 +95,19 @@ def fit_job(a):
 if __name__ == "__main__":
     Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); W = np.load(os.path.join(UD, "r127rows_wide.npz")); nid, dd, typ, te = Z["nid"], Z["d"], Z["typ"], Z["te"]; N = int(nid.max()) + 1; S = np.searchsorted(nid, np.arange(N + 1)); MAXN = int(os.environ.get("R140_MAXN", "100000")); N = min(N, MAXN); keep = slice(0, S[N])
     G.update(S=S, y=Z["y"].astype(float), te=te, typ=typ, sig=Z["sig"].astype(float), mu0=Z["mu"].astype(float), v=W["v"].astype(float), mu=W["mu"].astype(float), h=W["h"].astype(float))
+    RWS = os.path.join(UD, "r140rows.npz")
+    if N == int(nid.max()) + 1 and os.path.exists(RWS) and os.environ.get("R140_SAVED_SCALE"): B_ = np.load(RWS); G.update(bsd=B_["bsd"].astype(float), bmu=B_["bmu"].astype(float)); lg("Beta-t-EGARCH scale read from r140rows.npz")
     with Pool(NW) as pool: res = pool.map(work, range(N), chunksize=4)
     cat = lambda k: np.concatenate([o[k] for o in res]); CAL = cat("cal"); bsd = cat("bsd").astype(float); bmu = cat("bmu").astype(float); y = G["y"][keep]; te = te[keep]; typ = typ[keep]; dd = dd[keep]; lg("%d stocks, %d stock-days: Beta-t-EGARCH fitted and inputs built" % (N, len(y)))
     sig, mu0, nu0 = G["sig"][keep], G["mu0"][keep], Z["nu"].astype(float)[keep]; v, mu, nu = G["v"][keep], G["mu"][keep], W["nu"].astype(float)[keep]; SC = {"g": (mu0, sig), "b": (bmu, bsd), "m": (mu, np.sqrt(v)), "j": (bmu, cat("bj").astype(float))}; NM = {"g": "trees", "b": "trees on the robust scale", "m": "trees on the model's scale", "j": "trees on the robust scale with the model's announcement variance"}
-    if N == int(nid.max()) + 1: np.savez(os.path.join(UD, "r140rows.npz"), bsd=bsd.astype(np.float32), bmu=bmu.astype(np.float32))   # licensed returns behind it: stays in data/
+    if N == int(nid.max()) + 1 and "bsd" not in G and not os.path.exists(RWS): np.savez(RWS, bsd=bsd.astype(np.float32), bmu=bmu.astype(np.float32))   # licensed returns behind it: stays in data/
     for lab in ("g", "b", "m", "j"):
         F = cat(lab); X, z = F[:, :-1], F[:, -1]; ok = np.isfinite(F).all(1) & ~te; POOLS[lab] = (X[ok], z[ok], X[te]); POOLS[lab + "_cal"] = (np.hstack([X, CAL])[ok], z[ok], np.hstack([X, CAL])[te])
     lg("pools: %d rows before 2016, %d in the test" % (len(POOLS["g"][1]), int(te.sum())))
     with Pool(min(NW, 12)) as pool: fitted = pool.map(fit_job, [(k, t) for k in POOLS for t in AL], chunksize=1)
     ZQ = {(k, t): q for k, t, q in fitted}; lg("trees fitted"); yt, typt, ddt = y[te], typ[te], dd[te]; dm = T.dmf(ddt); allm = np.ones(len(yt), bool); TY = (("all days", allm), ("reaction days", typt == 0), ("days after", typt == 1), ("ordinary days", typt == 2))
     OUT = {"universe": "the 1,830 stocks of r116; every form estimated on days before 2016 and scored on 2016-2024", "predictions_written_before_run": "see the script header (R1-R6)", "stocks": N, "stock-days before 2016 in the pooled fits": int(len(POOLS["g"][1])), "stock-days scored": int(te.sum()), "tree settings": C.HGB, "inputs": C.ZX, "calendar inputs": ["r0", "r1", "ds"]}
-    ADD = {"predictions": "see the script header (A1-A3, written after the first run was seen and before this form was run)"}
+    ADD = {"predictions": "see the script header (A1-A3, written after the first run was seen and before this form was run)"}; ADD2 = {"note": "second addition, no prediction: percent of the first design's own loss over all days (DM)"}
     for a in AL:
         Q = {"GARCH-t": (mu0 + sig * M.tq(a, nu0))[te], "the model": (mu + np.sqrt(v) * M.tq(a, nu))[te]}
         for lab in ("g", "b", "m"):
@@ -115,5 +125,6 @@ if __name__ == "__main__":
             "against the trees on the robust scale with calendar inputs, pct of their loss (DM)": {k: {lab: [R(100 * (L[BC] - L[k])[m_].sum() / L[BC][m_].sum(), 2), dm(L[BC] - L[k], m_)] for lab, m_ in TY} for k in JK},
             "against the trees on the model's scale, pct of their loss (DM)": {k: {lab: [R(100 * (L[MS] - L[k])[m_].sum() / L[MS][m_].sum(), 2), dm(L[MS] - L[k], m_)] for lab, m_ in TY} for k in JK},
             "gain over GARCH-t by kind of day, pct": {k: {lab: R(100 * (LG - L[k])[m_].sum() / LG[m_].sum(), 2) for lab, m_ in TY[1:]} for k in JK}}); lg("added after, %s%%: %s" % (100 * a, json.dumps(ADD[str(a)])))
-    OUT["added after the results were seen"] = ADD
+        ADD2.setdefault(str(a), {}).update({"%s -> %s" % (k0, k1): [R(100 * (L[k0] - L[k1]).sum() / L[k0].sum(), 2), dm(L[k0] - L[k1], allm)] for k0, k1 in ((NM["g"], NM["g"] + ", calendar inputs"), (NM["g"], NM["m"]), (NM["b"], BC), (NM["b"], JK[0]), (NM["b"], JK[1]))})
+    OUT["added after the results were seen"] = ADD; OUT["what the date adds to each tree design"] = ADD2
     if not os.environ.get("R140_TEST"): json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")
