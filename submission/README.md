@@ -1,5 +1,10 @@
-# Manuscript files
+# Journal submission files
 
-`paper_A_jfec.pdf` and `paper_A_jfec.tex` are the main manuscript; `paper_A_jfec_online_appendix.pdf` and `.tex` are the online appendix. Both follow the Journal of Financial Econometrics review format, with double-spaced text, endnotes, and every table and figure collected at the end of the manuscript under a "[Table N about here.]" marker at the point of first mention. `refs_v3.bib` is the bibliography for both. The figures are drawn with pgfplots inside the source, so the two `.tex` files and the bibliography are everything a build needs.
+The review copy uses double spacing and endnotes. Markers in the text point to figures and tables at the end of each document. For inline figures, open the [reading copy](../preprint/paper_A_ssrn_with_appendix.pdf).
 
-`tables/` holds the table bodies that `code/paper/make_tables_garch_evt.py` and `code/paper/make_tables_bench_all.py` generate from the result files; the online appendix embeds them.
+| Document | PDF | LaTeX |
+| --- | --- | --- |
+| Manuscript | [Read](paper_A_jfec.pdf) | [Source](paper_A_jfec.tex) |
+| Online appendix | [Read](paper_A_jfec_online_appendix.pdf) | [Source](paper_A_jfec_online_appendix.tex) |
+
+Both sources use [refs_v3.bib](refs_v3.bib) and draw figures with pgfplots. The appendix embeds the table bodies. See [tables](tables) for the generated versions and [the replication index](../README.md) for the scripts behind each exhibit.
