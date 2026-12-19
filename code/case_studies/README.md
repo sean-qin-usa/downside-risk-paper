@@ -1,21 +1,22 @@
-# Case studies (outside the paper's tables)
+# Does the result hold outside the stock panel?
 
-Single-instrument and cross-asset checks of the paper's estimator against standard benchmarks, on public prices
-(yfinance adjusted closes, downloaded to `data/case_studies/`, not committed). Results are in `results/case_studies/`.
-Every script writes its predictions into its header before it runs; the graded outcomes are in the result files and
-below.
+The [paper](../../preprint/paper_A_ssrn.pdf) studies individual stocks. These checks ask how the forecasts compare with standard benchmarks on a single stock and across asset classes.
 
-| Script | Status | Question | Result file |
-|---|---|---|---|
-| `nvda_gjr_case.py` | exploratory | Is GJR-skew-t a significant loss on NVDA, 2020–2026? | `nvda_gjr_case_results.json` |
-| `nvda_engine_case.py` | exploratory | The paper's estimator on NVDA (pooled parts trained on the CRSP panel before 2020, NVDA excluded) | `nvda_engine_case_results.json` |
-| `nvda_engine_variants.py` | exploratory | Does putting NVDA in the training sample, or retraining yearly, change that? | `nvda_engine_variants_results.json` |
-| `multiasset_case.py` | exploratory | 17 instruments across asset classes; decision rule for changing the recommended configuration | `multiasset_case_results.json` |
-| `crossasset.py` | **pre-registered** (`docs/CASE_STUDY_PRECOMMIT.md`) | Is the estimator comparable (non-inferior within 0.01 FZ0) to GARCH-t and the other standard benchmarks across asset classes? 15 confirmatory instruments not examined before the pre-commitment, plus the 17 exploratory ones | `crossasset_results.json` |
+Start with [crossasset.py](crossasset.py) and the [study plan](../../docs/CASE_STUDY_PRECOMMIT.md). I set a tolerance of 0.01 in FZ0, the joint loss for value-at-risk and expected shortfall. The confirmatory sample contains 15 instruments. The other 17 had already appeared in exploratory work.
 
-`nvda_engine_case.py` also holds the shared helpers (Beta-t-EGARCH filter and likelihood copied from
-`code/paper/job_robust_engine.py`, the feature construction, the pooled GPD tail). Run from the repo root with
-`GBC_PROJ` pointing at the licensed CRSP panel directory.
+## How the comparisons developed
 
-Known issue in `multiasset_case.py` (exploratory): its pooled DM averages each calendar date over the instruments
-trading that day, so bitcoin's weekends enter alone and are over-weighted. `crossasset.py` pools over NYSE dates only.
+| Script | Question |
+| --- | --- |
+| [NVDA benchmark](nvda_gjr_case.py) | How did GJR with skewed Student-t errors perform on NVIDIA in 2020–26? |
+| [NVDA forecast](nvda_engine_case.py) | How well did the pooled model transfer to NVIDIA when training excluded it and ended before 2020? |
+| [Training variants](nvda_engine_variants.py) | What changed when I included NVIDIA or refit the model each year? |
+| [First cross-asset test](multiasset_case.py) | How did the choice of model affect results across the first 17 instruments? |
+
+The first cross-asset test gave each calendar date equal weight. On weekends, bitcoin alone could represent the entire sample. The confirmatory comparison uses NYSE trading dates to avoid that effect.
+
+## Inputs and outputs
+
+Run from the repository root. The scripts use adjusted closes from yfinance in `data/case_studies/`. Jobs that fit the pooled model also need `GBC_PROJ` pointing to the licensed CRSP panel. [nvda_engine_case.py](nvda_engine_case.py) contains the shared volatility filter, feature construction and tail fit.
+
+Each script header records its predictions. Compare them with the [saved JSON results](../../results/case_studies).
