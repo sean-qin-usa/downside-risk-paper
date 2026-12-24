@@ -5089,8 +5089,11 @@ What it shows.
 
 1. **Every forecast that survives carries the model's announcement variance, and none does without it.** Over
    all days the set is one forecast, the trees with the announcement variance in their scale. On reaction days
-   it is the four forecasts that carry it and nothing else. No forecast without the date has a p-value above
-   0.000 anywhere, on either panel.
+   it is four of the five forecasts that carry it; the fifth, the score-driven model with the announcement
+   variance, is out (p of 0.05 to 0.09 at 2.5% and 0.001 to 0.024 at 1%), so carrying the announcement variance
+   is necessary for a place in the set and is not sufficient. No forecast without the date has a p-value above
+   0.000 anywhere, on either panel. (Corrected 24 December: this item first read "the four forecasts that carry
+   it and nothing else", which miscounted; the table above was right.)
 2. **The date without the announcement variance is not enough.** Two multiples per stock, the firm's own level
    alone, and a flexible model given the calendar as inputs are each out of the set over all days and on
    reaction days. The last is the sharpest: the same trees on the same scale, told which day is a reaction day
