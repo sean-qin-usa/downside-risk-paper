@@ -1,0 +1,117 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (Z1-Z4)",
+ "stock-days scored": 3701370,
+ "A, mean 97.5% ES, percent of the position": {
+  "GARCH-t": {
+   "all days": 6.946,
+   "reaction days": 6.507,
+   "day after": 8.148,
+   "ordinary days": 6.934
+  },
+  "GARCH-t with two multiples per stock": {
+   "all days": 6.483,
+   "reaction days": 18.115,
+   "day after": 8.435,
+   "ordinary days": 6.267
+  },
+  "the model": {
+   "all days": 6.511,
+   "reaction days": 20.348,
+   "day after": 8.205,
+   "ordinary days": 6.264
+  }
+ },
+ "A, mean ES relative to GARCH-t's": {
+  "GARCH-t with two multiples per stock": {
+   "all days": 0.933,
+   "reaction days": 2.784,
+   "day after": 1.035,
+   "ordinary days": 0.904
+  },
+  "the model": {
+   "all days": 0.937,
+   "reaction days": 3.127,
+   "day after": 1.007,
+   "ordinary days": 0.903
+  }
+ },
+ "B, traffic light at 1%": {
+  "GARCH-t": {
+   "stock-years": 14491,
+   "mean exceptions per stock-year": 2.639,
+   "green (0 to 4), pct": 86.29,
+   "yellow (5 to 9), pct": 13.61,
+   "red (10 or more), pct": 0.1,
+   "outside green, pct": 13.71,
+   "exceptions on reaction days, pct of exceptions": 25.2,
+   "stock-years with at least one exception on a reaction day, pct": 48.5
+  },
+  "GARCH-t with two multiples per stock": {
+   "stock-years": 14491,
+   "mean exceptions per stock-year": 2.693,
+   "green (0 to 4), pct": 84.13,
+   "yellow (5 to 9), pct": 15.77,
+   "red (10 or more), pct": 0.1,
+   "outside green, pct": 15.87,
+   "exceptions on reaction days, pct of exceptions": 3.6,
+   "stock-years with at least one exception on a reaction day, pct": 9.0
+  },
+  "the model": {
+   "stock-years": 14491,
+   "mean exceptions per stock-year": 2.662,
+   "green (0 to 4), pct": 84.45,
+   "yellow (5 to 9), pct": 15.42,
+   "red (10 or more), pct": 0.12,
+   "outside green, pct": 15.55,
+   "exceptions on reaction days, pct of exceptions": 1.5,
+   "stock-years with at least one exception on a reaction day, pct": 3.9
+  }
+ },
+ "C, loss beyond the 97.5% ES": {
+  "GARCH-t": {
+   "total, percent of the position per stock-year": 6.552,
+   "share by kind of day, pct": {
+    "reaction days": 47.6,
+    "day after": 1.9,
+    "ordinary days": 50.5
+   },
+   "days with a loss beyond ES, pct of days": {
+    "all days": 0.891,
+    "reaction days": 16.006,
+    "day after": 1.537,
+    "ordinary days": 0.64
+   }
+  },
+  "GARCH-t with two multiples per stock": {
+   "total, percent of the position per stock-year": 4.633,
+   "share by kind of day, pct": {
+    "reaction days": 8.6,
+    "day after": 2.2,
+    "ordinary days": 89.2
+   },
+   "days with a loss beyond ES, pct of days": {
+    "all days": 0.921,
+    "reaction days": 2.223,
+    "day after": 1.275,
+    "ordinary days": 0.895
+   },
+   "total relative to GARCH-t's": 0.707
+  },
+  "the model": {
+   "total, percent of the position per stock-year": 4.411,
+   "share by kind of day, pct": {
+    "reaction days": 3.5,
+    "day after": 2.4,
+    "ordinary days": 94.1
+   },
+   "days with a loss beyond ES, pct of days": {
+    "all days": 0.909,
+    "reaction days": 0.874,
+    "day after": 1.321,
+    "ordinary days": 0.903
+   },
+   "total relative to GARCH-t's": 0.673
+  }
+ }
+}

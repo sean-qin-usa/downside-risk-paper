@@ -4963,3 +4963,67 @@ every stock and every quarter and not about a pooled sum; V4 says the per-stock 
 depend on the nominal level; and V5 says the limit in the paper stands as written, with the addition that at the
 1% level the model fails unconditional coverage for about twice as many stocks as GARCH-t does.
 
+## 62. What the date does to capital (`tools/r146_capital.py`)
+
+The paper opens with a desk that must say each evening how much it could lose, and until now it said how often
+and how badly each forecast is breached but not what a desk using it would hold or what its supervisor would
+see. Three numbers for each of GARCH-t, GARCH-t with two multiples per stock, and the model, on the 1,830 stocks
+in 2016 to 2024; nothing new is estimated. Four predictions (Z1 to Z4) were committed before the run. The amount
+held is the mean one-day 97.5% ES of a unit position, a proxy for market-risk capital: the rules add horizons, a
+stressed period and multipliers, which scale every forecast alike and are left out.
+
+| | GARCH-t | GARCH-t, two multiples per stock | The model |
+|---|---|---|---|
+| **A. Mean 97.5% ES, percent of the position** | | | |
+| All days | 6.95 | 6.48 | 6.51 |
+| Ordinary days | 6.93 | 6.27 | 6.26 |
+| Reaction days | 6.51 | 18.12 | 20.35 |
+| Day after | 8.15 | 8.44 | 8.21 |
+| All days, relative to GARCH-t | 1 | 0.933 | 0.937 |
+| **B. Traffic light at 1% (14,491 stock-years)** | | | |
+| Mean exceptions per stock-year | 2.64 | 2.69 | 2.66 |
+| Green (0 to 4) | 86.3% | 84.1% | 84.5% |
+| Yellow (5 to 9) | 13.6% | 15.8% | 15.4% |
+| Red (10 or more) | 0.10% | 0.10% | 0.12% |
+| Exceptions that fall on reaction days | 25.2% | 3.6% | 1.5% |
+| Stock-years with an exception on a reaction day | 48.5% | 9.0% | 3.9% |
+| **C. Loss beyond the 97.5% ES** | | | |
+| Total, percent of the position per stock-year | 6.55 | 4.63 | 4.41 |
+| Relative to GARCH-t | 1 | 0.707 | 0.673 |
+| Share on reaction days | 47.6% | 8.6% | 3.5% |
+| Share on ordinary days | 50.5% | 89.2% | 94.1% |
+| Reaction days with a loss beyond ES | 16.0% | 2.2% | 0.87% |
+| Ordinary days with a loss beyond ES | 0.64% | 0.90% | 0.90% |
+
+"Loss beyond ES" is max(ES - return, 0) summed over days, with ES and the return in percent of the position. A
+stock-year is a stock and a calendar year with at least 240 scored days.
+
+What it shows.
+
+1. **The date does not cost capital; it moves it.** The model holds 6.3% less than GARCH-t on average (6.51%
+   of the position against 6.95%): 9.7% less on the 97% of days that are ordinary, where GARCH-t's fitted tail and
+   its after-effect make it hold too much, and 3.1 times as much on the 1.5% of days that are reaction days.
+2. **With less held, a third less loss is left uncovered.** The loss beyond ES is 4.41% of the position per
+   stock-year for the model and 6.55% for GARCH-t. Under GARCH-t 48% of it falls on reaction days, which are 1.5%
+   of days; under the model 3.5%. One reaction day in six ends beyond GARCH-t's ES.
+3. **The supervisor's count cannot tell the two apart, and leans the wrong way.** Exceptions at 1% average 2.64
+   a year for GARCH-t and 2.66 for the model, and the share of stock-years outside the green zone is 13.7% and
+   15.6%. The forecast that is breached on one announcement day in six passes the traffic light slightly more
+   often than the one that is not. Where the exceptions fall is what differs: a quarter of GARCH-t's are on
+   reaction days, and in 48.5% of stock-years it has at least one there, against 3.9% for the model.
+4. **Two multiples per stock give most of the capital effect.** They hold 6.7% less than GARCH-t and leave 29%
+   less loss uncovered; the model's announcement variance takes the reaction-day share of what is left from 8.6%
+   to 3.5%.
+
+| | Prediction | Outcome |
+|---|---|---|
+| Z1 | The model's mean ES is 90% to 96% of GARCH-t's over all days, 86% to 92% on ordinary days and 2.6 to 3.4 times on reaction days; the two-multiple GARCH-t's is 90% to 96% over all days | Holds in every part (93.7%, 90.3%, 3.13 times; 93.3%) |
+| Z2 | The share of stock-years outside the green zone is 13% to 22% for GARCH-t and for the model, and the two differ by less than 2 points | Holds (13.7% and 15.6%; 1.8 points, close to the bound, and in GARCH-t's favour) |
+| Z3 | Reaction days are 38% to 60% of GARCH-t's loss beyond ES and 2% to 8% of the model's | Holds (47.6% and 3.5%) |
+| Z4 | The model's total loss beyond ES is 55% to 80% of GARCH-t's | Holds (67.3%) |
+
+**Reading.** By the rule written before the run: giving a model the date does not cost capital. It holds less
+on average and leaves less loss uncovered, because the amount is moved to the days that need it; and the
+supervisory count of exceptions cannot see the difference, which is the paper's statement about backtests in
+the supervisor's own terms.
+
