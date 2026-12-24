@@ -1,0 +1,1131 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; forecasts fixed before 2016 (rescaled ones built from past dates only); scored 2016-2024",
+ "predictions_written_before_run": "see the script header (Z1-Z6)",
+ "quarters": 36,
+ "draws per scheme": 10000,
+ "block length in quarters": 4,
+ "stocks": 1830,
+ "5% point used for the date test (chi-squared, 2)": 5.991,
+ "level 2.5%": {
+  "a. gain over GARCH-t, pct | GARCH-t with two multiples per stock": {
+   "sample": 7.801,
+   "quarters": {
+    "sd": 0.656,
+    "2.5% and 97.5% points": [
+     6.53,
+     9.083
+    ]
+   },
+   "blocks": {
+    "sd": 0.991,
+    "2.5% and 97.5% points": [
+     5.871,
+     9.673
+    ]
+   }
+  },
+  "a. gain over GARCH-t, pct | the firm-only case": {
+   "sample": 8.243,
+   "quarters": {
+    "sd": 0.645,
+    "2.5% and 97.5% points": [
+     6.999,
+     9.513
+    ]
+   },
+   "blocks": {
+    "sd": 0.98,
+    "2.5% and 97.5% points": [
+     6.358,
+     10.125
+    ]
+   }
+  },
+  "a. gain over GARCH-t, pct | the model": {
+   "sample": 8.417,
+   "quarters": {
+    "sd": 0.666,
+    "2.5% and 97.5% points": [
+     7.128,
+     9.725
+    ]
+   },
+   "blocks": {
+    "sd": 1.005,
+    "2.5% and 97.5% points": [
+     6.473,
+     10.331
+    ]
+   }
+  },
+  "a. gain over GARCH-t, pct | GARCH-t with two multiples per stock, rescaled": {
+   "sample": 8.034,
+   "quarters": {
+    "sd": 0.688,
+    "2.5% and 97.5% points": [
+     6.699,
+     9.374
+    ]
+   },
+   "blocks": {
+    "sd": 1.028,
+    "2.5% and 97.5% points": [
+     6.035,
+     9.982
+    ]
+   }
+  },
+  "a. gain over GARCH-t, pct | the firm-only case, rescaled": {
+   "sample": 8.335,
+   "quarters": {
+    "sd": 0.657,
+    "2.5% and 97.5% points": [
+     7.061,
+     9.622
+    ]
+   },
+   "blocks": {
+    "sd": 0.995,
+    "2.5% and 97.5% points": [
+     6.406,
+     10.233
+    ]
+   }
+  },
+  "b. the model's lead, points of GARCH-t's loss | over GARCH-t with two multiples per stock": {
+   "sample": 0.616,
+   "quarters": {
+    "sd": 0.059,
+    "2.5% and 97.5% points": [
+     0.503,
+     0.735
+    ]
+   },
+   "blocks": {
+    "sd": 0.063,
+    "2.5% and 97.5% points": [
+     0.489,
+     0.736
+    ]
+   }
+  },
+  "b. the model's lead, points of GARCH-t's loss | over the firm-only case": {
+   "sample": 0.174,
+   "quarters": {
+    "sd": 0.036,
+    "2.5% and 97.5% points": [
+     0.106,
+     0.249
+    ]
+   },
+   "blocks": {
+    "sd": 0.041,
+    "2.5% and 97.5% points": [
+     0.097,
+     0.257
+    ]
+   }
+  },
+  "b. the model's lead, points of GARCH-t's loss | over GARCH-t with two multiples per stock, rescaled": {
+   "sample": 0.383,
+   "quarters": {
+    "sd": 0.061,
+    "2.5% and 97.5% points": [
+     0.281,
+     0.517
+    ]
+   },
+   "blocks": {
+    "sd": 0.049,
+    "2.5% and 97.5% points": [
+     0.283,
+     0.475
+    ]
+   }
+  },
+  "b. the model's lead, points of GARCH-t's loss | over the firm-only case, rescaled": {
+   "sample": 0.083,
+   "quarters": {
+    "sd": 0.017,
+    "2.5% and 97.5% points": [
+     0.051,
+     0.116
+    ]
+   },
+   "blocks": {
+    "sd": 0.016,
+    "2.5% and 97.5% points": [
+     0.053,
+     0.115
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | GARCH-t": {
+   "sample": 22.265,
+   "quarters": {
+    "sd": 0.695,
+    "2.5% and 97.5% points": [
+     20.842,
+     23.539
+    ]
+   },
+   "blocks": {
+    "sd": 0.973,
+    "2.5% and 97.5% points": [
+     20.23,
+     23.956
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | GARCH-t with two multiples per stock": {
+   "sample": 4.872,
+   "quarters": {
+    "sd": 0.325,
+    "2.5% and 97.5% points": [
+     4.206,
+     5.474
+    ]
+   },
+   "blocks": {
+    "sd": 0.504,
+    "2.5% and 97.5% points": [
+     3.803,
+     5.756
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | the firm-only case": {
+   "sample": 3.672,
+   "quarters": {
+    "sd": 0.214,
+    "2.5% and 97.5% points": [
+     3.25,
+     4.088
+    ]
+   },
+   "blocks": {
+    "sd": 0.309,
+    "2.5% and 97.5% points": [
+     3.053,
+     4.26
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | the model": {
+   "sample": 2.537,
+   "quarters": {
+    "sd": 0.108,
+    "2.5% and 97.5% points": [
+     2.318,
+     2.739
+    ]
+   },
+   "blocks": {
+    "sd": 0.136,
+    "2.5% and 97.5% points": [
+     2.275,
+     2.809
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | GARCH-t with two multiples per stock, rescaled": {
+   "sample": 2.659,
+   "quarters": {
+    "sd": 0.117,
+    "2.5% and 97.5% points": [
+     2.414,
+     2.874
+    ]
+   },
+   "blocks": {
+    "sd": 0.138,
+    "2.5% and 97.5% points": [
+     2.376,
+     2.906
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | the firm-only case, rescaled": {
+   "sample": 2.605,
+   "quarters": {
+    "sd": 0.131,
+    "2.5% and 97.5% points": [
+     2.347,
+     2.854
+    ]
+   },
+   "blocks": {
+    "sd": 0.154,
+    "2.5% and 97.5% points": [
+     2.29,
+     2.886
+    ]
+   }
+  },
+  "c. breach on reaction days, the model's less another's, points | GARCH-t with two multiples per stock, rescaled": {
+   "sample": -0.123,
+   "quarters": {
+    "sd": 0.073,
+    "2.5% and 97.5% points": [
+     -0.264,
+     0.024
+    ]
+   },
+   "blocks": {
+    "sd": 0.077,
+    "2.5% and 97.5% points": [
+     -0.266,
+     0.034
+    ]
+   }
+  },
+  "c. breach on reaction days, the model's less another's, points | the firm-only case, rescaled": {
+   "sample": -0.068,
+   "quarters": {
+    "sd": 0.067,
+    "2.5% and 97.5% points": [
+     -0.2,
+     0.063
+    ]
+   },
+   "blocks": {
+    "sd": 0.051,
+    "2.5% and 97.5% points": [
+     -0.163,
+     0.039
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | GARCH-t": {
+   "sample": 14.126,
+   "quarters": {
+    "sd": 0.593,
+    "2.5% and 97.5% points": [
+     12.909,
+     15.204
+    ]
+   },
+   "blocks": {
+    "sd": 0.91,
+    "2.5% and 97.5% points": [
+     12.197,
+     15.7
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | GARCH-t with two multiples per stock": {
+   "sample": 2.132,
+   "quarters": {
+    "sd": 0.149,
+    "2.5% and 97.5% points": [
+     1.826,
+     2.41
+    ]
+   },
+   "blocks": {
+    "sd": 0.233,
+    "2.5% and 97.5% points": [
+     1.639,
+     2.545
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | the firm-only case": {
+   "sample": 1.521,
+   "quarters": {
+    "sd": 0.095,
+    "2.5% and 97.5% points": [
+     1.333,
+     1.706
+    ]
+   },
+   "blocks": {
+    "sd": 0.138,
+    "2.5% and 97.5% points": [
+     1.244,
+     1.783
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | the model": {
+   "sample": 1.005,
+   "quarters": {
+    "sd": 0.045,
+    "2.5% and 97.5% points": [
+     0.912,
+     1.091
+    ]
+   },
+   "blocks": {
+    "sd": 0.059,
+    "2.5% and 97.5% points": [
+     0.89,
+     1.117
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | GARCH-t with two multiples per stock, rescaled": {
+   "sample": 1.091,
+   "quarters": {
+    "sd": 0.051,
+    "2.5% and 97.5% points": [
+     0.985,
+     1.185
+    ]
+   },
+   "blocks": {
+    "sd": 0.066,
+    "2.5% and 97.5% points": [
+     0.956,
+     1.208
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | the firm-only case, rescaled": {
+   "sample": 1.047,
+   "quarters": {
+    "sd": 0.055,
+    "2.5% and 97.5% points": [
+     0.936,
+     1.152
+    ]
+   },
+   "blocks": {
+    "sd": 0.066,
+    "2.5% and 97.5% points": [
+     0.908,
+     1.166
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days, the model's less another's | GARCH-t with two multiples per stock, rescaled": {
+   "sample": -0.087,
+   "quarters": {
+    "sd": 0.029,
+    "2.5% and 97.5% points": [
+     -0.143,
+     -0.03
+    ]
+   },
+   "blocks": {
+    "sd": 0.027,
+    "2.5% and 97.5% points": [
+     -0.138,
+     -0.033
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days, the model's less another's | the firm-only case, rescaled": {
+   "sample": -0.042,
+   "quarters": {
+    "sd": 0.026,
+    "2.5% and 97.5% points": [
+     -0.092,
+     0.009
+    ]
+   },
+   "blocks": {
+    "sd": 0.019,
+    "2.5% and 97.5% points": [
+     -0.077,
+     -0.001
+    ]
+   }
+  },
+  "d. shortfall ratio, day after | GARCH-t": {
+   "sample": 1.827,
+   "quarters": {
+    "sd": 0.152,
+    "2.5% and 97.5% points": [
+     1.556,
+     2.149
+    ]
+   },
+   "blocks": {
+    "sd": 0.14,
+    "2.5% and 97.5% points": [
+     1.56,
+     2.11
+    ]
+   }
+  },
+  "d. shortfall ratio, ordinary days | GARCH-t": {
+   "sample": 0.823,
+   "quarters": {
+    "sd": 0.089,
+    "2.5% and 97.5% points": [
+     0.683,
+     1.024
+    ]
+   },
+   "blocks": {
+    "sd": 0.074,
+    "2.5% and 97.5% points": [
+     0.695,
+     0.981
+    ]
+   }
+  },
+  "d. shortfall ratio, day after | the model": {
+   "sample": 1.405,
+   "quarters": {
+    "sd": 0.127,
+    "2.5% and 97.5% points": [
+     1.172,
+     1.672
+    ]
+   },
+   "blocks": {
+    "sd": 0.133,
+    "2.5% and 97.5% points": [
+     1.145,
+     1.67
+    ]
+   }
+  },
+  "d. shortfall ratio, ordinary days | the model": {
+   "sample": 1.034,
+   "quarters": {
+    "sd": 0.097,
+    "2.5% and 97.5% points": [
+     0.879,
+     1.251
+    ]
+   },
+   "blocks": {
+    "sd": 0.078,
+    "2.5% and 97.5% points": [
+     0.896,
+     1.197
+    ]
+   }
+  },
+  "e. share of stocks rejected by the date test at 5%, pct | GARCH-t": {
+   "sample": 87.596,
+   "quarters": {
+    "sd": 1.461,
+    "2.5% and 97.5% points": [
+     81.585,
+     87.322
+    ]
+   },
+   "blocks": {
+    "sd": 2.103,
+    "2.5% and 97.5% points": [
+     80.077,
+     88.087
+    ]
+   },
+   "jackknife standard error, one quarter left out": 1.543,
+   "mean of the draws": {
+    "quarters": 84.837,
+    "blocks": 85.067
+   }
+  },
+  "e. share of stocks rejected by the date test at 5%, pct | GARCH-t with two multiples per stock": {
+   "sample": 25.301,
+   "quarters": {
+    "sd": 2.595,
+    "2.5% and 97.5% points": [
+     26.011,
+     36.175
+    ]
+   },
+   "blocks": {
+    "sd": 3.78,
+    "2.5% and 97.5% points": [
+     23.77,
+     38.143
+    ]
+   },
+   "jackknife standard error, one quarter left out": 3.283,
+   "mean of the draws": {
+    "quarters": 30.931,
+    "blocks": 30.818
+   }
+  },
+  "e. share of stocks rejected by the date test at 5%, pct | the model": {
+   "sample": 11.858,
+   "quarters": {
+    "sd": 2.207,
+    "2.5% and 97.5% points": [
+     16.284,
+     24.877
+    ]
+   },
+   "blocks": {
+    "sd": 3.019,
+    "2.5% and 97.5% points": [
+     14.918,
+     26.557
+    ]
+   },
+   "jackknife standard error, one quarter left out": 2.541,
+   "mean of the draws": {
+    "quarters": 20.282,
+    "blocks": 19.973
+   }
+  }
+ },
+ "level 1%": {
+  "a. gain over GARCH-t, pct | GARCH-t with two multiples per stock": {
+   "sample": 12.599,
+   "quarters": {
+    "sd": 1.051,
+    "2.5% and 97.5% points": [
+     10.527,
+     14.62
+    ]
+   },
+   "blocks": {
+    "sd": 1.546,
+    "2.5% and 97.5% points": [
+     9.544,
+     15.454
+    ]
+   }
+  },
+  "a. gain over GARCH-t, pct | the firm-only case": {
+   "sample": 13.145,
+   "quarters": {
+    "sd": 1.051,
+    "2.5% and 97.5% points": [
+     11.078,
+     15.167
+    ]
+   },
+   "blocks": {
+    "sd": 1.54,
+    "2.5% and 97.5% points": [
+     10.091,
+     16.016
+    ]
+   }
+  },
+  "a. gain over GARCH-t, pct | the model": {
+   "sample": 13.356,
+   "quarters": {
+    "sd": 1.081,
+    "2.5% and 97.5% points": [
+     11.223,
+     15.442
+    ]
+   },
+   "blocks": {
+    "sd": 1.575,
+    "2.5% and 97.5% points": [
+     10.222,
+     16.285
+    ]
+   }
+  },
+  "a. gain over GARCH-t, pct | GARCH-t with two multiples per stock, rescaled": {
+   "sample": 12.946,
+   "quarters": {
+    "sd": 1.094,
+    "2.5% and 97.5% points": [
+     10.803,
+     15.056
+    ]
+   },
+   "blocks": {
+    "sd": 1.597,
+    "2.5% and 97.5% points": [
+     9.775,
+     15.897
+    ]
+   }
+  },
+  "a. gain over GARCH-t, pct | the firm-only case, rescaled": {
+   "sample": 13.269,
+   "quarters": {
+    "sd": 1.068,
+    "2.5% and 97.5% points": [
+     11.171,
+     15.326
+    ]
+   },
+   "blocks": {
+    "sd": 1.562,
+    "2.5% and 97.5% points": [
+     10.17,
+     16.178
+    ]
+   }
+  },
+  "b. the model's lead, points of GARCH-t's loss | over GARCH-t with two multiples per stock": {
+   "sample": 0.757,
+   "quarters": {
+    "sd": 0.075,
+    "2.5% and 97.5% points": [
+     0.612,
+     0.901
+    ]
+   },
+   "blocks": {
+    "sd": 0.09,
+    "2.5% and 97.5% points": [
+     0.578,
+     0.931
+    ]
+   }
+  },
+  "b. the model's lead, points of GARCH-t's loss | over the firm-only case": {
+   "sample": 0.212,
+   "quarters": {
+    "sd": 0.051,
+    "2.5% and 97.5% points": [
+     0.117,
+     0.317
+    ]
+   },
+   "blocks": {
+    "sd": 0.058,
+    "2.5% and 97.5% points": [
+     0.106,
+     0.334
+    ]
+   }
+  },
+  "b. the model's lead, points of GARCH-t's loss | over GARCH-t with two multiples per stock, rescaled": {
+   "sample": 0.41,
+   "quarters": {
+    "sd": 0.063,
+    "2.5% and 97.5% points": [
+     0.298,
+     0.544
+    ]
+   },
+   "blocks": {
+    "sd": 0.062,
+    "2.5% and 97.5% points": [
+     0.283,
+     0.528
+    ]
+   }
+  },
+  "b. the model's lead, points of GARCH-t's loss | over the firm-only case, rescaled": {
+   "sample": 0.087,
+   "quarters": {
+    "sd": 0.024,
+    "2.5% and 97.5% points": [
+     0.038,
+     0.133
+    ]
+   },
+   "blocks": {
+    "sd": 0.021,
+    "2.5% and 97.5% points": [
+     0.045,
+     0.129
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | GARCH-t": {
+   "sample": 17.027,
+   "quarters": {
+    "sd": 0.672,
+    "2.5% and 97.5% points": [
+     15.648,
+     18.255
+    ]
+   },
+   "blocks": {
+    "sd": 0.987,
+    "2.5% and 97.5% points": [
+     14.946,
+     18.717
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | GARCH-t with two multiples per stock": {
+   "sample": 2.516,
+   "quarters": {
+    "sd": 0.197,
+    "2.5% and 97.5% points": [
+     2.121,
+     2.886
+    ]
+   },
+   "blocks": {
+    "sd": 0.299,
+    "2.5% and 97.5% points": [
+     1.895,
+     3.055
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | the firm-only case": {
+   "sample": 1.658,
+   "quarters": {
+    "sd": 0.129,
+    "2.5% and 97.5% points": [
+     1.405,
+     1.905
+    ]
+   },
+   "blocks": {
+    "sd": 0.17,
+    "2.5% and 97.5% points": [
+     1.309,
+     1.979
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | the model": {
+   "sample": 1.003,
+   "quarters": {
+    "sd": 0.06,
+    "2.5% and 97.5% points": [
+     0.882,
+     1.12
+    ]
+   },
+   "blocks": {
+    "sd": 0.079,
+    "2.5% and 97.5% points": [
+     0.843,
+     1.148
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | GARCH-t with two multiples per stock, rescaled": {
+   "sample": 1.219,
+   "quarters": {
+    "sd": 0.074,
+    "2.5% and 97.5% points": [
+     1.068,
+     1.359
+    ]
+   },
+   "blocks": {
+    "sd": 0.098,
+    "2.5% and 97.5% points": [
+     1.015,
+     1.396
+    ]
+   }
+  },
+  "c. breach on reaction days, pct | the firm-only case, rescaled": {
+   "sample": 1.105,
+   "quarters": {
+    "sd": 0.073,
+    "2.5% and 97.5% points": [
+     0.959,
+     1.246
+    ]
+   },
+   "blocks": {
+    "sd": 0.082,
+    "2.5% and 97.5% points": [
+     0.937,
+     1.257
+    ]
+   }
+  },
+  "c. breach on reaction days, the model's less another's, points | GARCH-t with two multiples per stock, rescaled": {
+   "sample": -0.216,
+   "quarters": {
+    "sd": 0.048,
+    "2.5% and 97.5% points": [
+     -0.311,
+     -0.123
+    ]
+   },
+   "blocks": {
+    "sd": 0.04,
+    "2.5% and 97.5% points": [
+     -0.291,
+     -0.135
+    ]
+   }
+  },
+  "c. breach on reaction days, the model's less another's, points | the firm-only case, rescaled": {
+   "sample": -0.102,
+   "quarters": {
+    "sd": 0.039,
+    "2.5% and 97.5% points": [
+     -0.179,
+     -0.026
+    ]
+   },
+   "blocks": {
+    "sd": 0.029,
+    "2.5% and 97.5% points": [
+     -0.155,
+     -0.042
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | GARCH-t": {
+   "sample": 23.916,
+   "quarters": {
+    "sd": 1.138,
+    "2.5% and 97.5% points": [
+     21.577,
+     25.997
+    ]
+   },
+   "blocks": {
+    "sd": 1.763,
+    "2.5% and 97.5% points": [
+     20.159,
+     26.956
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | GARCH-t with two multiples per stock": {
+   "sample": 2.678,
+   "quarters": {
+    "sd": 0.213,
+    "2.5% and 97.5% points": [
+     2.249,
+     3.082
+    ]
+   },
+   "blocks": {
+    "sd": 0.331,
+    "2.5% and 97.5% points": [
+     1.989,
+     3.272
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | the firm-only case": {
+   "sample": 1.695,
+   "quarters": {
+    "sd": 0.137,
+    "2.5% and 97.5% points": [
+     1.426,
+     1.961
+    ]
+   },
+   "blocks": {
+    "sd": 0.184,
+    "2.5% and 97.5% points": [
+     1.317,
+     2.045
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | the model": {
+   "sample": 0.99,
+   "quarters": {
+    "sd": 0.063,
+    "2.5% and 97.5% points": [
+     0.865,
+     1.111
+    ]
+   },
+   "blocks": {
+    "sd": 0.082,
+    "2.5% and 97.5% points": [
+     0.821,
+     1.14
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | GARCH-t with two multiples per stock, rescaled": {
+   "sample": 1.224,
+   "quarters": {
+    "sd": 0.078,
+    "2.5% and 97.5% points": [
+     1.066,
+     1.371
+    ]
+   },
+   "blocks": {
+    "sd": 0.105,
+    "2.5% and 97.5% points": [
+     1.004,
+     1.414
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days | the firm-only case, rescaled": {
+   "sample": 1.095,
+   "quarters": {
+    "sd": 0.074,
+    "2.5% and 97.5% points": [
+     0.945,
+     1.237
+    ]
+   },
+   "blocks": {
+    "sd": 0.087,
+    "2.5% and 97.5% points": [
+     0.915,
+     1.254
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days, the model's less another's | GARCH-t with two multiples per stock, rescaled": {
+   "sample": -0.234,
+   "quarters": {
+    "sd": 0.047,
+    "2.5% and 97.5% points": [
+     -0.328,
+     -0.143
+    ]
+   },
+   "blocks": {
+    "sd": 0.038,
+    "2.5% and 97.5% points": [
+     -0.305,
+     -0.159
+    ]
+   }
+  },
+  "d. shortfall ratio on reaction days, the model's less another's | the firm-only case, rescaled": {
+   "sample": -0.105,
+   "quarters": {
+    "sd": 0.035,
+    "2.5% and 97.5% points": [
+     -0.175,
+     -0.037
+    ]
+   },
+   "blocks": {
+    "sd": 0.026,
+    "2.5% and 97.5% points": [
+     -0.152,
+     -0.052
+    ]
+   }
+  },
+  "d. shortfall ratio, day after | GARCH-t": {
+   "sample": 1.835,
+   "quarters": {
+    "sd": 0.19,
+    "2.5% and 97.5% points": [
+     1.493,
+     2.239
+    ]
+   },
+   "blocks": {
+    "sd": 0.174,
+    "2.5% and 97.5% points": [
+     1.502,
+     2.189
+    ]
+   }
+  },
+  "d. shortfall ratio, ordinary days | GARCH-t": {
+   "sample": 0.774,
+   "quarters": {
+    "sd": 0.116,
+    "2.5% and 97.5% points": [
+     0.6,
+     1.038
+    ]
+   },
+   "blocks": {
+    "sd": 0.094,
+    "2.5% and 97.5% points": [
+     0.619,
+     0.982
+    ]
+   }
+  },
+  "d. shortfall ratio, day after | the model": {
+   "sample": 1.523,
+   "quarters": {
+    "sd": 0.163,
+    "2.5% and 97.5% points": [
+     1.22,
+     1.865
+    ]
+   },
+   "blocks": {
+    "sd": 0.18,
+    "2.5% and 97.5% points": [
+     1.171,
+     1.882
+    ]
+   }
+  },
+  "d. shortfall ratio, ordinary days | the model": {
+   "sample": 1.081,
+   "quarters": {
+    "sd": 0.136,
+    "2.5% and 97.5% points": [
+     0.871,
+     1.39
+    ]
+   },
+   "blocks": {
+    "sd": 0.11,
+    "2.5% and 97.5% points": [
+     0.894,
+     1.32
+    ]
+   }
+  },
+  "e. share of stocks rejected by the date test at 5%, pct | GARCH-t": {
+   "sample": 87.978,
+   "quarters": {
+    "sd": 1.607,
+    "2.5% and 97.5% points": [
+     80.373,
+     86.667
+    ]
+   },
+   "blocks": {
+    "sd": 2.352,
+    "2.5% and 97.5% points": [
+     78.488,
+     87.589
+    ]
+   },
+   "jackknife standard error, one quarter left out": 1.414,
+   "mean of the draws": {
+    "quarters": 83.922,
+    "blocks": 84.157
+   }
+  },
+  "e. share of stocks rejected by the date test at 5%, pct | GARCH-t with two multiples per stock": {
+   "sample": 25.574,
+   "quarters": {
+    "sd": 2.324,
+    "2.5% and 97.5% points": [
+     23.33,
+     32.512
+    ]
+   },
+   "blocks": {
+    "sd": 3.088,
+    "2.5% and 97.5% points": [
+     21.806,
+     33.85
+    ]
+   },
+   "jackknife standard error, one quarter left out": 3.085,
+   "mean of the draws": {
+    "quarters": 27.901,
+    "blocks": 28.131
+   }
+  },
+  "e. share of stocks rejected by the date test at 5%, pct | the model": {
+   "sample": 13.067,
+   "quarters": {
+    "sd": 1.796,
+    "2.5% and 97.5% points": [
+     14.74,
+     21.827
+    ]
+   },
+   "blocks": {
+    "sd": 2.199,
+    "2.5% and 97.5% points": [
+     14.231,
+     22.74
+    ]
+   },
+   "jackknife standard error, one quarter left out": 2.111,
+   "mean of the draws": {
+    "quarters": 18.157,
+    "blocks": 18.358
+   }
+  }
+ }
+}

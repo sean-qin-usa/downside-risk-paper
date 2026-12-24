@@ -2880,7 +2880,8 @@ What it shows.
 | V4 | With both inputs and the level correction it is ahead of C2 by 2 to 6 points (DM above 3) | Holds (2.77, DM 5.0) |
 | V5 | C2's gain over GARCH-t is at least 55% of the gain of Realized GARCH with both inputs at 2.5%, corrected | Holds (76%) |
 
-**Reading.** By the rule written in the script header, M1 and M3 hold on the measure the literature uses, so
+**Reading.** By the rule written in the script header, M1 (in its ranges; its second part fails narrowly) and
+M3 hold on the measure the literature uses, so
 intraday data do not substitute for the date and the claim covers realized-measure models. The two failures of the
 range run repeat in the same form: without a correction for the drift in its level, a realized model fixed in 2015
 is no better than GARCH-t on ordinary days of 2016 to 2024.
@@ -3934,9 +3935,9 @@ not read more into it; it is recorded as a failed prediction.
 
 ## 49. The model outside the United States (`tools/r129_international_model.py`)
 
-Section 38 measured the calendar in thirteen other markets with two pooled multiples per country. Here each
+Section 40 measured the calendar in thirteen other markets with two pooled multiples per country. Here each
 country gets the model, estimated on its own data to the end of 2015 by the stages of Sections 39 and 45, with
-Section 38's firms and its timed reaction-day rule: GARCH-t, the firm-only form, the model (common level and
+Section 40's firms and its timed reaction-day rule: GARCH-t, the firm-only form, the model (common level and
 scale term, daily clocks re-estimated), and the model with the two new numbers fixed at their US values (gamma
 0.471, lambda 0.0042) so that nothing new is chosen abroad. 5,882 firms, 167,427 reaction days in 2016 to 2024; no
 firm was dropped for a failed fit. Predictions Q1 to Q7 were committed before the run; a code test on 40 Swiss
@@ -4253,7 +4254,8 @@ What it shows.
 
 **Reading.** By the rule written in the script header, N1 and N3 hold, so the announcement clock is a component
 that sits on any daily clock and the intraday comparison should use it in place of the eight-announcement form.
-N4 holds in the corrected pass and not in the first, so the paper should say both things: five-minute data know
+N4 holds: the daily clock from five-minute prices is ahead in the corrected pass and not in the first, as
+predicted, so the paper should say both things: five-minute data know
 more about ordinary days than daily returns do, by about three points of GARCH-t's loss, and a realized model
 whose mapping from the measure to the close-to-close variance was fixed in 2015 does not deliver that unless its
 level is tracked. Neither changes the result about the date, which is the same size on every clock.
@@ -4346,7 +4348,7 @@ as it is: the stock's own empirical quantile of standardized ordinary-day surpri
 same quantile over its last 1,000 ordinary days, moving through the test period (Q2); and the daily clock times
 the stock's mean squared standardized surprise over its last 250 or 750 ordinary days relative to its mean before
 2016 (L250, L750). Six predictions (H1 to H6) were committed before the run. They said the cause was drift in the
-level and that the level corrections would be the remedy, and most of them failed.
+level and that the level corrections would be the remedy, and four of the six failed in whole or in part.
 
 | Ordinary days, per stock | 2.5% | 1% |
 |---|---|---|
@@ -4518,7 +4520,7 @@ The grades.
 | P4 | a in 0.3 to 0.8, s positive; 1% to 5% better than the model (above 2.5); better than the option form (above 2.5) | Holds (0.60, 0.28); holds (2.3%, DM 2.8); against the option form **fails** (3.1%, DM 1.8) |
 | P5 | "Both" ahead by 0.04 to 0.25 points over all days | Holds (0.095) |
 
-**Reading.** By the rule written before the runs, P4 holding means the paper says that for firms with liquid
+**Reading.** By the rule written before the runs, P4 holding in its first two parts means the paper says that for firms with liquid
 options the option-implied announcement variance adds to the model's and neither replaces the other. Two things
 qualify that. The gain is 2.3% of the reaction-day loss and a tenth of a point over all days, significant at 2.5%
 and on the log density and not at 1%; and it comes from the days with a listed expiry within a week. The sentence
@@ -5272,3 +5274,244 @@ Together with Section 64 this locates what the breach rate on the day needs: nei
 yearly re-estimation supplies it to a forecast without a running level, and either a trailing mean or the model's
 level does.
 
+## 66. Sampling error when the unit is a reporting season (`tools/r149_season_bootstrap.py`)
+
+The pooled numbers of the paper carry at most a Diebold-Mariano statistic from daily means with ten lags, and the
+breach rates, the shortfall ratios and the shares of stocks rejected carry nothing. Announcements come in seasons
+that share a level, so a day is too small a unit. Here the 36 calendar quarters of 2016 to 2024 are resampled,
+10,000 times each under two schemes: quarters drawn independently, and nine circular blocks of four consecutive
+quarters, which keep the dependence between neighbouring seasons. No forecast is estimated again; a draw answers
+what these fixed forecasts would have scored over another nine years made of such seasons. Six predictions (Z1 to
+Z6) were committed before the run. In the table the interval is the 2.5% and 97.5% points of the draws.
+
+| 1,830 stocks, 2016 to 2024 | Sample | Quarters: sd, interval | Blocks of four: sd, interval |
+|---|---|---|---|
+| **Gain over GARCH-t, 2.5%**: the model | 8.42% | 0.67, 7.1 to 9.7 | 1.01, 6.5 to 10.3 |
+| **Gain over GARCH-t, 1%**: the model | 13.36% | 1.08, 11.2 to 15.4 | 1.58, 10.2 to 16.3 |
+| **The model's lead, points, 2.5%**: over two multiples per stock | 0.62 | 0.06, 0.50 to 0.74 | 0.06, 0.49 to 0.74 |
+| over the firm-only case | 0.17 | 0.04, 0.11 to 0.25 | 0.04, 0.10 to 0.26 |
+| over two multiples, rescaled | 0.38 | 0.06, 0.28 to 0.52 | 0.05, 0.28 to 0.48 |
+| over the firm-only case, rescaled | 0.083 | 0.017, 0.051 to 0.116 | 0.016, 0.053 to 0.115 |
+| **The model's lead, points, 1%**: over two multiples, rescaled | 0.41 | 0.06, 0.30 to 0.54 | 0.06, 0.28 to 0.53 |
+| over the firm-only case, rescaled | 0.087 | 0.024, 0.038 to 0.133 | 0.021, 0.045 to 0.129 |
+| **Breach on reaction days, 2.5%**: GARCH-t | 22.27% | 0.70, 20.8 to 23.5 | 0.97, 20.2 to 24.0 |
+| two multiples per stock | 4.87% | 0.33, 4.2 to 5.5 | 0.50, 3.8 to 5.8 |
+| the firm-only case | 3.67% | 0.21, 3.3 to 4.1 | 0.31, 3.1 to 4.3 |
+| the model | 2.54% | 0.11, 2.32 to 2.74 | 0.14, 2.28 to 2.81 |
+| two multiples, rescaled | 2.66% | 0.12, 2.41 to 2.87 | 0.14, 2.38 to 2.91 |
+| the firm-only case, rescaled | 2.61% | 0.13, 2.35 to 2.85 | 0.15, 2.29 to 2.89 |
+| the model less two multiples rescaled, points | -0.12 | 0.07, -0.26 to 0.02 | 0.08, -0.27 to 0.03 |
+| **Breach on reaction days, 1%**: GARCH-t | 17.03% | 0.67, 15.6 to 18.3 | 0.99, 14.9 to 18.7 |
+| the model | 1.00% | 0.06, 0.88 to 1.12 | 0.08, 0.84 to 1.15 |
+| two multiples, rescaled | 1.22% | 0.07, 1.07 to 1.36 | 0.10, 1.02 to 1.40 |
+| the firm-only case, rescaled | 1.11% | 0.07, 0.96 to 1.25 | 0.08, 0.94 to 1.26 |
+| the model less two multiples rescaled, points | -0.22 | 0.05, -0.31 to -0.12 | 0.04, -0.29 to -0.14 |
+| the model less the firm-only case rescaled, points | -0.10 | 0.04, -0.18 to -0.03 | 0.03, -0.16 to -0.04 |
+| **Shortfall ratio on reaction days, 97.5%**: two multiples per stock | 2.13 | 0.15, 1.83 to 2.41 | 0.23, 1.64 to 2.55 |
+| the model | 1.005 | 0.045, 0.91 to 1.09 | 0.059, 0.89 to 1.12 |
+| two multiples, rescaled | 1.09 | 0.05, 0.99 to 1.19 | 0.07, 0.96 to 1.21 |
+| the firm-only case, rescaled | 1.05 | 0.06, 0.94 to 1.15 | 0.07, 0.91 to 1.17 |
+| **Shortfall ratio on reaction days, 99%**: two multiples per stock | 2.68 | 0.21, 2.25 to 3.08 | 0.33, 1.99 to 3.27 |
+| the model | 0.990 | 0.063, 0.87 to 1.11 | 0.082, 0.82 to 1.14 |
+| two multiples, rescaled | 1.22 | 0.08, 1.07 to 1.37 | 0.11, 1.00 to 1.41 |
+| the firm-only case, rescaled | 1.10 | 0.07, 0.95 to 1.24 | 0.09, 0.92 to 1.25 |
+| the model less two multiples rescaled | -0.23 | 0.05, -0.33 to -0.14 | 0.04, -0.31 to -0.16 |
+| the model less the firm-only case rescaled | -0.11 | 0.04, -0.18 to -0.04 | 0.03, -0.15 to -0.05 |
+| **The model's shortfall ratio elsewhere, 97.5% / 99%**: ordinary days | 1.03 / 1.08 | 0.10, 0.88 to 1.25 / 0.14, 0.87 to 1.39 | 0.08, 0.90 to 1.20 / 0.11, 0.89 to 1.32 |
+| day after | 1.41 / 1.52 | 0.13, 1.17 to 1.67 / 0.16, 1.22 to 1.87 | 0.13, 1.15 to 1.67 / 0.18, 1.17 to 1.88 |
+
+The share of stocks for which the test of the two date terms rejects at the 5% level needs separate handling. In
+each draw a stock's statistic is compared with the 5% point of a chi-squared with two degrees of freedom (5.99),
+because the simulated critical values that the paper uses cannot be redone in every draw; with that critical
+value the sample shares are a little above the paper's. A bootstrap of a rejection share is not centred where it
+should be, because the resampled statistic of a stock whose forecast is right is centred on its sample value and
+not on zero, so the table gives a jackknife standard error (one quarter left out at a time) and shows the shift.
+
+| Share of stocks rejected by the date test, 5% level | Sample, 2.5% / 1% VaR | Jackknife s.e. | Mean of the draws (quarters) |
+|---|---|---|---|
+| GARCH-t | 87.6% / 88.0% | 1.5 / 1.4 | 84.8% / 83.9% |
+| GARCH-t with two multiples per stock | 25.3% / 25.6% | 3.3 / 3.1 | 30.9% / 27.9% |
+| The model | 11.9% / 13.1% | 2.5 / 2.1 | 20.3% / 18.2% |
+
+What it shows.
+
+1. **The headline is about as sure as it reads, with an interval of about three points.** With seasons as the
+   unit the model's gain of 8.42% has an interval of 7.1% to 9.7%, and of 6.5% to 10.3% when neighbouring
+   seasons are kept together; at 1% the intervals are 11.2% to 15.4% and 10.2% to 16.3%. Keeping neighbouring
+   seasons together widens the standard deviation by a half, which is the cost of the persistence in the size of
+   announcements.
+2. **The model's breach rate and shortfall on reaction days cannot be told from the nominal values.** Its
+   intervals are 2.3% to 2.8% at the 2.5% level and 0.84% to 1.15% at 1%, and those of its shortfall ratios run
+   from 0.82 to 1.14. The standard deviations of the breach rates are 1.4 to 2 times what 57,004 independent
+   days would give.
+3. **Against the rescaled indicators, the model's lead is in the loss and in the far tail, and both are outside
+   sampling error.** The lead in loss over each of the four other forecasts is positive in more than 97.5% of
+   draws at both levels under both schemes, down to the 0.08 points over the rescaled firm-only case. At the
+   2.5% level the model's breach rate cannot be told from that of the rescaled two multiples (a difference of
+   -0.12 points, interval -0.26 to 0.02); at the 1% level it can (-0.22, interval -0.31 to -0.12), and so can
+   the 99% shortfall ratios (-0.23, interval -0.33 to -0.14). The rescaled two multiples leave a 99% shortfall
+   ratio whose interval lies above one.
+4. **Away from reaction days.** The model's shortfall ratio on ordinary days (1.03 and 1.08) has an interval that
+   includes one; on the day after (1.41 and 1.52) it does not, which is the known shortfall of the day-after
+   term (Sections 51 and 60).
+5. **The shares of stocks rejected are known to within two or three points.** With seasons left out one at a
+   time the standard error is 1.5 points for GARCH-t's 88% and 2.5 points for the model's 12%.
+
+| | Prediction | Outcome |
+|---|---|---|
+| Z1 | Model's gain: sd 0.35 to 0.90 at 2.5% and 0.6 to 1.4 at 1% with independent quarters; intervals inside 6.8 to 10.0 and 10.8 to 16.0; blocks 0.8 to 1.6 times those sds | Holds (0.67 and 1.08; 7.1 to 9.7 and 11.2 to 15.4; 1.51 and 1.46 times) |
+| Z2 | Model's breach rate on reaction days: sd 0.10 to 0.25 at 2.5% and 0.05 to 0.15 at 1%; intervals contain the nominal level under both schemes | Holds (0.11 and 0.06; all four intervals contain it) |
+| Z3 | The model's lead over each of the four is above zero at the 2.5% point, both levels, independent quarters; with blocks at the 2.5% level, and at 1% the lead over the rescaled firm-only case may not clear zero | Holds (every lower point is above zero, including the one flagged as doubtful: 0.045) |
+| Z4 | Breach, the model's less the rescaled two multiples': interval contains zero at 2.5% and lies below zero at 1% | Holds (-0.26 to 0.02; -0.31 to -0.12) |
+| Z5 | Shortfall ratios on reaction days: the model's intervals contain 1 with sds of 0.05 to 0.12 and 0.07 to 0.18; the unrescaled two multiples' lie above 1.5; the rescaled two multiples' contains 1 at 97.5% and lies above 1 at 99% | The intervals hold in every part; the model's sds (0.045 and 0.063) fail narrowly on the low side |
+| Z6 | Date test: jackknife s.e. of 0.3 to 2.5 points for each forecast; GARCH-t's share less two s.e. above 80%; the model's plus two below 16%; mean of the draws above the sample share for the model by at least 2 points | Holds for GARCH-t (1.5; 84.5%) and for the shift (8.4 points). Fails for the two multiples' s.e. (3.3 and 3.1), narrowly for the model's at 2.5% (2.54), and for the model's share plus two s.e. (16.9% and 17.3%) |
+
+**Reading.** By the rule written before the run, Z1 and Z2 hold: the headline numbers stand with intervals to
+print beside them, and "right on announcement days" is a statement the data cannot contradict at either level.
+Z3 holds, so the model's lead over the rescaled forecasts of Section 64, small as it is, is not sampling error
+with seasons as the unit.
+
+## 67. A stronger benchmark: GJR-GARCH with a skewed t (`tools/r150_stronger_benchmark.py`)
+
+The first finding is stated against a GARCH(1,1) with symmetric Student-t innovations. A standard model with a
+leverage term and a skewed distribution might fail less, and might leave less for the announcement variance to
+add. For each of the 1,830 stocks a GJR-GARCH(1,1) with the skewed Student-t of Hansen (1994) is fitted on data
+before 2016, seven numbers per stock, in two forms: B1 treats every day alike; B2 multiplies the day's variance
+by the multiple that the paper's model gives that day (one plus the announcement variance over the ordinary
+variance on a reaction day, 1.80 on the day after) and lets the squared return enter the recursion divided by
+that multiple, so that scheduled days stay in the recursion at a reduced weight. The multiples are the paper's
+and are not estimated again. Five predictions (W1 to W5) were committed before the run.
+
+| 1,830 stocks, 2016 to 2024 | GARCH-t | B1: GJR, skewed t | B2: B1 with the announcement variance | The model |
+|---|---|---|---|---|
+| Gain over GARCH-t, 2.5% / 1% (DM) | | 0.99% (2.1) / 1.37% (2.0) | 9.42% (13.4) / 14.82% (14.5) | 8.42% (14.9) / 13.36% (14.8) |
+| Gain over B1, 2.5% / 1% (DM) | | | 8.52% (14.9) / 13.64% (14.3) | 7.50% (10.7) / 12.15% (10.1) |
+| Breach on reaction days, 2.5% / 1% | 22.27% / 17.03% | 22.49% / 17.37% | 2.66% / 1.08% | 2.54% / 1.00% |
+| Breach on the day after, 2.5% / 1% | 4.59% / 1.86% | 4.78% / 2.04% | 3.59% / 1.55% | 3.46% / 1.53% |
+| Breach on ordinary days, 2.5% / 1% | 2.11% / 0.78% | 2.14% / 0.79% | 2.57% / 1.06% | 2.54% / 1.05% |
+| Breach on all days, 2.5% / 1% | 2.46% / 1.05% | 2.49% / 1.07% | 2.58% / 1.07% | 2.56% / 1.06% |
+
+The leverage term is positive for 96% of stocks (median 0.072 beside an alpha of 0.031) and the skewness
+parameter is small (median 0.009, negative for 30% of stocks). B2 is ahead of the paper's model by 1.01 points of
+GARCH-t's loss at 2.5% and 1.47 at 1% (Diebold-Mariano 2.7 and 2.6), and all of it comes from ordinary days
+(0.99 and 1.45 points; on reaction days the two differ by less than 0.01).
+
+What it shows.
+
+1. **The failure does not depend on the benchmark being a weak one.** A GJR-GARCH with a skewed t lowers
+   GARCH-t's loss by 1.0% and 1.4% and is breached on 22.5% and 17.4% of reaction days, slightly more than
+   GARCH-t. Leverage and skewness do nothing for the announcement day.
+2. **The announcement variance adds as much to the stronger benchmark.** Given the paper's multiples, the GJR
+   model lowers its own loss by 8.5% and 13.6% (8.4% and 13.4% for GARCH-t in the paper) and is breached on
+   2.66% and 1.08% of reaction days. The paper's model, with its symmetric clock, still lowers B1's loss by 7.5%
+   and 12.2%.
+3. **A practitioner does better with the GJR clock under the announcement variance than with ours.** The lead is
+   a point of GARCH-t's loss at 2.5% and a point and a half at 1%, earned entirely on ordinary days. The two
+   corrections are separate and add: what the date repairs and what the leverage term repairs are different days.
+
+| | Prediction | Outcome |
+|---|---|---|
+| W1 | B1 lowers GARCH-t's loss by 0.0% to 1.5% at 2.5% and by -0.3% to 2.0% at 1% | Holds (0.99% and 1.37%) |
+| W2 | B1 breached on 20% to 24% of reaction days at 2.5% and 15% to 19% at 1% | Holds (22.49% and 17.37%) |
+| W3 | The model lowers B1's loss by 7.0% to 8.6% and 11.5% to 13.6%, statistic above 10 at both | Holds (7.50%, 10.7; 12.15%, 10.1) |
+| W4 | B2 lowers B1's loss by 7.8% to 9.3% and 12.5% to 14.5%; breached on 2.2% to 3.0% and 0.8% to 1.3% of reaction days | Holds (8.52% and 13.64%; 2.66% and 1.08%) |
+| W5 | B2 ahead of the model by 0.0 to 1.5 points of GARCH-t's loss at 2.5% | Holds (1.01) |
+
+**Reading.** By the rule written before the run, W2 and W3 hold, so the first finding does not rest on a weak
+benchmark. W5 holds with a lead above half a point, so the paper should say that the announcement variance is
+best carried on a daily clock with a leverage term, and that its own clock is the plain one.
+
+## 68. The firm's level updated by a bounded score (`tools/r152_firm_level_bounded.py`)
+
+The model revises the common level by a bounded function of the day's standardized returns and the firm's own
+level by the raw squared surprise, an asymmetry that came from the order in which the two were written and was
+never tested. Here the firm's recursion uses the same bounded quantity (the squared return replaced by
+u (h + J), with u the Student-t weight, at most nu + 1 times the day's variance), the five pooled numbers are
+estimated again by likelihood on reaction days before 2016, and the daily clocks are held at the paper's for
+both versions. Four predictions and a check (B1 to B5) were committed before the run.
+
+| | The paper's update | Bounded update |
+|---|---|---|
+| theta, phi, rho, gamma, lambda | 3.10, 0.113, 0.876, 0.470, 0.0042 | 3.14, 0.144, 0.847, 0.470, 0.0043 |
+| Log-likelihood on reaction days before 2016 | -234,952.1 | -234,782.5 (169.6 higher) |
+| Gain over GARCH-t, 2016 to 2024, 2.5% / 1% | 8.417% / 13.356% | 8.413% / 13.335% |
+| Bounded ahead of the paper's, points (DM), 2.5% / 1% | | -0.004 (-0.4) / -0.022 (-1.8) |
+| Breach on reaction days, 2.5% / 1% | 2.54% / 1.00% | 2.51% / 1.05% |
+| Breach on reaction days by year, 2.5% | 1.85% to 3.53% | 1.75% to 3.34% |
+| Shortfall ratio on reaction days, 97.5% / 99% | 1.005 / 0.990 | 0.999 / 1.037 |
+
+| | Prediction | Outcome |
+|---|---|---|
+| B1 | Bounded version has the higher log-likelihood before 2016, by 20 to 400 | Holds (169.6) |
+| B2 | Its phi is above 0.113; phi + rho between 0.97 and 0.999 | Holds (0.144; 0.992) |
+| B3 | From 2016 its loss is lower by 0.00 to 0.15 points at 2.5% and by -0.02 to 0.20 at 1%, statistic between 0 and 4 | Fails narrowly: -0.004 (-0.4) and -0.022 (-1.8); the two cannot be told apart, and what difference there is favours the paper's update |
+| B4 | Breached on 2.3% to 2.8% of reaction days at 2.5% and 0.85% to 1.15% at 1% | Holds (2.51% and 1.05%) |
+| B5 | Check: with the paper's update the script reproduces the paper's model | Passes (the same five numbers; the variance is identical on every scored reaction day) |
+
+**Reading.** The likelihood before 2016 prefers the bounded update by 170 log points and gives the last surprise
+more weight (0.144 against 0.113), and out of sample the two versions cannot be told apart at either level. By
+the rule written before the run the asymmetry is harmless: the model stays as written, and the paper can say in
+one sentence that updating the firm's level by the bounded score changes nothing that can be measured.
+
+## 69. The stocks that did not survive (`tools/r151_survivorship.py`)
+
+The universe rule asks for 500 daily returns after 2015 and 8 timed announcements after 2015, and both look
+forward: a firm acquired or dropped by its exchange in 2016 or 2017 is not among the 1,830. Here those firms are
+put back. Every stock that meets the parts of the rule that could be checked at the end of 2015 enters, whatever
+happened to it afterwards: 223 "leavers" with fewer than 500 returns after 2015 (238 in CRSP, less 15 without 30
+timed announcements before 2016), of which 216 have a delisting code in the 200s (acquired) and 7 in the 500s
+(dropped by the exchange); and 28 "thin" stocks of the first download that kept trading but have fewer than 8
+timed announcements after 2015. All models are estimated again on the 2,081 stocks with data to the end of 2015
+and scored from 2016 to each stock's last day. Six predictions and a check (S1 to S7) were committed before the
+run; the number of leavers that enter was known from the code test and is disclosed in the script.
+
+| Scored from 2016 | The 1,830 | Leavers (223) | of which acquired (216) | Thin (28) | All 2,081 |
+|---|---|---|---|---|---|
+| Stock-days / reaction days | 3,701,370 / 57,004 | 54,135 / 841 | 52,391 / 829 | 49,702 / 31 | 3,805,207 / 57,876 |
+| GARCH-t: breach on reaction days, 2.5% / 1% | 22.24% / 17.04% | 13.91% / 10.34% | 13.75% / 10.13% | 12.9% / 9.7% | 22.12% / 16.94% |
+| Two multiples per stock, same | 4.87% / 2.52% | 2.50% / 1.07% | 2.29% / 0.97% | 0% / 0% | 4.83% / 2.49% |
+| The firm-only case, same | 3.71% / 1.68% | 2.14% / 1.07% | 1.93% / 0.97% | 3.2% / 3.2% | 3.68% / 1.67% |
+| The model, same | 2.58% / 1.02% | 1.55% / 0.36% | 1.33% / 0.36% | 0% / 0% | 2.57% / 1.01% |
+| The model: breach on ordinary days | 2.54% / 1.05% | 1.71% / 0.72% | 1.68% / 0.70% | 2.17% / 0.75% | 2.52% / 1.04% |
+| GARCH-t: breach on ordinary days | 2.11% / 0.78% | 1.46% / 0.55% | 1.42% / 0.52% | 2.17% / 0.72% | 2.10% / 0.77% |
+| The model: gain over GARCH-t (DM), 2.5% | 8.33% (14.8) | 7.29% (5.6) | 7.47% (5.5) | 0.10% (0.5) | 8.20% (14.8) |
+| The model: gain over GARCH-t (DM), 1% | 13.25% (14.3) | 11.75% (5.7) | 12.11% (5.8) | 0.21% (0.8) | 13.05% (14.3) |
+
+Pooled parameters on the 2,081 stocks: theta 2.99, phi 0.117, rho 0.873, gamma 0.482, lambda 0.0041, kappa_1
+1.81 (the paper's: 3.10, 0.113, 0.876, 0.471, 0.0042, 1.80). The column for the 1,830 differs from the paper's
+table by a tenth of a point (8.33% against 8.42%, 2.58% against 2.54%) because every model is estimated again
+here on the larger set, with this script's own GARCH-t fit as in Section 65. CRSP's delisting return, appended
+as one more ordinary day for 222 leavers, moves no breach rate over all days by more than 0.01 points.
+
+What it shows.
+
+1. **The survival requirement did not make the result.** With the 251 stocks added the model gains 8.20% and
+   13.05% over GARCH-t and is breached on 2.57% and 1.01% of reaction days; GARCH-t is breached on 22.1%.
+2. **Firms on their way out move less on their reports, and both the failure and the gain are still there.**
+   Almost all leavers were acquired. On their 841 reaction days GARCH-t is breached on 13.9% and 10.3%, against
+   22.2% and 17.0% for the survivors, and the model lowers GARCH-t's loss by 7.3% and 11.8% (Diebold-Mariano 5.6
+   and 5.7).
+3. **For the leavers the model is too wide, as every forecast is.** Its VaR is breached on 1.55% and 0.36% of
+   their reaction days (a binomial standard error of 0.54 points at 2.5%) and on 1.7% of their ordinary days;
+   GARCH-t's on 1.5% of their ordinary days. A target's price is pinned by the offer once a deal is announced,
+   and no forecast here knows that a deal is pending.
+4. **Nothing can be said about distress.** Seven leavers were dropped by their exchange, with 12 reaction days
+   between them. A rule that asks for a price of 5 dollars and 1,500 returns over eleven years selects firms
+   that seldom fail within two years, so this check is about acquisitions.
+5. **Lost coverage is a separate matter.** The 28 thin stocks trade throughout with 31 timed announcements
+   between them; their reports are in the returns and not in the calendar, so no model with the date can gain
+   on them (0.1%), and GARCH-t's breach rate over all their days is 2.2%.
+
+| | Prediction | Outcome |
+|---|---|---|
+| S1 | 180 to 235 leavers enter, with 500 to 1,300 reaction days scored | Holds (223; 841) |
+| S2 | GARCH-t on the leavers breached on 12% to 22% of reaction days at 2.5% and 8% to 17% at 1%, both below the survivors' | Holds (13.91% and 10.34%) |
+| S3 | The model on the leavers breached on 1.2% to 4.0% at 2.5% and 0.3% to 2.0% at 1% | Holds (1.55% and 0.36%) |
+| S4 | The model lowers GARCH-t's loss on the leavers by 3% to 9% and 5% to 14%, statistic above 2 | Holds (7.29%, 5.6; 11.75%, 5.7) |
+| S5 | Among acquired leavers the model's 2.5% VaR is breached on fewer than 3% of reaction days | Holds (1.33%) |
+| S6 | All stocks: gain within 0.25 points of 8.42% and 0.4 of 13.36%; breached on 2.4% to 2.7% and 0.9% to 1.1%; GARCH-t on 21.5% to 22.5%; gamma 0.44 to 0.50, lambda 0.0035 to 0.0050, theta 2.6 to 3.6 | Holds (8.20% and 13.05%; 2.57% and 1.01%; 22.12%; 0.482, 0.0041, 2.99) |
+| S7 | Check: for the 1,830 the gain is within 0.1 points of 8.42% and the breach rate within 0.1 of 2.54% | Passes (8.33%; 2.58%) |
+
+**Reading.** By the rule written before the run, S3 and S6 hold, so the survival requirement did not make the
+result. What the check adds is a limit in the other direction: for firms with a pending acquisition every
+forecast here, the model included, is too wide.

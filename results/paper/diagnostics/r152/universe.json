@@ -1,0 +1,90 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; daily clocks of r127's last pass held fixed; pooled numbers estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (B1-B5)",
+ "reaction days scored": 57004,
+ "estimates": {
+  "the paper's update (raw squared surprise)": {
+   "theta": 3.1,
+   "phi": 0.113,
+   "rho": 0.876,
+   "phi + rho": 0.989,
+   "gamma": 0.47,
+   "lambda": 0.0042,
+   "log-likelihood on reaction days before 2016": -234952.1
+  },
+  "bounded update": {
+   "theta": 3.14,
+   "phi": 0.144,
+   "rho": 0.847,
+   "phi + rho": 0.992,
+   "gamma": 0.47,
+   "lambda": 0.00429,
+   "log-likelihood on reaction days before 2016": -234782.5
+  }
+ },
+ "log-likelihood, bounded less the paper's": 169.6,
+ "check: share of scored reaction days with a variance within 1% of r127's, largest relative difference": [
+  1.0,
+  0.0
+ ],
+ "mean of z^2 on scored reaction days": {
+  "the paper's update (raw squared surprise)": 0.987,
+  "bounded update": 0.985
+ },
+ "level 2.5%": {
+  "gain over GARCH-t, pct of its loss": {
+   "the paper's update (raw squared surprise)": 8.417,
+   "bounded update": 8.413
+  },
+  "the bounded update ahead of the paper's, points of GARCH-t's loss (Diebold-Mariano)": [
+   -0.004,
+   -0.35
+  ],
+  "breach on reaction days, pct": {
+   "the paper's update (raw squared surprise)": 2.54,
+   "bounded update": 2.51
+  },
+  "breach on reaction days by year, pct: lowest, highest": {
+   "the paper's update (raw squared surprise)": [
+    1.85,
+    3.53
+   ],
+   "bounded update": [
+    1.75,
+    3.34
+   ]
+  },
+  "shortfall ratio on reaction days (1 is calibrated)": {
+   "the paper's update (raw squared surprise)": 1.005,
+   "bounded update": 0.999
+  }
+ },
+ "level 1%": {
+  "gain over GARCH-t, pct of its loss": {
+   "the paper's update (raw squared surprise)": 13.356,
+   "bounded update": 13.335
+  },
+  "the bounded update ahead of the paper's, points of GARCH-t's loss (Diebold-Mariano)": [
+   -0.022,
+   -1.77
+  ],
+  "breach on reaction days, pct": {
+   "the paper's update (raw squared surprise)": 1.0,
+   "bounded update": 1.05
+  },
+  "breach on reaction days by year, pct: lowest, highest": {
+   "the paper's update (raw squared surprise)": [
+    0.46,
+    1.39
+   ],
+   "bounded update": [
+    0.62,
+    1.39
+   ]
+  },
+  "shortfall ratio on reaction days (1 is calibrated)": {
+   "the paper's update (raw squared surprise)": 0.99,
+   "bounded update": 1.037
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (W1-W5)",
+ "stock-days scored": 3701370,
+ "median parameters and shares of stocks, pct": {
+  "B1: GJR-GARCH with a skewed t": {
+   "alpha": 0.031,
+   "delta": 0.072,
+   "beta": 0.924,
+   "nu": 4.441,
+   "lam": 0.009,
+   "leverage term positive": 96.3,
+   "skewness parameter negative": 29.9
+  },
+  "B2: B1 with the model's announcement variance": {
+   "alpha": 0.03,
+   "delta": 0.075,
+   "beta": 0.923,
+   "nu": 5.87,
+   "lam": 0.009,
+   "leverage term positive": 97.9,
+   "skewness parameter negative": 33.6
+  }
+ },
+ "the model's multiple on reaction days: mean, median": [
+  14.431,
+  10.611
+ ],
+ "level 2.5%": {
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "B1: GJR-GARCH with a skewed t": [
+    0.99,
+    2.14
+   ],
+   "B2: B1 with the model's announcement variance": [
+    9.42,
+    13.35
+   ],
+   "the model": [
+    8.42,
+    14.89
+   ]
+  },
+  "gain over B1, pct of its loss (Diebold-Mariano)": {
+   "B2: B1 with the model's announcement variance": [
+    8.52,
+    14.93
+   ],
+   "the model": [
+    7.5,
+    10.69
+   ]
+  },
+  "B2 ahead of the model, points of GARCH-t's loss (Diebold-Mariano)": [
+   1.006,
+   2.65
+  ],
+  "B2 ahead of the model by type of day, points of GARCH-t's loss": {
+   "reaction days": -0.001,
+   "day after": 0.013,
+   "ordinary days": 0.993
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "ordinary days": 2.11
+   },
+   "B1: GJR-GARCH with a skewed t": {
+    "all days": 2.49,
+    "reaction days": 22.49,
+    "day after": 4.78,
+    "ordinary days": 2.14
+   },
+   "B2: B1 with the model's announcement variance": {
+    "all days": 2.58,
+    "reaction days": 2.66,
+    "day after": 3.59,
+    "ordinary days": 2.57
+   },
+   "the model": {
+    "all days": 2.56,
+    "reaction days": 2.54,
+    "day after": 3.46,
+    "ordinary days": 2.54
+   }
+  }
+ },
+ "level 1%": {
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "B1: GJR-GARCH with a skewed t": [
+    1.37,
+    2.03
+   ],
+   "B2: B1 with the model's announcement variance": [
+    14.82,
+    14.51
+   ],
+   "the model": [
+    13.36,
+    14.75
+   ]
+  },
+  "gain over B1, pct of its loss (Diebold-Mariano)": {
+   "B2: B1 with the model's announcement variance": [
+    13.64,
+    14.33
+   ],
+   "the model": [
+    12.15,
+    10.14
+   ]
+  },
+  "B2 ahead of the model, points of GARCH-t's loss (Diebold-Mariano)": [
+   1.468,
+   2.6
+  ],
+  "B2 ahead of the model by type of day, points of GARCH-t's loss": {
+   "reaction days": 0.01,
+   "day after": 0.012,
+   "ordinary days": 1.445
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "ordinary days": 0.78
+   },
+   "B1: GJR-GARCH with a skewed t": {
+    "all days": 1.07,
+    "reaction days": 17.37,
+    "day after": 2.04,
+    "ordinary days": 0.79
+   },
+   "B2: B1 with the model's announcement variance": {
+    "all days": 1.07,
+    "reaction days": 1.08,
+    "day after": 1.55,
+    "ordinary days": 1.06
+   },
+   "the model": {
+    "all days": 1.06,
+    "reaction days": 1.0,
+    "day after": 1.53,
+    "ordinary days": 1.05
+   }
+  }
+ }
+}
