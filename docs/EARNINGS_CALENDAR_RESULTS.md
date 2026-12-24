@@ -5213,3 +5213,62 @@ of the work here too, taking the two multiples from 2.13 to 1.09, but further in
 fall short where the model does not: the losses beyond the VaR are 9% to 14% more than the rescaled indicators'
 ES allows at 97.5% and 22% to 29% more at 99%, and 5% to 11% more for the rescaled firm-only case, against 1%
 and minus 1% for the model. The first pass's numbers are unchanged by the rerun.
+
+## 65. The model with every parameter estimated again each year (`tools/r147_model_updated_yearly.py`)
+
+In the paper every parameter is estimated on data to the end of 2015 and held for nine years. Section 42 checked
+that freeze for the firm-only case; it had not been checked for the model, whose common level and scale term
+came later. Here every stock's GARCH-t, its two-multiple GARCH-t, the firm-only case and the model are estimated
+again at the end of each year from 2015 to 2023 on all data to that date, and each year's forecasts come from the
+parameters of the year before. The common level keeps running through the scored year, as it does in the paper.
+Four predictions and a check (Q1 to Q5) were committed before the run.
+
+| 1,830 stocks, 2016 to 2024 | Frozen in 2015 | Estimated again each year |
+|---|---|---|
+| The model: gain over GARCH-t, 2.5% / 1% | 8.42% / 13.36% | 8.32% / 13.28% (DM 14.5 / 14.2) |
+| The model: breach on reaction days, 2.5% / 1% | 2.54% / 1.00% | 2.50% / 1.00% |
+| The model: breach on reaction days by year, 2.5% | 1.9% to 3.5% | 1.8% to 3.4% |
+| The model: day after / ordinary days, 2.5% | 3.5% / 2.54% | 3.2% / 2.60% |
+| Firm-only case: gain, 2.5% / 1% | 8.24% / 13.14% | 8.17% / 13.10% |
+| Firm-only case: breach on reaction days, 2.5% / 1% | 3.67% / 1.66% | 3.63% / 1.64% |
+| Two multiples per stock: gain, 2.5% / 1% | 7.80% / 12.60% | 7.89% / 12.80% |
+| Two multiples per stock: breach on reaction days, 2.5% / 1% | 4.87% / 2.52% | 4.19% / 2.02% |
+| The model ahead of the firm-only case, points (DM), 2.5% / 1% | 0.17 (5.7) / 0.21 (4.8) | 0.15 (5.1) / 0.18 (4.3) |
+| GARCH-t: breach on reaction days, 2.5% / 1% | 22.27% / 17.03% | 22.35% / 17.07% |
+
+Gains in the right-hand column are against the GARCH-t that is also estimated again each year.
+
+| Estimated on data to the end of | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 |
+|---|---|---|---|---|---|---|---|---|---|
+| theta | 3.10 | 3.21 | 3.33 | 3.38 | 3.48 | 3.12 | 3.13 | 3.10 | 3.11 |
+| phi + rho | 0.989 | 0.991 | 0.993 | 0.993 | 0.994 | 0.994 | 0.994 | 0.993 | 0.993 |
+| gamma | 0.470 | 0.472 | 0.462 | 0.457 | 0.454 | 0.423 | 0.423 | 0.419 | 0.418 |
+| lambda | 0.0042 | 0.0043 | 0.0040 | 0.0038 | 0.0038 | 0.0044 | 0.0044 | 0.0042 | 0.0042 |
+| kappa_1 | 1.80 | 1.82 | 1.90 | 1.94 | 1.98 | 1.96 | 1.96 | 1.97 | 1.99 |
+
+What it shows.
+
+1. **The result does not depend on the nine-year freeze.** Estimated again each year the model gains 8.32% and
+   13.28% and is breached on 2.50% and 1.00% of reaction days, within a tenth of a point of the frozen numbers
+   in loss and within 0.04 points in the breach rate.
+2. **Estimating again each year does not do the common level's work.** Two multiples per stock, estimated every
+   year on an expanding window, are still breached on 4.2% of reaction days and the firm-only case on 3.6%. A
+   yearly estimate on all data to date moves too slowly for a level that doubles and halves within a few years;
+   the trailing mean of Section 64 and the model's level both follow it.
+3. **The parameters are stable.** Over nine estimation dates the exponent on current volatility moves from 0.47
+   to 0.42, the weight of the common level stays between 0.0038 and 0.0044, and the persistence of the firm's
+   level between 0.989 and 0.994. The day-after multiple drifts up from 1.80 to 1.99.
+
+| | Prediction | Outcome |
+|---|---|---|
+| Q1 | Updated yearly, the model gains 8.1% to 8.8% at 2.5% and 12.9% to 13.9% at 1% | Holds (8.32% and 13.28%) |
+| Q2 | Breached on 2.3% to 2.8% of reaction days at 2.5% and 0.85% to 1.20% at 1% | Holds (2.50% and 1.00%) |
+| Q3 | Ahead of the firm-only case, both updated yearly, by 0.10 to 0.30 points at 2.5% (statistic above 3); the firm-only case breached on 3.3% to 3.9% | Holds (0.15, statistic 5.1; 3.63%) |
+| Q4 | Across the nine dates gamma between 0.40 and 0.55, lambda between 0.003 and 0.006, phi + rho between 0.980 and 0.995 | Holds (0.418 to 0.472; 0.0038 to 0.0044; 0.989 to 0.994) |
+| Q5 | Check: the forecasts for 2016 reproduce the paper's model, the variance on reaction days within 1% for 99% of them | Passes (99.64% within 1%; the largest relative difference is 0.087) |
+
+**Reading.** By the rule written before the run, Q1 and Q2 hold, so the result does not depend on the freeze.
+Together with Section 64 this locates what the breach rate on the day needs: neither a nine-year freeze nor a
+yearly re-estimation supplies it to a forecast without a running level, and either a trailing mean or the model's
+level does.
+

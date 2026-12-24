@@ -29,7 +29,7 @@
 # which way and recommends accordingly.
 # Code test before the run: R147_MAXN=40 R147_YEARS=2016,2017 (40 stocks, two estimation dates) to check that the
 # code runs; no number from it is a result.
-# Usage: python tools/r147_model_updated_yearly.py     (needs r116rows.npz and r127rows_wide.npz and gcc; about two hours)
+# Usage: python tools/r147_model_updated_yearly.py     (needs r116rows.npz and r127rows_wide.npz and gcc; 53 minutes on sixteen cores)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, math, time, warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd

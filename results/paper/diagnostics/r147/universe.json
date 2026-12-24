@@ -1,0 +1,305 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; every model estimated again at the end of each year 2015-2023 on all data to that date; each year's forecasts from the parameters of the year before",
+ "predictions_written_before_run": "see the script header (Q1-Q5)",
+ "scored_rows": 3701370,
+ "numbers by forecast year": {
+  "2016": {
+   "theta": 3.1,
+   "phi": 0.113,
+   "rho": 0.876,
+   "phi + rho": 0.989,
+   "gamma": 0.47,
+   "lambda": 0.0042,
+   "kappa_1": 1.8,
+   "firm-only: theta, phi, rho, kappa_1": [
+    4.47,
+    0.131,
+    0.847,
+    1.8
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.072,
+    "beta": 0.918,
+    "nu": 5.687
+   },
+   "check against the paper's model, reaction days of 2016: share within 1%, largest relative difference in variance": [
+    0.9964,
+    0.0873
+   ]
+  },
+  "2017": {
+   "theta": 3.21,
+   "phi": 0.111,
+   "rho": 0.88,
+   "phi + rho": 0.991,
+   "gamma": 0.472,
+   "lambda": 0.00425,
+   "kappa_1": 1.82,
+   "firm-only: theta, phi, rho, kappa_1": [
+    4.75,
+    0.124,
+    0.858,
+    1.82
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.075,
+    "beta": 0.914,
+    "nu": 5.596
+   }
+  },
+  "2018": {
+   "theta": 3.33,
+   "phi": 0.108,
+   "rho": 0.886,
+   "phi + rho": 0.993,
+   "gamma": 0.462,
+   "lambda": 0.00398,
+   "kappa_1": 1.9,
+   "firm-only: theta, phi, rho, kappa_1": [
+    5.07,
+    0.119,
+    0.866,
+    1.89
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.07,
+    "beta": 0.919,
+    "nu": 5.507
+   }
+  },
+  "2019": {
+   "theta": 3.38,
+   "phi": 0.107,
+   "rho": 0.886,
+   "phi + rho": 0.993,
+   "gamma": 0.457,
+   "lambda": 0.00382,
+   "kappa_1": 1.94,
+   "firm-only: theta, phi, rho, kappa_1": [
+    5.36,
+    0.119,
+    0.866,
+    1.93
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.071,
+    "beta": 0.919,
+    "nu": 5.474
+   }
+  },
+  "2020": {
+   "theta": 3.48,
+   "phi": 0.106,
+   "rho": 0.888,
+   "phi + rho": 0.994,
+   "gamma": 0.454,
+   "lambda": 0.00382,
+   "kappa_1": 1.98,
+   "firm-only: theta, phi, rho, kappa_1": [
+    5.58,
+    0.116,
+    0.87,
+    1.97
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.071,
+    "beta": 0.918,
+    "nu": 5.494
+   }
+  },
+  "2021": {
+   "theta": 3.12,
+   "phi": 0.106,
+   "rho": 0.888,
+   "phi + rho": 0.994,
+   "gamma": 0.423,
+   "lambda": 0.00443,
+   "kappa_1": 1.96,
+   "firm-only: theta, phi, rho, kappa_1": [
+    4.94,
+    0.115,
+    0.871,
+    1.95
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.086,
+    "beta": 0.901,
+    "nu": 5.386
+   }
+  },
+  "2022": {
+   "theta": 3.13,
+   "phi": 0.105,
+   "rho": 0.889,
+   "phi + rho": 0.994,
+   "gamma": 0.423,
+   "lambda": 0.00438,
+   "kappa_1": 1.96,
+   "firm-only: theta, phi, rho, kappa_1": [
+    4.93,
+    0.111,
+    0.874,
+    1.95
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.085,
+    "beta": 0.902,
+    "nu": 5.454
+   }
+  },
+  "2023": {
+   "theta": 3.1,
+   "phi": 0.102,
+   "rho": 0.891,
+   "phi + rho": 0.993,
+   "gamma": 0.419,
+   "lambda": 0.00423,
+   "kappa_1": 1.97,
+   "firm-only: theta, phi, rho, kappa_1": [
+    4.96,
+    0.108,
+    0.877,
+    1.96
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.083,
+    "beta": 0.905,
+    "nu": 5.531
+   }
+  },
+  "2024": {
+   "theta": 3.11,
+   "phi": 0.1,
+   "rho": 0.893,
+   "phi + rho": 0.993,
+   "gamma": 0.418,
+   "lambda": 0.00419,
+   "kappa_1": 1.99,
+   "firm-only: theta, phi, rho, kappa_1": [
+    5.14,
+    0.106,
+    0.879,
+    1.98
+   ],
+   "median daily-clock parameters": {
+    "alpha": 0.081,
+    "beta": 0.906,
+    "nu": 5.521
+   }
+  }
+ },
+ "0.025": {
+  "gain_over_garch_t_pct": {
+   "GARCH-t with two multiples per stock": {
+    "gain": 7.89,
+    "DM": 14.25
+   },
+   "the firm-only case": {
+    "gain": 8.17,
+    "DM": 14.66
+   },
+   "the model": {
+    "gain": 8.32,
+    "DM": 14.54
+   }
+  },
+  "the model over the firm-only case": {
+   "points of GARCH-t's loss": 0.151,
+   "DM": 5.06
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 2.5,
+    "reaction days": 22.35,
+    "day after": 4.56,
+    "ordinary days": 2.15
+   },
+   "GARCH-t with two multiples per stock": {
+    "all days": 2.62,
+    "reaction days": 4.19,
+    "day after": 3.14,
+    "ordinary days": 2.58
+   },
+   "the firm-only case": {
+    "all days": 2.61,
+    "reaction days": 3.63,
+    "day after": 3.19,
+    "ordinary days": 2.59
+   },
+   "the model": {
+    "all days": 2.61,
+    "reaction days": 2.5,
+    "day after": 3.23,
+    "ordinary days": 2.6
+   }
+  },
+  "the model's breach_pct on reaction days by year": {
+   "2016": 2.65,
+   "2017": 2.61,
+   "2018": 2.52,
+   "2019": 2.64,
+   "2020": 1.82,
+   "2021": 2.28,
+   "2022": 3.41,
+   "2023": 2.47,
+   "2024": 2.06
+  }
+ },
+ "0.01": {
+  "gain_over_garch_t_pct": {
+   "GARCH-t with two multiples per stock": {
+    "gain": 12.8,
+    "DM": 14.02
+   },
+   "the firm-only case": {
+    "gain": 13.1,
+    "DM": 14.3
+   },
+   "the model": {
+    "gain": 13.28,
+    "DM": 14.19
+   }
+  },
+  "the model over the firm-only case": {
+   "points of GARCH-t's loss": 0.181,
+   "DM": 4.34
+  },
+  "breach_pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.07,
+    "day after": 1.82,
+    "ordinary days": 0.78
+   },
+   "GARCH-t with two multiples per stock": {
+    "all days": 1.08,
+    "reaction days": 2.02,
+    "day after": 1.32,
+    "ordinary days": 1.06
+   },
+   "the firm-only case": {
+    "all days": 1.07,
+    "reaction days": 1.64,
+    "day after": 1.37,
+    "ordinary days": 1.06
+   },
+   "the model": {
+    "all days": 1.07,
+    "reaction days": 1.0,
+    "day after": 1.39,
+    "ordinary days": 1.06
+   }
+  },
+  "the model's breach_pct on reaction days by year": {
+   "2016": 1.17,
+   "2017": 1.02,
+   "2018": 1.07,
+   "2019": 1.15,
+   "2020": 0.54,
+   "2021": 0.88,
+   "2022": 1.29,
+   "2023": 1.11,
+   "2024": 0.72
+  }
+ }
+}
