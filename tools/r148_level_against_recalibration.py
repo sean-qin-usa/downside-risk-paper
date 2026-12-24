@@ -52,15 +52,25 @@
 # passed. Its output for those 60 stocks was seen before the full run and after the predictions above were written,
 # which were not changed: reaction-day breach at 2.5% of 3.3% and 3.4% for the recalibrated two multiples, 2.3% and
 # 2.8% for the recalibrated firm-only case and 2.1% for the model, on about 1,800 reaction days.
+# ADDED AFTER THE RESULTS WERE SEEN (2026-12-24). The rescaled forecasts are breached on 2.6% to 2.8% of reaction
+# days, better than X2 predicted. The paper also says that the model's Expected Shortfall is right on reaction
+# days (a shortfall ratio of 1.01 at 97.5% and 0.99 at 99%, where 1 is calibrated) and that two indicators per
+# stock leave one that is half of what it should be (2.13 and 2.68). If rescaling repairs the breach rate it may
+# repair this as well, so the same statistic is computed for every forecast of this script: the mean over reaction
+# days of r 1{r <= VaR} / (p ES), with each forecast's own Student-t ES. Expectation, written before it was
+# computed: 1.05 to 1.25 at 97.5% and 1.10 to 1.50 at 99% for the rescaled two multiples; 1.00 to 1.15 and 1.00 to
+# 1.25 for the rescaled firm-only case; the model's is the closest to 1 at both levels. Nothing above is changed.
 # Usage: python tools/r148_level_against_recalibration.py   (needs r116rows.npz, r122rows.npz and
 #        r127rows_wide.npz under data/panels/crsp_universe/)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, time, warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
+from scipy import stats
 import r122_model_final_form as M
 import r124_three_checks as T
 ROOT = M.ROOT; OUTD = os.path.join(ROOT, "results", "paper", "diagnostics", "r148"); os.makedirs(OUTD, exist_ok=True); UD = os.path.join(ROOT, "data", "panels", "crsp_universe"); AL = (0.025, 0.01); TEST = bool(os.environ.get("R148_TEST")); MINN = 5 if TEST else 50; t0 = time.time(); lg = lambda s: print("%5.0fs %s" % (time.time() - t0, s), flush=True); R = lambda x, k=3: round(float(x), k)
 G0, SA, FO, MD = "GARCH-t", "GARCH-t with two multiples per stock", "the firm-only case", "the model"; WQ, W63 = "previous calendar quarter", "63 trading days"
+def tes(a, nu): x = stats.t.ppf(a, nu); return -(stats.t.pdf(x, nu) / a) * (nu + x * x) / (nu - 1) * np.sqrt((nu - 2) / nu)   # ES of a unit-variance Student-t, as r128, r143 and r146
 def factors(z2, dd, r0):   # by row: the mean of z^2 over reaction days of all stocks in the previous calendar quarter, and in the 63 trading dates before the row's date
     ud, di = np.unique(dd, return_inverse=True); s = np.bincount(di[r0], z2[r0], len(ud)); n = np.bincount(di[r0], minlength=len(ud)).astype(float); cs = np.concatenate([[0.0], np.cumsum(s)]); cn = np.concatenate([[0.0], np.cumsum(n)])
     lo = np.maximum(np.arange(len(ud)) - 63, 0); hi = np.arange(len(ud)); num = cs[hi] - cs[lo]; den = cn[hi] - cn[lo]; c63 = np.where(den >= MINN, num / np.maximum(den, 1), np.nan)
@@ -93,5 +103,7 @@ if __name__ == "__main__":
         o["each recalibrated forecast over its base, points (Diebold-Mariano)"] = {k: pts(k, k.split(", recalibrated")[0]) for k in NM if "recalibrated" in k}
         o["the model over each, points (Diebold-Mariano)"] = {k: pts(MD, k) for k in NM[1:] if k != MD}
         o["63 trading days over the previous quarter, points (Diebold-Mariano)"] = {b: pts("%s, recalibrated: %s" % (b, W63), "%s, recalibrated: %s" % (b, WQ)) for b in (SA, FO)}
+        es = {k: c + np.sqrt(v) * tes(a, n) for k, (c, v, n) in F.items()}; m_ = te & r0   # added after the results were seen (see the header)
+        OUT.setdefault("added after the results were seen: shortfall ratio on reaction days (1 is calibrated)", {})["ES at %g%%" % (100 * (1 - a))] = {k: R(np.mean(np.where(H[k][m_], y[m_] / es[k][m_], 0.0)) / a, 3) for k in NM}
         OUT["level %g%%" % (100 * a)] = o; lg("%g%%: %s" % (100 * a, json.dumps(o)))
     if not TEST: json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")
