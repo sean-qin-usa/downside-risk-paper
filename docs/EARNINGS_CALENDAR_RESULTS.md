@@ -5077,12 +5077,12 @@ variants. A forecast is in the 90% set if p is at least 0.10.
 **The 1,413 stocks with five-minute realized variance.** All days: GARCH-t, Realized GARCH and HAR as published
 have p = 0.000 in every variant at both levels; the set is the model (9.44% and 14.97% below GARCH-t, p = 1),
 Realized GARCH with the model's announcement variance (8.96% and 14.47%; p of 0.51 to 0.71) and HAR with it
-(8.82% and 14.00%; p of 0.11 to 0.56). Reaction days: the same three at 2.5% (the model's p is 0.17 to 0.30); at
+(8.82% and 14.00%; p of 0.105 to 0.56). Reaction days: the same three at 2.5% (the model's p is 0.17 to 0.30); at
 1% the two realized-variance designs with the announcement variance have the lowest loss (78.0% below GARCH-t
 against the model's 77.8%) and the model's p is 0.06 to 0.12, in the set in one variant of four.
 
-**With the day-after share among the candidates** no forecast changes sides. Over all days its p-value is 0.001
-to 0.004 at 2.5% and 0.002 to 0.011 at 1%, at or above the model's in every variant; on reaction days it joins
+**With the day-after share among the candidates** no forecast changes sides. Over all days its p-value is 0.000
+to 0.004 at 2.5% and 0.000 to 0.011 at 1%, at or above the model's in every variant; on reaction days it joins
 the set (its forecasts there differ from the model's only through the re-estimated daily clocks).
 
 What it shows.
@@ -5099,7 +5099,7 @@ What it shows.
    announcement from the calendar; it has to be given it.
 3. **The model's own quantile is not the best use of its variance.** Over all days the model, with its Student-t
    quantile, is out of the set at both levels (p of 0.002 and 0.008): the trees on a robust scale with the same
-   announcement variance are 1.6 and 2.2 points of GARCH-t's loss ahead, all of it on ordinary days. On reaction
+   announcement variance are 1.6 and 2.2 points of GARCH-t's loss ahead, nearly all of it on ordinary days. On reaction
    days the model has the lowest loss of all fourteen at both levels. The paper's claim is about the
    announcement variance, and the set says exactly that; a reader who wants the best forecast over all days
    should put that variance inside a better model of ordinary days than a GARCH with Student-t innovations.
