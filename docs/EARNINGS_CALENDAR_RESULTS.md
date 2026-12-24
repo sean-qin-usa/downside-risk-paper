@@ -5027,3 +5027,97 @@ on average and leaves less loss uncovered, because the amount is moved to the da
 supervisory count of exceptions cannot see the difference, which is the paper's statement about backtests in
 the supervisor's own terms.
 
+## 63. A model confidence set over the table of designs (`tools/r145_model_confidence_set.py`)
+
+The paper compares the model with other designs pair by pair. This pass asks which forecasts survive when all
+are compared at once: the model confidence set of Hansen, Lunde and Nason (2011) at the 90% level, for the
+quantile loss at 2.5% and 1%, on daily cross-sectional mean losses in 2016 to 2024. Thirteen forecasts on the
+1,830 stocks (five without the date, eight with it), a fourteenth when the day-after share is added, and six on
+the 1,413 stocks with five-minute realized variance. Stationary bootstrap, mean block of 10 and of 63 trading
+days, 5,000 draws, T-max and range statistics. Six predictions (W1 to W6) were committed before the run. The
+trees' forecasts come from a rerun of r140 with a save option; the rerun reproduces r140's committed result file
+exactly.
+
+**The 1,830 stocks, all days.** Loss is in percent below GARCH-t's (mean of daily means); p is the
+confidence-set p-value with a block of 10 and the T-max statistic, and in brackets the largest of the four
+variants. A forecast is in the 90% set if p is at least 0.10.
+
+| Forecast | 2.5%: loss | p | 1%: loss | p |
+|---|---|---|---|---|
+| *Without the date* | | | | |
+| GARCH-t | 0 | 0.000 (0.000) | 0 | 0.000 (0.000) |
+| Asymmetric CAViaR | 1.57 | 0.000 (0.000) | 0.79 | 0.000 (0.000) |
+| Score-driven | -1.76 | 0.000 (0.000) | -5.31 | 0.000 (0.000) |
+| GARCH-EVT | 0.23 | 0.000 (0.000) | 0.33 | 0.000 (0.000) |
+| Trees on the robust scale | 2.81 | 0.000 (0.000) | 3.40 | 0.000 (0.000) |
+| *With the date* | | | | |
+| GARCH-t, two multiples per stock | 7.78 | 0.002 (0.002) | 12.59 | 0.000 (0.000) |
+| The firm-only case | 8.23 | 0.002 (0.002) | 13.15 | 0.000 (0.001) |
+| Trees, the date as an input only | 9.30 | 0.004 (0.018) | 14.71 | 0.008 (0.025) |
+| The model | 8.40 | 0.002 (0.002) | 13.36 | 0.008 (0.008) |
+| CAViaR with the model's announcement variance | 8.97 | 0.004 (0.018) | 13.13 | 0.008 (0.008) |
+| Score-driven with it | 6.38 | 0.002 (0.002) | 8.34 | 0.000 (0.000) |
+| The model with an extreme-value tail | 8.60 | 0.004 (0.018) | 13.83 | 0.008 (0.025) |
+| **Trees with the model's announcement variance** | **10.02** | **1** | **15.59** | **1** |
+
+**The 1,830 stocks, reaction days alone** (2,130 dates with at least one).
+
+| Forecast | 2.5%: loss | p | 1%: loss | p |
+|---|---|---|---|---|
+| The five without the date | -3.4 to 0 | 0.000 | -6.2 to 0 | 0.000 |
+| GARCH-t, two multiples per stock | 57.2 | 0.000 (0.000) | 69.6 | 0.000 (0.000) |
+| Trees, the date as an input only | 56.7 | 0.000 (0.000) | 69.7 | 0.000 (0.000) |
+| The firm-only case | 61.1 | 0.000 (0.000) | 73.1 | 0.019 (0.024) |
+| Score-driven with the model's announcement variance | 63.0 | 0.086 (0.086) | 74.1 | 0.019 (0.024) |
+| **Trees with the model's announcement variance** | 63.1 | 0.63 (0.78) | 75.2 | 0.87 (0.87) |
+| **The model with an extreme-value tail** | 63.3 | 0.63 (0.78) | 75.2 | 0.87 (0.87) |
+| **CAViaR with the model's announcement variance** | 63.3 | 0.97 (0.97) | 74.2 | 0.16 (0.24) |
+| **The model** | **63.4** | **1** | **75.3** | **1** |
+
+**The 1,413 stocks with five-minute realized variance.** All days: GARCH-t, Realized GARCH and HAR as published
+have p = 0.000 in every variant at both levels; the set is the model (9.44% and 14.97% below GARCH-t, p = 1),
+Realized GARCH with the model's announcement variance (8.96% and 14.47%; p of 0.51 to 0.71) and HAR with it
+(8.82% and 14.00%; p of 0.11 to 0.56). Reaction days: the same three at 2.5% (the model's p is 0.17 to 0.30); at
+1% the two realized-variance designs with the announcement variance have the lowest loss (78.0% below GARCH-t
+against the model's 77.8%) and the model's p is 0.06 to 0.12, in the set in one variant of four.
+
+**With the day-after share among the candidates** no forecast changes sides. Over all days its p-value is 0.001
+to 0.004 at 2.5% and 0.002 to 0.011 at 1%, at or above the model's in every variant; on reaction days it joins
+the set (its forecasts there differ from the model's only through the re-estimated daily clocks).
+
+What it shows.
+
+1. **Every forecast that survives carries the model's announcement variance, and none does without it.** Over
+   all days the set is one forecast, the trees with the announcement variance in their scale. On reaction days
+   it is the four forecasts that carry it and nothing else. No forecast without the date has a p-value above
+   0.000 anywhere, on either panel.
+2. **The date without the announcement variance is not enough.** Two multiples per stock, the firm's own level
+   alone, and a flexible model given the calendar as inputs are each out of the set over all days and on
+   reaction days. The last is the sharpest: the same trees on the same scale, told which day is a reaction day
+   and how long since the last report, lose 56.7% of GARCH-t's reaction-day loss where they lose 63.1% with the
+   announcement variance, and are rejected with p = 0.000. A flexible model does not learn the size of the
+   announcement from the calendar; it has to be given it.
+3. **The model's own quantile is not the best use of its variance.** Over all days the model, with its Student-t
+   quantile, is out of the set at both levels (p of 0.002 and 0.008): the trees on a robust scale with the same
+   announcement variance are 1.6 and 2.2 points of GARCH-t's loss ahead, all of it on ordinary days. On reaction
+   days the model has the lowest loss of all fourteen at both levels. The paper's claim is about the
+   announcement variance, and the set says exactly that; a reader who wants the best forecast over all days
+   should put that variance inside a better model of ordinary days than a GARCH with Student-t innovations.
+4. **On the intraday panel the three forecasts with the announcement variance cannot be told apart** over all
+   days, and at 1% on reaction days the two realized-variance clocks are slightly ahead of the model's GARCH
+   clock.
+
+| | Prediction | Outcome |
+|---|---|---|
+| W1 | No forecast without the date is in any set; each has p of 0.01 or less on both panels, all days and reaction days, both levels, both blocks, both statistics | Holds (every p is 0.000) |
+| W2 | Over all days, at both levels: two multiples per stock (p of 0.01 or less), the firm-only case and the trees with the date as an input only (0.05 or less) are out | Holds (0.002 and 0.000; 0.002 and 0.001 at most; 0.018 and 0.025 at most) |
+| W3 | All days: the trees with the announcement variance have the lowest loss and p = 1; the model, the model with an extreme-value tail and CAViaR with the announcement variance are out (below 0.10); the score-driven design with it has p of 0.01 or less; the set is one forecast | Holds in every part |
+| W4 | Reaction days: the model, the model with an extreme-value tail and the trees with the announcement variance are in at both levels, CAViaR with it at 2.5%; two multiples per stock and the trees with the date as an input only are out (0.01 or less); the firm-only case is out at 2.5% | Holds in every part. Beyond the prediction: the model has the lowest loss at both levels, CAViaR with the announcement variance is also in at 1%, and the firm-only case is also out at 1% |
+| W5 | Intraday panel, all days: the model, Realized GARCH with the announcement variance and HAR with it are all in at both levels | Holds |
+| W6 | With the day-after share no other forecast changes sides, and its p-value over all days is at least the model's | Holds |
+
+**Reading.** By the rule written before the run: W1 and W2 hold, so every surviving forecast carries the
+model's announcement variance, which is the paper's third claim; and W3 holds, so the paper has to say in so
+many words that its own Student-t quantile is not the best use of that variance. The trees with the date as an
+input only are in no set, so a flexible model given the calendar does not replace the model.
+
