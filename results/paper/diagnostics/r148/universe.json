@@ -1,0 +1,336 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (X1-X5)",
+ "stock-days scored": 3701370,
+ "reaction days scored": 57004,
+ "the scale factors on test dates: mean, lowest, highest": {
+  "GARCH-t with two multiples per stock": {
+   "previous calendar quarter": [
+    1.583,
+    0.416,
+    2.344
+   ],
+   "63 trading days": [
+    1.589,
+    0.408,
+    2.437
+   ]
+  },
+  "the firm-only case": {
+   "previous calendar quarter": [
+    1.276,
+    0.801,
+    1.858
+   ],
+   "63 trading days": [
+    1.271,
+    0.715,
+    1.888
+   ]
+  }
+ },
+ "mean of z^2 on test reaction days": {
+  "GARCH-t": 11.807,
+  "GARCH-t with two multiples per stock": 1.607,
+  "the firm-only case": 1.272,
+  "the model": 0.987,
+  "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": 1.062,
+  "GARCH-t with two multiples per stock, recalibrated: 63 trading days": 1.026,
+  "the firm-only case, recalibrated: previous calendar quarter": 1.014,
+  "the firm-only case, recalibrated: 63 trading days": 1.008
+ },
+ "level 2.5%": {
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "GARCH-t with two multiples per stock": [
+    7.8,
+    14.78
+   ],
+   "the firm-only case": [
+    8.24,
+    14.99
+   ],
+   "the model": [
+    8.42,
+    14.89
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": [
+    7.97,
+    14.31
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": [
+    8.03,
+    14.53
+   ],
+   "the firm-only case, recalibrated: previous calendar quarter": [
+    8.3,
+    14.87
+   ],
+   "the firm-only case, recalibrated: 63 trading days": [
+    8.33,
+    14.87
+   ]
+  },
+  "gain on reaction days, pct of GARCH-t's loss there": {
+   "GARCH-t with two multiples per stock": 55.8,
+   "the firm-only case": 60.11,
+   "the model": 61.5,
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": 57.3,
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": 57.9,
+   "the firm-only case, recalibrated: previous calendar quarter": 60.62,
+   "the firm-only case, recalibrated: 63 trading days": 60.93
+  },
+  "breach on reaction days, pct": {
+   "GARCH-t": 22.27,
+   "GARCH-t with two multiples per stock": 4.87,
+   "the firm-only case": 3.67,
+   "the model": 2.54,
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": 2.77,
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": 2.66,
+   "the firm-only case, recalibrated: previous calendar quarter": 2.63,
+   "the firm-only case, recalibrated: 63 trading days": 2.61
+  },
+  "breach on reaction days by year, pct: lowest, highest, range": {
+   "GARCH-t": [
+    16.19,
+    26.08,
+    9.9
+   ],
+   "GARCH-t with two multiples per stock": [
+    2.02,
+    6.67,
+    4.66
+   ],
+   "the firm-only case": [
+    2.1,
+    5.01,
+    2.91
+   ],
+   "the model": [
+    1.85,
+    3.53,
+    1.68
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": [
+    2.2,
+    3.31,
+    1.11
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": [
+    2.01,
+    3.13,
+    1.12
+   ],
+   "the firm-only case, recalibrated: previous calendar quarter": [
+    1.72,
+    3.76,
+    2.03
+   ],
+   "the firm-only case, recalibrated: 63 trading days": [
+    1.74,
+    3.41,
+    1.67
+   ]
+  },
+  "each recalibrated forecast over its base, points (Diebold-Mariano)": {
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": [
+    0.166,
+    3.12
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": [
+    0.233,
+    5.58
+   ],
+   "the firm-only case, recalibrated: previous calendar quarter": [
+    0.057,
+    2.87
+   ],
+   "the firm-only case, recalibrated: 63 trading days": [
+    0.091,
+    4.14
+   ]
+  },
+  "the model over each, points (Diebold-Mariano)": {
+   "GARCH-t with two multiples per stock": [
+    0.616,
+    9.63
+   ],
+   "the firm-only case": [
+    0.174,
+    5.75
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": [
+    0.45,
+    5.88
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": [
+    0.383,
+    6.66
+   ],
+   "the firm-only case, recalibrated: previous calendar quarter": [
+    0.117,
+    5.75
+   ],
+   "the firm-only case, recalibrated: 63 trading days": [
+    0.083,
+    5.39
+   ]
+  },
+  "63 trading days over the previous quarter, points (Diebold-Mariano)": {
+   "GARCH-t with two multiples per stock": [
+    0.067,
+    2.41
+   ],
+   "the firm-only case": [
+    0.035,
+    3.1
+   ]
+  }
+ },
+ "level 1%": {
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "GARCH-t with two multiples per stock": [
+    12.6,
+    14.77
+   ],
+   "the firm-only case": [
+    13.14,
+    14.87
+   ],
+   "the model": [
+    13.36,
+    14.75
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": [
+    12.88,
+    14.41
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": [
+    12.95,
+    14.53
+   ],
+   "the firm-only case, recalibrated: previous calendar quarter": [
+    13.22,
+    14.78
+   ],
+   "the firm-only case, recalibrated: 63 trading days": [
+    13.27,
+    14.78
+   ]
+  },
+  "gain on reaction days, pct of GARCH-t's loss there": {
+   "GARCH-t with two multiples per stock": 68.71,
+   "the firm-only case": 72.56,
+   "the model": 73.86,
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": 70.56,
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": 71.02,
+   "the firm-only case, recalibrated: previous calendar quarter": 73.05,
+   "the firm-only case, recalibrated: 63 trading days": 73.39
+  },
+  "breach on reaction days, pct": {
+   "GARCH-t": 17.03,
+   "GARCH-t with two multiples per stock": 2.52,
+   "the firm-only case": 1.66,
+   "the model": 1.0,
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": 1.28,
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": 1.22,
+   "the firm-only case, recalibrated: previous calendar quarter": 1.1,
+   "the firm-only case, recalibrated: 63 trading days": 1.11
+  },
+  "breach on reaction days by year, pct: lowest, highest, range": {
+   "GARCH-t": [
+    11.08,
+    20.45,
+    9.36
+   ],
+   "GARCH-t with two multiples per stock": [
+    1.0,
+    3.76,
+    2.76
+   ],
+   "the firm-only case": [
+    0.72,
+    2.38,
+    1.67
+   ],
+   "the model": [
+    0.46,
+    1.39,
+    0.93
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": [
+    0.96,
+    1.67,
+    0.71
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": [
+    0.77,
+    1.62,
+    0.85
+   ],
+   "the firm-only case, recalibrated: previous calendar quarter": [
+    0.64,
+    1.69,
+    1.05
+   ],
+   "the firm-only case, recalibrated: 63 trading days": [
+    0.72,
+    1.46,
+    0.74
+   ]
+  },
+  "each recalibrated forecast over its base, points (Diebold-Mariano)": {
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": [
+    0.277,
+    4.36
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": [
+    0.347,
+    6.22
+   ],
+   "the firm-only case, recalibrated: previous calendar quarter": [
+    0.074,
+    2.67
+   ],
+   "the firm-only case, recalibrated: 63 trading days": [
+    0.124,
+    3.83
+   ]
+  },
+  "the model over each, points (Diebold-Mariano)": {
+   "GARCH-t with two multiples per stock": [
+    0.757,
+    9.24
+   ],
+   "the firm-only case": [
+    0.212,
+    4.79
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: previous calendar quarter": [
+    0.48,
+    5.94
+   ],
+   "GARCH-t with two multiples per stock, recalibrated: 63 trading days": [
+    0.41,
+    6.41
+   ],
+   "the firm-only case, recalibrated: previous calendar quarter": [
+    0.137,
+    4.72
+   ],
+   "the firm-only case, recalibrated: 63 trading days": [
+    0.087,
+    4.01
+   ]
+  },
+  "63 trading days over the previous quarter, points (Diebold-Mariano)": {
+   "GARCH-t with two multiples per stock": [
+    0.07,
+    2.41
+   ],
+   "the firm-only case": [
+    0.05,
+    3.1
+   ]
+  }
+ }
+}

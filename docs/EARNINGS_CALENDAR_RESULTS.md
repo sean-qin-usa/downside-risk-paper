@@ -5124,3 +5124,68 @@ model's announcement variance, which is the paper's third claim; and W3 holds, s
 many words that its own Student-t quantile is not the best use of that variance. The trees with the date as an
 input only are in no set, so a flexible model given the calendar does not replace the model.
 
+
+## 64. Is the model's common level more than a recalibration? (`tools/r148_level_against_recalibration.py`)
+
+The second core finding says that the size of an announcement can be forecast, and that what a pair of
+indicators lacks is a level common to firms that is revised as reports arrive. A plainer forecaster would keep
+the indicators, look at how wrong they were on the reaction days of the recent past, and scale; if that does as
+well, the model's common level is a recalibration under another name. This section runs that forecaster. A base
+forecast's variance on a reaction day is multiplied by the mean of its squared standardized return over the
+reaction days of all stocks in a window that ends before the day, and nothing else is changed. There are two
+bases (GARCH-t with two multiples per stock, and the firm-only case) and two windows (the previous calendar
+quarter, which is fixed while a season runs, and the last 63 trading days, which include the firms that have
+reported so far in the season). Five predictions (X1 to X5) were committed before the run, and nothing is
+estimated in the test period.
+
+| 1,830 stocks, 2016 to 2024 | Gain over GARCH-t, 2.5% / 1% | Breach on reaction days, 2.5% / 1% | By year at 2.5%: lowest to highest | Mean z² on reaction days | The model ahead by, points (DM), 2.5% / 1% |
+|---|---|---|---|---|---|
+| GARCH-t | | 22.27% / 17.03% | 16.2% to 26.1% | 11.81 | |
+| Two multiples per stock | 7.80% / 12.60% | 4.87% / 2.52% | 2.0% to 6.7% | 1.61 | 0.62 (9.6) / 0.76 (9.2) |
+| rescaled, previous quarter | 7.97% / 12.88% | 2.77% / 1.28% | 2.2% to 3.3% | 1.06 | 0.45 (5.9) / 0.48 (5.9) |
+| rescaled, 63 trading days | 8.03% / 12.95% | 2.66% / 1.22% | 2.0% to 3.1% | 1.03 | 0.38 (6.7) / 0.41 (6.4) |
+| The firm-only case | 8.24% / 13.14% | 3.67% / 1.66% | 2.1% to 5.0% | 1.27 | 0.17 (5.7) / 0.21 (4.8) |
+| rescaled, previous quarter | 8.30% / 13.22% | 2.63% / 1.10% | 1.7% to 3.8% | 1.01 | 0.12 (5.8) / 0.14 (4.7) |
+| rescaled, 63 trading days | 8.33% / 13.27% | 2.61% / 1.11% | 1.7% to 3.4% | 1.01 | 0.08 (5.4) / 0.09 (4.0) |
+| The model | 8.42% / 13.36% | 2.54% / 1.00% | 1.9% to 3.5% | 0.99 | |
+
+Points are hundredths of GARCH-t's quantile loss over all days, and the statistics are Diebold-Mariano on daily
+mean loss differences with ten lags. The scale factors average 1.58 for the two multiples and 1.27 for the
+firm-only case over the test period, and range from 0.41 to 2.44 and from 0.72 to 1.89. Rescaling lowers each
+base's loss by 0.06 to 0.23 points at 2.5% (statistics of 2.9 to 5.6) and by 0.07 to 0.35 at 1% (2.7 to 6.2),
+and the 63-day window is ahead of the previous quarter by 0.07 and 0.04 points at 2.5% (2.4 and 3.1).
+
+What it shows.
+
+1. **Calibration on the day does not need the model.** Two indicators per stock, rescaled by a trailing mean, are
+   breached on 2.7% to 2.8% of reaction days at 2.5% where they were breached on 4.9%, and the rescaled firm-only
+   case on 2.6%, against the model's 2.54%. Year by year the rescaled two multiples are as steady as the model
+   (2.0% to 3.3% against 1.9% to 3.5%). What repairs the breach rate is that a level common to firms is tracked
+   at all, and a trailing mean tracks it nearly as well as the model's score-driven level.
+2. **The model keeps a lead in loss, and it is small.** It is ahead of the rescaled two multiples by 0.38 to 0.45
+   points at 2.5% and of the rescaled firm-only case by 0.08 to 0.12 (statistics of 5.4 to 6.7), and at 1% it is
+   the only forecast breached on 1.0% of reaction days (1.10% to 1.28% for the others). Read down the table, the
+   8.42% divides as follows: two indicators per stock 7.80; a trailing common level 0.23; a level of the firm's
+   own that moves with its reports 0.30; and the model's form of the common level with its scale term, estimated
+   jointly, 0.08.
+3. **The reports of the season so far do carry information about the ones to come.** With either base the window
+   that includes the current season beats the one that stops at the previous quarter, by a small and significant
+   margin.
+
+| | Prediction | Outcome |
+|---|---|---|
+| X1 | Mean z² on test reaction days between 0.95 and 1.12 for all four rescaled forecasts | Holds (1.01 to 1.06) |
+| X2 | Breach on reaction days at 2.5%: previous quarter 2.9% to 3.6% (two multiples) and 2.7% to 3.3% (firm-only); 63 days 2.7% to 3.3% and 2.6% to 3.1%. At 1% all four between 1.05% and 1.7%. The model below all four at both levels | **Fails** in three of the four ranges at 2.5%, each time because the rescaled forecast is better calibrated than predicted (2.77%, 2.63%, 2.66%; the fourth is 2.61%). The 1% range holds (1.10% to 1.28%), and the model is below all four at both levels |
+| X3 | Each rescaled forecast beats its base (statistic above 3 at both levels). The model ahead of the rescaled two multiples by 0.25 to 0.55 points at 2.5% (above 4), and of the rescaled firm-only case by 0.03 to 0.15 (above 2 with the previous quarter; between 1 and 5 with 63 days) | Holds for the sizes (0.38 and 0.45; 0.08 and 0.12). **Fails** in two details: the firm-only case rescaled by the previous quarter beats its base with statistics of 2.9 and 2.7, and the model's lead over the 63-day firm-only case has a statistic of 5.4 |
+| X4 | The 63-day window beats the previous quarter with either base (above 2 at 2.5%) | Holds (2.4 and 3.1) |
+| X5 | Across the nine years the range of the reaction-day breach rate at 2.5% is wider for each rescaled forecast than for the model (1.68 points) | **Fails** for three of four: 1.11 and 1.12 for the two multiples, 1.67 for the firm-only case on 63 days, 2.03 on the previous quarter |
+
+**Reading.** By the rule written before the run, the paper must say that most of the calibration the common level
+buys can be had by a trailing recalibration, and state the remainder as the level's own contribution. The
+outcome is stronger than that rule anticipated on calibration: the plain forecaster reaches 2.6% to 2.8%, and
+the model's 2.54% is not a reason to prefer it. The model is not indistinguishable from the best of the plain
+forecasts, since its lead in loss has a statistic above 4 at both levels, but the lead is 0.08 to 0.09 points.
+The claim that survives is the one about the level and not about its form: a level of announcement variance
+common to firms moves by a factor of two within the test period, a forecast that does not track it is breached
+twice as often as it should be on reaction days, and tracking it takes one trailing mean. The code test's output
+for 60 stocks was seen between the predictions and the full run, as the script header records.
