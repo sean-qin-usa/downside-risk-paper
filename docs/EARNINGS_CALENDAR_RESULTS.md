@@ -5189,3 +5189,27 @@ The claim that survives is the one about the level and not about its form: a lev
 common to firms moves by a factor of two within the test period, a forecast that does not track it is breached
 twice as often as it should be on reaction days, and tracking it takes one trailing mean. The code test's output
 for 60 stocks was seen between the predictions and the full run, as the script header records.
+
+**A follow-up on Expected Shortfall, added after the results were seen.** The paper also says that the model's
+ES is right on reaction days and that two indicators per stock leave one that is half of what it should be. If
+rescaling repairs the breach rate it might repair that as well, so the shortfall ratio of Section 59 (the mean of
+r 1{r <= VaR} / (p ES) over reaction days, which is 1 for a calibrated forecast) was computed for every forecast
+of this section, with the expectation committed before the calculation.
+
+| Shortfall ratio on reaction days | ES at 97.5% | ES at 99% |
+|---|---|---|
+| GARCH-t | 14.13 | 23.92 |
+| Two multiples per stock | 2.13 | 2.68 |
+| rescaled, previous quarter | 1.14 | 1.29 |
+| rescaled, 63 trading days | 1.09 | 1.22 |
+| The firm-only case | 1.52 | 1.70 |
+| rescaled, previous quarter | 1.06 | 1.11 |
+| rescaled, 63 trading days | 1.05 | 1.10 |
+| The model | 1.01 | 0.99 |
+
+The expectation was 1.05 to 1.25 and 1.10 to 1.50 for the rescaled two multiples, 1.00 to 1.15 and 1.00 to 1.25
+for the rescaled firm-only case, and the model closest to 1 at both levels; all of it holds. Rescaling does most
+of the work here too, taking the two multiples from 2.13 to 1.09, but further into the tail the plain forecasts
+fall short where the model does not: the losses beyond the VaR are 9% to 14% more than the rescaled indicators'
+ES allows at 97.5% and 22% to 29% more at 99%, and 5% to 11% more for the rescaled firm-only case, against 1%
+and minus 1% for the model. The first pass's numbers are unchanged by the rerun.
