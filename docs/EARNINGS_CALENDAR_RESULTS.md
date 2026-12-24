@@ -4630,3 +4630,131 @@ calendar inputs matches the model's loss over all days, so the model's advantage
 not in the total. And the claim that the announcement variance is what a forecaster needs from this paper now
 has a sixth design behind it, the flexible one, in which it is worth 11.6% to 14.1% of the reaction-day loss
 over what the trees learn from the date alone.
+
+## 58. The day-after form on the daily clocks built from five-minute prices (`tools/r141_day_after_on_intraday_clocks.py`)
+
+The day-after form of Sections 51, 52 and 54 puts kappa' h_t + c J_{t-1} in place of kappa_1 h_t on the day after
+a reaction day. It had been fitted only where the daily clock is a GARCH recursion on daily returns. On the 1,413
+stocks with five-minute realized variance (Section 53) the question has a second side: a realized measure has
+seen how large the reaction day's move was, and a GARCH clock with scheduled days left out of it has not, so the
+share of J_{t-1} might be no more than a substitute for what the measure already carries. Three daily clocks were
+used as they are, each with the announcement clock re-estimated on it before 2016: the model's GARCH clock on this
+sample, the Realized GARCH clock and the HAR clock. kappa' and c were fitted on days after before 2016 with the
+daily clock held fixed, and three predictions (E1 to E3) were committed before the run.
+
+| 1,413 stocks; 45,537 days after in 2016 to 2024 | GARCH clock | Realized GARCH clock | HAR clock |
+|---|---|---|---|
+| kappa_1 | 1.845 | 1.692 | 1.686 |
+| kappa' | 1.409 | 1.302 | 1.337 |
+| c | 0.0456 | 0.0455 | 0.0412 |
+| Log-likelihood on days after before 2016, over kappa_1 alone | 235.7 | 222.5 | 174.7 |
+| Mean squared standardized surprise on scored days after, kappa_1 / the form | 1.208 / 1.070 | 1.087 / 1.004 | 1.079 / 1.004 |
+| Breach on days after at 2.5%, kappa_1 / the form | 3.45% / 2.75% | 2.85% / 2.41% | 2.85% / 2.41% |
+| Breach on days after at 1% | 1.52% / 1.12% | 1.16% / 0.92% | 1.13% / 0.92% |
+| Loss on days after, the form against kappa_1, 2.5% (DM) | 4.1% (5.1) | 2.2% (3.7) | 2.1% (3.5) |
+| The same over all days, points of GARCH-t's loss, 2.5% (DM) | 0.080 (6.9) | 0.042 (5.8) | 0.039 (5.9) |
+| The same at 1% | 0.078 (5.4) | 0.042 (5.0) | 0.040 (4.9) |
+
+What it shows.
+
+1. **The share of yesterday's announcement variance is the same on all three clocks.** c is 0.046 on the GARCH
+   clock, 0.046 on the Realized GARCH clock and 0.041 on the HAR clock, and the likelihood prefers the form to
+   kappa_1 alone by 236, 223 and 175 log points. I had predicted that a clock driven by a realized measure would
+   need a share between 0.005 and 0.035 and gain less than a third as much in likelihood, on the argument that the
+   measure has already seen the reaction day. That is wrong. What the form captures is not information the daily
+   clock lacks about the size of yesterday's move; it is that the day after a large announcement is itself a
+   larger day, in proportion to the announcement variance and not to the ordinary variance.
+2. **On the intraday clocks the form takes the day after from slightly under-covered to slightly over-covered.**
+   The breach rate goes from 2.85% to 2.41% at 2.5% and from 1.16% and 1.13% to 0.92% at 1%, and the mean squared
+   standardized surprise from 1.08 to 1.00. On the GARCH clock it goes from 3.45% to 2.75%, as on the 1,830
+   stocks (3.46% to 2.80%, Section 54).
+3. **In loss the form is worth half as much to an intraday clock.** 0.04 points of GARCH-t's loss against 0.08,
+   significant on each (DM 5.8, 5.9 and 6.9), because an intraday clock with kappa_1 was already nearer the truth
+   on the day after.
+4. **With the form on both, the intraday clock's lead on the day after is gone.** The Realized GARCH clock's
+   loss on days after is 2.4% below the GARCH clock's with kappa_1 on both and 0.5% below with the form on both,
+   neither significant (DM 0.5 and -1.0).
+
+| | Prediction | Outcome |
+|---|---|---|
+| E1 | GARCH clock: kappa' 1.30 to 1.55, c 0.03 to 0.06; breach on days after to 2.6% to 3.0%; 0.04 to 0.10 points over all days (above 5) | Holds in every part (1.409; 0.0456; 2.75%; 0.080, DM 6.9) |
+| E2 | Intraday clocks: c 0.005 to 0.035, kappa' 1.35 to 1.65; likelihood gain under a third of the GARCH clock's; breach falls by under 0.35 points and stays in 2.5% to 2.9%; 0 to 0.03 points (under 4) | **Fails** in every part (c 0.0455 and 0.0412; kappa' 1.30 and 1.34; 223 and 175 against 236; 2.85% to 2.41%; 0.042 and 0.039, DM 5.8 and 5.9) |
+| E3 | With the form on both, the Realized GARCH clock's lead on days after is under half of what it is with kappa_1 on both | Holds (0.5% against 2.4%) |
+
+**Reading.** By the rule written before the run, the form helping the intraday clocks means the day-after excess
+is not about what the clock has seen, and the extension applies to both kinds of clock. It stays an extension for
+the reason given in Section 54, that it changes no comparison in the main tables; the paper's sentence about it
+should say that the share is the same size, about 0.045, whether the daily clock is built from daily returns or
+from five-minute prices.
+
+## 59. When the date is not known (`tools/r142_date_not_known.py`)
+
+Every result so far gives the forecaster the day on which the firm reported and assumes it was known the evening
+before. Firms announce the date of a report weeks ahead, so a desk has it, but there is no free archive of the
+dates as they were announced, and the paper lists that as a limit. This pass bounds the limit from the other
+side: a forecaster with no schedule at all, who guesses the date of each report from the firm's own calendar a
+year before (the report four back plus 364 calendar days, the same weekday a year on). The offset between the
+guess and the reaction day, in trading days, is turned into a hazard from the reports before 2016, pooled over
+firms; once a firm has reported everyone knows, so only the days before a report are affected. Everything else is
+the model's. Three forecasts without the date are scored: a point guess (the announcement variance on the guessed
+day only), the expected variance h + pJ, and the quantile of the mixture of the two cases with the hazard p as its
+weight. Four predictions (X1 to X4) were committed before the run; the offsets had not been looked at.
+
+| Reports with a guess | Before 2016 (67,029) | 2016 to 2024 (57,004) |
+|---|---|---|
+| On the guessed day | 41.4% | 45.2% |
+| Within one trading day | 60.1% | 61.0% |
+| Within two | 69.4% | 69.6% |
+| Within five | 91.1% | 92.4% |
+| More than fifteen days off | 1.8% | 1.3% |
+
+| 2016 to 2024, 1,830 stocks | Gain over GARCH-t, 2.5% (DM) | Share of the model's gain | 1% (DM) | Share | Breach on reaction days, 2.5% / 1% | Breach on the other days with a hazard above 1%, 2.5% | Breach on all days, 2.5% |
+|---|---|---|---|---|---|---|---|
+| GARCH-t | | | | | 22.27% / 17.03% | 2.40% | 2.46% |
+| The model (date known) | 8.42% (14.9) | | 13.36% (14.8) | | 2.54% / 1.00% | 2.63% | 2.56% |
+| Point guess | 3.69% (13.1) | 44% | 5.84% (14.0) | 44% | 13.29% / 10.13% | 2.46% | 2.70% |
+| Expected variance | 5.56% (14.1) | 66% | 9.79% (15.0) | 73% | 9.00% / 5.21% | 1.28% | 2.50% |
+| Mixture | 5.63% (14.1) | 67% | 9.87% (14.8) | 74% | 8.23% / 4.06% | 1.54% | 2.52% |
+
+There are 380,940 stock-days with a hazard above 1% that are not reaction days, against 57,004 reaction days. The
+model with the date is ahead of the mixture by 2.78 points of GARCH-t's loss at 2.5% (DM 12.6) and by 3.49 at 1%
+(12.2); the mixture is ahead of the point guess by 1.94 and 4.03 points (10.9 and 11.2) and of the expected
+variance by 0.07 and 0.08 (3.5 and 2.2).
+
+What it shows.
+
+1. **Report dates are more regular than I had assumed.** 45% of the reaction days of 2016 to 2024 fall exactly
+   on the day guessed from the year before, 70% within two trading days and 92% within five; I had predicted 20%
+   to 35% on the day.
+2. **A forecaster with no schedule keeps two thirds of the gain.** The mixture gains 5.63% over GARCH-t at 2.5%
+   and 9.87% at 1%, which is 67% and 74% of what the model gains with the date. The season and the firm's habit
+   are worth that much without knowing the day.
+3. **It is not calibrated on the day, and that is what the date buys.** Without the date the mixture is breached
+   on 8.2% of reaction days at 2.5% and 4.1% at 1% (the model: 2.54% and 1.00%), and on 1.5% of the days around
+   the guess on which the firm did not report, which are nearly seven times as many: it is too narrow on the day
+   and too wide on the days near it, where its loss is 14.6% above GARCH-t's, and the two errors offset in the
+   count of breaches over all days (2.52%), so a backtest that counts breaches over all days would pass it. On
+   reaction days it removes 49% of GARCH-t's loss against the model's 61.5%. Where the guess is right the mixture
+   is breached on 4.7% of reaction days; one or two days off, on 11.8%. The announced date is worth the remaining
+   2.8 points at 2.5% and 3.5 at 1%.
+4. **How the uncertainty about the day is used matters.** Putting the whole announcement variance on the single
+   most likely day keeps 44% of the gain and is breached on 13.3% of reaction days; spreading it by the hazard
+   keeps 66% to 74%. The mixture quantile is slightly better than the expected-variance shortcut, more so at 1%.
+
+| | Prediction | Outcome |
+|---|---|---|
+| X1 | 20% to 35% of reaction days on the guessed day, 50% to 70% within two trading days, under 8% more than fifteen off | **Fails** on the first (45.2%, more regular); holds (69.6%); holds (1.3%) |
+| X2 | The point guess keeps 15% to 35% of the model's gain at 2.5%; breached on 12% to 18% of reaction days | **Fails** on the favourable side (44%); holds (13.3%) |
+| X3 | The mixture keeps 35% to 60% at 2.5% (above 8) and 45% to 70% at 1%; breached on 6% to 12% of reaction days and 1.2% to 2.2% of the other hazard days | **Fails** on the favourable side (67%, and 74% at 1%); the statistic holds (14.1); both breach rates hold (8.2%, 1.5%) |
+| X4 | The mixture beats the point guess by at least 1.5 points (above 6); the expected variance lies between | Holds (1.94, DM 10.9; 5.56% between 3.69% and 5.63%) |
+
+**Reading.** The three readings written before the run were for a mixture that keeps about half, more than 80%,
+or less than 25% of the gain. It keeps 67% and 74%, between the first two, and the statement the paper can make
+is this. The regularity of the calendar alone is worth two thirds to three quarters of the result in loss, so
+the finding does not hang on a date that only an insider to the schedule would have; and the announced date is
+what makes the forecast calibrated on the day itself, 2.5% against 8.2%. The main tables stand for a forecaster
+who has the schedule, which is public. Two qualifications belong with this. The guess uses the dates of the
+firm's past reports as they happened, which a forecaster does have; and the announcement variance used on a day
+before the report is the model's value for the coming report rescaled to that day's ordinary variance, with the
+common level taken at the reaction day, so the forecasts without the date are a little better informed about the
+level than a real one would be.

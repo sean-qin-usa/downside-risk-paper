@@ -1,0 +1,179 @@
+{
+ "universe": "the 1,413 stocks of r135 (five-minute realized variance), estimated before 2016, scored 2016-2024; daily clocks as the models are",
+ "predictions_written_before_run": "see the script header (E1-E3)",
+ "names": 1413,
+ "days after 2016-2024": 45537,
+ "numbers": {
+  "the model's GARCH clock on this sample": {
+   "kappa_1": 1.845,
+   "kappa_1 refitted by likelihood on days after": 1.845,
+   "kappa'": 1.409,
+   "c": 0.0456,
+   "log-likelihood on days after before 2016, over kappa_1 alone": 235.7,
+   "mean squared standardized surprise on days after, before 2016 / 2016-2024": {
+    "kappa_1": [
+     1.04,
+     1.208
+    ],
+    "day-after form": [
+     1.024,
+     1.07
+    ]
+   }
+  },
+  "Realized GARCH clock": {
+   "kappa_1": 1.692,
+   "kappa_1 refitted by likelihood on days after": 1.692,
+   "kappa'": 1.302,
+   "c": 0.0455,
+   "log-likelihood on days after before 2016, over kappa_1 alone": 222.5,
+   "mean squared standardized surprise on days after, before 2016 / 2016-2024": {
+    "kappa_1": [
+     1.05,
+     1.087
+    ],
+    "day-after form": [
+     1.036,
+     1.004
+    ]
+   }
+  },
+  "HAR clock": {
+   "kappa_1": 1.686,
+   "kappa_1 refitted by likelihood on days after": 1.686,
+   "kappa'": 1.337,
+   "c": 0.0412,
+   "log-likelihood on days after before 2016, over kappa_1 alone": 174.7,
+   "mean squared standardized surprise on days after, before 2016 / 2016-2024": {
+    "kappa_1": [
+     1.051,
+     1.079
+    ],
+    "day-after form": [
+     1.039,
+     1.004
+    ]
+   }
+  }
+ },
+ "0.025": {
+  "the model's GARCH clock on this sample": {
+   "breach on days after, pct, kappa_1 / day-after form": [
+    3.45,
+    2.75
+   ],
+   "gain over GARCH-t, all days, pct, kappa_1 / day-after form": [
+    9.48,
+    9.56
+   ],
+   "the day-after form against kappa_1": {
+    "points of GARCH-t's loss, all days": 0.08,
+    "DM, all days": 6.88,
+    "percent of the loss on days after": 4.12,
+    "DM, days after": 5.13
+   }
+  },
+  "Realized GARCH clock": {
+   "breach on days after, pct, kappa_1 / day-after form": [
+    2.85,
+    2.41
+   ],
+   "gain over GARCH-t, all days, pct, kappa_1 / day-after form": [
+    8.98,
+    9.02
+   ],
+   "the day-after form against kappa_1": {
+    "points of GARCH-t's loss, all days": 0.042,
+    "DM, all days": 5.79,
+    "percent of the loss on days after": 2.21,
+    "DM, days after": 3.73
+   }
+  },
+  "HAR clock": {
+   "breach on days after, pct, kappa_1 / day-after form": [
+    2.85,
+    2.41
+   ],
+   "gain over GARCH-t, all days, pct, kappa_1 / day-after form": [
+    8.82,
+    8.86
+   ],
+   "the day-after form against kappa_1": {
+    "points of GARCH-t's loss, all days": 0.039,
+    "DM, all days": 5.9,
+    "percent of the loss on days after": 2.1,
+    "DM, days after": 3.52
+   }
+  },
+  "Realized GARCH clock against the GARCH clock on days after, pct of the GARCH clock's loss there (DM)": {
+   "kappa_1 on both": [
+    2.42,
+    0.46
+   ],
+   "day-after form on both": [
+    0.48,
+    -1.02
+   ]
+  }
+ },
+ "0.01": {
+  "the model's GARCH clock on this sample": {
+   "breach on days after, pct, kappa_1 / day-after form": [
+    1.52,
+    1.12
+   ],
+   "gain over GARCH-t, all days, pct, kappa_1 / day-after form": [
+    14.99,
+    15.07
+   ],
+   "the day-after form against kappa_1": {
+    "points of GARCH-t's loss, all days": 0.078,
+    "DM, all days": 5.4,
+    "percent of the loss on days after": 4.45,
+    "DM, days after": 3.31
+   }
+  },
+  "Realized GARCH clock": {
+   "breach on days after, pct, kappa_1 / day-after form": [
+    1.16,
+    0.92
+   ],
+   "gain over GARCH-t, all days, pct, kappa_1 / day-after form": [
+    14.49,
+    14.53
+   ],
+   "the day-after form against kappa_1": {
+    "points of GARCH-t's loss, all days": 0.042,
+    "DM, all days": 5.0,
+    "percent of the loss on days after": 2.47,
+    "DM, days after": 2.7
+   }
+  },
+  "HAR clock": {
+   "breach on days after, pct, kappa_1 / day-after form": [
+    1.13,
+    0.92
+   ],
+   "gain over GARCH-t, all days, pct, kappa_1 / day-after form": [
+    14.01,
+    14.05
+   ],
+   "the day-after form against kappa_1": {
+    "points of GARCH-t's loss, all days": 0.04,
+    "DM, all days": 4.9,
+    "percent of the loss on days after": 2.33,
+    "DM, days after": 2.3
+   }
+  },
+  "Realized GARCH clock against the GARCH clock on days after, pct of the GARCH clock's loss there (DM)": {
+   "kappa_1 on both": [
+    2.37,
+    0.32
+   ],
+   "day-after form on both": [
+    0.34,
+    -0.56
+   ]
+  }
+ }
+}
