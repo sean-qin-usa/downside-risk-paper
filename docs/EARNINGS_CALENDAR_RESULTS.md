@@ -5515,3 +5515,36 @@ What it shows.
 **Reading.** By the rule written before the run, S3 and S6 hold, so the survival requirement did not make the
 result. What the check adds is a limit in the other direction: for firms with a pending acquisition every
 forecast here, the model included, is too wide.
+
+## 70. The parameter intervals with neighbouring seasons kept together (`tools/r153_parameter_bootstrap_in_blocks.py`)
+
+The intervals of Section 50 for the pooled parameters draw the 42 quarters of the estimation sample independently,
+and the model itself says seasons are not independent. Here the same bootstrap is run with circular blocks of
+four consecutive quarters (1,000 replications, the same weights on the likelihood, the same start and optimizer,
+the daily clocks taken as known). Two predictions (K1, K2) were committed before the run.
+
+| The model, estimated on 2005 to 2015 | Estimate | Independent quarters (Section 50): sd, 95% interval | Blocks of four: sd, 95% interval | Ratio of sds |
+|---|---|---|---|---|
+| theta | 3.10 | 1.16, 0.88 to 4.04 | 1.16, 0.83 to 4.08 | 1.00 |
+| phi | 0.113 | 0.011, 0.093 to 0.135 | 0.021, 0.083 to 0.161 | 1.89 |
+| rho | 0.876 | 0.013, 0.851 to 0.899 | 0.025, 0.818 to 0.912 | 1.91 |
+| phi + rho | 0.989 | 0.0027, 0.983 to 0.993 | 0.0051, 0.975 to 0.995 | 1.91 |
+| gamma | 0.471 | 0.030, 0.41 to 0.53 | 0.046, 0.38 to 0.56 | 1.54 |
+| lambda | 0.0042 | 0.0014, 0.0012 to 0.0062 | 0.0014, 0.0009 to 0.0064 | 1.01 |
+| Half-life of the level, announcements | 165 | 119, 111 to 558 | 162, 109 to 793 | 1.37 |
+| kappa_1 | 1.80 | 0.058, 1.70 to 1.92 | 0.051, 1.71 to 1.90 | 0.87 |
+
+No replication reached the iteration limit.
+
+| | Prediction | Outcome |
+|---|---|---|
+| K1 | With blocks the sds of theta and lambda are 1.0 to 1.8 times Section 50's; those of gamma, kappa_1 and phi + rho 0.9 to 1.6 times | Holds for theta (1.00), lambda (1.01) and gamma (1.54). **Fails** for phi + rho (1.91) and narrowly for kappa_1 (0.87) |
+| K2 | The 95% interval of gamma stays inside 0.35 to 0.60; the 2.5% point of lambda above 0.0005; the 2.5% point of 1 - phi - rho above 0.004 | Holds (0.38 to 0.56; 0.0009; 0.0047) |
+
+**Reading.** By the rule written before the run, a ratio above 1.8 means the earlier intervals were too narrow
+by that much and are replaced: the two numbers of the firm's own recursion and their sum are known about half as
+well as Section 50 said, with an interval for the persistence of 0.975 to 0.995 in place of 0.983 to 0.993. K2
+holds, so the three statements the paper makes about the estimates stand with the wider intervals: the exponent
+on current volatility is well inside zero and one, the common level is revised, and the firm's level is
+persistent and not integrated. The long-run level and the speed of the common level were already known poorly,
+and keeping seasons together does not change how poorly.
