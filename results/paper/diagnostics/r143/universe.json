@@ -1,0 +1,488 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (S1-S6)",
+ "days": {
+  "reaction days": 57004,
+  "day after": 56999,
+  "ordinary days": 3587367,
+  "all days": 3701370
+ },
+ "0.025": {
+  "rows with a negative VaR and ES in all three, share": 1.0,
+  "GARCH-t": {
+   "reaction days": {
+    "breach, pct": 22.27,
+    "breach days": 12692,
+    "severity, mean of return / ES on breach days": 1.586,
+    "severity, sum of returns / sum of ES on breach days": 1.543,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -1.617,
+     -29.81
+    ],
+    "tail loss against ES": 12.863,
+    "median ES, pct of price": -5.54,
+    "median VaR, pct of price": -3.91,
+    "mean return on breach days, pct": -9.4,
+    "mean FZ0": 9.3227
+   },
+   "day after": {
+    "breach, pct": 4.59,
+    "breach days": 2619,
+    "severity, mean of return / ES on breach days": 0.994,
+    "severity, sum of returns / sum of ES on breach days": 0.98,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     0.021,
+     2.23
+    ],
+    "tail loss against ES": 1.474,
+    "median ES, pct of price": -6.51,
+    "median VaR, pct of price": -4.61,
+    "mean return on breach days, pct": -6.53,
+    "mean FZ0": 2.1676
+   },
+   "ordinary days": {
+    "breach, pct": 2.11,
+    "breach days": 75665,
+    "severity, mean of return / ES on breach days": 0.976,
+    "severity, sum of returns / sum of ES on breach days": 0.969,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     0.071,
+     3.45
+    ],
+    "tail loss against ES": 0.743,
+    "median ES, pct of price": -5.84,
+    "median VaR, pct of price": -4.11,
+    "mean return on breach days, pct": -6.11,
+    "mean FZ0": 1.7351
+   },
+   "all days": {
+    "breach, pct": 2.46,
+    "breach days": 90976,
+    "severity, mean of return / ES on breach days": 1.062,
+    "severity, sum of returns / sum of ES on breach days": 1.047,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.166,
+     -12.56
+    ],
+    "tail loss against ES": 0.931,
+    "median ES, pct of price": -5.84,
+    "median VaR, pct of price": -4.12,
+    "mean return on breach days, pct": -6.58,
+    "mean FZ0": 1.8586
+   }
+  },
+  "GARCH-t with two multiples per stock": {
+   "reaction days": {
+    "breach, pct": 4.87,
+    "breach days": 2777,
+    "severity, mean of return / ES on breach days": 1.094,
+    "severity, sum of returns / sum of ES on breach days": 1.06,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.251,
+     -8.16
+    ],
+    "tail loss against ES": 1.598,
+    "median ES, pct of price": -15.11,
+    "median VaR, pct of price": -11.15,
+    "mean return on breach days, pct": -14.86,
+    "mean FZ0": 3.134
+   },
+   "day after": {
+    "breach, pct": 3.37,
+    "breach days": 1919,
+    "severity, mean of return / ES on breach days": 1.02,
+    "severity, sum of returns / sum of ES on breach days": 1.006,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.051,
+     -0.48
+    ],
+    "tail loss against ES": 1.14,
+    "median ES, pct of price": -7.03,
+    "median VaR, pct of price": -5.19,
+    "mean return on breach days, pct": -7.14,
+    "mean FZ0": 2.1063
+   },
+   "ordinary days": {
+    "breach, pct": 2.52,
+    "breach days": 90387,
+    "severity, mean of return / ES on breach days": 1.018,
+    "severity, sum of returns / sum of ES on breach days": 1.009,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.042,
+     -4.71
+    ],
+    "tail loss against ES": 0.923,
+    "median ES, pct of price": -5.2,
+    "median VaR, pct of price": -3.83,
+    "mean return on breach days, pct": -5.74,
+    "mean FZ0": 1.7139
+   },
+   "all days": {
+    "breach, pct": 2.57,
+    "breach days": 95083,
+    "severity, mean of return / ES on breach days": 1.02,
+    "severity, sum of returns / sum of ES on breach days": 1.013,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.049,
+     -5.39
+    ],
+    "tail loss against ES": 0.956,
+    "median ES, pct of price": -5.26,
+    "median VaR, pct of price": -3.87,
+    "mean return on breach days, pct": -6.03,
+    "mean FZ0": 1.7418
+   }
+  },
+  "the model": {
+   "reaction days": {
+    "breach, pct": 2.54,
+    "breach days": 1446,
+    "severity, mean of return / ES on breach days": 0.99,
+    "severity, sum of returns / sum of ES on breach days": 0.971,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     0.028,
+     2.97
+    ],
+    "tail loss against ES": 0.896,
+    "median ES, pct of price": -17.36,
+    "median VaR, pct of price": -12.87,
+    "mean return on breach days, pct": -17.98,
+    "mean FZ0": 2.8551
+   },
+   "day after": {
+    "breach, pct": 3.46,
+    "breach days": 1973,
+    "severity, mean of return / ES on breach days": 1.015,
+    "severity, sum of returns / sum of ES on breach days": 1.003,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.037,
+     -0.99
+    ],
+    "tail loss against ES": 1.238,
+    "median ES, pct of price": -6.87,
+    "median VaR, pct of price": -5.08,
+    "mean return on breach days, pct": -7.34,
+    "mean FZ0": 2.0979
+   },
+   "ordinary days": {
+    "breach, pct": 2.54,
+    "breach days": 91155,
+    "severity, mean of return / ES on breach days": 1.017,
+    "severity, sum of returns / sum of ES on breach days": 1.009,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.041,
+     -4.42
+    ],
+    "tail loss against ES": 0.928,
+    "median ES, pct of price": -5.19,
+    "median VaR, pct of price": -3.82,
+    "mean return on breach days, pct": -5.72,
+    "mean FZ0": 1.7146
+   },
+   "all days": {
+    "breach, pct": 2.56,
+    "breach days": 94574,
+    "severity, mean of return / ES on breach days": 1.017,
+    "severity, sum of returns / sum of ES on breach days": 1.007,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.04,
+     -4.27
+    ],
+    "tail loss against ES": 0.933,
+    "median ES, pct of price": -5.26,
+    "median VaR, pct of price": -3.87,
+    "mean return on breach days, pct": -5.94,
+    "mean FZ0": 1.738
+   }
+  },
+  "FZ0, the model against the others (DM; positive: the model has the lower loss)": {
+   "GARCH-t": {
+    "reaction days": {
+     "difference in mean FZ0": 6.4675,
+     "DM": 22.96
+    },
+    "day after": {
+     "difference in mean FZ0": 0.0697,
+     "DM": 4.34
+    },
+    "ordinary days": {
+     "difference in mean FZ0": 0.0205,
+     "DM": 5.39
+    },
+    "all days": {
+     "difference in mean FZ0": 0.1206,
+     "DM": 13.93
+    }
+   },
+   "GARCH-t with two multiples per stock": {
+    "reaction days": {
+     "difference in mean FZ0": 0.2788,
+     "DM": 9.65
+    },
+    "day after": {
+     "difference in mean FZ0": 0.0084,
+     "DM": 1.19
+    },
+    "ordinary days": {
+     "difference in mean FZ0": -0.0006,
+     "DM": -2.54
+    },
+    "all days": {
+     "difference in mean FZ0": 0.0038,
+     "DM": 8.19
+    }
+   }
+  },
+  "share of the model's all-day FZ0 gain over GARCH-t, pct": {
+   "reaction days": 82.6,
+   "day after": 0.9,
+   "ordinary days": 16.5
+  },
+  "median ES of the model over median ES of GARCH-t": {
+   "reaction days": 3.13,
+   "day after": 1.05,
+   "ordinary days": 0.89,
+   "all days": 0.9
+  },
+  "mean over reaction days of the model's ES / GARCH-t's ES": 3.25
+ },
+ "0.01": {
+  "rows with a negative VaR and ES in all three, share": 1.0,
+  "GARCH-t": {
+   "reaction days": {
+    "breach, pct": 17.03,
+    "breach days": 9706,
+    "severity, mean of return / ES on breach days": 1.405,
+    "severity, sum of returns / sum of ES on breach days": 1.371,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -1.444,
+     -24.13
+    ],
+    "tail loss against ES": 21.383,
+    "median ES, pct of price": -7.15,
+    "median VaR, pct of price": -5.23,
+    "mean return on breach days, pct": -10.65,
+    "mean FZ0": 13.2737
+   },
+   "day after": {
+    "breach, pct": 1.86,
+    "breach days": 1062,
+    "severity, mean of return / ES on breach days": 0.985,
+    "severity, sum of returns / sum of ES on breach days": 0.97,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     0.066,
+     2.59
+    ],
+    "tail loss against ES": 1.416,
+    "median ES, pct of price": -8.4,
+    "median VaR, pct of price": -6.15,
+    "mean return on breach days, pct": -8.09,
+    "mean FZ0": 2.3875
+   },
+   "ordinary days": {
+    "breach, pct": 0.78,
+    "breach days": 27977,
+    "severity, mean of return / ES on breach days": 0.992,
+    "severity, sum of returns / sum of ES on breach days": 0.988,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     0.038,
+     -3.7
+    ],
+    "tail loss against ES": 0.674,
+    "median ES, pct of price": -7.54,
+    "median VaR, pct of price": -5.51,
+    "mean return on breach days, pct": -7.82,
+    "mean FZ0": 1.9886
+   },
+   "all days": {
+    "breach, pct": 1.05,
+    "breach days": 38745,
+    "severity, mean of return / ES on breach days": 1.095,
+    "severity, sum of returns / sum of ES on breach days": 1.082,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.333,
+     -15.35
+    ],
+    "tail loss against ES": 0.986,
+    "median ES, pct of price": -7.55,
+    "median VaR, pct of price": -5.51,
+    "mean return on breach days, pct": -8.54,
+    "mean FZ0": 2.1685
+   }
+  },
+  "GARCH-t with two multiples per stock": {
+   "reaction days": {
+    "breach, pct": 2.52,
+    "breach days": 1434,
+    "severity, mean of return / ES on breach days": 1.065,
+    "severity, sum of returns / sum of ES on breach days": 1.035,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.215,
+     -4.88
+    ],
+    "tail loss against ES": 1.88,
+    "median ES, pct of price": -18.87,
+    "median VaR, pct of price": -14.49,
+    "mean return on breach days, pct": -17.09,
+    "mean FZ0": 3.4457
+   },
+   "day after": {
+    "breach, pct": 1.47,
+    "breach days": 836,
+    "severity, mean of return / ES on breach days": 1.011,
+    "severity, sum of returns / sum of ES on breach days": 0.997,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.031,
+     -0.57
+    ],
+    "tail loss against ES": 1.186,
+    "median ES, pct of price": -8.79,
+    "median VaR, pct of price": -6.74,
+    "mean return on breach days, pct": -8.65,
+    "mean FZ0": 2.3372
+   },
+   "ordinary days": {
+    "breach, pct": 1.04,
+    "breach days": 37262,
+    "severity, mean of return / ES on breach days": 1.032,
+    "severity, sum of returns / sum of ES on breach days": 1.027,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.098,
+     -10.45
+    ],
+    "tail loss against ES": 0.932,
+    "median ES, pct of price": -6.51,
+    "median VaR, pct of price": -4.98,
+    "mean return on breach days, pct": -7.13,
+    "mean FZ0": 1.9611
+   },
+   "all days": {
+    "breach, pct": 1.07,
+    "breach days": 39532,
+    "severity, mean of return / ES on breach days": 1.033,
+    "severity, sum of returns / sum of ES on breach days": 1.027,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.101,
+     -10.92
+    ],
+    "tail loss against ES": 0.977,
+    "median ES, pct of price": -6.59,
+    "median VaR, pct of price": -5.04,
+    "mean return on breach days, pct": -7.53,
+    "mean FZ0": 1.9897
+   }
+  },
+  "the model": {
+   "reaction days": {
+    "breach, pct": 1.0,
+    "breach days": 572,
+    "severity, mean of return / ES on breach days": 0.986,
+    "severity, sum of returns / sum of ES on breach days": 0.969,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     0.05,
+     1.3
+    ],
+    "tail loss against ES": 0.838,
+    "median ES, pct of price": -21.65,
+    "median VaR, pct of price": -16.67,
+    "mean return on breach days, pct": -21.5,
+    "mean FZ0": 3.0731
+   },
+   "day after": {
+    "breach, pct": 1.53,
+    "breach days": 873,
+    "severity, mean of return / ES on breach days": 0.994,
+    "severity, sum of returns / sum of ES on breach days": 0.984,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     0.025,
+     0.42
+    ],
+    "tail loss against ES": 1.297,
+    "median ES, pct of price": -8.61,
+    "median VaR, pct of price": -6.59,
+    "mean return on breach days, pct": -8.81,
+    "mean FZ0": 2.3199
+   },
+   "ordinary days": {
+    "breach, pct": 1.05,
+    "breach days": 37630,
+    "severity, mean of return / ES on breach days": 1.031,
+    "severity, sum of returns / sum of ES on breach days": 1.026,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.093,
+     -10.1
+    ],
+    "tail loss against ES": 0.937,
+    "median ES, pct of price": -6.51,
+    "median VaR, pct of price": -4.97,
+    "mean return on breach days, pct": -7.11,
+    "mean FZ0": 1.9618
+   },
+   "all days": {
+    "breach, pct": 1.06,
+    "breach days": 39075,
+    "severity, mean of return / ES on breach days": 1.029,
+    "severity, sum of returns / sum of ES on breach days": 1.022,
+    "exceedance residual (return - ES) / sd on breach days, mean (statistic)": [
+     -0.089,
+     -9.81
+    ],
+    "tail loss against ES": 0.939,
+    "median ES, pct of price": -6.59,
+    "median VaR, pct of price": -5.04,
+    "mean return on breach days, pct": -7.36,
+    "mean FZ0": 1.9844
+   }
+  },
+  "FZ0, the model against the others (DM; positive: the model has the lower loss)": {
+   "GARCH-t": {
+    "reaction days": {
+     "difference in mean FZ0": 10.2006,
+     "DM": 21.37
+    },
+    "day after": {
+     "difference in mean FZ0": 0.0676,
+     "DM": 2.91
+    },
+    "ordinary days": {
+     "difference in mean FZ0": 0.0268,
+     "DM": 4.69
+    },
+    "all days": {
+     "difference in mean FZ0": 0.1841,
+     "DM": 13.44
+    }
+   },
+   "GARCH-t with two multiples per stock": {
+    "reaction days": {
+     "difference in mean FZ0": 0.3726,
+     "DM": 8.48
+    },
+    "day after": {
+     "difference in mean FZ0": 0.0173,
+     "DM": 1.99
+    },
+    "ordinary days": {
+     "difference in mean FZ0": -0.0008,
+     "DM": -2.65
+    },
+    "all days": {
+     "difference in mean FZ0": 0.0053,
+     "DM": 8.14
+    }
+   }
+  },
+  "share of the model's all-day FZ0 gain over GARCH-t, pct": {
+   "reaction days": 85.3,
+   "day after": 0.6,
+   "ordinary days": 14.1
+  },
+  "median ES of the model over median ES of GARCH-t": {
+   "reaction days": 3.03,
+   "day after": 1.02,
+   "ordinary days": 0.86,
+   "all days": 0.87
+  },
+  "mean over reaction days of the model's ES / GARCH-t's ES": 3.14
+ }
+}

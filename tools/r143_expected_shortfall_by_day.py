@@ -45,6 +45,11 @@
 # uses for capital (ES at 97.5%), and the ES of the model needs no separate tail. If the model's severity on
 # reaction days is above 1.12, its VaR is calibrated there but its ES is not, and the paper has to say that the
 # tail beyond the VaR on announcement days is heavier than the model's Student-t.
+# NOTE ADDED AFTER THE RESULTS WERE SEEN (2026-12-24): the description above of "tail loss against ES" as one plus
+# the second statistic of Acerbi and Szekely is wrong for what the code computes. The code takes the ratio of sums
+# (weights days by the size of their ES); their statistic is the mean over days of return * breach / (a * ES). The
+# mean of ratios equals (breach days / days) / a * (mean of return / ES on breach days), both of which are in the
+# output, and the results note (Section 60) reports it beside the coded quantity. The code is unchanged.
 # Usage: python tools/r143_expected_shortfall_by_day.py   (needs r116rows.npz and r127rows_wide.npz under data/panels/crsp_universe/)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, time, warnings; warnings.filterwarnings("ignore")

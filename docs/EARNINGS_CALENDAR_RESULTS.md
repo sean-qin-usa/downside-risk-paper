@@ -4758,3 +4758,89 @@ firm's past reports as they happened, which a forecaster does have; and the anno
 before the report is the model's value for the coming report rescaled to that day's ordinary variance, with the
 common level taken at the reaction day, so the forecasts without the date are a little better informed about the
 level than a real one would be.
+
+## 60. Expected shortfall by kind of day (`tools/r143_expected_shortfall_by_day.py`)
+
+The paper is about VaR and expected shortfall, and ES had appeared in it in one form only, the joint loss (FZ0)
+over all days. This pass states the failure and the repair in ES terms, by kind of day, for GARCH-t, a GARCH-t
+with two variance multiples per stock (what standard software gives with two indicators), and the model, on the
+1,830 stocks in 2016 to 2024. ES is each forecast's own Student-t expected shortfall. Six predictions (S1 to S6)
+were committed before the run. "Severity" is the mean of return / ES on the days the VaR is breached (1 if the
+ES is right on average). The "shortfall ratio" is the mean over all days of that kind of
+return x breach / (level x ES), which is one plus the second statistic of Acerbi and Szekely (2014) and is 1 for
+a calibrated forecast; it equals the breach rate over the level, times the severity.
+
+| 2.5% level (1% in brackets) | GARCH-t | GARCH-t, two multiples per stock | The model |
+|---|---|---|---|
+| **Reaction days (57,004)** | | | |
+| VaR breached | 22.27% (17.03%) | 4.87% (2.52%) | 2.54% (1.00%) |
+| Median ES, percent of price | 5.5 (7.2) | 15.1 (18.9) | 17.4 (21.7) |
+| Mean return on breach days, percent | -9.4 (-10.7) | -14.9 (-17.1) | -18.0 (-21.5) |
+| Severity | 1.59 (1.41) | 1.09 (1.07) | 0.99 (0.99) |
+| Exceedance residual, (return - ES) / sd on breach days (statistic) | -1.62 (-29.8) | -0.25 (-8.2) | +0.03 (3.0) |
+| Shortfall ratio | 14.1 (23.9) | 2.13 (2.68) | 1.01 (0.99) |
+| Mean FZ0 | 9.32 (13.27) | 3.13 (3.45) | 2.86 (3.07) |
+| **Ordinary days (3,587,367)** | | | |
+| VaR breached | 2.11% (0.78%) | 2.52% (1.04%) | 2.54% (1.05%) |
+| Severity | 0.98 (0.99) | 1.02 (1.03) | 1.02 (1.03) |
+| Shortfall ratio | 0.82 (0.77) | 1.03 (1.07) | 1.03 (1.08) |
+| Mean FZ0 | 1.7351 (1.9886) | 1.7139 (1.9611) | 1.7146 (1.9618) |
+| **Day after (56,999)** | | | |
+| Shortfall ratio | 1.83 (1.84) | 1.37 (1.48) | 1.41 (1.52) |
+| **All days (3,701,370)** | | | |
+| Shortfall ratio | 1.04 (1.15) | 1.05 (1.10) | 1.04 (1.09) |
+| Mean FZ0 | 1.8586 (2.1685) | 1.7418 (1.9897) | 1.7380 (1.9844) |
+
+The model against GARCH-t in FZ0 (Diebold-Mariano statistic, 2.5% and 1%): reaction days 23.0 and 21.4; day
+after 4.3 and 2.9; ordinary days 5.4 and 4.7; all days 13.9 and 13.4. Reaction days are 83% and 85% of the
+all-day gain. Against the two-multiple GARCH-t: reaction days 9.7 and 8.5; day after 1.2 and 2.0; ordinary days
+-2.5 and -2.7 (the two-multiple GARCH-t is ahead there by 0.0006 and 0.0008 in mean FZ0); all days 8.2 and 8.1.
+
+What it shows.
+
+1. **On announcement days GARCH-t is wrong twice over, in how often and in how badly.** Its 2.5% VaR is breached
+   on 22% of them, and when it is breached the loss is 1.59 times its ES (a mean return of -9.4% where the median
+   ES is 5.5% of price). Together: the losses beyond its VaR on announcement days are 14 times what its 97.5% ES
+   allows for, and 24 times at 99%.
+2. **Over all days the same forecast passes.** GARCH-t's shortfall ratio over all days is 1.04, the same as the
+   model's, because it holds too much on the other 98% of days (0.82 on ordinary days: its fitted tail is fattened
+   by the announcement days it has absorbed, which is the third implication of the model). This is the paper's
+   statement about backtests, now for ES: a test of ES that pools days cannot see the announcement days.
+3. **The model's ES on announcement days needs no tail of its own.** Its ES there is 3.1 times GARCH-t's (17.4%
+   of price against 5.5% at the median), the severity is 0.99 at both levels and the shortfall ratio 1.01 and
+   0.99. I had expected the Student-t tail to be a little thin for announcement returns (a severity of 1.00 to
+   1.12); it is not.
+4. **Two multiples per stock leave an ES that is twice too small on the day.** Breached on 4.9%, with losses 9%
+   beyond ES when breached: a shortfall ratio of 2.1 at 2.5% and 2.7 at 1%. That is less bad than I predicted
+   (2.2 to 3.2 and 2.7 to 4.2 for the statistic as coded, see below), and the model is ahead of it in FZ0 on
+   reaction days with statistics of 9.7 and 8.5.
+5. **A limit: on ordinary days the model's ES is 2% to 3% too small when the VaR is breached.** Severity 1.017
+   at 2.5% and 1.031 at 1% (exceedance statistics of -4.4 and -10.1), the same as for the two-multiple GARCH-t,
+   so it belongs to the Student-t tail of the daily clock and not to the announcement variance. The day after
+   has a shortfall ratio of 1.4 to 1.5, which is the known under-coverage there. On ordinary days the model's FZ0
+   is also behind the two-multiple GARCH-t's by a very small and statistically significant amount.
+
+**The statistic as coded, and a correction to the script header.** The header calls the quantity "tail loss
+against ES" one plus the second statistic of Acerbi and Szekely. What the script computes under that name is the
+ratio of sums (the sum of returns on breach days over the level times the sum of ES over all days of the kind),
+which weights days by the size of their ES; the Acerbi-Szekely statistic is the mean of ratios. The predictions
+are graded on the quantity as coded. The shortfall ratio in the table is the mean of ratios, obtained after the
+run from the reported breach counts and severities by the identity above (no new computation on the data). The
+coded quantity is lower throughout because breaches fall more often on days with a small ES: on reaction days
+12.86 (21.38), 1.60 (1.88) and 0.90 (0.84) for the three forecasts; on ordinary days 0.74 (0.67), 0.92 (0.93) and
+0.93 (0.94).
+
+| | Prediction | Outcome |
+|---|---|---|
+| S1 | GARCH-t on reaction days: severity 1.5 to 2.0 at 2.5% and 1.4 to 1.9 at 1%; tail loss against ES 11 to 17 and 21 to 33 | Holds in all four (1.59, 1.41; 12.9, 21.4), two of them at the lower edge |
+| S2 | The model on reaction days: severity 1.00 to 1.12; tail loss against ES 1.00 to 1.20 | **Fails**, on the side of the ES being right or slightly wide (0.99, 0.99; 0.90, 0.84 as coded, 1.01 and 0.99 as a mean of ratios) |
+| S3 | Two multiples per stock on reaction days: severity 1.10 to 1.30; tail loss against ES 2.2 to 3.2 and 2.7 to 4.2 | **Fails** in every part, less bad than predicted (1.09, 1.07; 1.60, 1.88 as coded, 2.13 and 2.68 as a mean of ratios) |
+| S4 | Ordinary days at 2.5%: GARCH-t's tail loss against ES 0.82 to 0.95, the model's 0.98 to 1.12 | **Fails** as coded (0.74, 0.93); as a mean of ratios the two are 0.82 and 1.03 |
+| S5 | FZ0: the model over GARCH-t on reaction days above 10, on ordinary days above 2; 75% to 95% of the gain from reaction days; over the two-multiple GARCH-t on reaction days above 5 | Holds in every part (23.0, 21.4; 5.4, 4.7; 83%, 85%; 9.7, 8.5) |
+| S6 | The model's median ES on reaction days is 2.4 to 3.2 times GARCH-t's at 2.5% | Holds (3.13) |
+
+**Reading.** By the rule written before the run, the paper can state its first finding in the terms used for
+capital, ES at 97.5%: on announcement days a standard model's losses beyond its VaR are 14 times what its ES
+allows, and no pooled test shows it. The model's ES needs no separate tail on those days. What it has to say in
+its limits is the reverse of what I expected: the ES is slightly too small on ordinary days, not on
+announcement days.
