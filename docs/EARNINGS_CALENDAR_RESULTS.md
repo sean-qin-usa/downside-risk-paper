@@ -4844,3 +4844,122 @@ capital, ES at 97.5%: on announcement days a standard model's losses beyond its 
 allows, and no pooled test shows it. The model's ES needs no separate tail on those days. What it has to say in
 its limits is the reverse of what I expected: the ES is slightly too small on ordinary days, not on
 announcement days.
+
+## 61. Is the headline the property of a few stocks, a few quarters, a lag length or a test level? (`tools/r144_headline_robustness.py`)
+
+The paper's main numbers are pooled over 3.7 million stock-days: the model lowers GARCH-t's quantile loss by 8.42%
+at 2.5% and 13.36% at 1%, with Diebold-Mariano statistics of 15 from a variance with ten lags, and per-stock
+backtests at the 5% level reject GARCH-t for 87% of stocks on the calendar test. Four things about those
+statements had not been checked: a pooled sum weights volatile stocks more; ten lags are shorter than the
+quarterly cycle of announcements; nobody had counted where the gain is earned; and 1,830 tests at the 5% level
+reject about 90 true models. Five predictions (V1 to V5) were committed before the run. No model is estimated
+here except the per-stock two-multiple GARCH-t; forecasts are those of r116 and r127.
+
+**A. By stock.**
+
+| | 2.5% | 1% |
+|---|---|---|
+| Stocks for which the model has the lower loss | 91.5% | 90.3% |
+| Gain of the model by stock: 5th, 25th, 50th, 75th, 95th percentile | -0.5%, 2.2%, 6.6%, 12.0%, 20.8% | -0.9%, 3.2%, 10.3%, 18.8%, 32.1% |
+| Mean of the per-stock gains | 7.90% | 12.10% |
+| Pooled gain (the paper's number) | 8.42% | 13.36% |
+| Gain with every stock weighted equally (DM) | 7.79% (14.6) | 11.97% (14.5) |
+
+"Weighted equally": each stock's loss is divided by its own mean GARCH-t loss before pooling.
+
+**B. By lag length and by quarter.**
+
+| Diebold-Mariano statistic, Newey-West lags | 10 | 21 | 63 | 126 | 252 |
+|---|---|---|---|---|---|
+| 2.5% | 14.9 | 13.5 | 19.4 | 15.6 | 12.2 |
+| 1% | 14.8 | 13.4 | 18.4 | 14.7 | 11.5 |
+
+The model has the lower loss in all 36 quarters of 2016 to 2024 at both levels. The quarterly gain ranges from
+0.25% to 13.96% at 2.5% (median 9.4%) and from 1.64% to 21.02% at 1% (median 15.3%); a t-statistic that treats
+the 36 quarterly gains as independent is 16.4 and 17.1.
+
+**C. Where the gain is earned.**
+
+| Share of | Reaction days | Day after | Ordinary days |
+|---|---|---|---|
+| stock-days | 1.5% | 1.5% | 96.9% |
+| GARCH-t's quantile loss, 2.5% (1%) | 11.1% (15.0%) | 2.0% (1.9%) | 86.9% (83.1%) |
+| the model's gain over all days, 2.5% (1%) | 80.9% (82.9%) | 1.0% (0.6%) | 18.1% (16.4%) |
+
+**D. Per-stock backtests with the false discovery rate controlled.** For every stock and each of three tests
+(unconditional coverage, conditional coverage, and the calendar test: breaches regressed on the reaction day and
+the day after), a p-value from simulated breach series on the stock's own calendar, then the Benjamini-Hochberg
+rule across the 1,830 stocks. Percent of stocks rejected:
+
+| 2.5% level | p < 0.05 | false discovery rate 5% | false discovery rate 10% |
+|---|---|---|---|
+| Calendar test: GARCH-t | 86.9 | 86.4 | 89.5 |
+| Calendar test: GARCH-t, two multiples per stock | 23.3 | 9.9 | 15.4 |
+| Calendar test: the model | 10.5 | 0.2 (4 stocks) | 1.0 |
+| Unconditional coverage: GARCH-t | 21.0 | 9.6 | 12.7 |
+| Unconditional coverage: two multiples per stock | 22.8 | 9.8 | 12.8 |
+| Unconditional coverage: the model | 23.5 | 10.0 | 13.5 |
+| Conditional coverage: GARCH-t | 28.6 | 14.2 | 21.3 |
+| Conditional coverage: two multiples per stock | 26.1 | 13.1 | 18.9 |
+| Conditional coverage: the model | 26.9 | 12.7 | 19.3 |
+
+| 1% level | p < 0.05 | false discovery rate 5% | false discovery rate 10% |
+|---|---|---|---|
+| Calendar test: GARCH-t | 85.1 | 84.5 | 88.3 |
+| Calendar test: GARCH-t, two multiples per stock | 20.3 | 6.1 | 9.2 |
+| Calendar test: the model | 8.7 | 0.3 (6 stocks) | 0.7 |
+| Unconditional coverage: GARCH-t | 17.0 | 4.8 | 7.6 |
+| Unconditional coverage: two multiples per stock | 23.6 | 7.6 | 13.5 |
+| Unconditional coverage: the model | 23.6 | 9.1 | 13.6 |
+| Conditional coverage: GARCH-t | 21.1 | 5.2 | 8.9 |
+| Conditional coverage: two multiples per stock | 26.6 | 8.4 | 14.9 |
+| Conditional coverage: the model | 27.1 | 9.5 | 15.6 |
+
+**A flaw in the first pass, and the second pass that repairs it.** The tables above are from a second pass. The
+first pass simulated 4,000 breach series per stock, so that no p-value could be below 1/4001 = 0.00025, while the
+Benjamini-Hochberg rule at 5% over 1,830 tests rejects the k smallest only if the k-th is at most k x 0.0000273.
+A cell with fewer than ten stocks at the floor could therefore show no rejection whatever the data said, and the
+model's calendar test was such a cell: the first pass gave 0.0% at both levels. This was seen in the result,
+written into the script header with an expectation before anything more was run, and repaired by simulating
+100,000 series for the 314 stocks with any p-value of 0.001 or less for the model or the two-multiple GARCH-t.
+The first-pass numbers are kept in the result file beside the second pass. The expectation was that the model's
+calendar rejections at 5% would rise to between 0.2% and 0.8% of stocks and that no other cell would move by
+more than 0.5 points. The first part holds (0.2% and 0.3%, four and six stocks). The second holds for every cell
+at the 5% rate (the largest move is 0.4 points) and fails in one cell at the 10% rate (the model's conditional
+coverage at 1%, 16.3% to 15.6%).
+
+What it shows.
+
+1. **The headline is a statement about nine stocks in ten and about every quarter.** The model has the lower
+   loss for 91.5% and 90.3% of stocks and in 36 of 36 quarters. The median stock gains less than the pool (6.6%
+   against 8.4%, 10.3% against 13.4%) because the pool weights volatile stocks more; with every stock weighted
+   equally the gain is 7.8% and 12.0%, and the statistic does not move (14.6 and 14.5).
+2. **The lag length does not matter.** With 21, 63, 126 or 252 lags the statistic stays between 11.5 and 19.4.
+3. **Four fifths of the gain is earned on 1.5% of days.** Reaction days carry 11% and 15% of GARCH-t's loss and
+   81% and 83% of the model's gain. Ordinary days carry 18% and 16% of the gain, which is the after-effect
+   (the standard model's variance is too high for two weeks after a report) and the thinner fitted tail.
+4. **The evidence against GARCH-t does not depend on the test level, and the model's remaining calendar
+   rejections are chance.** With the false discovery rate at 5% the calendar test rejects GARCH-t for 86.4% of
+   stocks at 2.5% (86.9% at the nominal level), the two-multiple GARCH-t for 9.9%, and the model for four stocks
+   in 1,830. The 10.5% of stocks for which the model's p-value is under 0.05 is twice what a correct model would
+   give, but almost none of those p-values is small enough to survive.
+5. **The limit stands, and at 1% it is the model's and not GARCH-t's.** Unconditional coverage rejects a tenth of
+   stocks for every forecast at 2.5% once the false discovery rate is controlled (9.6%, 9.8% and 10.0%): that is
+   the level of the daily clock, which the announcement variance does not touch. At 1% the model is rejected for
+   9.1% of stocks and GARCH-t for 4.8%. The fat fitted tail that costs GARCH-t loss on ordinary days protects
+   its breach count at 1%; the model, whose tail is the innovation's, has no such cushion, and its breach rate on
+   ordinary days at 1% is above the level.
+
+| | Prediction | Outcome |
+|---|---|---|
+| V1 | The model has the lower loss for 88% to 97% of stocks at 2.5% and 85% to 96% at 1%; the median stock gains 6% to 9% and 10% to 14%; weighted equally the gain is within 1.5 points of the pooled gain | Holds in every part (91.5%, 90.3%; 6.6%, 10.3%; 7.79% and 11.97%, 0.6 and 1.4 points below the pooled gain) |
+| V2 | The statistic stays above 10 for every lag length; the model has the lower loss in all 36 quarters; the quarterly t-statistic is above 8 | Holds in every part (lowest 11.5; 36 of 36; 16.4 and 17.1) |
+| V3 | Reaction days are 72% to 84% of the gain at 2.5% and 75% to 88% at 1%; ordinary days 12% to 25% | Holds (80.9%, 82.9%; 18.1%, 16.4%) |
+| V4 | Calendar test at 2.5%, false discovery rate 5%: GARCH-t rejected for 80% to 88% of stocks, the two-multiple GARCH-t for 8% to 16%, the model for 1% to 5% | Holds for the first two (86.5% in the first pass, 86.4% in the second; 9.9%). **Fails** for the model, on the favourable side: 0.0% in the first pass, which could not have shown fewer than ten stocks, and 0.2% in the second |
+| V5 | Unconditional coverage at 2.5%, false discovery rate 5%: the model rejected for 8% to 16% of stocks, GARCH-t for 6% to 14%, the model for no fewer than GARCH-t | Holds (9.8% and 9.6% in the first pass; 10.0% and 9.6% in the second) |
+
+**Reading.** By the rule written before the run: V1 and V2 hold, so the headline is a statement about nearly
+every stock and every quarter and not about a pooled sum; V4 says the per-stock evidence against GARCH-t does not
+depend on the nominal level; and V5 says the limit in the paper stands as written, with the addition that at the
+1% level the model fails unconditional coverage for about twice as many stocks as GARCH-t does.
+
