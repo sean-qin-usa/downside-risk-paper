@@ -41,6 +41,16 @@
 # remaining calendar rejections are within what chance allows. V5 is the model's known weakness (its level on
 # ordinary days): if more than a tenth of stocks are still rejected with the false discovery rate controlled, the
 # limit in the paper stands as written.
+# NOTE ADDED AFTER THE RESULTS WERE SEEN (2026-12-24). The first pass graded V4 with a flaw in the design that the
+# result exposed. With 4,000 simulated series the smallest p-value a stock can have is 1/4001 = 0.00025, and with
+# 1,830 tests the Benjamini-Hochberg rule at 5% rejects the k smallest only if the k-th is at most k x 0.0000273.
+# A cell with fewer than ten stocks at the floor can therefore show no rejection whatever the data say, and the
+# model's calendar test is such a cell (0.0% of stocks at 5%, 0.5% at 10%). Cells with many rejections are not
+# affected. The first-pass numbers are kept as they were, and a second pass is added below them: every stock with a
+# p-value of 0.001 or less for the model or the two-multiple GARCH-t (any of the three tests, either level) is
+# simulated again with 100,000 series (floor 0.00001) and the table recomputed. Expected before the second pass: the
+# model's calendar rejections at 5% rise from 0.0% to between 0.2% and 0.8% of stocks, and no other cell moves by
+# more than 0.5 points.
 # Code test before the run, on synthetic breach series only (no forecast was scored): the p-value routine and the
 # date handling; the dates of r116 turned out to be day counts and the quarter is computed accordingly.
 # Usage: python tools/r144_headline_robustness.py   (needs r116rows.npz and r127rows_wide.npz under data/panels/crsp_universe/)
@@ -57,10 +67,10 @@ def nw(s, L):   # mean over its Newey-West standard error with L lags
     for k in range(1, L + 1): v += 2 * (1 - k / (L + 1)) * np.mean(x[k:] * x[:-k])
     return float(s.mean() / math.sqrt(max(v / len(s), 1e-18)))
 def pv_one(job):   # simulated p-values of the three statistics, per level and model
-    key, r0, r1, hits, seed = job; n = len(r0); X = np.column_stack([np.ones(n), r0, r1]); rng = np.random.default_rng(seed); out = {}
+    key, r0, r1, hits, seed, ns = job; n = len(r0); X = np.column_stack([np.ones(n), r0, r1]); rng = np.random.default_rng(seed); out = {}
     for a in AL:
         sims = [[], [], []]
-        for _ in range(NS // 400):
+        for _ in range(ns // 400):
             H = (rng.random((400, n)) < a).astype(np.float64)
             for j, s in enumerate(T.three(H, X, a)): sims[j].append(s)
         sims = [np.concatenate(s) for s in sims]; out[a] = {}
@@ -92,7 +102,7 @@ if __name__ == "__main__":
     hit = {a: {k: (y <= c + s * M.tq(a, v)) for k, (c, s, v) in F.items()} for a in AL}; cut = np.flatnonzero(np.diff(nid)) + 1; s_ = np.concatenate([[0], cut]); e_ = np.concatenate([cut, [len(y)]]); jobs = []
     for i, (s, e) in enumerate(zip(s_, e_)):
         ii = np.arange(s, e)[te[s:e]]
-        if len(ii) >= 500 and (typ[ii] == 0).sum() >= 8: jobs.append((i, (typ[ii] == 0).astype(float), (typ[ii] == 1).astype(float), {a: {k: v[ii] for k, v in hit[a].items()} for a in AL}, 5000 + i))
+        if len(ii) >= 500 and (typ[ii] == 0).sum() >= 8: jobs.append((i, (typ[ii] == 0).astype(float), (typ[ii] == 1).astype(float), {a: {k: v[ii] for k, v in hit[a].items()} for a in AL}, 5000 + i, NS))
     lg("D: %d stocks, %d simulated series each" % (len(jobs), NS))
     with Pool(NWK) as pool: res = dict(pool.map(pv_one, jobs, chunksize=4))
     D = {"stocks": len(jobs)}
@@ -100,4 +110,13 @@ if __name__ == "__main__":
         D[str(a)] = {}
         for k in F:
             P = np.array([res[i][a][k] for i in res]); D[str(a)][k] = {t_: {"p below 0.05, pct of stocks": R(100 * np.nanmean(P[:, j] < 0.05), 1), "rejected with the false discovery rate at 5%, pct of stocks": R(100 * bh(P[:, j]), 1), "at 10%": R(100 * bh(P[:, j], 0.10), 1), "stocks with a statistic": int(np.isfinite(P[:, j]).sum())} for j, t_ in enumerate(TN)}
-    OUT["D, per-stock backtests"] = D; lg("D: %s" % json.dumps(D)); json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")
+    OUT["D, per-stock backtests"] = D; lg("D: %s" % json.dumps(D))
+    # ADDED AFTER THE RESULTS WERE SEEN (see the note in the header): a second pass with a finer p-value for the stocks near the floor
+    NR = int(os.environ.get("R144_REFINE", "100000")); jb = {j[0]: j for j in jobs}; small = [i for i in res if any(np.nanmin(res[i][a][k]) <= 0.001 for a in AL for k in (MD, SA))]; lg("second pass: %d stocks, %d simulated series each" % (len(small), NR))
+    with Pool(NWK) as pool: ref = dict(pool.map(pv_one, [jb[i][:4] + (9000000 + i, NR) for i in small], chunksize=1))
+    res2 = dict(res); res2.update(ref); D2 = {"stocks simulated again": len(small), "simulated series for those stocks": NR}
+    for a in AL:
+        D2[str(a)] = {}
+        for k in F:
+            P = np.array([res2[i][a][k] for i in res2]); D2[str(a)][k] = {t_: {"p below 0.05, pct of stocks": R(100 * np.nanmean(P[:, j] < 0.05), 1), "rejected with the false discovery rate at 5%, pct of stocks": R(100 * bh(P[:, j]), 1), "at 10%": R(100 * bh(P[:, j], 0.10), 1), "stocks rejected at 5%": int(round(bh(P[:, j]) * np.isfinite(P[:, j]).sum())), "smallest p-value": R(np.nanmin(P[:, j]), 6)} for j, t_ in enumerate(TN)}
+    OUT["D, second pass, added after the results were seen"] = D2; lg("D2: %s" % json.dumps(D2)); json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")
