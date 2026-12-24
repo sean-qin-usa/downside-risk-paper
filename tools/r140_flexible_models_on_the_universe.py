@@ -68,6 +68,9 @@
 # data/panels/crsp_universe/r140rows.npz in single precision; R140_SAVED_SCALE=1 reads it in place of refitting,
 # which is quicker and moves the results of the robust-scale forms in the second decimal (statistics by up to
 # 0.9), as a first attempt at this addition showed. The committed results are from the full fit.
+# A third addition (2026-12-24), which changes no number: with R140_SAVE_Q=1 the test-period quantile forecasts of
+# three tree designs (robust scale; robust scale with calendar inputs; robust scale with the model's announcement
+# variance and calendar inputs) are saved to data/panels/crsp_universe/r140q.npz for the model confidence set of r145.
 # Usage: python tools/r140_flexible_models_on_the_universe.py
 #        (needs r116rows.npz and r127rows_wide.npz under data/panels/crsp_universe/; R140_MAXN=40 R140_TEST=1 for a code test)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; os.environ.setdefault("GBC_PROJ", "."); HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "code", "case_studies"))
@@ -107,7 +110,7 @@ if __name__ == "__main__":
     with Pool(min(NW, 12)) as pool: fitted = pool.map(fit_job, [(k, t) for k in POOLS for t in AL], chunksize=1)
     ZQ = {(k, t): q for k, t, q in fitted}; lg("trees fitted"); yt, typt, ddt = y[te], typ[te], dd[te]; dm = T.dmf(ddt); allm = np.ones(len(yt), bool); TY = (("all days", allm), ("reaction days", typt == 0), ("days after", typt == 1), ("ordinary days", typt == 2))
     OUT = {"universe": "the 1,830 stocks of r116; every form estimated on days before 2016 and scored on 2016-2024", "predictions_written_before_run": "see the script header (R1-R6)", "stocks": N, "stock-days before 2016 in the pooled fits": int(len(POOLS["g"][1])), "stock-days scored": int(te.sum()), "tree settings": C.HGB, "inputs": C.ZX, "calendar inputs": ["r0", "r1", "ds"]}
-    ADD = {"predictions": "see the script header (A1-A3, written after the first run was seen and before this form was run)"}; ADD2 = {"note": "second addition, no prediction: percent of the first design's own loss over all days (DM)"}
+    SV = {}; ADD = {"predictions": "see the script header (A1-A3, written after the first run was seen and before this form was run)"}; ADD2 = {"note": "second addition, no prediction: percent of the first design's own loss over all days (DM)"}
     for a in AL:
         Q = {"GARCH-t": (mu0 + sig * M.tq(a, nu0))[te], "the model": (mu + np.sqrt(v) * M.tq(a, nu))[te]}
         for lab in ("g", "b", "m"):
@@ -126,5 +129,7 @@ if __name__ == "__main__":
             "against the trees on the model's scale, pct of their loss (DM)": {k: {lab: [R(100 * (L[MS] - L[k])[m_].sum() / L[MS][m_].sum(), 2), dm(L[MS] - L[k], m_)] for lab, m_ in TY} for k in JK},
             "gain over GARCH-t by kind of day, pct": {k: {lab: R(100 * (LG - L[k])[m_].sum() / LG[m_].sum(), 2) for lab, m_ in TY[1:]} for k in JK}}); lg("added after, %s%%: %s" % (100 * a, json.dumps(ADD[str(a)])))
         ADD2.setdefault(str(a), {}).update({"%s -> %s" % (k0, k1): [R(100 * (L[k0] - L[k1]).sum() / L[k0].sum(), 2), dm(L[k0] - L[k1], allm)] for k0, k1 in ((NM["g"], NM["g"] + ", calendar inputs"), (NM["g"], NM["m"]), (NM["b"], BC), (NM["b"], JK[0]), (NM["b"], JK[1]))})
+        if os.environ.get("R140_SAVE_Q"): SV.update({"%s|%s" % (k, a): Q[k].astype(np.float32) for k in (NM["b"], BC, JK[1])})
+    if SV and N == int(nid.max()) + 1: np.savez(os.path.join(UD, "r140q.npz"), **SV); lg("saved the forecasts of three tree designs for r145")   # licensed returns behind them: stays in data/
     OUT["added after the results were seen"] = ADD; OUT["what the date adds to each tree design"] = ADD2
     if not os.environ.get("R140_TEST"): json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")
