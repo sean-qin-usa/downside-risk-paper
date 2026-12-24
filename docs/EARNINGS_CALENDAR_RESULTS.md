@@ -5192,7 +5192,7 @@ for 60 stocks was seen between the predictions and the full run, as the script h
 
 **A follow-up on Expected Shortfall, added after the results were seen.** The paper also says that the model's
 ES is right on reaction days and that two indicators per stock leave one that is half of what it should be. If
-rescaling repairs the breach rate it might repair that as well, so the shortfall ratio of Section 59 (the mean of
+rescaling repairs the breach rate it might repair that as well, so the shortfall ratio of Section 60 (the mean of
 r 1{r <= VaR} / (p ES) over reaction days, which is 1 for a calibrated forecast) was computed for every forecast
 of this section, with the expectation committed before the calculation.
 
