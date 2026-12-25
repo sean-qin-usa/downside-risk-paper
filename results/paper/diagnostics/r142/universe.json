@@ -58,12 +58,17 @@
    "mixture": [
     5.63,
     14.12
+   ],
+   "mixture, common level of the evening before": [
+    5.63,
+    14.01
    ]
   },
   "share of the model's gain kept, pct": {
    "point guess": 43.8,
    "expected variance": 66.1,
-   "mixture": 66.9
+   "mixture": 66.9,
+   "mixture, common level of the evening before": 66.9
   },
   "breach, pct": {
    "GARCH-t": {
@@ -95,6 +100,12 @@
     "reaction days": 8.23,
     "days with a hazard above 1% that are not reaction days": 1.54,
     "every other day": 2.54
+   },
+   "mixture, common level of the evening before": {
+    "all days": 2.52,
+    "reaction days": 8.23,
+    "days with a hazard above 1% that are not reaction days": 1.53,
+    "every other day": 2.54
    }
   },
   "days in each group": {
@@ -119,6 +130,10 @@
    "the model against mixture": [
     2.78,
     12.61
+   ],
+   "mixture against mixture, common level of the evening before": [
+    0.0,
+    0.4
    ]
   },
   "gain over GARCH-t by group, pct": {
@@ -141,6 +156,11 @@
     "reaction days": 48.95,
     "days with a hazard above 1% that are not reaction days": -14.58,
     "every other day": 1.99
+   },
+   "mixture, common level of the evening before": {
+    "reaction days": 48.95,
+    "days with a hazard above 1% that are not reaction days": -14.62,
+    "every other day": 1.99
    }
   },
   "mixture: breach on reaction days by offset, pct": {
@@ -148,7 +168,13 @@
    "one or two days off": 11.81,
    "three to fifteen days off": 10.4,
    "more than fifteen": 14.55
-  }
+  },
+  "the common level of the evening before over the reaction day's: ratio on the days a report is awaited (median, 1st and 99th percentile), and the recursion's largest relative error at the 99th percentile": [
+   1.0148,
+   0.6566,
+   2.1122,
+   0.00016
+  ]
  },
  "0.01": {
   "gain over GARCH-t, all days, pct (DM)": {
@@ -167,12 +193,17 @@
    "mixture": [
     9.87,
     14.75
+   ],
+   "mixture, common level of the evening before": [
+    9.87,
+    14.68
    ]
   },
   "share of the model's gain kept, pct": {
    "point guess": 43.7,
    "expected variance": 73.3,
-   "mixture": 73.9
+   "mixture": 73.9,
+   "mixture, common level of the evening before": 73.9
   },
   "breach, pct": {
    "GARCH-t": {
@@ -204,6 +235,12 @@
     "reaction days": 4.06,
     "days with a hazard above 1% that are not reaction days": 0.45,
     "every other day": 1.05
+   },
+   "mixture, common level of the evening before": {
+    "all days": 1.04,
+    "reaction days": 4.06,
+    "days with a hazard above 1% that are not reaction days": 0.45,
+    "every other day": 1.05
    }
   },
   "days in each group": {
@@ -228,6 +265,10 @@
    "the model against mixture": [
     3.49,
     12.17
+   ],
+   "mixture against mixture, common level of the evening before": [
+    0.0,
+    0.13
    ]
   },
   "gain over GARCH-t by group, pct": {
@@ -250,6 +291,11 @@
     "reaction days": 63.22,
     "days with a hazard above 1% that are not reaction days": -20.27,
     "every other day": 2.9
+   },
+   "mixture, common level of the evening before": {
+    "reaction days": 63.22,
+    "days with a hazard above 1% that are not reaction days": -20.28,
+    "every other day": 2.9
    }
   },
   "mixture: breach on reaction days by offset, pct": {
@@ -257,6 +303,12 @@
    "one or two days off": 6.15,
    "three to fifteen days off": 5.57,
    "more than fifteen": 9.26
-  }
+  },
+  "the common level of the evening before over the reaction day's: ratio on the days a report is awaited (median, 1st and 99th percentile), and the recursion's largest relative error at the 99th percentile": [
+   1.0148,
+   0.6566,
+   2.1122,
+   0.00016
+  ]
  }
 }

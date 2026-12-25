@@ -5685,3 +5685,35 @@ the candidates no forecast changes sides.
 scheduled days. CAViaR's gain of a fifth to a third of a point leaves it about 0.8 and 2.1 points of GARCH-t's
 loss behind the trees over all days, and on reaction days, where the treatment does not change a forecast, the
 set and the p-values are nearly the same.
+
+## 74. When the date is not known: the common level a forecaster would have had (`tools/r142_date_not_known.py`, addition)
+
+Section 59 scored a forecaster with no schedule, who guesses each report's date from the firm's calendar a year
+before and forecasts with a mixture over the days on which the report may come. The announcement variance in that
+mixture was the model's for the coming report, so its common level had already been revised by the other firms
+that report between the forecast day and the report, which the forecaster would not yet have seen; Section 59
+said the forecasts without the date were a little better informed about the level than a real one would be. This addition, made after those results were known and
+with no prediction written, removes it: a second mixture takes the common level as it stood on the
+evening before each forecast day, from the model's recursion run with the estimates of Section 50 on the saved
+daily clocks (it reproduces the saved reaction-day variances to within 0.02% at the 99th percentile), and is
+otherwise the same. The numbers of Section 59 are reproduced unchanged.
+
+| Mixture forecast, 2016 to 2024, 2.5% / 1% | Level of the reaction day (Section 59) | Level of the evening before |
+|---|---|---|
+| Gain over GARCH-t (DM) | 5.63% (14.12) / 9.87% (14.75) | 5.63% (14.01) / 9.87% (14.68) |
+| Share of the model's gain kept | 66.9% / 73.9% | 66.9% / 73.9% |
+| Breached on reaction days | 8.23% / 4.06% | 8.23% / 4.06% |
+| Breached on other days with a hazard above 1% | 1.54% / 0.45% | 1.53% / 0.45% |
+| Breached on all days | 2.52% / 1.04% | 2.52% / 1.04% |
+| First against second, points of GARCH-t's loss (DM) | | 0.00 (0.4) / 0.00 (0.13) |
+
+On the days a report is awaited the level of the evening before is 1.5% above the reaction day's at the median,
+and between 0.66 and 2.11 times it at the 1st and 99th percentiles, because some of those days are a season
+before the report.
+
+**Reading.** The better information was not worth anything. The level differs most on days far from the report, where the
+hazard is near zero and the mixture is the ordinary forecast, and hardly at all in the days around the guess
+that carry the weight. The statement of Section 59 stands without its caveat: the regularity of the calendar
+alone keeps two thirds of the model's gain at 2.5% and three quarters at 1%, and leaves the forecast breached on
+8.2% and 4.1% of reaction days. What this does not show is how a forecaster with the announced schedule would
+have fared day by day; that needs the dates as they were announced, with their changes, which we do not have.
