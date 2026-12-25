@@ -1,0 +1,203 @@
+{
+ "universe": "the calendars of the 1,830 stocks of r116 in 2016-2024; independent breaches with the stated probabilities by type of day; 400 series per stock and alternative; rejection at the 5% level",
+ "predictions_written_before_run": "see the script header (G1-G4)",
+ "stocks": 1830,
+ "pooled realized breach rates used, percent": {
+  "GARCH-t, 2.5%": {
+   "ordinary days": 2.11,
+   "reaction days": 22.27,
+   "day after": 4.59
+  },
+  "the firm-only case, 2.5%": {
+   "ordinary days": 2.53,
+   "reaction days": 3.67,
+   "day after": 3.42
+  },
+  "the model, 2.5%": {
+   "ordinary days": 2.54,
+   "reaction days": 2.54,
+   "day after": 3.46
+  },
+  "GARCH-t, 1.0%": {
+   "ordinary days": 0.78,
+   "reaction days": 17.03,
+   "day after": 1.86
+  },
+  "the firm-only case, 1.0%": {
+   "ordinary days": 1.04,
+   "reaction days": 1.66,
+   "day after": 1.49
+  },
+  "the model, 1.0%": {
+   "ordinary days": 1.05,
+   "reaction days": 1.0,
+   "day after": 1.53
+  }
+ },
+ "0.025": {
+  "nominal on every day (size)": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.5,
+    2.5,
+    2.5
+   ],
+   "share rejected, asymptotic critical value": 6.0,
+   "share rejected, simulated critical value": 5.2
+  },
+  "reaction days at 2 times the nominal level": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.5,
+    5.0,
+    2.5
+   ],
+   "share rejected, asymptotic critical value": 18.0,
+   "share rejected, simulated critical value": 16.4
+  },
+  "reaction days at 3 times the nominal level": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.5,
+    7.5,
+    2.5
+   ],
+   "share rejected, asymptotic critical value": 35.8,
+   "share rejected, simulated critical value": 33.5
+  },
+  "reaction days at 4 times the nominal level": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.5,
+    10.0,
+    2.5
+   ],
+   "share rejected, asymptotic critical value": 53.9,
+   "share rejected, simulated critical value": 51.6
+  },
+  "reaction days at 6 times the nominal level": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.5,
+    15.0,
+    2.5
+   ],
+   "share rejected, asymptotic critical value": 79.8,
+   "share rejected, simulated critical value": 78.1
+  },
+  "every stock at the pooled rates of GARCH-t": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.11,
+    22.27,
+    4.59
+   ],
+   "share rejected, asymptotic critical value": 96.0,
+   "share rejected, simulated critical value": 95.5
+  },
+  "every stock at the pooled rates of the firm-only case": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.53,
+    3.67,
+    3.42
+   ],
+   "share rejected, asymptotic critical value": 13.4,
+   "share rejected, simulated critical value": 12.0
+  },
+  "every stock at the pooled rates of the model": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.54,
+    2.54,
+    3.46
+   ],
+   "share rejected, asymptotic critical value": 9.2,
+   "share rejected, simulated critical value": 8.1
+  },
+  "the model's pooled rates but the day after at the ordinary-day rate": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    2.54,
+    2.54,
+    2.54
+   ],
+   "share rejected, asymptotic critical value": 5.9,
+   "share rejected, simulated critical value": 5.1
+  }
+ },
+ "0.01": {
+  "nominal on every day (size)": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "share rejected, asymptotic critical value": 8.7,
+   "share rejected, simulated critical value": 5.0
+  },
+  "reaction days at 2 times the nominal level": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    1.0,
+    2.0,
+    1.0
+   ],
+   "share rejected, asymptotic critical value": 17.3,
+   "share rejected, simulated critical value": 11.0
+  },
+  "reaction days at 3 times the nominal level": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    1.0,
+    3.0,
+    1.0
+   ],
+   "share rejected, asymptotic critical value": 27.5,
+   "share rejected, simulated critical value": 18.9
+  },
+  "reaction days at 4 times the nominal level": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    1.0,
+    4.0,
+    1.0
+   ],
+   "share rejected, asymptotic critical value": 38.1,
+   "share rejected, simulated critical value": 27.9
+  },
+  "reaction days at 6 times the nominal level": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    1.0,
+    6.0,
+    1.0
+   ],
+   "share rejected, asymptotic critical value": 56.8,
+   "share rejected, simulated critical value": 45.9
+  },
+  "every stock at the pooled rates of GARCH-t": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    0.78,
+    17.03,
+    1.86
+   ],
+   "share rejected, asymptotic critical value": 96.7,
+   "share rejected, simulated critical value": 94.8
+  },
+  "every stock at the pooled rates of the firm-only case": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    1.04,
+    1.66,
+    1.49
+   ],
+   "share rejected, asymptotic critical value": 16.8,
+   "share rejected, simulated critical value": 10.2
+  },
+  "every stock at the pooled rates of the model": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    1.05,
+    1.0,
+    1.53
+   ],
+   "share rejected, asymptotic critical value": 12.2,
+   "share rejected, simulated critical value": 7.0
+  },
+  "the model's pooled rates but the day after at the ordinary-day rate": {
+   "probabilities (ordinary, reaction, day after), percent": [
+    1.05,
+    1.0,
+    1.05
+   ],
+   "share rejected, asymptotic critical value": 8.4,
+   "share rejected, simulated critical value": 4.6
+  }
+ }
+}

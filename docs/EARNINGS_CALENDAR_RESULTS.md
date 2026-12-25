@@ -5548,3 +5548,51 @@ holds, so the three statements the paper makes about the estimates stand with th
 on current volatility is well inside zero and one, the common level is revised, and the firm's level is
 persistent and not integrated. The long-run level and the speed of the common level were already known poorly,
 and keeping seasons together does not change how poorly.
+
+## 71. What the per-stock date test can detect (`tools/r156_calendar_test_power.py`)
+
+The first finding is shown stock by stock with the date test of Section 42, a Wald test of the reaction-day and
+day-after indicators in a regression of the breach indicator: it rejects GARCH-t for 87% of stocks and the model
+for 10.5% at the 2.5% level with simulated critical values, where 5% is expected by chance. The median stock has
+36 reaction days in the test period, so the question is what that test can see. Section 42 simulated its size on
+each stock's own calendar; this run simulates its power on the same calendars (400 series per stock and
+alternative, independent breaches with one probability for ordinary days, one for reaction days and one for days
+after; rejection at the 5% level). Four predictions (G1 to G4) were committed before the run.
+
+| Breach probability by type of day (ordinary, reaction, day after) | 2.5%: rejected, asymptotic / simulated critical value | 1%: the same |
+|---|---|---|
+| Nominal on every day (size) | 6.0% / 5.2% | 8.7% / 5.0% |
+| Reaction days at 2 times the nominal level | 18.0% / 16.4% | 17.3% / 11.0% |
+| Reaction days at 3 times | 35.8% / 33.5% | 27.5% / 18.9% |
+| Reaction days at 4 times | 53.9% / 51.6% | 38.1% / 27.9% |
+| Reaction days at 6 times | 79.8% / 78.1% | 56.8% / 45.9% |
+| Every stock at GARCH-t's pooled rates (2.11%, 22.27%, 4.59%; 0.78%, 17.03%, 1.86%) | 96.0% / 95.5% | 96.7% / 94.8% |
+| Every stock at the firm-only case's pooled rates (2.53%, 3.67%, 3.42%; 1.04%, 1.66%, 1.49%) | 13.4% / 12.0% | 16.8% / 10.2% |
+| Every stock at the model's pooled rates (2.54%, 2.54%, 3.46%; 1.05%, 1.00%, 1.53%) | 9.2% / 8.1% | 12.2% / 7.0% |
+| The model's pooled rates, the day after at the ordinary-day rate | 5.9% / 5.1% | 8.4% / 4.6% |
+
+For comparison, the shares the test does reject with simulated critical values are 87.2% and 85.1% for GARCH-t,
+14.2% and 12.6% for the firm-only case and 10.5% and 9.1% for the model (Sections 42 and 47).
+
+| | Prediction | Outcome |
+|---|---|---|
+| G1 | At twice the nominal level on reaction days the test rejects for under 20% of series at 2.5% and under 15% at 1%; at four times for 35% to 65% and for 20% to 50% | Holds (16.4%, 11.0%; 51.6%, 27.9%) |
+| G2 | With every stock at GARCH-t's pooled rates it rejects for 88% to 98% at 2.5% and 85% to 97% at 1% | Holds (95.5%, 94.8%) |
+| G3 | With every stock at the model's pooled rates it rejects for 5% to 8% at both levels, below the 10.5% and 9.1% it does reject; the excess of the day after alone moves the share by under 2 points | **Fails in part**: 8.1% at 2.5% is just outside the range and 7.0% at 1% inside it, and both are below the realized shares as predicted; the day after moves the share by 3.0 and 2.4 points, not under 2 |
+| G4 | With every stock at the firm-only case's pooled rates it rejects for 6% to 11% at 2.5%, below the 14% it does reject | **Fails narrowly** in its range (12.0%); it is below the realized share |
+
+**Reading.** The test separates a forecast that fails as GARCH-t does from one that does not, and it can do little
+else: with thirty-odd reaction days a stock whose VaR is breached on announcement days twice as often as it
+should be is rejected one time in six at 2.5% and one time in nine at 1%, and even at four times the nominal
+rate the test rejects for about half of the series at 2.5% and for under a third at 1%. A rejection share of 10%
+for the model is therefore weak evidence of calibration stock by stock, in either direction, and by the rule
+written before the run the evidence that the model is calibrated on reaction days is the pooled breach rate with
+its season interval (Section 66: 2.54%, 2.3% to 2.7%; 1.00%, 0.88% to 1.12%), not the share of stocks rejected.
+The simulation also says where the model's rejections above chance come from. If every stock had the model's
+three pooled rates the test would reject for 8.1% and 7.0% of stocks, and with the day after set to the ordinary
+rate for 5.1% and 4.6%, which is chance: about three of the five and a half points by which the model exceeds 5%
+at the 2.5% level are the day after, which the model's VaR misses on 3.46% of days and not 2.5%, and the remaining
+two and a half are differences across stocks that pooled rates do not show. That matches what happened when the
+day after was repaired in Section 52, where the share rejected fell from 10.5% to 7.3% and from 9.1% to 6.3%. For
+GARCH-t the comparison runs the other way: at its pooled rates the test would reject for 95% of stocks and it
+rejects for 87%, so the failure is not equally large in every stock.
