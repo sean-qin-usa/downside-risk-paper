@@ -5717,3 +5717,64 @@ that carry the weight. The statement of Section 59 stands without its caveat: th
 alone keeps two thirds of the model's gain at 2.5% and three quarters at 1%, and leaves the forecast breached on
 8.2% and 4.1% of reaction days. What this does not show is how a forecaster with the announced schedule would
 have fared day by day; that needs the dates as they were announced, with their changes, which we do not have.
+
+## 75. The parameter intervals with every daily clock estimated again (`tools/r155_bootstrap_with_first_stage.py`)
+
+The intervals of Sections 50 and 70 for the model's six pooled numbers take the 1,830 daily clocks as known: from
+draw to draw only the weights of the reaction days change. The clocks are themselves estimated, five numbers per
+stock on the same years, so those intervals leave out the first stage. Here the whole estimation is repeated in
+each draw. The 42 quarters before 2016 are drawn in circular blocks of four, as in Section 70 and with its seeds;
+every row before 2016, ordinary days included, is weighted by the number of times its quarter was drawn; and the
+passes of the paper's routine are run with those weights, each fit started from the full-sample estimate of the
+same pass. On every draw the six numbers are also estimated with the clocks held at their full-sample values,
+which is what Section 70 did, so the two can be compared draw by draw. There are 160 draws and not 1,000 because a
+draw takes about thirteen minutes on one core (757 seconds on average in this run; the number of draws was set
+after a code test on 40 stocks and before the run, as the script's header says). The full-sample estimate by this script reproduces the paper's (3.099, 0.1131,
+0.8760, 0.4704, 0.00420, 1.804), a draw with every quarter weighted once returns it, and in no draw did a stock
+have too little weight to estimate its clock. Four predictions (F1 to F4) were committed before the run.
+
+| The model, estimated on 2005 to 2015 | Estimate | Clocks fixed, the same 160 draws: sd, 95% interval | Clocks estimated again: sd, 95% interval | Ratio of sds | Correlation across draws |
+|---|---|---|---|---|---|
+| theta | 3.10 | 1.05, 0.91 to 4.04 | 1.44, 0.83 to 5.08 | 1.38 | 0.81 |
+| phi | 0.113 | 0.023, 0.083 to 0.167 | 0.023, 0.082 to 0.168 | 1.00 | 0.998 |
+| rho | 0.876 | 0.027, 0.808 to 0.912 | 0.028, 0.810 to 0.914 | 1.02 | 0.998 |
+| phi + rho | 0.989 | 0.0054, 0.972 to 0.996 | 0.0058, 0.973 to 0.997 | 1.07 | 0.994 |
+| gamma | 0.471 | 0.047, 0.38 to 0.55 | 0.050, 0.36 to 0.55 | 1.07 | 0.85 |
+| lambda | 0.0042 | 0.0013, 0.0011 to 0.0061 | 0.0013, 0.0011 to 0.0058 | 0.95 | 0.99 |
+| Half-life of the level, announcements | 165 | 144, 114 to 619 | 139, 119 to 660 | 0.96 | 0.98 |
+| kappa_1 | 1.80 | 0.052, 1.69 to 1.90 | 0.078, 1.65 to 1.94 | 1.49 | 0.61 |
+
+With the clocks fixed the 160 draws give standard deviations close to those of Section 70's 1,000 (1.16, 0.021,
+0.025, 0.0051, 0.046, 0.0014 and 0.051 in the order of the table, without the half-life). For the firm-only case
+with the clocks estimated again the standard deviations are 1.25 for theta (3.37 to 7.76), 0.026 for phi (0.087
+to 0.182), 0.035 for rho (0.766 to 0.904) and 0.078 for kappa_1 (1.64 to 1.94).
+
+| | Prediction | Outcome |
+|---|---|---|
+| F1 | For theta, phi, rho, gamma, lambda and phi + rho the sd with the clocks estimated again is 0.75 to 1.4 times the sd with the clocks fixed, on the same draws | Holds (1.38, 1.00, 1.02, 1.07, 0.95, 1.07); theta is at the upper edge |
+| F2 | For kappa_1 the ratio is 0.6 to 1.3, because a clock fitted to the same drawn quarters moves with the day after's variance | **Fails** (1.49) |
+| F3 | With the clocks estimated again: gamma inside 0.33 to 0.60; phi + rho inside 0.970 to 0.997; the 2.5% point of lambda above 0.0005; kappa_1 inside 1.65 to 1.95 | Holds (0.36 to 0.55; 0.9731 to 0.9967; 0.0011; 1.654 to 1.942), for phi + rho and kappa_1 by a small margin |
+| F4 | The two estimates have a correlation across draws above 0.8 for gamma, lambda and phi + rho | Holds (0.85, 0.99, 0.99) |
+
+**Reading.** For five of the six numbers the first stage is second-order, as predicted. The firm's recursion and
+the common level's weight move across draws almost exactly as they do with the clocks fixed (correlations of 0.99
+and above, ratios of 0.95 to 1.07), so their sampling variation comes from which seasons are drawn and not from the
+clocks; the exponent on the daily clock, which is the number that depends on the clocks most directly, has a
+ratio of 1.07 and an interval of 0.36 to 0.55 in place of 0.38 to 0.55 on the same draws. The three statements
+the paper makes about the estimates stand: the exponent is well inside zero and one, the common level is revised,
+and the firm's level is persistent and not integrated (the 97.5% point of phi + rho is 0.9967). The prediction for
+the day after was wrong, and wrong in its reasoning. The multiple kappa_1 is the variance of the day after
+relative to the clock's, and we expected a clock fitted to the same quarters to move with the numerator and
+offset part of its error; instead the clocks add error of their own, the correlation with the fixed-clock estimate
+is only 0.61, and the standard deviation is half again as large. By the rule written before the run, the paper
+prints this section's interval for kappa_1 (1.65 to 1.94, standard deviation 0.078) in place of Section 70's
+(1.71 to 1.90, 0.051); it still excludes one by a wide margin. The long-run level theta is at the edge of its band
+(1.38), and its interval with the clocks estimated again reaches 5.1 where the fixed-clock interval on the same
+draws stops at 4.0; theta was already the number the paper calls not pinned down, because it is in units of the
+common level, and the paper now gives the wider interval for it as well.
+
+A caution on precision, added after the results were seen: with 160 draws a ratio of two standard deviations is
+itself estimated. Under normality its standard error is roughly the ratio times the square root of (1 minus the
+squared correlation) over 159, which is about 0.06 for theta, 0.09 for kappa_1, 0.05 for gamma and about 0.01 for
+the firm's recursion and lambda. So kappa_1's ratio is some two standard errors above 1.3, and theta's 1.38 cannot be told from 1.4. The
+draws themselves were not stored, so this is the approximation and not a resampled figure.

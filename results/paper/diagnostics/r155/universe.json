@@ -1,0 +1,181 @@
+{
+ "universe": "the 1,830 stocks of r116; every row before 2016 weighted by the number of times its quarter was drawn; the paper's estimation passes repeated in each draw from the full-sample estimates",
+ "predictions_written_before_run": "see the script header (F1-F4)",
+ "replications": 160,
+ "quarters": 42,
+ "block length in quarters": 4,
+ "full-sample estimate": {
+  "theta": 3.0992,
+  "phi": 0.11309,
+  "rho": 0.876,
+  "gamma": 0.47038,
+  "lambda": 0.0041969,
+  "kappa_1": 1.8038
+ },
+ "a draw with every quarter once": {
+  "theta": 3.1,
+  "phi": 0.11308,
+  "rho": 0.876,
+  "gamma": 0.47205,
+  "lambda": 0.0041983,
+  "kappa_1": 1.8044
+ },
+ "share of stock-draws that kept the full-sample clock (total weight under 250)": 0.0,
+ "mean seconds per draw": 757.0,
+ "by parameter": {
+  "theta": {
+   "clocks estimated again": {
+    "standard deviation": 1.44,
+    "2.5%": 0.8255,
+    "median": 3.024,
+    "97.5%": 5.079
+   },
+   "clocks fixed, same draws": {
+    "standard deviation": 1.05,
+    "2.5%": 0.9087,
+    "median": 3.028,
+    "97.5%": 4.037
+   },
+   "ratio of standard deviations": 1.38,
+   "correlation across draws": 0.81
+  },
+  "phi": {
+   "clocks estimated again": {
+    "standard deviation": 0.023,
+    "2.5%": 0.08215,
+    "median": 0.1142,
+    "97.5%": 0.1676
+   },
+   "clocks fixed, same draws": {
+    "standard deviation": 0.0229,
+    "2.5%": 0.08332,
+    "median": 0.1156,
+    "97.5%": 0.1673
+   },
+   "ratio of standard deviations": 1.0,
+   "correlation across draws": 0.998
+  },
+  "rho": {
+   "clocks estimated again": {
+    "standard deviation": 0.0278,
+    "2.5%": 0.8102,
+    "median": 0.873,
+    "97.5%": 0.9141
+   },
+   "clocks fixed, same draws": {
+    "standard deviation": 0.0273,
+    "2.5%": 0.8083,
+    "median": 0.8725,
+    "97.5%": 0.9122
+   },
+   "ratio of standard deviations": 1.02,
+   "correlation across draws": 0.998
+  },
+  "gamma": {
+   "clocks estimated again": {
+    "standard deviation": 0.0502,
+    "2.5%": 0.3597,
+    "median": 0.4568,
+    "97.5%": 0.5502
+   },
+   "clocks fixed, same draws": {
+    "standard deviation": 0.0471,
+    "2.5%": 0.378,
+    "median": 0.4634,
+    "97.5%": 0.5502
+   },
+   "ratio of standard deviations": 1.07,
+   "correlation across draws": 0.846
+  },
+  "lambda": {
+   "clocks estimated again": {
+    "standard deviation": 0.00125,
+    "2.5%": 0.00105,
+    "median": 0.004002,
+    "97.5%": 0.005837
+   },
+   "clocks fixed, same draws": {
+    "standard deviation": 0.00132,
+    "2.5%": 0.00112,
+    "median": 0.003991,
+    "97.5%": 0.006073
+   },
+   "ratio of standard deviations": 0.95,
+   "correlation across draws": 0.987
+  },
+  "kappa_1": {
+   "clocks estimated again": {
+    "standard deviation": 0.078,
+    "2.5%": 1.654,
+    "median": 1.797,
+    "97.5%": 1.942
+   },
+   "clocks fixed, same draws": {
+    "standard deviation": 0.0524,
+    "2.5%": 1.689,
+    "median": 1.794,
+    "97.5%": 1.896
+   },
+   "ratio of standard deviations": 1.49,
+   "correlation across draws": 0.615
+  },
+  "phi + rho": {
+   "clocks estimated again": {
+    "standard deviation": 0.00579,
+    "2.5%": 0.9731,
+    "median": 0.9885,
+    "97.5%": 0.9967
+   },
+   "clocks fixed, same draws": {
+    "standard deviation": 0.00542,
+    "2.5%": 0.9715,
+    "median": 0.9888,
+    "97.5%": 0.9956
+   },
+   "ratio of standard deviations": 1.07,
+   "correlation across draws": 0.994
+  },
+  "half-life of the level in announcements": {
+   "clocks estimated again": {
+    "standard deviation": 139.0,
+    "2.5%": 118.7,
+    "median": 173.2,
+    "97.5%": 660.2
+   },
+   "clocks fixed, same draws": {
+    "standard deviation": 144.0,
+    "2.5%": 114.1,
+    "median": 173.7,
+    "97.5%": 618.7
+   },
+   "ratio of standard deviations": 0.96,
+   "correlation across draws": 0.976
+  }
+ },
+ "the firm-only case, clocks estimated again": {
+  "theta": {
+   "standard deviation": 1.25,
+   "2.5%": 3.366,
+   "median": 4.64,
+   "97.5%": 7.758
+  },
+  "phi": {
+   "standard deviation": 0.0257,
+   "2.5%": 0.08745,
+   "median": 0.1374,
+   "97.5%": 0.1817
+  },
+  "rho": {
+   "standard deviation": 0.0353,
+   "2.5%": 0.7659,
+   "median": 0.8417,
+   "97.5%": 0.9042
+  },
+  "kappa_1": {
+   "standard deviation": 0.0782,
+   "2.5%": 1.644,
+   "median": 1.791,
+   "97.5%": 1.94
+  }
+ }
+}
