@@ -70,6 +70,28 @@
 #  X2. On reaction days the set is the same four forecasts at both levels in every variant. The score-driven
 #      design stays out at 1% in every variant and at 2.5% in at least three of the four (its p-values there were
 #      close to 0.10 and may cross it in one).
+# ADDED ON 2026-12-25, BEFORE r157 WAS RUN AND BEFORE THE RUN WITH R145_LEV=1. r157 estimates the model again with
+# a leverage term in each stock's daily clock and stores its forecast. With R145_LEV=1 the kept-in sets of the
+# run above are computed again with that forecast among the table's candidates (every other candidate, the
+# bootstrap and the seed as before; the model with the day-after share is left out), and a second set adds r150's
+# GJR-GARCH with a skewed t and the model's multiples, as r157 fits it again; written to universe_leverage.json.
+# Known: over all days the set has been the trees with the model's announcement variance alone, with the model's
+# p-values at most 0.004 and CAViaR's at most 0.023; r150's forecast gains 9.42% and 14.82% over GARCH-t where the
+# trees gain 10.02% and 15.59%, and its lead over the model has statistics of only 2.65 and 2.60, so its loss
+# differences are noisy. Nothing of r157 is known but a code test on 40 stocks that scored no forecast.
+# PREDICTIONS:
+#  Y1. Over all days the model with a leverage term has a p-value above the model's and above CAViaR's in every
+#      variant at both levels.
+#  Y2. Over all days at 1% it is in the 90% set, with the trees, in at least three of the four variants. At 2.5%
+#      its p-value is between 0.02 and 0.30, and we make no call on which side of 0.10 it falls.
+#  Y3. On reaction days it is in the set at both levels in every variant, the four earlier members stay in, and
+#      the score-driven design stays out at 1%.
+#  Y4. Adding r150's forecast moves no other forecast across 0.10 over all days at 1%, and it is itself in the
+#      set there in at least three of the four variants.
+# What the outcome will mean. If Y2 holds at 1%, a parametric model with the announcement variance and a leverage
+# term cannot be told from the best forecast of the table at that level, and the paper's sentence that its own
+# quantile is outside the all-days set applies to the symmetric clock and not to the announcement variance. If it
+# is out at both levels, the trees' lead is more than the leverage term.
 # Usage: python tools/r145_model_confidence_set.py
 #        (needs r116rows, r119rows, r122rows, r127rows_wide, r134rows, r118rows_rv5 and r140q under
 #         data/panels/crsp_universe/; the last is written by R140_SAVE_Q=1 python tools/r140_flexible_models_on_the_universe.py)
@@ -107,7 +129,7 @@ if __name__ == "__main__":
     z1 = (y - mu) / sig; z7 = (y - mu7) / np.sqrt(v7); cut = np.flatnonzero(np.diff(nid)) + 1; s_ = np.concatenate([[0], cut]); e_ = np.concatenate([cut, [len(y)]])
     with Pool(8) as pool: res = dict((k, (a_, b_)) for k, a_, b_ in pool.map(E5.work, [(i, z1[s:e][pre[s:e]], z7[s:e][pre[s:e]]) for i, (s, e) in enumerate(zip(s_, e_))], chunksize=16))
     P1 = np.array([res[i][0] for i in range(N)]); P7 = np.array([res[i][1] for i in range(N)]); lg("extreme-value tails fitted; median xi %.3f and %.3f" % (np.median(P1[:, 0]), np.median(P7[:, 0])))
-    KEPT = bool(os.environ.get("R145_KEPT")); K4 = np.load(os.path.join(UD, "r154rows.npz")) if KEPT else None
+    LEV = bool(os.environ.get("R145_LEV")); KEPT = bool(os.environ.get("R145_KEPT")) or LEV; K4 = np.load(os.path.join(UD, "r154rows.npz")) if KEPT else None; K7 = np.load(os.path.join(UD, "r157rows.npz")) if LEV else None; LV, SK = "the model with a leverage term", "GJR with a skewed t and the model's multiples"
     OUT = {"universe": "the 1,830 stocks and rows of r116; every forecast estimated before 2016 and scored on 2016-2024", "predictions_written_before_run": "see the script header (W1-W6)" if not KEPT else "see the script header (X1, X2); CAViaR and the score-driven design with the announcement variance are r154's kept-in forecasts", "bootstrap draws": REPS, "level of the set": "90%", "loss": "quantile loss, daily cross-sectional means"}
     yt, ddt = y[te], dd[te]; CELL = (("all days", np.ones(int(te.sum()), bool)), ("reaction days", r0[te])); U = {}
     for li, a in enumerate(AL):
@@ -118,8 +140,13 @@ if __name__ == "__main__":
         L = {k: M.pin(y, q, a)[te] for k, q in V.items()}
         for k in (TB, TC, TJ): L[k] = M.pin(yt, TQ["%s|%s" % (k, a)].astype(float), a)
         L = {k: L[k] for k in (G0, "CAViaR", "score-driven", "GARCH-EVT", TB, SA, FO, TC, MD, "CAViaR" + WV, "score-driven" + WV, EV, TJ, DA)}
-        U[str(a)] = sets(L, ddt, CELL, DA); lg("universe, %s%%: %s" % (100 * a, json.dumps(U[str(a)])))
+        if LEV: del L[DA]; L[LV] = M.pin(y, K7["lev_%d" % li].astype(float), a)[te]; L[SK] = M.pin(y, K7["sk_%d" % li].astype(float), a)[te]
+        U[str(a)] = sets(L, ddt, CELL, SK if LEV else DA); lg("universe, %s%%: %s" % (100 * a, json.dumps(U[str(a)])))
     OUT["1,830 stocks"] = U
+    if LEV:
+        OUT["predictions_written_before_run"] = "see the script header (Y1-Y4); CAViaR and the score-driven design with the announcement variance are r154's kept-in forecasts; the model with a leverage term and the GJR forecast are r157's"
+        if not TEST: json.dump(OUT, open(os.path.join(OUTD, "universe_leverage.json"), "w"), indent=1); lg("wrote the result file (with the leverage term)")
+        sys.exit(0)
     if KEPT:
         if not TEST: json.dump(OUT, open(os.path.join(OUTD, "universe_kept_in.json"), "w"), indent=1); lg("wrote the result file (kept-in designs)")
         sys.exit(0)
