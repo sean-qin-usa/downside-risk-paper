@@ -55,6 +55,21 @@
 # only are in a set, a flexible model given the calendar does not need the model, and the claim is weaker.
 # Code test before the run: R145_TEST=1 computes the sets on 300 dates and 200 draws to check that the code runs;
 # its output was not read for results.
+# ADDED ON 2026-12-25, BEFORE THE RUN WITH R145_KEPT=1. r154 estimated CAViaR and the score-driven design again
+# with the reaction day and the day after kept in their recursions, as the model's own daily clock has them. Kept
+# in, CAViaR gains 9.22% and 13.51% over GARCH-t (9.01% and 13.16% before) and is 0.87% ahead of the model at 2.5%
+# (statistic 2.74); the score-driven design gains 6.45% and 8.52%; neither changes on reaction days. With
+# R145_KEPT=1 the universe's sets are computed again with those two forecasts in place of the earlier two (the
+# kept-in forecasts of r154rows.npz; every other candidate, the bootstrap and the seed as before; the intraday
+# panel is not run again) and written to universe_kept_in.json. Known: with the days left out CAViaR's p-values
+# over all days were 0.000 to 0.018 and the set was the trees alone; on reaction days the set was the model, the
+# model with an extreme-value tail, CAViaR and the trees, with the score-driven design out at p-values of 0.05 to
+# 0.09 at 2.5%. PREDICTIONS:
+#  X1. Over all days the set is still one forecast, the trees with the model's announcement variance, at both
+#      levels and in all four variants; CAViaR's largest p-value is below 0.08 and the model's stay below 0.02.
+#  X2. On reaction days the set is the same four forecasts at both levels in every variant. The score-driven
+#      design stays out at 1% in every variant and at 2.5% in at least three of the four (its p-values there were
+#      close to 0.10 and may cross it in one).
 # Usage: python tools/r145_model_confidence_set.py
 #        (needs r116rows, r119rows, r122rows, r127rows_wide, r134rows, r118rows_rv5 and r140q under
 #         data/panels/crsp_universe/; the last is written by R140_SAVE_Q=1 python tools/r140_flexible_models_on_the_universe.py)
@@ -92,17 +107,22 @@ if __name__ == "__main__":
     z1 = (y - mu) / sig; z7 = (y - mu7) / np.sqrt(v7); cut = np.flatnonzero(np.diff(nid)) + 1; s_ = np.concatenate([[0], cut]); e_ = np.concatenate([cut, [len(y)]])
     with Pool(8) as pool: res = dict((k, (a_, b_)) for k, a_, b_ in pool.map(E5.work, [(i, z1[s:e][pre[s:e]], z7[s:e][pre[s:e]]) for i, (s, e) in enumerate(zip(s_, e_))], chunksize=16))
     P1 = np.array([res[i][0] for i in range(N)]); P7 = np.array([res[i][1] for i in range(N)]); lg("extreme-value tails fitted; median xi %.3f and %.3f" % (np.median(P1[:, 0]), np.median(P7[:, 0])))
-    OUT = {"universe": "the 1,830 stocks and rows of r116; every forecast estimated before 2016 and scored on 2016-2024", "predictions_written_before_run": "see the script header (W1-W6)", "bootstrap draws": REPS, "level of the set": "90%", "loss": "quantile loss, daily cross-sectional means"}
+    KEPT = bool(os.environ.get("R145_KEPT")); K4 = np.load(os.path.join(UD, "r154rows.npz")) if KEPT else None
+    OUT = {"universe": "the 1,830 stocks and rows of r116; every forecast estimated before 2016 and scored on 2016-2024", "predictions_written_before_run": "see the script header (W1-W6)" if not KEPT else "see the script header (X1, X2); CAViaR and the score-driven design with the announcement variance are r154's kept-in forecasts", "bootstrap draws": REPS, "level of the set": "90%", "loss": "quantile loss, daily cross-sectional means"}
     yt, ddt = y[te], dd[te]; CELL = (("all days", np.ones(int(te.sum()), bool)), ("reaction days", r0[te])); U = {}
     for li, a in enumerate(AL):
         cav, cavm, gv, gvm = (D["%s_%d" % (k, li)].astype(float) for k in ("cav", "cavm", "gv", "gvm")); c1c, c1g = P119["CAViaR with the date"]["c1"], P119["score-driven with the date"]["c1"]; tq = lambda n: M.tq(a, n)
         V = {G0: mu + sig * tq(nu), "CAViaR": cav, "score-driven": gv, "GARCH-EVT": mu + sig * P1[nid, 4 + 2 * li], SA: st["mu"] + np.sqrt(st["v"]) * tq(st["nu"]), FO: mu2 + np.sqrt(v2) * tq(nu2), MD: mu7 + np.sqrt(v7) * tq(nu7),
              "CAViaR" + WV: cavm * clock(cavm, c1c, J7), "score-driven" + WV: gvm * clock(gvm, c1g, J7), EV: mu7 + np.sqrt(v7) * P7[nid, 4 + 2 * li], DA: mu4 + np.sqrt(v4) * tq(nu4)}
+        if KEPT: V["CAViaR" + WV] = K4["cavk_%d" % li].astype(float); V["score-driven" + WV] = K4["gvk_%d" % li].astype(float)
         L = {k: M.pin(y, q, a)[te] for k, q in V.items()}
         for k in (TB, TC, TJ): L[k] = M.pin(yt, TQ["%s|%s" % (k, a)].astype(float), a)
         L = {k: L[k] for k in (G0, "CAViaR", "score-driven", "GARCH-EVT", TB, SA, FO, TC, MD, "CAViaR" + WV, "score-driven" + WV, EV, TJ, DA)}
         U[str(a)] = sets(L, ddt, CELL, DA); lg("universe, %s%%: %s" % (100 * a, json.dumps(U[str(a)])))
     OUT["1,830 stocks"] = U
+    if KEPT:
+        if not TEST: json.dump(OUT, open(os.path.join(OUTD, "universe_kept_in.json"), "w"), indent=1); lg("wrote the result file (kept-in designs)")
+        sys.exit(0)
     # the intraday panel, as r135 builds it (form A: the model's announcement variance as it is on the design's own daily clock)
     Zr = np.load(os.path.join(UD, "r118rows_rv5.npz")); P118 = RES("r118", "rv5.json")["parameters_pre_2016"]; u = Zr["use"]; perm, d2, ty2, te2 = Zr["permno"][u], Zr["d"][u], Zr["typ"][u], Zr["te"][u]; y2 = Zr["y"][u].astype(float); col = lambda p_, k: Zr[p_ + k][u].astype(float)
     key = A["names"][nid].astype(np.int64) * 100000 + dd; od = np.argsort(key, kind="stable"); k_ = perm.astype(np.int64) * 100000 + d2; j = od[np.minimum(np.searchsorted(key[od], k_), len(od) - 1)]; assert np.array_equal(key[j], k_) and np.allclose(A["y"][j], y2, atol=1e-3) and np.array_equal(typ[j], ty2)
