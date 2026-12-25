@@ -5656,3 +5656,32 @@ five-minute realized variance (Section 53) were not estimated again with the day
 to 0.35 points, are the guide to what that would change.
 The model confidence set of Section 63, which had these two designs with the days left out, is computed again with
 the kept-in forecasts in Section 73.
+
+## 73. The model confidence set with the kept-in designs (`tools/r145_model_confidence_set.py`, second run)
+
+The confidence sets of Section 63 had CAViaR and the score-driven design with the scheduled days left out of
+their recursions. Here the universe's sets are computed again with the kept-in forecasts of Section 72 in their
+place (every other candidate, the stationary bootstrap, its 5,000 draws and its seed as before; the intraday
+panel is not run again). Two predictions (X1, X2) were added to the script's header and committed before this run.
+
+| 90% set, 1,830 stocks, four variants (block 10 or 63, T-max or range) | 2.5% | 1% |
+|---|---|---|
+| All days: forecasts in the set | the trees with the model's announcement variance, alone, in all four | the same |
+| All days: p-values of CAViaR kept in (before: 0.000 to 0.018; 0.001 to 0.008) | 0.000 to 0.016 | 0.003 to 0.023 |
+| All days: p-values of the model | 0.000 to 0.002 | 0.000 to 0.004 |
+| Reaction days: forecasts in the set | the model, the model with an extreme-value tail, CAViaR, the trees, in all four | the same |
+| Reaction days: p-values of CAViaR kept in | 0.94 to 0.95 | 0.34 to 0.68 |
+| Reaction days: p-values of the score-driven design kept in (before: 0.053 to 0.086; 0.001 to 0.024) | 0.059 to 0.078 | 0.000 to 0.007 |
+
+No forecast without the date has a p-value above 0.001 in any set, as before, and with the day-after share among
+the candidates no forecast changes sides.
+
+| | Prediction | Outcome |
+|---|---|---|
+| X1 | Over all days the set is still the trees alone at both levels in all four variants; CAViaR's largest p-value is below 0.08 and the model's stay below 0.02 | Holds (0.023; 0.004) |
+| X2 | On reaction days the set is the same four forecasts at both levels in every variant; the score-driven design stays out at 1% in every variant and at 2.5% in at least three of four | Holds (out in all four at both levels) |
+
+**Reading.** Nothing in Section 63 changes when the two daily designs are given the better treatment of the
+scheduled days. CAViaR's gain of a fifth to a third of a point leaves it about 0.8 and 2.1 points of GARCH-t's
+loss behind the trees over all days, and on reaction days, where the treatment does not change a forecast, the
+set and the p-values are nearly the same.

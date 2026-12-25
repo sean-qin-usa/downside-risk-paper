@@ -1,0 +1,801 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; every forecast estimated before 2016 and scored on 2016-2024",
+ "predictions_written_before_run": "see the script header (X1, X2); CAViaR and the score-driven design with the announcement variance are r154's kept-in forecasts",
+ "bootstrap draws": 5000,
+ "level of the set": "90%",
+ "loss": "quantile loss, daily cross-sectional means",
+ "1,830 stocks": {
+  "0.025": {
+   "all days": {
+    "dates": 2264,
+    "loss, percent below GARCH-t's (mean of daily means)": {
+     "GARCH-t": 0.0,
+     "CAViaR": 1.57,
+     "score-driven": -1.76,
+     "GARCH-EVT": 0.23,
+     "trees on the robust scale": 2.81,
+     "GARCH-t with two multiples per stock": 7.78,
+     "the firm-only case": 8.23,
+     "trees on the robust scale, calendar inputs": 9.3,
+     "the model": 8.4,
+     "CAViaR with the model's announcement variance": 9.18,
+     "score-driven with the model's announcement variance": 6.44,
+     "the model with an extreme-value tail": 8.6,
+     "trees on the robust scale with the model's announcement variance, calendar inputs": 10.02,
+     "the model with the day-after share": 8.47
+    },
+    "the table's forecasts; block 10; T-max": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.001,
+      "score-driven with the model's announcement variance": 0.001,
+      "the firm-only case": 0.001,
+      "the model": 0.001,
+      "the model with an extreme-value tail": 0.001,
+      "trees on the robust scale, calendar inputs": 0.007,
+      "CAViaR with the model's announcement variance": 0.007,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "the table's forecasts; block 10; range": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.0,
+      "the model": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the model with an extreme-value tail": 0.0,
+      "CAViaR with the model's announcement variance": 0.0,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "the table's forecasts; block 63; T-max": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "score-driven": 0.0,
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "score-driven with the model's announcement variance": 0.002,
+      "the firm-only case": 0.002,
+      "the model": 0.002,
+      "the model with an extreme-value tail": 0.012,
+      "trees on the robust scale, calendar inputs": 0.016,
+      "CAViaR with the model's announcement variance": 0.016,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "the table's forecasts; block 63; range": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.0,
+      "score-driven with the model's announcement variance": 0.001,
+      "the model": 0.001,
+      "the model with an extreme-value tail": 0.004,
+      "CAViaR with the model's announcement variance": 0.004,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "with the model with the day-after share; block 10; T-max": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "score-driven with the model's announcement variance": 0.001,
+      "the firm-only case": 0.001,
+      "the model": 0.001,
+      "the model with the day-after share": 0.001,
+      "the model with an extreme-value tail": 0.001,
+      "trees on the robust scale, calendar inputs": 0.007,
+      "CAViaR with the model's announcement variance": 0.007,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "with the model with the day-after share; block 10; range": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the model": 0.0,
+      "the firm-only case": 0.0,
+      "the model with the day-after share": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the model with an extreme-value tail": 0.0,
+      "CAViaR with the model's announcement variance": 0.0,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "with the model with the day-after share; block 63; T-max": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "score-driven": 0.0,
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "score-driven with the model's announcement variance": 0.003,
+      "the firm-only case": 0.003,
+      "the model": 0.003,
+      "the model with the day-after share": 0.003,
+      "the model with an extreme-value tail": 0.012,
+      "trees on the robust scale, calendar inputs": 0.016,
+      "CAViaR with the model's announcement variance": 0.016,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "with the model with the day-after share; block 63; range": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the model": 0.0,
+      "the firm-only case": 0.0,
+      "score-driven with the model's announcement variance": 0.001,
+      "the model with the day-after share": 0.001,
+      "the model with an extreme-value tail": 0.004,
+      "CAViaR with the model's announcement variance": 0.004,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    }
+   },
+   "reaction days": {
+    "dates": 2130,
+    "loss, percent below GARCH-t's (mean of daily means)": {
+     "GARCH-t": 0.0,
+     "CAViaR": -3.42,
+     "score-driven": -2.53,
+     "GARCH-EVT": -2.23,
+     "trees on the robust scale": -2.32,
+     "GARCH-t with two multiples per stock": 57.22,
+     "the firm-only case": 61.05,
+     "trees on the robust scale, calendar inputs": 56.67,
+     "the model": 63.35,
+     "CAViaR with the model's announcement variance": 63.34,
+     "score-driven with the model's announcement variance": 62.94,
+     "the model with an extreme-value tail": 63.26,
+     "trees on the robust scale with the model's announcement variance, calendar inputs": 63.05,
+     "the model with the day-after share": 63.36
+    },
+    "the table's forecasts; block 10; T-max": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.0,
+      "score-driven with the model's announcement variance": 0.073,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.63,
+      "the model with an extreme-value tail": 0.63,
+      "CAViaR with the model's announcement variance": 0.95,
+      "the model": 1.0
+     }
+    },
+    "the table's forecasts; block 10; range": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.0,
+      "score-driven with the model's announcement variance": 0.061,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.782,
+      "the model with an extreme-value tail": 0.782,
+      "CAViaR with the model's announcement variance": 0.95,
+      "the model": 1.0
+     }
+    },
+    "the table's forecasts; block 63; T-max": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.0,
+      "score-driven with the model's announcement variance": 0.078,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.625,
+      "the model with an extreme-value tail": 0.625,
+      "CAViaR with the model's announcement variance": 0.943,
+      "the model": 1.0
+     }
+    },
+    "the table's forecasts; block 63; range": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.0,
+      "score-driven with the model's announcement variance": 0.059,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.754,
+      "the model with an extreme-value tail": 0.754,
+      "CAViaR with the model's announcement variance": 0.943,
+      "the model": 1.0
+     }
+    },
+    "with the model with the day-after share; block 10; T-max": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "the model with the day-after share",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.001,
+      "score-driven with the model's announcement variance": 0.069,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.674,
+      "the model with an extreme-value tail": 0.674,
+      "CAViaR with the model's announcement variance": 0.969,
+      "the model": 0.969,
+      "the model with the day-after share": 1.0
+     }
+    },
+    "with the model with the day-after share; block 10; range": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "the model with the day-after share",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.001,
+      "score-driven with the model's announcement variance": 0.08,
+      "the model with an extreme-value tail": 0.833,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.833,
+      "the model": 0.833,
+      "CAViaR with the model's announcement variance": 0.858,
+      "the model with the day-after share": 1.0
+     }
+    },
+    "with the model with the day-after share; block 63; T-max": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "the model with the day-after share",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.001,
+      "score-driven with the model's announcement variance": 0.087,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.684,
+      "the model with an extreme-value tail": 0.684,
+      "CAViaR with the model's announcement variance": 0.963,
+      "the model": 0.963,
+      "the model with the day-after share": 1.0
+     }
+    },
+    "with the model with the day-after share; block 63; range": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "the model with the day-after share",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.0,
+      "score-driven with the model's announcement variance": 0.071,
+      "the model with an extreme-value tail": 0.84,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.84,
+      "the model": 0.84,
+      "CAViaR with the model's announcement variance": 0.862,
+      "the model with the day-after share": 1.0
+     }
+    }
+   }
+  },
+  "0.01": {
+   "all days": {
+    "dates": 2264,
+    "loss, percent below GARCH-t's (mean of daily means)": {
+     "GARCH-t": 0.0,
+     "CAViaR": 0.79,
+     "score-driven": -5.31,
+     "GARCH-EVT": 0.33,
+     "trees on the robust scale": 3.4,
+     "GARCH-t with two multiples per stock": 12.59,
+     "the firm-only case": 13.15,
+     "trees on the robust scale, calendar inputs": 14.71,
+     "the model": 13.36,
+     "CAViaR with the model's announcement variance": 13.48,
+     "score-driven with the model's announcement variance": 8.52,
+     "the model with an extreme-value tail": 13.83,
+     "trees on the robust scale with the model's announcement variance, calendar inputs": 15.59,
+     "the model with the day-after share": 13.44
+    },
+    "the table's forecasts; block 10; T-max": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "score-driven": 0.0,
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "the firm-only case": 0.0,
+      "the model": 0.003,
+      "CAViaR with the model's announcement variance": 0.023,
+      "the model with an extreme-value tail": 0.023,
+      "trees on the robust scale, calendar inputs": 0.023,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "the table's forecasts; block 10; range": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "score-driven": 0.0,
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the firm-only case": 0.0,
+      "the model": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the model with an extreme-value tail": 0.001,
+      "CAViaR with the model's announcement variance": 0.003,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "the table's forecasts; block 63; T-max": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "score-driven": 0.0,
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "the firm-only case": 0.0,
+      "the model": 0.004,
+      "CAViaR with the model's announcement variance": 0.02,
+      "the model with an extreme-value tail": 0.025,
+      "trees on the robust scale, calendar inputs": 0.025,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "the table's forecasts; block 63; range": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.001,
+      "the model": 0.002,
+      "CAViaR with the model's announcement variance": 0.011,
+      "the model with an extreme-value tail": 0.011,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "with the model with the day-after share; block 10; T-max": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "score-driven": 0.0,
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "the firm-only case": 0.0,
+      "the model": 0.003,
+      "the model with the day-after share": 0.007,
+      "CAViaR with the model's announcement variance": 0.023,
+      "the model with an extreme-value tail": 0.023,
+      "trees on the robust scale, calendar inputs": 0.023,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "with the model with the day-after share; block 10; range": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "score-driven": 0.0,
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the model": 0.0,
+      "the firm-only case": 0.0,
+      "the model with the day-after share": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the model with an extreme-value tail": 0.001,
+      "CAViaR with the model's announcement variance": 0.003,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "with the model with the day-after share; block 63; T-max": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "score-driven": 0.0,
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "the firm-only case": 0.0,
+      "the model": 0.003,
+      "the model with the day-after share": 0.005,
+      "CAViaR with the model's announcement variance": 0.02,
+      "the model with an extreme-value tail": 0.025,
+      "trees on the robust scale, calendar inputs": 0.025,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    },
+    "with the model with the day-after share; block 63; range": {
+     "in the 90% set": [
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "GARCH-t": 0.0,
+      "GARCH-EVT": 0.0,
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "the model": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the firm-only case": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the model with the day-after share": 0.002,
+      "CAViaR with the model's announcement variance": 0.011,
+      "the model with an extreme-value tail": 0.011,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 1.0
+     }
+    }
+   },
+   "reaction days": {
+    "dates": 2130,
+    "loss, percent below GARCH-t's (mean of daily means)": {
+     "GARCH-t": 0.0,
+     "CAViaR": -6.23,
+     "score-driven": -0.27,
+     "GARCH-EVT": -2.82,
+     "trees on the robust scale": -6.16,
+     "GARCH-t with two multiples per stock": 69.64,
+     "the firm-only case": 73.09,
+     "trees on the robust scale, calendar inputs": 69.65,
+     "the model": 75.29,
+     "CAViaR with the model's announcement variance": 74.99,
+     "score-driven with the model's announcement variance": 74.11,
+     "the model with an extreme-value tail": 75.16,
+     "trees on the robust scale with the model's announcement variance, calendar inputs": 75.15,
+     "the model with the day-after share": 75.29
+    },
+    "the table's forecasts; block 10; T-max": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.007,
+      "score-driven with the model's announcement variance": 0.007,
+      "CAViaR with the model's announcement variance": 0.34,
+      "the model with an extreme-value tail": 0.87,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.87,
+      "the model": 1.0
+     }
+    },
+    "the table's forecasts; block 10; range": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the firm-only case": 0.006,
+      "CAViaR with the model's announcement variance": 0.649,
+      "the model with an extreme-value tail": 0.754,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.775,
+      "the model": 1.0
+     }
+    },
+    "the table's forecasts; block 63; T-max": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "the firm-only case": 0.007,
+      "score-driven with the model's announcement variance": 0.007,
+      "CAViaR with the model's announcement variance": 0.474,
+      "the model with an extreme-value tail": 0.854,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.854,
+      "the model": 1.0
+     }
+    },
+    "the table's forecasts; block 63; range": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the firm-only case": 0.004,
+      "CAViaR with the model's announcement variance": 0.68,
+      "the model with an extreme-value tail": 0.78,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.78,
+      "the model": 1.0
+     }
+    },
+    "with the model with the day-after share; block 10; T-max": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "the model with the day-after share",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "score-driven with the model's announcement variance": 0.005,
+      "the firm-only case": 0.005,
+      "CAViaR with the model's announcement variance": 0.349,
+      "the model with an extreme-value tail": 0.722,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.786,
+      "the model with the day-after share": 0.959,
+      "the model": 1.0
+     }
+    },
+    "with the model with the day-after share; block 10; range": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "the model with the day-after share",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "trees on the robust scale": 0.0,
+      "score-driven": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the firm-only case": 0.008,
+      "CAViaR with the model's announcement variance": 0.748,
+      "the model with an extreme-value tail": 0.882,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.95,
+      "the model with the day-after share": 0.959,
+      "the model": 1.0
+     }
+    },
+    "with the model with the day-after share; block 63; T-max": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "the model with the day-after share",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "score-driven with the model's announcement variance": 0.004,
+      "the firm-only case": 0.004,
+      "CAViaR with the model's announcement variance": 0.474,
+      "the model with an extreme-value tail": 0.716,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.761,
+      "the model with the day-after share": 0.95,
+      "the model": 1.0
+     }
+    },
+    "with the model with the day-after share; block 63; range": {
+     "in the 90% set": [
+      "CAViaR with the model's announcement variance",
+      "the model",
+      "the model with an extreme-value tail",
+      "the model with the day-after share",
+      "trees on the robust scale with the model's announcement variance, calendar inputs"
+     ],
+     "p-values": {
+      "CAViaR": 0.0,
+      "score-driven": 0.0,
+      "trees on the robust scale": 0.0,
+      "GARCH-EVT": 0.0,
+      "GARCH-t": 0.0,
+      "GARCH-t with two multiples per stock": 0.0,
+      "trees on the robust scale, calendar inputs": 0.0,
+      "score-driven with the model's announcement variance": 0.0,
+      "the firm-only case": 0.005,
+      "CAViaR with the model's announcement variance": 0.776,
+      "the model with an extreme-value tail": 0.897,
+      "trees on the robust scale with the model's announcement variance, calendar inputs": 0.942,
+      "the model with the day-after share": 0.95,
+      "the model": 1.0
+     }
+    }
+   }
+  }
+ }
+}
