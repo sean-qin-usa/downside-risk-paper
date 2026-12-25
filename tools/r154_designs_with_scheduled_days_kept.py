@@ -49,6 +49,12 @@
 # return the losses and paths of code/paper/tail_recursions.c and that the forecasts are finite; it prints no
 # score. The full run stops if the left-out forecasts rebuilt here do not reproduce r128's gains. It passed
 # (2026-12-24).
+# ADDED AFTER THE RESULTS WERE SEEN (2026-12-25). All four predictions held, and CAViaR's lead over the model at
+# 2.5% has a statistic of 2.74, so by the rule above the paper's sentence is replaced. For the paper's table of
+# designs the script now also reports what the date adds to each design's own loss without the date (r119's
+# forecasts as published), for both treatments, and with R154_SAVE=1 it stores the kept-in forecasts
+# (r154rows.npz, not in the repository) for later comparisons. Nothing is fitted differently and the numbers
+# above are unchanged.
 # Usage: python tools/r154_designs_with_scheduled_days_kept.py
 #        (needs r116rows.npz, r119rows.npz and r127rows_wide.npz under data/panels/crsp_universe/, and gcc)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -160,8 +166,10 @@ if __name__ == "__main__":
                "against the model (positive: the design has the lower loss; percent of the model's loss)": {k: {lab: {"gain_pct": gain(k, MOD, te & c_), "DM": dm(L[MOD] - L[k], te & c_)} for lab, c_ in CELL} for k in Kk[2:]}}
         okz = te & np.all([(V[k] < 0) & (E[k] < 0) for k in E], axis=0); F = {k: fz0(y, np.minimum(V[k], -1e-9), np.minimum(E[k], -1e-9), a) for k in E}
         row["fz0"] = {"mean_loss": {k: R(F[k][okz].mean(), 4) for k in E}, "DM the model against the score-driven design (positive: the model has the lower loss)": {k: dm(F[k] - F[MOD], okz) for k in list(E)[1:]}, "DM kept in against left out (positive: kept in has the lower loss)": dm(F["score-driven" + LO] - F["score-driven" + KI], okz)}
+        own = {"CAViaR": pin(y, D["cav_%d" % li].astype(float)[:Mr], a), "score-driven": pin(y, D["gv_%d" % li].astype(float)[:Mr], a)}; row["the date, percent of the design's own loss without the date (added after the results)"] = {d_ + t_: {"gain_pct": R(100 * (own[d_] - L[d_ + t_])[te].sum() / own[d_][te].sum()), "DM": dm(own[d_] - L[d_ + t_], te)} for d_ in own for t_ in (LO, KI)}
         OUT[str(a)] = row; lg("%s%%: %s" % (100 * a, json.dumps(row) if not MAXN else "forecasts finite, scores computed (not printed in the code test)"))
         if not MAXN:
             ref = RES("r128")[str(a)]["gain_over_garch_t_pct"]
             for d_ in ("CAViaR", "score-driven"): assert abs(row["gain_over_garch_t_pct"][d_ + LO]["all days"] - ref[d_ + " with the announcement variance of r127"]["all days"]) < 0.011, "the left-out forecast does not reproduce r128"
+    if os.environ.get("R154_SAVE") and not MAXN: np.savez(DP("r154rows.npz"), **{k: cat(k).astype(np.float32) for k in ("cavk_0", "cavk_1", "gvk_0", "gvk_1", "gek_0", "gek_1")}); lg("stored the kept-in forecasts")
     if not MAXN: json.dump(OUT, open(os.path.join(OUTD, "universe.json"), "w"), indent=1); lg("wrote the result file")

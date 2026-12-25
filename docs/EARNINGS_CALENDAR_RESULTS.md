@@ -5596,3 +5596,63 @@ two and a half are differences across stocks that pooled rates do not show. That
 day after was repaired in Section 52, where the share rejected fell from 10.5% to 7.3% and from 9.1% to 6.3%. For
 GARCH-t the comparison runs the other way: at its pooled rates the test would reject for 95% of stocks and it
 rejects for 87%, so the failure is not equally large in every stock.
+
+## 72. The two published daily designs with the announcement days kept in their recursions (`tools/r154_designs_with_scheduled_days_kept.py`)
+
+Sections 37, 41 and 46 gave the asymmetric CAViaR and the one-factor score-driven model the date in one way: the
+reaction day and the day after were left out of the estimation loss and did not drive the recursion. The model's
+own daily clock keeps the two days in, with the squared return divided by the day's variance multiple, and that
+treatment was worth 0.11 points of GARCH-t's loss to the model (Section 38), so the two designs may have been
+handicapped against it. Here each is estimated again per stock and level with the two days kept in: the forecast
+on a scheduled day is the recursion's state times the day's multiplier, the return that drives the recursion is
+the return divided by it, and the design's own loss is taken over every day before 2016. The multipliers are
+those of Section 46 (the model's announcement variance on the design's implied variance on the reaction day, the
+design's own multiplier of 1.4 on the day after), so nothing else differs, and the forecasts of Section 46 are
+rebuilt and reproduce it. Four predictions (V1 to V4) were committed before the run.
+
+| 1,830 stocks, 2016 to 2024, 2.5% / 1% | CAViaR, days left out (Section 46) | CAViaR, days kept in | Score-driven, days left out | Score-driven, days kept in | The model |
+|---|---|---|---|---|---|
+| Gain over GARCH-t | 9.01% / 13.16% | 9.22% / 13.51% | 6.39% / 8.35% | 6.45% / 8.52% | 8.42% / 13.36% |
+| The date, percent of the design's own loss without it (DM) | 7.53 (13.4) / 12.45 (12.85) | 7.74 (13.73) / 12.80 (13.3) | 8.01 (14.68) / 12.94 (15.17) | 8.07 (14.68) / 13.10 (15.05) | |
+| Breached on reaction days | 2.98% / 1.32% | 2.99% / 1.31% | 3.08% / 1.19% | 3.07% / 1.18% | 2.54% / 1.00% |
+| Breached on days after | 3.44% / 1.65% | 3.30% / 1.51% | 3.26% / 1.30% | 3.16% / 1.31% | 3.46% / 1.53% |
+| Breached on ordinary days | 2.73% / 1.24% | 2.71% / 1.23% | 2.66% / 1.10% | 2.66% / 1.10% | 2.54% / 1.05% |
+| Against the model, all days, percent of its loss (DM) | +0.65 (1.96) / -0.23 (-0.39) | +0.87 (2.74) / +0.17 (0.21) | -2.22 (-2.96) / -5.78 (-4.95) | -2.15 (-2.89) / -5.58 (-4.90) | |
+| Against the model, reaction days | -0.25 (-0.04) / -1.27 (-1.76) | -0.26 (-0.06) / -0.34 (-1.09) | -0.87 (-2.02) / -4.61 (-4.38) | -0.89 (-2.07) / -4.49 (-4.57) | |
+| Against the model, days after | +0.09 (0.84) / -1.35 (-0.39) | +1.69 (3.41) / +1.22 (0.79) | -1.99 (-1.50) / -5.86 (-0.89) | -1.32 (-0.73) / -5.51 (-1.62) | |
+| Against the model, ordinary days | +0.70 (2.05) / -0.15 (-0.27) | +0.91 (2.74) / +0.18 (0.21) | -2.29 (-2.95) / -5.83 (-4.82) | -2.23 (-2.89) / -5.63 (-4.79) | |
+
+| Kept in against left out, points of GARCH-t's loss (DM); positive: kept in has the lower loss | CAViaR, 2.5% | CAViaR, 1% | Score-driven, 2.5% | Score-driven, 1% |
+|---|---|---|---|---|
+| All days | 0.208 (7.08) | 0.350 (6.66) | 0.058 (2.46) | 0.169 (2.00) |
+| Reaction days | -0.000 (-0.28) | 0.037 (1.40) | -0.001 (-0.20) | 0.005 (-0.12) |
+| Days after | 0.031 (2.15) | 0.046 (1.51) | 0.013 (2.47) | 0.006 (-0.76) |
+| Ordinary days | 0.178 (6.38) | 0.267 (6.04) | 0.046 (1.91) | 0.158 (1.99) |
+
+In the joint loss for VaR and ES the score-driven design with the days kept in is still behind the model
+(Diebold-Mariano statistics of 4.53 and 5.36, against 4.63 and 5.26 with the days left out), and kept in is
+better than left out by statistics of 3.57 and 2.07. No CAViaR state reached zero and the score-driven factor
+never reached its guard.
+
+| | Prediction | Outcome |
+|---|---|---|
+| V1 | Keeping the days in lowers each design's loss by between -0.05 and +0.25 points of GARCH-t's loss at 2.5% and between -0.10 and +0.35 at 1% | Holds (0.208 and 0.058; 0.350, at the top of the range, and 0.169) |
+| V2 | Kept in, each design is breached on 2.7% to 3.4% of reaction days at 2.5%, and at 1% within 0.3 points of its rate with the days left out | Holds (2.99%, 3.07%; 1.31% against 1.32%, 1.18% against 1.19%) |
+| V3 | CAViaR kept in against the model over all days: 0.4% to 1.1% lower loss at 2.5% with a statistic between 1.3 and 3.3; within 0.6% at 1% with a statistic below 2 in absolute value; on reaction days at 2.5% a statistic below 2 | Holds (0.87%, 2.74; 0.17%, 0.21; -0.06) |
+| V4 | The score-driven design stays behind the model by 1.5% to 2.6% at 2.5% and 5.0% to 6.4% at 1%, statistics beyond -2 | Holds (2.15%, -2.89; 5.58%, -4.90) |
+
+**Reading.** How the two scheduled days enter a rival's recursion matters about as much as it did for the model:
+a fifth to a third of a point of GARCH-t's loss for CAViaR and less for the score-driven design, nearly all of it
+on ordinary days and none on the reaction day, where the forecast is the carried state times the same multiplier
+either way. The comparison of Section 46 therefore understated CAViaR slightly, and by the rule written before
+the run one sentence of the paper changes: with the days kept in, CAViaR with the model's announcement variance
+has a lower loss than the model at 2.5% (0.87% of the model's loss, statistic 2.74), where Section 46 had the two
+level at the edge of significance (0.65%, 1.96). At 1% they cannot be told apart (0.17%, 0.21), and on reaction
+days they are level at both. The lead is on ordinary days and on the day after, and it is the lead an asymmetric
+recursion has over a symmetric one, which Section 67 found for a GJR-GARCH as well. What the section says about
+the announcement variance is unchanged: both designs are breached on 3.0% to 3.1% of reaction days with it
+whichever way the days are treated, and the score-driven design stays behind the model. The two designs built on
+five-minute realized variance (Section 53) were not estimated again with the days kept in; the sizes here, 0.06
+to 0.35 points, are the guide to what that would change.
+The model confidence set of Section 63, which had these two designs with the days left out, is computed again with
+the kept-in forecasts in Section 73.
