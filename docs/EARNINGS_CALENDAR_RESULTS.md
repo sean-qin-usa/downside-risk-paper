@@ -6056,6 +6056,11 @@ those days):
 | The model with a leverage term | 0.27 (2.82) | 0.18 (5.27) | 0.00 (0.91) | 0.09 (1.25) |
 | The model with a leverage term and an extreme-value tail | 0.06 (0.49) | 0.11 (3.48) | 0.00 (0.49) | -0.05 (-1.33) |
 
+The points are sums over the days of a group; each statistic is computed on the group's mean difference date by
+date, so it weights dates equally and not days. Where a group's days are bunched on a few dates, as the days after a
+market-wide shock are, the two can differ in sign (the result file has such cells, for example the days after any
+shock over all nine years); no claim here rests on a cell where they do.
+
 In 2020 the model with a leverage term is 0.32 points ahead of CAViaR: 0.38 ahead on days after a market-wide
 shock, 0.07 ahead after a firm-specific one and 0.13 behind on other days; none of these has a statistic above
 1.2 in absolute value, since it is one year. Over the nine years CAViaR is 0.11 points ahead on days after a
