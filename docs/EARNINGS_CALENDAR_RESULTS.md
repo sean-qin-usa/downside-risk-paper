@@ -5886,7 +5886,8 @@ the nine years, and 0.50 of its 0.80 points lie outside 2020 (statistic 4.6). An
 leverage term and CAViaR at 2.5% is 2020 against the rest: 0.32 points ahead in 2020 and 0.27 points behind in the
 other eight years, with a statistic of -2.8. So a leverage term accounts for a little under half of CAViaR's lead
 over the model at 2.5% in ordinary years (0.23 of 0.50) and for more than all of it in 2020; at 1% the two are
-level outside 2020 as well. What the other half is, this run does not say.
+level outside 2020 as well. What the other half is, this run does not say. (Section 79 does: the tail and the response to
+large firm-specific shocks.)
 
 This section reports a variant. The paper's model is the one of Section 45, and whether it should carry the
 leverage term is a choice about the paper and not a result of this run.
@@ -6020,3 +6021,79 @@ the announcement clock estimated on the kept-in clocks has the same numbers as o
 model re-estimated on the same stocks both designs stay behind by amounts that cannot be told from zero, as
 before. By the rule written before the run the lower panel of the paper's table of designs stands with the days
 left out, and the paper says in a sentence that keeping them in changes its entries by less than 0.1 points.
+
+## 79. The rest of CAViaR's lead in ordinary years: the tail and the response to large shocks (`tools/r159_rest_of_caviars_lead.py`)
+
+Section 76 ended on a remainder. Outside 2020 CAViaR with the model's announcement variance is 0.50 points of
+GARCH-t's loss ahead of the model at 2.5%; a leverage term accounts for 0.23 of that, and the other 0.27 was not
+explained. This run tests two explanations taken from earlier results of this note. The tail: CAViaR fits the
+quantile directly and the model takes it from a Student-t, and an extreme-value tail fitted to each stock's
+surprises before 2016 had already helped the symmetric model on ordinary days (Section 43). The response to a
+large shock: CAViaR's recursion is linear in the absolute return and a GARCH's is quadratic, and the first
+results of this project were that after a large firm-specific shock most of the variance a GARCH adds is not
+there in the returns that follow, while after a market-wide shock it is (`docs/SHOCK_RESPONSE_RESULTS.md` and
+Sections 1 to 5 here). A shock day for a
+stock is a day on which its return standardized by the model with a leverage term exceeds 3 in absolute value; a
+day is after a shock if one of the stock's previous ten trading days was one; a shock is market-wide if at least
+10% of the stocks have one on that date (24 dates from 2016 to 2024, seven of them in 2020) and firm-specific
+otherwise. 8.1% of scored days are after a firm-specific shock and 2.0% after a market-wide one (5.7% in 2020,
+1.6% in other years). The model with a leverage term is estimated again and reproduces Section 76's stored
+forecasts. Five predictions (Q1 to Q5) were committed before the run.
+
+| 2016 to 2024 | Gain over GARCH-t, 2.5% / 1% | Breach, all days | After a firm-specific shock | After a market-wide shock | Other days |
+|---|---|---|---|---|---|
+| The model | 8.42% / 13.36% | 2.56% / 1.06% | | | |
+| The model with a leverage term | 9.26% / 14.51% | 2.49% / 1.03% | 2.23% / 0.94% | 3.35% / 1.63% | 2.49% / 1.02% |
+| The same with an extreme-value tail | 9.46% / 14.97% | 2.61% / 1.09% | 2.33% / 0.99% | 3.41% / 1.67% | 2.62% / 1.09% |
+| CAViaR with the announcement variance, days kept in | 9.22% / 13.51% | 2.72% / 1.24% | 2.99% / 1.48% | 4.50% / 2.49% | 2.66% / 1.19% |
+
+CAViaR's lead at 2.5% outside 2020, in points of GARCH-t's loss over all nine years (Diebold-Mariano statistic on
+those days):
+
+| CAViaR ahead of | All days | After a firm-specific shock | After a market-wide shock | Other days |
+|---|---|---|---|---|
+| The model | 0.50 (4.57) | 0.24 (6.54) | 0.06 (4.15) | 0.19 (2.35) |
+| The model with a leverage term | 0.27 (2.82) | 0.18 (5.27) | 0.00 (0.91) | 0.09 (1.25) |
+| The model with a leverage term and an extreme-value tail | 0.06 (0.49) | 0.11 (3.48) | 0.00 (0.49) | -0.05 (-1.33) |
+
+In 2020 the model with a leverage term is 0.32 points ahead of CAViaR: 0.38 ahead on days after a market-wide
+shock, 0.07 ahead after a firm-specific one and 0.13 behind on other days; none of these has a statistic above
+1.2 in absolute value, since it is one year. Over the nine years CAViaR is 0.11 points ahead on days after a
+firm-specific shock (statistic 3.42) and 0.38 behind on days after a market-wide one (-0.94). At 1% outside 2020
+the model with a leverage term and the extreme-value tail is 0.58 points ahead of CAViaR (statistic 5.4).
+
+| | Prediction | Outcome |
+|---|---|---|
+| Q1 | The extreme-value tail lowers the loss of the model with a leverage term by 0.08 to 0.30 points at 2.5% and 0.25 to 0.70 at 1%, statistics above 2; under 0.02 points on reaction days | Holds (0.20, 2.3; 0.46, 3.5; 0.002 and 0.004) |
+| Q2 | With that tail the gap to CAViaR outside 2020 falls from 0.27 points to between -0.05 and 0.20 | Holds (0.06, statistic 0.5) |
+| Q3 | Days after a shock are 8% to 20% of scored days; outside 2020 at least half of CAViaR's 0.27 over the model with a leverage term is on them, statistic above 2; on other days CAViaR's lead over the model with a leverage term and the tail is under 0.08 points | Holds (10.1%; 0.18 of 0.27, statistic 5.6; -0.05) |
+| Q4 | In 2020 the model with a leverage term is ahead of CAViaR on days after a shock, with at least half of its 0.32 there | Holds in size (0.44 ahead there and 0.13 behind on other days); with one year the statistic is 0.15 in absolute value and says nothing |
+| Q5 | Over the nine years CAViaR is ahead after a firm-specific shock (statistic above 2) and the model with a leverage term ahead or level after a market-wide one | Holds (0.11, 3.42; the model 0.38 ahead, statistic 0.94) |
+
+**Reading.** The rest of CAViaR's lead in ordinary years is two things, and neither is the announcement clock.
+Of the 0.50 points by which CAViaR leads the model at 2.5% outside 2020, the leverage term is 0.23, the tail is
+0.22 and 0.06 is left, with a statistic of 0.5. The tail's part is earned entirely outside 2020 (statistic 5.8
+there; nothing in 2020) and is the same size on the symmetric clock (0.21): a Student-t fitted by likelihood to
+the whole distribution does not put the 2.5% quantile quite where the data do, and a quantile fitted to the tail,
+by CAViaR or by a generalized Pareto distribution, does better. With both changes the parametric model is level
+with CAViaR at 2.5% in ordinary years and ahead of it at 1% in ordinary years by 0.58 points.
+
+What is left after the tail is not spread evenly. After a firm-specific shock CAViaR stays ahead, by 0.11 points
+with a statistic of 3.5, and on days that follow no shock it is 0.05 behind. The breach rates say why. In the ten
+days after a large firm-specific return the VaR of the model with a leverage term is breached on 2.23% of days at
+the 2.5% level: it is too wide, because a GARCH carries a large squared return into its variance for weeks.
+CAViaR, whose recursion is linear in the absolute return, is breached on 2.99% of those days. After a market-wide
+shock the positions are reversed in size: the model with a leverage term is breached on 3.35% of days and CAViaR
+on 4.50%, and in 2020, which holds seven of the 24 market-wide dates, the model's lead over CAViaR is on those days (0.38
+of a net 0.32). This is the result the project began with, that a GARCH over-reacts to a firm-specific shock
+and is right to react to a market-wide one, seen here in a comparison of two forecasts that both carry the
+announcement variance. It also accounts for the pattern by year in Section 76: CAViaR's recursion is the better
+one in years of firm-specific shocks and the worse one in a year of market-wide shocks.
+
+What the paper can now say about its model's daily clock is specific: it lacks a leverage term, its quantile is
+tied to a Student-t, and it over-reacts to large firm-specific returns; the first two are worth 0.2 points each
+in ordinary years, the third about 0.1, and all three are on ordinary days. None of them changes the
+announcement clock or the calibration of the announcement day (the tail moves the loss on reaction days by under
+0.01 points). The model with a leverage term and an extreme-value tail gains 9.46% and 14.97% over GARCH-t,
+against 9.22% and 13.51% for CAViaR and 10.02% and 15.59% for the trees of Section 57, which are built on a scale
+that discounts large shocks.

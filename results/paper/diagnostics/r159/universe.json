@@ -1,0 +1,623 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (Q1-Q5)",
+ "definitions": {
+  "shock": "absolute standardized return under the model with a leverage term above 3",
+  "after a shock": "a shock on one of the stock's previous 10 trading days",
+  "market-wide shock": "a shock on a date when at least 10% of the stocks have one"
+ },
+ "share of scored days, pct": {
+  "after a firm-specific shock": 8.06,
+  "after a market-wide shock": 2.04,
+  "after a market-wide shock, 2020": 5.71,
+  "after a market-wide shock, other years": 1.58,
+  "after a firm-specific shock, 2020": 8.31,
+  "after a firm-specific shock, other years": 8.02
+ },
+ "dates with a market-wide shock, 2016-2024": 24,
+ "of them in 2020": 7,
+ "median tail index: the model with a leverage term, the model": [
+  0.056,
+  0.062
+ ],
+ "level 2.5%": {
+  "gain over GARCH-t, pct of its loss": {
+   "the model": 8.42,
+   "the model with an extreme-value tail": 8.62,
+   "the model with a leverage term": 9.26,
+   "the model with a leverage term and an extreme-value tail": 9.46,
+   "CAViaR with the model's announcement variance, scheduled days kept in": 9.22
+  },
+  "breach, pct, all days / ordinary days / reaction days": {
+   "GARCH-t": [
+    2.46,
+    2.11,
+    22.27
+   ],
+   "the model": [
+    2.56,
+    2.54,
+    2.54
+   ],
+   "the model with an extreme-value tail": [
+    2.66,
+    2.64,
+    2.67
+   ],
+   "the model with a leverage term": [
+    2.49,
+    2.48,
+    2.57
+   ],
+   "the model with a leverage term and an extreme-value tail": [
+    2.61,
+    2.59,
+    2.71
+   ],
+   "CAViaR with the model's announcement variance, scheduled days kept in": [
+    2.72,
+    2.71,
+    2.99
+   ]
+  },
+  "the extreme-value tail on the model with a leverage term: points (Diebold-Mariano)": {
+   "all years": [
+    0.198,
+    2.34
+   ],
+   "2020": [
+    -0.019,
+    -0.25
+   ],
+   "other years": [
+    0.217,
+    5.83
+   ]
+  },
+  "the same tail on the model": {
+   "all years": [
+    0.2,
+    2.61
+   ],
+   "2020": [
+    -0.005,
+    -0.06
+   ],
+   "other years": [
+    0.205,
+    5.57
+   ]
+  },
+  "the extreme-value tail on the model with a leverage term, reaction days": [
+   -0.002,
+   -0.9
+  ],
+  "CAViaR ahead of the model with a leverage term: points (Diebold-Mariano)": {
+   "all years": {
+    "all days": [
+     -0.043,
+     -0.11
+    ],
+    "after a firm-specific shock": [
+     0.113,
+     3.42
+    ],
+    "after a market-wide shock": [
+     -0.375,
+     -0.94
+    ],
+    "after any shock": [
+     -0.262,
+     2.91
+    ],
+    "other days": [
+     0.22,
+     -0.11
+    ]
+   },
+   "2020": {
+    "all days": [
+     -0.316,
+     -0.54
+    ],
+    "after a firm-specific shock": [
+     -0.067,
+     0.15
+    ],
+    "after a market-wide shock": [
+     -0.376,
+     -1.17
+    ],
+    "after any shock": [
+     -0.443,
+     -0.15
+    ],
+    "other days": [
+     0.127,
+     -0.32
+    ]
+   },
+   "other years": {
+    "all days": [
+     0.273,
+     2.82
+    ],
+    "after a firm-specific shock": [
+     0.179,
+     5.27
+    ],
+    "after a market-wide shock": [
+     0.001,
+     0.91
+    ],
+    "after any shock": [
+     0.181,
+     5.55
+    ],
+    "other days": [
+     0.092,
+     1.25
+    ]
+   }
+  },
+  "CAViaR ahead of the model with a leverage term and an extreme-value tail: points (Diebold-Mariano)": {
+   "all years": {
+    "all days": [
+     -0.241,
+     -0.51
+    ],
+    "after a firm-specific shock": [
+     0.041,
+     2.16
+    ],
+    "after a market-wide shock": [
+     -0.36,
+     -1.0
+    ],
+    "after any shock": [
+     -0.319,
+     1.79
+    ],
+    "other days": [
+     0.079,
+     -0.44
+    ]
+   },
+   "2020": {
+    "all days": [
+     -0.296,
+     -0.58
+    ],
+    "after a firm-specific shock": [
+     -0.069,
+     -0.13
+    ],
+    "after a market-wide shock": [
+     -0.357,
+     -1.19
+    ],
+    "after any shock": [
+     -0.426,
+     -0.4
+    ],
+    "other days": [
+     0.129,
+     -0.22
+    ]
+   },
+   "other years": {
+    "all days": [
+     0.056,
+     0.49
+    ],
+    "after a firm-specific shock": [
+     0.11,
+     3.48
+    ],
+    "after a market-wide shock": [
+     -0.003,
+     0.49
+    ],
+    "after any shock": [
+     0.106,
+     3.8
+    ],
+    "other days": [
+     -0.051,
+     -1.33
+    ]
+   }
+  },
+  "CAViaR ahead of the model: points (Diebold-Mariano)": {
+   "all years": {
+    "all days": [
+     0.8,
+     2.74
+    ],
+    "after a firm-specific shock": [
+     0.262,
+     5.75
+    ],
+    "after a market-wide shock": [
+     -0.046,
+     1.47
+    ],
+    "after any shock": [
+     0.216,
+     6.31
+    ],
+    "other days": [
+     0.584,
+     2.82
+    ]
+   },
+   "2020": {
+    "all days": [
+     0.302,
+     1.17
+    ],
+    "after a firm-specific shock": [
+     0.017,
+     1.91
+    ],
+    "after a market-wide shock": [
+     -0.109,
+     0.3
+    ],
+    "after any shock": [
+     -0.092,
+     2.11
+    ],
+    "other days": [
+     0.394,
+     2.23
+    ]
+   },
+   "other years": {
+    "all days": [
+     0.498,
+     4.57
+    ],
+    "after a firm-specific shock": [
+     0.244,
+     6.54
+    ],
+    "after a market-wide shock": [
+     0.064,
+     4.15
+    ],
+    "after any shock": [
+     0.308,
+     7.1
+    ],
+    "other days": [
+     0.19,
+     2.35
+    ]
+   }
+  },
+  "breach of each forecast by group of days, pct": {
+   "the model with a leverage term": {
+    "all days": 2.49,
+    "after a firm-specific shock": 2.23,
+    "after a market-wide shock": 3.35,
+    "after any shock": 2.46,
+    "other days": 2.49
+   },
+   "the model with a leverage term and an extreme-value tail": {
+    "all days": 2.61,
+    "after a firm-specific shock": 2.33,
+    "after a market-wide shock": 3.41,
+    "after any shock": 2.55,
+    "other days": 2.62
+   },
+   "CAViaR with the model's announcement variance, scheduled days kept in": {
+    "all days": 2.72,
+    "after a firm-specific shock": 2.99,
+    "after a market-wide shock": 4.5,
+    "after any shock": 3.3,
+    "other days": 2.66
+   }
+  }
+ },
+ "level 1%": {
+  "gain over GARCH-t, pct of its loss": {
+   "the model": 13.36,
+   "the model with an extreme-value tail": 13.83,
+   "the model with a leverage term": 14.51,
+   "the model with a leverage term and an extreme-value tail": 14.97,
+   "CAViaR with the model's announcement variance, scheduled days kept in": 13.51
+  },
+  "breach, pct, all days / ordinary days / reaction days": {
+   "GARCH-t": [
+    1.05,
+    0.78,
+    17.03
+   ],
+   "the model": [
+    1.06,
+    1.05,
+    1.0
+   ],
+   "the model with an extreme-value tail": [
+    1.11,
+    1.11,
+    1.09
+   ],
+   "the model with a leverage term": [
+    1.03,
+    1.02,
+    1.02
+   ],
+   "the model with a leverage term and an extreme-value tail": [
+    1.09,
+    1.08,
+    1.11
+   ],
+   "CAViaR with the model's announcement variance, scheduled days kept in": [
+    1.24,
+    1.23,
+    1.31
+   ]
+  },
+  "the extreme-value tail on the model with a leverage term: points (Diebold-Mariano)": {
+   "all years": [
+    0.455,
+    3.5
+   ],
+   "2020": [
+    -0.026,
+    -0.2
+   ],
+   "other years": [
+    0.48,
+    10.7
+   ]
+  },
+  "the same tail on the model": {
+   "all years": [
+    0.471,
+    3.22
+   ],
+   "2020": [
+    -0.031,
+    -0.21
+   ],
+   "other years": [
+    0.502,
+    10.26
+   ]
+  },
+  "the extreme-value tail on the model with a leverage term, reaction days": [
+   0.004,
+   -0.81
+  ],
+  "CAViaR ahead of the model with a leverage term: points (Diebold-Mariano)": {
+   "all years": {
+    "all days": [
+     -1.007,
+     -0.93
+    ],
+    "after a firm-specific shock": [
+     -0.121,
+     0.42
+    ],
+    "after a market-wide shock": [
+     -0.68,
+     -0.97
+    ],
+    "after any shock": [
+     -0.8,
+     0.47
+    ],
+    "other days": [
+     -0.207,
+     -0.99
+    ]
+   },
+   "2020": {
+    "all days": [
+     -0.905,
+     -0.82
+    ],
+    "after a firm-specific shock": [
+     -0.208,
+     -0.76
+    ],
+    "after a market-wide shock": [
+     -0.691,
+     -1.19
+    ],
+    "after any shock": [
+     -0.899,
+     -0.7
+    ],
+    "other days": [
+     -0.006,
+     -0.71
+    ]
+   },
+   "other years": {
+    "all days": [
+     -0.102,
+     -0.96
+    ],
+    "after a firm-specific shock": [
+     0.087,
+     2.33
+    ],
+    "after a market-wide shock": [
+     0.011,
+     1.23
+    ],
+    "after any shock": [
+     0.099,
+     2.5
+    ],
+    "other days": [
+     -0.201,
+     -2.14
+    ]
+   }
+  },
+  "CAViaR ahead of the model with a leverage term and an extreme-value tail: points (Diebold-Mariano)": {
+   "all years": {
+    "all days": [
+     -1.462,
+     -1.49
+    ],
+    "after a firm-specific shock": [
+     -0.242,
+     -0.88
+    ],
+    "after a market-wide shock": [
+     -0.658,
+     -1.02
+    ],
+    "after any shock": [
+     -0.9,
+     -0.7
+    ],
+    "other days": [
+     -0.562,
+     -1.67
+    ]
+   },
+   "2020": {
+    "all days": [
+     -0.88,
+     -0.89
+    ],
+    "after a firm-specific shock": [
+     -0.217,
+     -1.05
+    ],
+    "after a market-wide shock": [
+     -0.661,
+     -1.2
+    ],
+    "after any shock": [
+     -0.878,
+     -0.94
+    ],
+    "other days": [
+     -0.001,
+     -0.72
+    ]
+   },
+   "other years": {
+    "all days": [
+     -0.582,
+     -5.36
+    ],
+    "after a firm-specific shock": [
+     -0.025,
+     0.06
+    ],
+    "after a market-wide shock": [
+     0.003,
+     0.66
+    ],
+    "after any shock": [
+     -0.022,
+     0.31
+    ],
+    "other days": [
+     -0.561,
+     -7.09
+    ]
+   }
+  },
+  "CAViaR ahead of the model: points (Diebold-Mariano)": {
+   "all years": {
+    "all days": [
+     0.151,
+     0.21
+    ],
+    "after a firm-specific shock": [
+     0.117,
+     2.62
+    ],
+    "after a market-wide shock": [
+     -0.254,
+     0.18
+    ],
+    "after any shock": [
+     -0.137,
+     3.14
+    ],
+    "other days": [
+     0.288,
+     0.27
+    ]
+   },
+   "2020": {
+    "all days": [
+     0.002,
+     0.01
+    ],
+    "after a firm-specific shock": [
+     -0.077,
+     0.4
+    ],
+    "after a market-wide shock": [
+     -0.323,
+     -0.42
+    ],
+    "after any shock": [
+     -0.4,
+     0.75
+    ],
+    "other days": [
+     0.401,
+     0.7
+    ]
+   },
+   "other years": {
+    "all days": [
+     0.15,
+     0.72
+    ],
+    "after a firm-specific shock": [
+     0.194,
+     3.98
+    ],
+    "after a market-wide shock": [
+     0.069,
+     3.48
+    ],
+    "after any shock": [
+     0.263,
+     4.21
+    ],
+    "other days": [
+     -0.114,
+     -1.12
+    ]
+   }
+  },
+  "breach of each forecast by group of days, pct": {
+   "the model with a leverage term": {
+    "all days": 1.03,
+    "after a firm-specific shock": 0.94,
+    "after a market-wide shock": 1.63,
+    "after any shock": 1.08,
+    "other days": 1.02
+   },
+   "the model with a leverage term and an extreme-value tail": {
+    "all days": 1.09,
+    "after a firm-specific shock": 0.99,
+    "after a market-wide shock": 1.67,
+    "after any shock": 1.13,
+    "other days": 1.09
+   },
+   "CAViaR with the model's announcement variance, scheduled days kept in": {
+    "all days": 1.24,
+    "after a firm-specific shock": 1.48,
+    "after a market-wide shock": 2.49,
+    "after any shock": 1.68,
+    "other days": 1.19
+   }
+  }
+ }
+}
