@@ -5778,3 +5778,87 @@ itself estimated. Under normality its standard error is roughly the ratio times 
 squared correlation) over 159, which is about 0.06 for theta, 0.09 for kappa_1, 0.05 for gamma and about 0.01 for
 the firm's recursion and lambda. So kappa_1's ratio is some two standard errors above 1.3, and theta's 1.38 cannot be told from 1.4. The
 draws themselves were not stored, so this is the approximation and not a resampled figure.
+
+## 76. The model with a leverage term in its daily clock (`tools/r157_model_with_a_leverage_term.py`)
+
+Two earlier results say the model's daily clock, a symmetric GARCH-t, is not the best one: a GJR-GARCH with a
+skewed t handed the model's variance multiples is ahead of the model (Section 67), and so is the asymmetric CAViaR
+with the model's announcement variance at 2.5% (Section 72). Neither says what the model itself would be on an
+asymmetric clock. Here the model is estimated again by the paper's own routine, pass by pass, with one more number
+per stock: the leverage term of Glosten, Jagannathan and Runkle in the ordinary variance,
+`h[t+1] = omega + (alpha + delta 1{e[t] < 0}) e[t]^2 / s[t] + beta h[t]`, with the day's variance multiple `s[t]`
+as in the model's clock and Student-t innovations as before. Run first with the leverage term fixed at zero, the
+routine reproduces the paper's estimates (3.100, 0.1131, 0.8760, 0.4705, 0.00420, 1.804) and the model's stored
+variances (99th percentile of the relative difference 0.4%). Six predictions (H1 to H6) were committed before the
+run.
+
+| Estimated on 2005 to 2015 | The model | With a leverage term |
+|---|---|---|
+| theta | 3.10 | 3.26 |
+| phi, rho | 0.113, 0.876 | 0.112, 0.877 |
+| phi + rho | 0.989 | 0.989 |
+| gamma | 0.471 | 0.473 |
+| lambda (half-life in announcements) | 0.0042 (165) | 0.0038 (181) |
+| kappa_1 | 1.80 | 1.82 |
+| Median daily clock: alpha, leverage term, beta, nu | 0.072, 0, 0.918, 5.69 | 0.030, 0.076, 0.922, 5.89 |
+| Stocks with a positive leverage term | | 98.9% |
+| Log-likelihood of the daily clocks, all days before 2016 | -10,114,405 | -10,095,572 |
+
+| 2016 to 2024 | Gain over GARCH-t, 2.5% (DM) | 1% (DM) | Breach on reaction days, 2.5% / 1% | Ordinary days |
+|---|---|---|---|---|
+| The model | 8.42% (14.9) | 13.36% (14.8) | 2.54% / 1.00% | 2.54% / 1.05% |
+| The model with a leverage term | 9.26% (12.5) | 14.51% (13.6) | 2.57% / 1.02% | 2.48% / 1.02% |
+| The firm-only case with a leverage term | 9.09% (12.4) | 14.30% (13.5) | 3.66% / 1.68% | 2.47% / 1.02% |
+| GJR with a skewed t and the model's multiples (Section 67, fitted again) | 9.42% (13.4) | 14.82% (14.5) | 2.66% / 1.08% | 2.57% / 1.06% |
+| CAViaR with the model's announcement variance, days kept in (Section 72) | 9.22% (15.7) | 13.51% (12.5) | 2.99% / 1.31% | 2.71% / 1.23% |
+| Trees with the model's announcement variance (Section 57) | 10.02% (17.4) | 15.59% (17.1) | | |
+
+| The model with a leverage term against | All days, 2.5%: points of GARCH-t's loss (DM) | All days, 1% | Reaction days, 2.5% / 1% | Ordinary days, 2.5% / 1% |
+|---|---|---|---|---|
+| The model | +0.84 (1.93) | +1.16 (1.77) | +0.003 / +0.005 | +0.82 (1.92) / +1.14 (1.77) |
+| CAViaR with the announcement variance, days kept in | +0.04 (0.11) | +1.01 (0.93) | +0.014 / +0.019 | +0.04 (0.10) / +1.00 (0.93) |
+| GJR with a skewed t and the model's multiples | -0.16 (-2.38) | -0.31 (-3.13) | +0.004 / -0.005 | -0.17 (-2.59) / -0.31 (-3.22) |
+| Trees with the announcement variance | -0.76 (-1.61) | -1.07 (-1.70) | -0.012 / -0.041 | -0.70 (-1.56) / -0.98 (-1.63) |
+| The firm-only case with a leverage term | +0.17 (5.42) | +0.22 (4.79) | +0.15 (3.76) / +0.20 (3.58) | +0.02 / +0.02 |
+
+Positive: the model with a leverage term has the lower loss. In the joint loss for VaR and ES it is ahead of the
+model with statistics of 1.84 and 1.58, and its shortfall ratios are 0.98 on reaction days at both levels and 1.01
+and 1.03 on ordinary days.
+
+| | Prediction | Outcome |
+|---|---|---|
+| H1 | The leverage term is positive for more than 95% of stocks, median 0.05 to 0.10; median alpha 0.02 to 0.045 | Holds (98.9%, 0.076, 0.030) |
+| H2 | On the clocks with a leverage term: gamma 0.40 to 0.54, phi + rho 0.975 to 0.995, lambda 0.0025 to 0.0065, kappa_1 1.72 to 1.88, theta 2.3 to 4.2 | Holds (0.473, 0.989, 0.0038, 1.82, 3.26) |
+| H3 | Breached on 2.3% to 2.9% of reaction days at 2.5% and 0.85% to 1.2% at 1% | Holds (2.57%, 1.02%) |
+| H4 | Ahead of the model by 0.7 to 1.3 points at 2.5% and 0.9 to 1.8 at 1%, statistics above 2; all but 0.05 points on ordinary days; within 0.3 and 0.6 points of Section 67's forecast | **Fails in part**: the sizes hold (0.84 and 1.16; 0.82 and 1.14 on ordinary days; 0.16 and 0.31 from Section 67's), the statistics are 1.93 and 1.77 |
+| H5 | Not behind CAViaR at either level (statistic above -1); at 2.5% between -0.3 and +0.5 points with a statistic under 2 in absolute value; at 1% ahead by 0.5 to 1.7 points with a statistic of 1.0 to 3.5; under 0.05 points apart on reaction days | Holds but for one number: +0.04 (0.11) at 2.5%; +1.01 at 1% with a statistic of 0.93, **just under** the 1.0 predicted; 0.014 and 0.019 on reaction days |
+| H6 | Behind the trees by 0.3 to 1.0 points at 2.5% and 0.2 to 1.2 at 1% | Holds (0.76, 1.07) |
+
+**Reading.** The announcement clock does not depend on the daily clock under it. With a leverage term in every
+stock's ordinary variance, which nearly every stock wants (the median clock puts 0.030 on a squared return and a
+further 0.076 on a negative one), the six numbers of the announcement clock move by far less than their sampling
+error (Section 75): the exponent on the daily clock is 0.473 against 0.471, the persistence of the firm's level
+0.989 against 0.989, and the VaR is breached on 2.57% and 1.02% of reaction days against 2.54% and 1.00%. The
+common level is worth as much on this clock as on the paper's: against the firm-only case on the same clocks the
+loss is lower by 0.17 and 0.22 points (statistics of 5.4 and 4.8; 0.17 and 0.21 for the paper's model), nearly all
+of it on reaction days, where the firm-only case is breached on 3.66% and 1.68%.
+
+What the leverage term adds is added on other days. The loss falls by 0.84 and 1.16 points of GARCH-t's loss,
+all but 0.02 of it on ordinary days, and the breach rate on ordinary days moves from 2.54% to 2.48%. The size is
+what was predicted and its precision is not: the statistics are 1.93 and 1.77 where we predicted above 2, because
+the gain from a leverage term is concentrated in a few stretches of the nine years and the daily differences are
+far more variable than those of any other comparison in this note. Most of what Section 67's forecast gained was
+the leverage term and not the skewed distribution, which adds 0.16 and 0.31 points (statistics of 2.4 and 3.1), a
+smaller amount measured more precisely.
+
+On CAViaR the outcome is the one written down beforehand as the reading that would let the paper say so. The
+model with a leverage term is level with CAViaR given the same announcement variance at 2.5% (0.04 points,
+statistic 0.11) and a point ahead at 1% with a statistic of 0.93, so not distinguishable there either; on reaction
+days the two are within 0.02 points. CAViaR's lead of Section 72 over the paper's model is therefore the lead of
+an asymmetric recursion over a symmetric one and not of modelling the quantile directly, and CAViaR is breached on
+2.99% and 1.31% of reaction days where the model with a leverage term is breached on 2.57% and 1.02%. The trees
+with the announcement variance remain ahead by 0.76 and 1.07 points, with statistics of 1.6 and 1.7 where their
+lead over the paper's model had statistics of 6.7 and 7.1; the confidence set with this forecast among the
+candidates is a further run of `r145`, whose predictions (Y1 to Y4) were committed with this script's.
+This section reports a variant. The paper's model is the one of Section 45, and whether it should carry the
+leverage term is a choice about the paper and not a result of this run.

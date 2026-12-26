@@ -1,0 +1,392 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; estimated before 2016, scored 2016-2024",
+ "predictions_written_before_run": "see the script header (H1-H6)",
+ "stock-days scored": 3701370,
+ "the routine with the leverage term fixed at zero (must reproduce the paper)": {
+  "theta": 3.1,
+  "phi": 0.1131,
+  "rho": 0.876,
+  "phi + rho": 0.9891,
+  "gamma": 0.4705,
+  "lambda": 0.0042,
+  "half-life of the level in announcements": 165.0,
+  "kappa_1": 1.804,
+  "firm-only case: theta, phi, rho, kappa_1": [
+   4.47,
+   0.1307,
+   0.8468,
+   1.796
+  ],
+  "median daily clock": {
+   "alpha": 0.072,
+   "delta": 0.0,
+   "beta": 0.918,
+   "nu": 5.687
+  },
+  "log-likelihood of the daily clocks' last pass, all rows before 2016": -10114405.0
+ },
+ "the model with a leverage term": {
+  "theta": 3.258,
+  "phi": 0.1124,
+  "rho": 0.8766,
+  "phi + rho": 0.9891,
+  "gamma": 0.4727,
+  "lambda": 0.00383,
+  "half-life of the level in announcements": 181.0,
+  "kappa_1": 1.823,
+  "firm-only case: theta, phi, rho, kappa_1": [
+   4.457,
+   0.1331,
+   0.8434,
+   1.817
+  ],
+  "median daily clock": {
+   "alpha": 0.03,
+   "delta": 0.076,
+   "beta": 0.922,
+   "nu": 5.889
+  },
+  "log-likelihood of the daily clocks' last pass, all rows before 2016": -10095572.0,
+  "leverage term positive, pct of stocks": 98.9
+ },
+ "level 2.5%": {
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "the model": [
+    8.42,
+    14.89
+   ],
+   "the model with a leverage term": [
+    9.26,
+    12.45
+   ],
+   "the firm-only case with a leverage term": [
+    9.09,
+    12.35
+   ],
+   "GJR with a skewed t and the model's multiples (r150)": [
+    9.42,
+    13.35
+   ],
+   "CAViaR with the model's announcement variance, scheduled days kept in (r154)": [
+    9.22,
+    15.72
+   ],
+   "trees on the robust scale with the model's announcement variance, calendar inputs": [
+    10.02,
+    17.41
+   ]
+  },
+  "the model with a leverage term ahead of, points of GARCH-t's loss (Diebold-Mariano), by type of day": {
+   "the model": {
+    "all days": [
+     0.842,
+     1.93
+    ],
+    "reaction days": [
+     0.003,
+     0.82
+    ],
+    "day after": [
+     0.017,
+     2.11
+    ],
+    "ordinary days": [
+     0.822,
+     1.92
+    ]
+   },
+   "GJR with a skewed t and the model's multiples (r150)": {
+    "all days": [
+     -0.164,
+     -2.38
+    ],
+    "reaction days": [
+     0.004,
+     0.78
+    ],
+    "day after": [
+     0.004,
+     0.44
+    ],
+    "ordinary days": [
+     -0.171,
+     -2.59
+    ]
+   },
+   "CAViaR with the model's announcement variance, scheduled days kept in (r154)": {
+    "all days": [
+     0.043,
+     0.11
+    ],
+    "reaction days": [
+     0.014,
+     0.51
+    ],
+    "day after": [
+     -0.016,
+     -2.48
+    ],
+    "ordinary days": [
+     0.044,
+     0.1
+    ]
+   },
+   "trees on the robust scale with the model's announcement variance, calendar inputs": {
+    "all days": [
+     -0.764,
+     -1.61
+    ],
+    "reaction days": [
+     -0.012,
+     0.95
+    ],
+    "day after": [
+     -0.048,
+     -1.58
+    ],
+    "ordinary days": [
+     -0.704,
+     -1.56
+    ]
+   },
+   "the firm-only case with a leverage term": {
+    "all days": [
+     0.17,
+     5.42
+    ],
+    "reaction days": [
+     0.153,
+     3.76
+    ],
+    "day after": [
+     0.001,
+     1.12
+    ],
+    "ordinary days": [
+     0.016,
+     1.74
+    ]
+   }
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "ordinary days": 2.11
+   },
+   "the model": {
+    "all days": 2.56,
+    "reaction days": 2.54,
+    "day after": 3.46,
+    "ordinary days": 2.54
+   },
+   "the model with a leverage term": {
+    "all days": 2.49,
+    "reaction days": 2.57,
+    "day after": 3.38,
+    "ordinary days": 2.48
+   },
+   "the firm-only case with a leverage term": {
+    "all days": 2.5,
+    "reaction days": 3.66,
+    "day after": 3.34,
+    "ordinary days": 2.47
+   },
+   "GJR with a skewed t and the model's multiples (r150)": {
+    "all days": 2.58,
+    "reaction days": 2.66,
+    "day after": 3.59,
+    "ordinary days": 2.57
+   },
+   "CAViaR with the model's announcement variance, scheduled days kept in (r154)": {
+    "all days": 2.72,
+    "reaction days": 2.99,
+    "day after": 3.3,
+    "ordinary days": 2.71
+   }
+  },
+  "joint loss for VaR and ES (FZ0): mean, the model and the model with a leverage term; Diebold-Mariano (positive: the leverage term has the lower loss); rows used": [
+   1.738,
+   1.7294,
+   1.84,
+   3701370
+  ],
+  "shortfall ratio (mean loss beyond the VaR over the mean forecast shortfall), the model with a leverage term": {
+   "all days": 1.006,
+   "reaction days": 0.976,
+   "day after": 1.004,
+   "ordinary days": 1.008
+  }
+ },
+ "level 1%": {
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "the model": [
+    13.36,
+    14.75
+   ],
+   "the model with a leverage term": [
+    14.51,
+    13.6
+   ],
+   "the firm-only case with a leverage term": [
+    14.3,
+    13.52
+   ],
+   "GJR with a skewed t and the model's multiples (r150)": [
+    14.82,
+    14.51
+   ],
+   "CAViaR with the model's announcement variance, scheduled days kept in (r154)": [
+    13.51,
+    12.52
+   ],
+   "trees on the robust scale with the model's announcement variance, calendar inputs": [
+    15.59,
+    17.05
+   ]
+  },
+  "the model with a leverage term ahead of, points of GARCH-t's loss (Diebold-Mariano), by type of day": {
+   "the model": {
+    "all days": [
+     1.159,
+     1.77
+    ],
+    "reaction days": [
+     0.005,
+     1.39
+    ],
+    "day after": [
+     0.014,
+     1.49
+    ],
+    "ordinary days": [
+     1.14,
+     1.77
+    ]
+   },
+   "GJR with a skewed t and the model's multiples (r150)": {
+    "all days": [
+     -0.309,
+     -3.13
+    ],
+    "reaction days": [
+     -0.005,
+     0.76
+    ],
+    "day after": [
+     0.002,
+     0.17
+    ],
+    "ordinary days": [
+     -0.306,
+     -3.22
+    ]
+   },
+   "CAViaR with the model's announcement variance, scheduled days kept in (r154)": {
+    "all days": [
+     1.007,
+     0.93
+    ],
+    "reaction days": [
+     0.019,
+     1.44
+    ],
+    "day after": [
+     -0.008,
+     -0.06
+    ],
+    "ordinary days": [
+     0.997,
+     0.93
+    ]
+   },
+   "trees on the robust scale with the model's announcement variance, calendar inputs": {
+    "all days": [
+     -1.071,
+     -1.7
+    ],
+    "reaction days": [
+     -0.041,
+     0.55
+    ],
+    "day after": [
+     -0.047,
+     -0.67
+    ],
+    "ordinary days": [
+     -0.982,
+     -1.63
+    ]
+   },
+   "the firm-only case with a leverage term": {
+    "all days": [
+     0.217,
+     4.79
+    ],
+    "reaction days": [
+     0.197,
+     3.58
+    ],
+    "day after": [
+     0.002,
+     1.55
+    ],
+    "ordinary days": [
+     0.018,
+     1.44
+    ]
+   }
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "ordinary days": 0.78
+   },
+   "the model": {
+    "all days": 1.06,
+    "reaction days": 1.0,
+    "day after": 1.53,
+    "ordinary days": 1.05
+   },
+   "the model with a leverage term": {
+    "all days": 1.03,
+    "reaction days": 1.02,
+    "day after": 1.48,
+    "ordinary days": 1.02
+   },
+   "the firm-only case with a leverage term": {
+    "all days": 1.04,
+    "reaction days": 1.68,
+    "day after": 1.45,
+    "ordinary days": 1.02
+   },
+   "GJR with a skewed t and the model's multiples (r150)": {
+    "all days": 1.07,
+    "reaction days": 1.08,
+    "day after": 1.55,
+    "ordinary days": 1.06
+   },
+   "CAViaR with the model's announcement variance, scheduled days kept in (r154)": {
+    "all days": 1.24,
+    "reaction days": 1.31,
+    "day after": 1.51,
+    "ordinary days": 1.23
+   }
+  },
+  "joint loss for VaR and ES (FZ0): mean, the model and the model with a leverage term; Diebold-Mariano (positive: the leverage term has the lower loss); rows used": [
+   1.9844,
+   1.9737,
+   1.58,
+   3701370
+  ],
+  "shortfall ratio (mean loss beyond the VaR over the mean forecast shortfall), the model with a leverage term": {
+   "all days": 1.023,
+   "reaction days": 0.978,
+   "day after": 0.992,
+   "ordinary days": 1.026
+  }
+ }
+}
