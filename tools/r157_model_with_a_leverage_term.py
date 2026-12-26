@@ -63,6 +63,12 @@
 # stocks the five numbers and kappa_1 are 4.85, 0.127, 0.862, 0.397, 0.0096 and 1.54 with the leverage term and
 # 4.83, 0.129, 0.858, 0.387, 0.0093 and 1.52 with it at zero; the median alpha and leverage term are 0.033 and
 # 0.074, and the leverage term is positive for all 40. No forecast was scored.
+# ADDED AFTER THE RESULTS WERE SEEN (2026-12-25; no predictions). The leverage term's gain over the model had the
+# predicted size and Diebold-Mariano statistics of 1.93 and 1.77, below the 2 predicted, which says the daily
+# differences are unusually variable. `python tools/r157_model_with_a_leverage_term.py years` reads the stored
+# forecasts and reports, by calendar year, the share of three differences in loss over 2016 to 2024: the model
+# with a leverage term against the model, CAViaR with the announcement variance (r154) against the model, and the
+# model with a leverage term against CAViaR; and the first two again without 2020. Written to by_year.json.
 # Usage: python tools/r157_model_with_a_leverage_term.py
 #        (needs r116rows, r127rows_wide, r154rows and r140q under data/panels/crsp_universe/, and gcc)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -113,7 +119,18 @@ def routine(D, Clock, lev, SYM, pool):   # the paper's passes; SYM: the symmetri
     C = stage(D, JB, kB, lev, xs("C"), pool); CC = Clock(C["h"], C["mu"], C["nu"]); pD, _ = CC.fit(False, False, pB[:3]); JD, _, _ = CC.rows(pD); kD = CC.kappa1(); vD = np.where(r0, C["h"] + JD, np.where(r1, kD * C["h"], C["h"])); p3, _ = CC.fit(True, True, pD[:3]); J3, _, _ = CC.rows(p3)
     S = stage(D, J3, kD, lev, xs("S"), pool); C5 = Clock(S["h"], S["mu"], S["nu"]); p5, _ = C5.fit(True, True, p3[:3]); J5, _, md = C5.rows(p5); k5 = C5.kappa1(); v5 = np.where(r0, S["h"] + J5, np.where(r1, k5 * S["h"], S["h"]))
     return dict(mu=S["mu"], nu=S["nu"], h=S["h"], v=v5, p5=p5, k5=k5, pD=pD, kD=kD, firm=(C["mu"], vD, C["nu"]), med=S["med"], pos=S["pos"], ll_clock=S["ll"], X={"A": A["X"], "C": C["X"], "S": S["X"]})
+def years():
+    Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); W = np.load(os.path.join(UD, "r127rows_wide.npz")); K4 = np.load(os.path.join(UD, "r154rows.npz")); K7 = np.load(os.path.join(UD, "r157rows.npz")); dd, te = Z["d"], Z["te"]; y, sig, mu, nu = (Z[k].astype(float) for k in ("y", "sig", "mu", "nu")); v7, mu7, nu7 = (W[k].astype(float) for k in ("v", "mu", "nu")); dm = T.dmf(dd); yr = dd.astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
+    OUT = {"note": "added after the results of the main run were seen; no predictions. Loss differences 2016-2024 by calendar year, from the stored forecasts", "pairs": ["the model with a leverage term ahead of the model", "CAViaR with the model's announcement variance (kept in) ahead of the model", "the model with a leverage term ahead of CAViaR"]}
+    for li, a in enumerate(AL):
+        L0 = M.pin(y, mu + sig * M.tq(a, nu), a); LM = M.pin(y, mu7 + np.sqrt(v7) * M.tq(a, nu7), a); LL = M.pin(y, K7["lev_%d" % li].astype(float), a); LC = M.pin(y, K4["cavk_%d" % li].astype(float), a); tot = L0[te].sum(); o = {}
+        for lab, d in ((OUT["pairs"][0], LM - LL), (OUT["pairs"][1], LM - LC), (OUT["pairs"][2], LC - LL)):
+            by = {int(k): R(100 * d[te & (yr == k)].sum() / tot, 3) for k in range(2016, 2025)}; x = te & (yr != 2020)
+            o[lab] = {"points of GARCH-t's loss (Diebold-Mariano)": [R(100 * d[te].sum() / tot, 3), dm(d, te)], "by year, points": by, "share of the total in 2020, pct": R(100 * by[2020] / (100 * d[te].sum() / tot), 1), "without 2020: points of GARCH-t's loss over all years (Diebold-Mariano on the other years)": [R(100 * d[x].sum() / tot, 3), dm(d, x)], "without 2020: percent of GARCH-t's loss in those years": R(100 * d[x].sum() / L0[x].sum(), 3)}
+        o["share of GARCH-t's loss that falls in 2020, pct"] = R(100 * L0[te & (yr == 2020)].sum() / tot, 1); OUT["level %g%%" % (100 * a)] = o; lg("%g%%: %s" % (100 * a, json.dumps(o)))
+    json.dump(OUT, open(os.path.join(OUTD, "by_year.json"), "w"), indent=1); lg("wrote by_year.json")
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "years": years(); sys.exit(0)
     ALIB = C7._lib(); Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); W = np.load(os.path.join(UD, "r127rows_wide.npz")); nid, dd, typ, te = Z["nid"], Z["d"], Z["typ"], Z["te"]; y, sig, mu, nu = (Z[k].astype(float) for k in ("y", "sig", "mu", "nu")); v7, mu7, nu7, h7 = (W[k].astype(float) for k in ("v", "mu", "nu", "h")); keep = np.ones(len(y), bool)
     if MAXN: keep = nid < MAXN; nid, dd, typ, te, y, sig, mu, nu, v7, mu7, nu7, h7 = (x[keep] for x in (nid, dd, typ, te, y, sig, mu, nu, v7, mu7, nu7, h7))
     nid = nid.astype(np.int64); typ = np.ascontiguousarray(typ.astype(np.int8)); y = np.ascontiguousarray(y); cut = np.r_[0, np.flatnonzero(np.diff(nid)) + 1, len(nid)]; D = (y, typ, te, nid, cut); r0 = typ == 0; r1 = typ == 1; ro = typ == 2; dm = T.dmf(dd)

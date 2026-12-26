@@ -92,6 +92,16 @@
 # term cannot be told from the best forecast of the table at that level, and the paper's sentence that its own
 # quantile is outside the all-days set applies to the symmetric clock and not to the announcement variance. If it
 # is out at both levels, the trees' lead is more than the leverage term.
+# ADDED AFTER THE RUN WITH R145_LEV=1 WAS SEEN (2026-12-25; no predictions). With the model with a leverage term
+# among the candidates the two statistics disagree over all days: the range statistic leaves the trees with the
+# announcement variance alone, as before, and the T-max statistic keeps three more forecasts, among them CAViaR
+# with the announcement variance and the trees with the date as an input only, which every earlier run had put
+# out. The T-max statistic measures each forecast against the average of those still in the set, so one forecast
+# whose loss is variable widens every comparison. To show whether that is what happened, the run with R145_LEV=1
+# now also reports, for the all-days losses: the pairwise statistic of each forecast against the trees with the
+# announcement variance (daily means, Newey-West with ten lags), and each forecast's statistic against the average
+# of a set of three (those trees, the trees with the date as an input only, CAViaR with the announcement variance)
+# and of the same set with the model with a leverage term added. Nothing else in the run changes (same seed).
 # Usage: python tools/r145_model_confidence_set.py
 #        (needs r116rows, r119rows, r122rows, r127rows_wide, r134rows, r118rows_rv5 and r140q under
 #         data/panels/crsp_universe/; the last is written by R140_SAVE_Q=1 python tools/r140_flexible_models_on_the_universe.py)
@@ -142,6 +152,12 @@ if __name__ == "__main__":
         L = {k: L[k] for k in (G0, "CAViaR", "score-driven", "GARCH-EVT", TB, SA, FO, TC, MD, "CAViaR" + WV, "score-driven" + WV, EV, TJ, DA)}
         if LEV: del L[DA]; L[LV] = M.pin(y, K7["lev_%d" % li].astype(float), a)[te]; L[SK] = M.pin(y, K7["sk_%d" % li].astype(float), a)[te]
         U[str(a)] = sets(L, ddt, CELL, SK if LEV else DA); lg("universe, %s%%: %s" % (100 * a, json.dumps(U[str(a)])))
+        if LEV:   # added after the run was seen: why the two statistics disagree
+            Sd = pd.DataFrame(L).groupby(ddt).mean(); CW = "CAViaR" + WV
+            def tst(x): x = np.asarray(x, float); m_ = x.mean(); x = x - m_; v = np.mean(x * x) + sum(2 * (1 - k / 11) * np.mean(x[k:] * x[:-k]) for k in range(1, 11)); return R(m_ / np.sqrt(max(v / len(x), 1e-18)), 2)
+            dev = lambda cols: {c: tst(Sd[c] - Sd[cols].mean(axis=1)) for c in cols}
+            U[str(a)]["all days, added after the run"] = {"pairwise statistic against the trees with the model's announcement variance (positive: the trees have the lower loss)": {c: tst(Sd[c] - Sd[TJ]) for c in (TC, CW, MD, EV, LV, SK)}, "standard deviation of the daily difference from those trees, percent of GARCH-t's mean daily loss": {c: R(100 * (Sd[c] - Sd[TJ]).std() / Sd[G0].mean(), 2) for c in (TC, CW, MD, EV, LV, SK)},
+                                                     "statistic against the average of the set: three forecasts": dev([TJ, TC, CW]), "statistic against the average of the set: the three and the model with a leverage term": dev([TJ, TC, CW, LV])}; lg("added: %s" % json.dumps(U[str(a)]["all days, added after the run"]))
     OUT["1,830 stocks"] = U
     if LEV:
         OUT["predictions_written_before_run"] = "see the script header (Y1-Y4); CAViaR and the score-driven design with the announcement variance are r154's kept-in forecasts; the model with a leverage term and the GJR forecast are r157's"

@@ -5846,19 +5846,177 @@ of it on reaction days, where the firm-only case is breached on 3.66% and 1.68%.
 What the leverage term adds is added on other days. The loss falls by 0.84 and 1.16 points of GARCH-t's loss,
 all but 0.02 of it on ordinary days, and the breach rate on ordinary days moves from 2.54% to 2.48%. The size is
 what was predicted and its precision is not: the statistics are 1.93 and 1.77 where we predicted above 2, because
-the gain from a leverage term is concentrated in a few stretches of the nine years and the daily differences are
-far more variable than those of any other comparison in this note. Most of what Section 67's forecast gained was
+the gain from a leverage term is concentrated in one year (the breakdown by year below), which makes the daily
+differences variable. Most of what Section 67's forecast gained was
 the leverage term and not the skewed distribution, which adds 0.16 and 0.31 points (statistics of 2.4 and 3.1), a
 smaller amount measured more precisely.
 
-On CAViaR the outcome is the one written down beforehand as the reading that would let the paper say so. The
-model with a leverage term is level with CAViaR given the same announcement variance at 2.5% (0.04 points,
-statistic 0.11) and a point ahead at 1% with a statistic of 0.93, so not distinguishable there either; on reaction
-days the two are within 0.02 points. CAViaR's lead of Section 72 over the paper's model is therefore the lead of
-an asymmetric recursion over a symmetric one and not of modelling the quantile directly, and CAViaR is breached on
-2.99% and 1.31% of reaction days where the model with a leverage term is breached on 2.57% and 1.02%. The trees
-with the announcement variance remain ahead by 0.76 and 1.07 points, with statistics of 1.6 and 1.7 where their
-lead over the paper's model had statistics of 6.7 and 7.1; the confidence set with this forecast among the
-candidates is a further run of `r145`, whose predictions (Y1 to Y4) were committed with this script's.
+On CAViaR the prediction held and the reading written beforehand was too strong. *(This paragraph was corrected
+on 25 December, the day it was written, after the breakdown by year below. Its first version said that CAViaR's
+lead of Section 72 over the paper's model "is therefore the lead of an asymmetric recursion over a symmetric one
+and not of modelling the quantile directly". The breakdown supports that for 2020 and for the 1% level, and not
+for the other eight years at 2.5%.)* Over the nine years the model with a leverage term is level with CAViaR
+given the same announcement variance at 2.5% (0.04 points, statistic 0.11) and a point ahead at 1% with a
+statistic of 0.93, so not distinguishable there either; on reaction days the two are within 0.02 points, and
+CAViaR is breached on 2.99% and 1.31% of reaction days where the model with a leverage term is breached on 2.57%
+and 1.02%. The trees with the announcement variance remain ahead by 0.76 and 1.07 points, with statistics of 1.6
+and 1.7 where their lead over the paper's model had statistics of 6.7 and 7.1; the confidence set with this
+forecast among the candidates is Section 77.
+
+**By year (added after the results were seen; `python tools/r157_model_with_a_leverage_term.py years`,
+`by_year.json`; no predictions).** Differences in loss in points of GARCH-t's loss over all nine years; 2020 holds
+17.9% and 17.4% of that loss.
+
+| 2.5% | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | All | Without 2020 (DM) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| The model with a leverage term ahead of the model | 0.04 | -0.01 | 0.06 | 0.04 | 0.62 | 0.01 | 0.02 | 0.09 | -0.02 | 0.84 | 0.23 (2.51) |
+| CAViaR with the announcement variance ahead of the model | 0.12 | 0.07 | 0.11 | 0.11 | 0.30 | 0.05 | -0.04 | 0.07 | 0.01 | 0.80 | 0.50 (4.57) |
+| The model with a leverage term ahead of CAViaR | -0.07 | -0.08 | -0.06 | -0.07 | 0.32 | -0.04 | 0.06 | 0.02 | -0.02 | 0.04 | -0.27 (-2.82) |
+
+| 1% | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | All | Without 2020 (DM) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| The model with a leverage term ahead of the model | 0.02 | 0.01 | 0.05 | 0.05 | 0.91 | 0.01 | 0.00 | 0.12 | -0.02 | 1.16 | 0.25 (2.43) |
+| CAViaR with the announcement variance ahead of the model | 0.11 | 0.09 | 0.02 | 0.05 | 0.00 | -0.02 | -0.14 | 0.07 | -0.02 | 0.15 | 0.15 (0.72) |
+| The model with a leverage term ahead of CAViaR | -0.09 | -0.07 | 0.03 | 0.00 | 0.91 | 0.04 | 0.14 | 0.05 | 0.00 | 1.01 | 0.10 (0.96) |
+
+Three things follow. The leverage term's gain is mostly one year: 73% and 78% of it is in 2020, which is why its
+statistics over the nine years are below 2 although the gain in the other eight years, 0.23 and 0.25 points, has
+statistics of 2.5 and 2.4. CAViaR's lead over the model at 2.5% is not of that kind: it is positive in eight of
+the nine years, and 0.50 of its 0.80 points lie outside 2020 (statistic 4.6). And the tie between the model with a
+leverage term and CAViaR at 2.5% is 2020 against the rest: 0.32 points ahead in 2020 and 0.27 points behind in the
+other eight years, with a statistic of -2.8. So a leverage term accounts for a little under half of CAViaR's lead
+over the model at 2.5% in ordinary years (0.23 of 0.50) and for more than all of it in 2020; at 1% the two are
+level outside 2020 as well. What the other half is, this run does not say.
+
 This section reports a variant. The paper's model is the one of Section 45, and whether it should carry the
 leverage term is a choice about the paper and not a result of this run.
+
+## 77. The model confidence set with the model with a leverage term (`tools/r145_model_confidence_set.py`, third run)
+
+The sets of Section 73 computed again with the forecast of Section 76 among the table's candidates, and a second
+set that adds Section 67's GJR-GARCH with a skewed t and the model's multiples (the model with the day-after share
+is left out; every other candidate, the bootstrap and the seed as before; `universe_leverage.json`). Four
+predictions (Y1 to Y4) were committed before Section 76's script was run.
+
+Over all days, p-values (a forecast is in the 90% set at 0.10 or above):
+
+| All days | T-max, block 10 | T-max, block 63 | Range, block 10 | Range, block 63 |
+|---|---|---|---|---|
+| **2.5%** | | | | |
+| Trees with the model's announcement variance | 1 | 1 | 1 | 1 |
+| The model with a leverage term | 0.261 | 0.344 | 0.086 | 0.046 |
+| CAViaR with the model's announcement variance | 0.261 | 0.344 | 0.001 | 0.007 |
+| Trees with the date as an input only | 0.261 | 0.344 | 0.000 | 0.000 |
+| The model with an extreme-value tail | 0.006 | 0.042 | 0.000 | 0.007 |
+| The model | 0.003 | 0.006 | 0.000 | 0.001 |
+| **1%** | | | | |
+| Trees with the model's announcement variance | 1 | 1 | 1 | 1 |
+| The model with a leverage term | 0.356 | 0.276 | 0.073 | 0.036 |
+| Trees with the date as an input only | 0.356 | 0.276 | 0.000 | 0.000 |
+| The model with an extreme-value tail | 0.056 | 0.120 | 0.001 | 0.022 |
+| CAViaR with the model's announcement variance | 0.060 | 0.068 | 0.004 | 0.017 |
+| The model | 0.001 | 0.006 | 0.000 | 0.002 |
+
+Every forecast not listed has a p-value of at most 0.003. With Section 67's GJR forecast added it is in the set in
+the two T-max variants at both levels (0.411, 0.437; 0.277, 0.215) and in one range variant at each level (0.117
+and 0.063; 0.126 and 0.066); the T-max sets otherwise keep their members.
+
+On reaction days the model with a leverage term has the lowest loss of all candidates and a p-value of 1 in every
+variant at both levels. The four earlier members stay in (the model 0.36 to 0.86, the model with an extreme-value
+tail 0.53 to 0.75, CAViaR 0.30 to 0.86, the trees with the announcement variance 0.56 to 0.76), and the
+score-driven design stays out (0.06 to 0.09 at 2.5%, at most 0.004 at 1%), as do the firm-only case, the
+two-multiple GARCH-t and the trees with the date as an input only (at most 0.007).
+
+| | Prediction | Outcome |
+|---|---|---|
+| Y1 | Over all days the model with a leverage term has a p-value above the model's and above CAViaR's in every variant at both levels | Above the model's everywhere. Above CAViaR's in six of the eight; **equal** to it in the two T-max variants at 2.5% (both leave the set together, at 0.261 and 0.344) |
+| Y2 | Over all days at 1% it is in the 90% set in at least three of the four variants; at 2.5% its p-value is between 0.02 and 0.30, with no call on which side of 0.10 | **Fails**: in the set in two of the four at 1% (the T-max variants; 0.073 and 0.036 with the range statistic). At 2.5% three of the four p-values are in the range and one is 0.344 |
+| Y3 | On reaction days it is in the set at both levels in every variant, the four earlier members stay in, and the score-driven design stays out at 1% | Holds |
+| Y4 | Adding Section 67's forecast moves no other forecast across 0.10 over all days at 1%, and it is in the set there in at least three of the four variants | Holds (no forecast changes sides; in the set in three of the four, out at 0.066 with the range statistic and block 63) |
+
+**Reading.** Whether the model with a leverage term is in the all-days set depends on the statistic. With the
+T-max statistic it is in at both levels; with the range statistic it is out at both, at p-values of 0.04 to
+0.09. The pairwise numbers say the same thing in plainer terms: the trees with the announcement variance are
+ahead of it by 0.76 and 1.07 points of GARCH-t's loss with statistics of 1.61 and 1.70, where they are ahead of
+the paper's model with statistics of 6.7 and 7.1. So a parametric model with the announcement variance and a
+leverage term is not clearly separated from the best forecast of the table, and not clearly level with it either,
+and the sentence that the paper's own quantile is outside the all-days set is about the symmetric clock.
+
+The T-max sets of this run should not be read past that. They also keep CAViaR with the announcement variance at
+2.5% and the trees with the date as an input only at both levels, which every earlier run had put out with
+p-values of at most 0.025, and nothing about those two forecasts has changed. The diagnostic added after
+the run shows why. Pair by pair the trees with the announcement variance beat the trees with the date as an input
+only with statistics of 8.9 and 5.6 and CAViaR with 4.9 and 3.9, whatever else is in the set. The T-max statistic
+measures each forecast against the average of those still in the set, and the daily loss of the model with a
+leverage term differs from the trees' with a standard deviation of 13.8% and 19.2% of GARCH-t's mean daily loss,
+against 2.3% and 4.9% for the trees with the date as an input only (three quarters of its advantage over the
+model falls in 2020, Section 76). With it in the set the average is that much more variable: at 2.5% the statistic
+of the trees with the date as an input only against the set's average falls from 3.17 in a set of three to 0.91
+in the set of four, and CAViaR's from 2.98 to 1.26. One variable candidate takes the power out of the statistic
+for every other. The range statistic compares pairs and is not affected, and its sets are the ones of Section 73
+with the trees alone. The paper's statement that every forecast in the all-days set carries the model's
+announcement variance therefore holds in the range sets of this run and in every set of the earlier runs, and
+fails in the T-max sets of this run for one forecast, the trees with the date as an input only, which the trees
+with the announcement variance beat pairwise with a statistic of 8.9; the paper has to say so where it reports
+this forecast.
+
+## 78. Realized GARCH and HAR with the announcement days kept in their recursions (`tools/r158_realized_designs_with_scheduled_days_kept.py`)
+
+Section 72 gave the two daily designs the treatment the model's own clock has: the reaction day and the day after
+stay in the recursion and in the fit, scaled by the day's multiple. The two designs driven by five-minute realized
+variance were still compared in the form of Sections 36 and 53, with the two days left out of both. Here they are
+estimated again with the days kept in. A realized measure covers trading hours and the return runs close to
+close, so the measure's multiple on a scheduled day is not the return's: each stock gets two more numbers, the
+log multiples `d0` and `d1` of its measure on a reaction day and on the day after, estimated with its other
+parameters (for Realized GARCH inside the joint likelihood, for HAR as the coefficients of two indicators in its
+regression, iterated to a fixed point), and the adjusted measure drives the recursion. The return's variance on a
+scheduled day is the announcement clock's, estimated on the design's left-out clock and handed over, and the
+announcement clock is then estimated once more on the kept-in clock, as the paper's routine does for the model.
+With every day treated as ordinary the kept-in Realized GARCH reproduces Section 36's fit, and the left-out forms
+and the model on this sample reproduce Section 53. 1,413 stocks, 45,542 reaction days from 2016 to 2024. Five
+predictions (R1 to R5) were committed before the run.
+
+| | Realized GARCH | HAR |
+|---|---|---|
+| Median multiple of the measure: reaction day, day after | 3.4, 1.39 (`d0` 1.23, `d1` 0.33) | 3.4, 1.43 (1.23, 0.36) |
+| Stocks with `d0` above zero | 100% | 100% |
+| Announcement clock on the kept-in clock (left out): gamma | 0.459 (0.454) | 0.493 (0.489) |
+| phi + rho | 0.994 (0.994) | 0.993 (0.993) |
+| lambda | 0.0037 (0.0036) | 0.0039 (0.0039) |
+| kappa_1 | 1.68 (1.69) | 1.73 (1.69) |
+
+| 2016 to 2024, 2.5% / 1% | Gain over GARCH-t | Breach, reaction days | Breach, day after | Against the model on this sample, points of GARCH-t's loss (DM) |
+|---|---|---|---|---|
+| The model re-estimated on this sample | 9.48% / 14.99% | 2.56% / 1.03% | 3.45% / 1.52% | |
+| Realized GARCH, days left out | 8.98% / 14.49% | 2.56% / 1.04% | 2.85% / 1.16% | -0.50 (-0.67) / -0.50 (-0.49) |
+| Realized GARCH, days kept in | 9.03% / 14.53% | 2.56% / 1.04% | 2.29% / 0.87% | -0.45 (-0.60) / -0.46 (-0.46) |
+| HAR, days left out | 8.82% / 14.01% | 2.59% / 1.07% | 2.85% / 1.13% | -0.65 (-1.48) / -0.98 (-1.79) |
+| HAR, days kept in | 8.91% / 14.08% | 2.59% / 1.07% | 2.26% / 0.86% | -0.57 (-1.27) / -0.92 (-1.66) |
+
+| Kept in against left out, points of GARCH-t's loss (DM) | All days | Reaction days | Day after | Ordinary days |
+|---|---|---|---|---|
+| Realized GARCH, 2.5% | 0.053 (2.06) | 0.000 | 0.036 (3.12) | 0.016 (0.75) |
+| Realized GARCH, 1% | 0.040 (1.46) | 0.002 | 0.036 (1.36) | 0.003 (0.13) |
+| HAR, 2.5% | 0.082 (3.75) | 0.000 | 0.034 (1.75) | 0.047 (2.69) |
+| HAR, 1% | 0.067 (2.60) | 0.001 | 0.028 (0.59) | 0.037 (1.81) |
+
+| | Prediction | Outcome |
+|---|---|---|
+| R1 | Median `d0` between 0.7 and 1.5 and median `d1` between 0.2 and 0.7, for both designs | Holds (1.23, 0.33; 1.23, 0.36) |
+| R2 | Kept in against left out: between -0.25 and +0.25 points at both levels for both designs | Holds (0.053, 0.040; 0.082, 0.067) |
+| R3 | Breach on reaction days 2.3% to 2.9% and 0.85% to 1.25%; under 0.05 points apart on reaction days | Holds (2.56%, 1.04%; 2.59%, 1.07%; at most 0.002) |
+| R4 | Neither kept-in design ahead of the model on this sample: between -1.3 and +0.2 points, statistic below 1 | Holds (-0.45, -0.46; -0.57, -0.92; statistics -0.46 to -1.66) |
+| R5 | Re-estimating the announcement clock on the kept-in clock changes the loss by under 0.03 points; gamma between 0.38 and 0.56 | Holds (0.001 and -0.002 points; 0.459, 0.493) |
+
+**Reading.** Leaving the scheduled days out did not handicap the realized designs. Kept in and scaled, the two
+days are worth 0.04 to 0.08 points of GARCH-t's loss to them, less than to either daily design (0.06 to 0.35 in
+Section 72) and less than to the model (0.11), for the reason written down beforehand: a recursion on realized
+variance puts about a quarter to a third of its weight on yesterday's measure, so two days left out are forgotten
+within a week. For HAR the difference is small and clear of zero (statistics of 3.8 and 2.6); for Realized GARCH it
+is at the edge. Most of it is on the day after, whose forecast now knows the reaction day's measure: the breach
+rate there falls from 2.85% to about 2.3% at the 2.5% level, below the nominal rate, as these designs' rates are
+on ordinary days too (2.2%; their level drifts after 2015, Section 36). Nothing changes on the reaction day, and
+the announcement clock estimated on the kept-in clocks has the same numbers as on the left-out ones. Against the
+model re-estimated on the same stocks both designs stay behind by amounts that cannot be told from zero, as
+before. By the rule written before the run the lower panel of the paper's table of designs stands with the days
+left out, and the paper says in a sentence that keeping them in changes its entries by less than 0.1 points.

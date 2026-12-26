@@ -1,0 +1,537 @@
+{
+ "universe": "the stocks of r118's five-minute run and its rows; estimated before 2016, scored 2016-2024; the models as they are",
+ "predictions_written_before_run": "see the script header (R1-R5)",
+ "names": 1413,
+ "test_rows": 2888338,
+ "reaction days 2016-2024": 45542,
+ "announcement clocks": {
+  "the model re-estimated on this sample": {
+   "theta": 5.002,
+   "phi": 0.096,
+   "rho": 0.899,
+   "gamma": 0.438,
+   "lambda": 0.00473,
+   "kappa_1": 1.845
+  },
+  "Realized GARCH, scheduled days left out": {
+   "theta": 4.454,
+   "phi": 0.095,
+   "rho": 0.899,
+   "gamma": 0.454,
+   "lambda": 0.00363,
+   "kappa_1": 1.692
+  },
+  "HAR, scheduled days left out": {
+   "theta": 4.7,
+   "phi": 0.095,
+   "rho": 0.898,
+   "gamma": 0.489,
+   "lambda": 0.00389,
+   "kappa_1": 1.686
+  },
+  "Realized GARCH, scheduled days kept in": {
+   "theta": 4.479,
+   "phi": 0.094,
+   "rho": 0.9,
+   "gamma": 0.459,
+   "lambda": 0.00367,
+   "kappa_1": 1.678
+  },
+  "HAR, scheduled days kept in": {
+   "theta": 4.721,
+   "phi": 0.095,
+   "rho": 0.898,
+   "gamma": 0.493,
+   "lambda": 0.00392,
+   "kappa_1": 1.731
+  }
+ },
+ "kept-in designs": {
+  "Realized GARCH": {
+   "median d0, d1": [
+    1.229,
+    0.331
+   ],
+   "share of stocks with d0 above zero, pct": 100.0,
+   "median daily weights": {
+    "beta": 0.701,
+    "gamma": 0.289,
+    "phi": 0.947
+   },
+   "median nu": 6.54
+  },
+  "HAR": {
+   "median d0, d1": [
+    1.225,
+    0.356
+   ],
+   "share of stocks with d0 above zero, pct": 100.0,
+   "median daily weights": {
+    "day": 0.261,
+    "week": 0.376,
+    "month": 0.301
+   },
+   "median nu": 6.569,
+   "fixed point: largest number of iterations, largest last step": [
+    28,
+    1e-07
+   ]
+  }
+ },
+ "level 2.5%": {
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "the model re-estimated on this sample": [
+    9.48,
+    14.6
+   ],
+   "Realized GARCH, scheduled days left out": [
+    8.98,
+    9.01
+   ],
+   "HAR, scheduled days left out": [
+    8.82,
+    12.54
+   ],
+   "Realized GARCH, scheduled days kept in, announcement variance handed over": [
+    9.03,
+    9.06
+   ],
+   "Realized GARCH, scheduled days kept in": [
+    9.03,
+    9.06
+   ],
+   "HAR, scheduled days kept in, announcement variance handed over": [
+    8.91,
+    12.54
+   ],
+   "HAR, scheduled days kept in": [
+    8.91,
+    12.54
+   ]
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 2.53,
+    "reaction days": 23.95,
+    "day after": 4.69,
+    "ordinary days": 2.14
+   },
+   "the model re-estimated on this sample": {
+    "all days": 2.65,
+    "reaction days": 2.56,
+    "day after": 3.45,
+    "ordinary days": 2.64
+   },
+   "Realized GARCH, scheduled days left out": {
+    "all days": 2.24,
+    "reaction days": 2.56,
+    "day after": 2.85,
+    "ordinary days": 2.23
+   },
+   "HAR, scheduled days left out": {
+    "all days": 2.29,
+    "reaction days": 2.59,
+    "day after": 2.85,
+    "ordinary days": 2.27
+   },
+   "Realized GARCH, scheduled days kept in, announcement variance handed over": {
+    "all days": 2.21,
+    "reaction days": 2.56,
+    "day after": 2.26,
+    "ordinary days": 2.2
+   },
+   "Realized GARCH, scheduled days kept in": {
+    "all days": 2.21,
+    "reaction days": 2.56,
+    "day after": 2.29,
+    "ordinary days": 2.2
+   },
+   "HAR, scheduled days kept in, announcement variance handed over": {
+    "all days": 2.27,
+    "reaction days": 2.59,
+    "day after": 2.35,
+    "ordinary days": 2.26
+   },
+   "HAR, scheduled days kept in": {
+    "all days": 2.26,
+    "reaction days": 2.59,
+    "day after": 2.26,
+    "ordinary days": 2.26
+   }
+  },
+  "pairs: the first ahead of the second, points of GARCH-t's loss (Diebold-Mariano), by type of day": {
+   "Realized GARCH: kept in against left out": {
+    "all days": [
+     0.053,
+     2.06
+    ],
+    "reaction days": [
+     0.0,
+     1.58
+    ],
+    "day after": [
+     0.036,
+     3.12
+    ],
+    "ordinary days": [
+     0.016,
+     0.75
+    ]
+   },
+   "Realized GARCH: kept in against the model re-estimated on this sample": {
+    "all days": [
+     -0.447,
+     -0.6
+    ],
+    "reaction days": [
+     0.021,
+     0.73
+    ],
+    "day after": [
+     0.083,
+     1.66
+    ],
+    "ordinary days": [
+     -0.551,
+     -0.76
+    ]
+   },
+   "Realized GARCH: left out against the model re-estimated on this sample": {
+    "all days": [
+     -0.5,
+     -0.67
+    ],
+    "reaction days": [
+     0.02,
+     0.67
+    ],
+    "day after": [
+     0.047,
+     0.46
+    ],
+    "ordinary days": [
+     -0.567,
+     -0.78
+    ]
+   },
+   "Realized GARCH: kept in, announcement clock re-estimated against handed over": {
+    "all days": [
+     0.001,
+     1.9
+    ],
+    "reaction days": [
+     0.0,
+     1.65
+    ],
+    "day after": [
+     0.001,
+     -0.8
+    ],
+    "ordinary days": [
+     0.0,
+     0.0
+    ]
+   },
+   "HAR: kept in against left out": {
+    "all days": [
+     0.082,
+     3.75
+    ],
+    "reaction days": [
+     0.0,
+     0.99
+    ],
+    "day after": [
+     0.034,
+     1.75
+    ],
+    "ordinary days": [
+     0.047,
+     2.69
+    ]
+   },
+   "HAR: kept in against the model re-estimated on this sample": {
+    "all days": [
+     -0.573,
+     -1.27
+    ],
+    "reaction days": [
+     0.025,
+     0.86
+    ],
+    "day after": [
+     0.086,
+     1.92
+    ],
+    "ordinary days": [
+     -0.683,
+     -1.52
+    ]
+   },
+   "HAR: left out against the model re-estimated on this sample": {
+    "all days": [
+     -0.654,
+     -1.48
+    ],
+    "reaction days": [
+     0.024,
+     0.84
+    ],
+    "day after": [
+     0.052,
+     0.88
+    ],
+    "ordinary days": [
+     -0.731,
+     -1.66
+    ]
+   },
+   "HAR: kept in, announcement clock re-estimated against handed over": {
+    "all days": [
+     -0.002,
+     -1.41
+    ],
+    "reaction days": [
+     0.0,
+     1.1
+    ],
+    "day after": [
+     -0.002,
+     1.04
+    ],
+    "ordinary days": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "level 1%": {
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "the model re-estimated on this sample": [
+    14.99,
+    14.45
+   ],
+   "Realized GARCH, scheduled days left out": [
+    14.49,
+    10.55
+   ],
+   "HAR, scheduled days left out": [
+    14.01,
+    12.39
+   ],
+   "Realized GARCH, scheduled days kept in, announcement variance handed over": [
+    14.53,
+    10.6
+   ],
+   "Realized GARCH, scheduled days kept in": [
+    14.53,
+    10.6
+   ],
+   "HAR, scheduled days kept in, announcement variance handed over": [
+    14.08,
+    12.43
+   ],
+   "HAR, scheduled days kept in": [
+    14.08,
+    12.43
+   ]
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 1.1,
+    "reaction days": 18.55,
+    "day after": 1.91,
+    "ordinary days": 0.81
+   },
+   "the model re-estimated on this sample": {
+    "all days": 1.13,
+    "reaction days": 1.03,
+    "day after": 1.52,
+    "ordinary days": 1.12
+   },
+   "Realized GARCH, scheduled days left out": {
+    "all days": 0.97,
+    "reaction days": 1.04,
+    "day after": 1.16,
+    "ordinary days": 0.96
+   },
+   "HAR, scheduled days left out": {
+    "all days": 0.98,
+    "reaction days": 1.07,
+    "day after": 1.13,
+    "ordinary days": 0.98
+   },
+   "Realized GARCH, scheduled days kept in, announcement variance handed over": {
+    "all days": 0.95,
+    "reaction days": 1.05,
+    "day after": 0.85,
+    "ordinary days": 0.95
+   },
+   "Realized GARCH, scheduled days kept in": {
+    "all days": 0.95,
+    "reaction days": 1.04,
+    "day after": 0.87,
+    "ordinary days": 0.95
+   },
+   "HAR, scheduled days kept in, announcement variance handed over": {
+    "all days": 0.97,
+    "reaction days": 1.07,
+    "day after": 0.91,
+    "ordinary days": 0.97
+   },
+   "HAR, scheduled days kept in": {
+    "all days": 0.97,
+    "reaction days": 1.07,
+    "day after": 0.86,
+    "ordinary days": 0.97
+   }
+  },
+  "pairs: the first ahead of the second, points of GARCH-t's loss (Diebold-Mariano), by type of day": {
+   "Realized GARCH: kept in against left out": {
+    "all days": [
+     0.04,
+     1.46
+    ],
+    "reaction days": [
+     0.002,
+     1.58
+    ],
+    "day after": [
+     0.036,
+     1.36
+    ],
+    "ordinary days": [
+     0.003,
+     0.13
+    ]
+   },
+   "Realized GARCH: kept in against the model re-estimated on this sample": {
+    "all days": [
+     -0.461,
+     -0.46
+    ],
+    "reaction days": [
+     0.022,
+     0.8
+    ],
+    "day after": [
+     0.077,
+     0.86
+    ],
+    "ordinary days": [
+     -0.561,
+     -0.58
+    ]
+   },
+   "Realized GARCH: left out against the model re-estimated on this sample": {
+    "all days": [
+     -0.501,
+     -0.49
+    ],
+    "reaction days": [
+     0.021,
+     0.75
+    ],
+    "day after": [
+     0.042,
+     0.32
+    ],
+    "ordinary days": [
+     -0.564,
+     -0.58
+    ]
+   },
+   "Realized GARCH: kept in, announcement clock re-estimated against handed over": {
+    "all days": [
+     0.001,
+     1.53
+    ],
+    "reaction days": [
+     -0.0,
+     0.0
+    ],
+    "day after": [
+     0.001,
+     -0.65
+    ],
+    "ordinary days": [
+     0.0,
+     0.0
+    ]
+   },
+   "HAR: kept in against left out": {
+    "all days": [
+     0.067,
+     2.6
+    ],
+    "reaction days": [
+     0.001,
+     1.33
+    ],
+    "day after": [
+     0.028,
+     0.59
+    ],
+    "ordinary days": [
+     0.037,
+     1.81
+    ]
+   },
+   "HAR: kept in against the model re-estimated on this sample": {
+    "all days": [
+     -0.916,
+     -1.66
+    ],
+    "reaction days": [
+     0.033,
+     1.13
+    ],
+    "day after": [
+     0.076,
+     0.74
+    ],
+    "ordinary days": [
+     -1.025,
+     -1.88
+    ]
+   },
+   "HAR: left out against the model re-estimated on this sample": {
+    "all days": [
+     -0.982,
+     -1.79
+    ],
+    "reaction days": [
+     0.031,
+     1.09
+    ],
+    "day after": [
+     0.048,
+     0.53
+    ],
+    "ordinary days": [
+     -1.062,
+     -1.95
+    ]
+   },
+   "HAR: kept in, announcement clock re-estimated against handed over": {
+    "all days": [
+     -0.002,
+     -1.47
+    ],
+    "reaction days": [
+     0.0,
+     0.64
+    ],
+    "day after": [
+     -0.003,
+     0.76
+    ],
+    "ordinary days": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}
