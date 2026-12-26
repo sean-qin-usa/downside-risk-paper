@@ -1,0 +1,631 @@
+{
+ "universe": "the 1,830 stocks of r116 with the trading days of 2025 appended; every parameter estimated before 2016; form, code and estimates fixed before any data of 2025 were downloaded",
+ "predictions_written_before_the_data_were_downloaded": "see the script header (U1-U8)",
+ "stocks with rows in 2025": 1382,
+ "stock-days of 2025": 337902,
+ "reaction days of 2025": 5217,
+ "days after, 2025": 5216,
+ "trading dates of 2025": 250,
+ "the model's estimates in this run (the paper's)": {
+  "theta": 3.1,
+  "phi": 0.1131,
+  "rho": 0.876,
+  "gamma": 0.4705,
+  "lambda": 0.0042,
+  "kappa_1": 1.804
+ },
+ "mean squared GARCH-t residual on reaction days: 2016-2024, 2025": [
+  11.81,
+  14.74
+ ],
+ "median of the model's announcement variance over its ordinary variance on reaction days: 2016-2024, 2025": [
+  9.61,
+  12.17
+ ],
+ "mean of the model's squared standardized surprise on reaction days: 2016-2024, 2025": [
+  0.987,
+  0.985
+ ],
+ "the 63-day scale factor on the reaction days of 2025: mean, lowest, highest": [
+  2.009,
+  1.176,
+  2.384
+ ],
+ "level 2.5%": {
+  "2016 to 2024 (reproduction)": {
+   "breach, pct: all days / reaction days / days after / ordinary days": {
+    "GARCH-t": [
+     2.46,
+     22.27,
+     4.59,
+     2.11
+    ],
+    "GARCH-t with two multiples per stock": [
+     2.57,
+     4.87,
+     3.37,
+     2.52
+    ],
+    "the same, rescaled over 63 trading days": [
+     2.53,
+     2.66,
+     3.37,
+     2.52
+    ],
+    "the firm-only case": [
+     2.56,
+     3.67,
+     3.42,
+     2.53
+    ],
+    "the model": [
+     2.55,
+     2.54,
+     3.46,
+     2.54
+    ],
+    "the model with a leverage term": [
+     2.49,
+     2.57,
+     3.38,
+     2.48
+    ]
+   },
+   "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+    "GARCH-t with two multiples per stock": [
+     7.801,
+     14.78
+    ],
+    "the same, rescaled over 63 trading days": [
+     8.034,
+     14.53
+    ],
+    "the firm-only case": [
+     8.243,
+     14.99
+    ],
+    "the model": [
+     8.415,
+     14.88
+    ],
+    "the model with a leverage term": [
+     9.26,
+     12.45
+    ]
+   },
+   "the model ahead of each, points of GARCH-t's loss (Diebold-Mariano)": {
+    "GARCH-t with two multiples per stock": [
+     0.614,
+     9.6
+    ],
+    "the same, rescaled over 63 trading days": [
+     0.381,
+     6.64
+    ],
+    "the firm-only case": [
+     0.172,
+     5.69
+    ]
+   },
+   "the model with a leverage term ahead of the model, points (Diebold-Mariano): all days, ordinary days": [
+    [
+     0.844,
+     1.94
+    ],
+    [
+     0.824,
+     1.92
+    ]
+   ],
+   "gain on reaction days, pct of GARCH-t's loss there": {
+    "GARCH-t with two multiples per stock": 55.8,
+    "the same, rescaled over 63 trading days": 57.9,
+    "the firm-only case": 60.1,
+    "the model": 61.5,
+    "the model with a leverage term": 61.5
+   }
+  },
+  "2025": {
+   "breach, pct: all days / reaction days / days after / ordinary days": {
+    "GARCH-t": [
+     2.58,
+     24.92,
+     4.1,
+     2.2
+    ],
+    "GARCH-t with two multiples per stock": [
+     2.67,
+     6.23,
+     3.8,
+     2.6
+    ],
+    "the same, rescaled over 63 trading days": [
+     2.62,
+     2.76,
+     3.8,
+     2.6
+    ],
+    "the firm-only case": [
+     2.66,
+     4.58,
+     3.62,
+     2.62
+    ],
+    "the model": [
+     2.64,
+     2.51,
+     3.74,
+     2.63
+    ],
+    "the model with a leverage term": [
+     2.59,
+     2.65,
+     3.76,
+     2.57
+    ]
+   },
+   "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+    "GARCH-t with two multiples per stock": [
+     9.417,
+     5.24
+    ],
+    "the same, rescaled over 63 trading days": [
+     9.61,
+     5.04
+    ],
+    "the firm-only case": [
+     9.985,
+     5.07
+    ],
+    "the model": [
+     10.169,
+     5.03
+    ],
+    "the model with a leverage term": [
+     10.926,
+     5.71
+    ]
+   },
+   "the model ahead of each, points of GARCH-t's loss (Diebold-Mariano)": {
+    "GARCH-t with two multiples per stock": [
+     0.752,
+     2.65
+    ],
+    "the same, rescaled over 63 trading days": [
+     0.558,
+     2.93
+    ],
+    "the firm-only case": [
+     0.183,
+     2.43
+    ]
+   },
+   "the model with a leverage term ahead of the model, points (Diebold-Mariano): all days, ordinary days": [
+    [
+     0.758,
+     1.79
+    ],
+    [
+     0.766,
+     1.83
+    ]
+   ],
+   "gain on reaction days, pct of GARCH-t's loss there": {
+    "GARCH-t with two multiples per stock": 58.4,
+    "the same, rescaled over 63 trading days": 59.9,
+    "the firm-only case": 63.3,
+    "the model": 64.2,
+    "the model with a leverage term": 64.1
+   },
+   "breach on reaction days by quarter of 2025, pct (reaction days)": {
+    "GARCH-t": [
+     [
+      27.62,
+      1318
+     ],
+     [
+      18.91,
+      1327
+     ],
+     [
+      27.46,
+      1293
+     ],
+     [
+      25.8,
+      1279
+     ]
+    ],
+    "GARCH-t with two multiples per stock": [
+     [
+      7.36,
+      1318
+     ],
+     [
+      3.39,
+      1327
+     ],
+     [
+      8.74,
+      1293
+     ],
+     [
+      5.47,
+      1279
+     ]
+    ],
+    "the same, rescaled over 63 trading days": [
+     [
+      2.58,
+      1318
+     ],
+     [
+      1.43,
+      1327
+     ],
+     [
+      5.18,
+      1293
+     ],
+     [
+      1.88,
+      1279
+     ]
+    ],
+    "the firm-only case": [
+     [
+      4.93,
+      1318
+     ],
+     [
+      3.62,
+      1327
+     ],
+     [
+      6.11,
+      1293
+     ],
+     [
+      3.67,
+      1279
+     ]
+    ],
+    "the model": [
+     [
+      2.05,
+      1318
+     ],
+     [
+      3.01,
+      1327
+     ],
+     [
+      2.94,
+      1293
+     ],
+     [
+      2.03,
+      1279
+     ]
+    ],
+    "the model with a leverage term": [
+     [
+      2.35,
+      1318
+     ],
+     [
+      2.86,
+      1327
+     ],
+     [
+      3.25,
+      1293
+     ],
+     [
+      2.11,
+      1279
+     ]
+    ]
+   }
+  }
+ },
+ "level 1.0%": {
+  "2016 to 2024 (reproduction)": {
+   "breach, pct: all days / reaction days / days after / ordinary days": {
+    "GARCH-t": [
+     1.05,
+     17.03,
+     1.86,
+     0.78
+    ],
+    "GARCH-t with two multiples per stock": [
+     1.07,
+     2.52,
+     1.47,
+     1.04
+    ],
+    "the same, rescaled over 63 trading days": [
+     1.05,
+     1.22,
+     1.47,
+     1.04
+    ],
+    "the firm-only case": [
+     1.06,
+     1.66,
+     1.49,
+     1.04
+    ],
+    "the model": [
+     1.06,
+     1.0,
+     1.53,
+     1.05
+    ],
+    "the model with a leverage term": [
+     1.03,
+     1.02,
+     1.48,
+     1.02
+    ]
+   },
+   "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+    "GARCH-t with two multiples per stock": [
+     12.599,
+     14.77
+    ],
+    "the same, rescaled over 63 trading days": [
+     12.946,
+     14.53
+    ],
+    "the firm-only case": [
+     13.144,
+     14.87
+    ],
+    "the model": [
+     13.354,
+     14.75
+    ],
+    "the model with a leverage term": [
+     14.515,
+     13.6
+    ]
+   },
+   "the model ahead of each, points of GARCH-t's loss (Diebold-Mariano)": {
+    "GARCH-t with two multiples per stock": [
+     0.754,
+     9.21
+    ],
+    "the same, rescaled over 63 trading days": [
+     0.407,
+     6.39
+    ],
+    "the firm-only case": [
+     0.21,
+     4.73
+    ]
+   },
+   "the model with a leverage term ahead of the model, points (Diebold-Mariano): all days, ordinary days": [
+    [
+     1.161,
+     1.78
+    ],
+    [
+     1.142,
+     1.77
+    ]
+   ],
+   "gain on reaction days, pct of GARCH-t's loss there": {
+    "GARCH-t with two multiples per stock": 68.7,
+    "the same, rescaled over 63 trading days": 71.0,
+    "the firm-only case": 72.6,
+    "the model": 73.9,
+    "the model with a leverage term": 73.9
+   }
+  },
+  "2025": {
+   "breach, pct: all days / reaction days / days after / ordinary days": {
+    "GARCH-t": [
+     1.2,
+     19.47,
+     1.59,
+     0.91
+    ],
+    "GARCH-t with two multiples per stock": [
+     1.18,
+     3.35,
+     1.42,
+     1.15
+    ],
+    "the same, rescaled over 63 trading days": [
+     1.15,
+     1.4,
+     1.42,
+     1.15
+    ],
+    "the firm-only case": [
+     1.17,
+     1.92,
+     1.63,
+     1.15
+    ],
+    "the model": [
+     1.17,
+     1.11,
+     1.73,
+     1.16
+    ],
+    "the model with a leverage term": [
+     1.16,
+     1.11,
+     1.67,
+     1.15
+    ]
+   },
+   "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+    "GARCH-t with two multiples per stock": [
+     14.499,
+     4.67
+    ],
+    "the same, rescaled over 63 trading days": [
+     14.918,
+     4.58
+    ],
+    "the firm-only case": [
+     15.166,
+     4.58
+    ],
+    "the model": [
+     15.382,
+     4.54
+    ],
+    "the model with a leverage term": [
+     16.42,
+     5.16
+    ]
+   },
+   "the model ahead of each, points of GARCH-t's loss (Diebold-Mariano)": {
+    "GARCH-t with two multiples per stock": [
+     0.883,
+     2.41
+    ],
+    "the same, rescaled over 63 trading days": [
+     0.464,
+     2.25
+    ],
+    "the firm-only case": [
+     0.216,
+     1.76
+    ]
+   },
+   "the model with a leverage term ahead of the model, points (Diebold-Mariano): all days, ordinary days": [
+    [
+     1.037,
+     1.74
+    ],
+    [
+     0.99,
+     1.67
+    ]
+   ],
+   "gain on reaction days, pct of GARCH-t's loss there": {
+    "GARCH-t with two multiples per stock": 70.6,
+    "the same, rescaled over 63 trading days": 73.0,
+    "the firm-only case": 75.1,
+    "the model": 76.1,
+    "the model with a leverage term": 76.2
+   },
+   "breach on reaction days by quarter of 2025, pct (reaction days)": {
+    "GARCH-t": [
+     [
+      21.85,
+      1318
+     ],
+     [
+      14.09,
+      1327
+     ],
+     [
+      22.74,
+      1293
+     ],
+     [
+      19.31,
+      1279
+     ]
+    ],
+    "GARCH-t with two multiples per stock": [
+     [
+      4.1,
+      1318
+     ],
+     [
+      1.73,
+      1327
+     ],
+     [
+      5.03,
+      1293
+     ],
+     [
+      2.58,
+      1279
+     ]
+    ],
+    "the same, rescaled over 63 trading days": [
+     [
+      1.06,
+      1318
+     ],
+     [
+      0.75,
+      1327
+     ],
+     [
+      2.94,
+      1293
+     ],
+     [
+      0.86,
+      1279
+     ]
+    ],
+    "the firm-only case": [
+     [
+      1.67,
+      1318
+     ],
+     [
+      2.19,
+      1327
+     ],
+     [
+      2.17,
+      1293
+     ],
+     [
+      1.64,
+      1279
+     ]
+    ],
+    "the model": [
+     [
+      1.06,
+      1318
+     ],
+     [
+      1.21,
+      1327
+     ],
+     [
+      1.39,
+      1293
+     ],
+     [
+      0.78,
+      1279
+     ]
+    ],
+    "the model with a leverage term": [
+     [
+      1.14,
+      1318
+     ],
+     [
+      1.13,
+      1327
+     ],
+     [
+      1.39,
+      1293
+     ],
+     [
+      0.78,
+      1279
+     ]
+    ]
+   }
+  }
+ },
+ "seconds": 779.0
+}

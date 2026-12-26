@@ -54,6 +54,12 @@
 #
 # CODE TEST. R160_MAXN=40 runs the first 40 stocks and stops before anything of 2025 is scored: it checks only that
 # the stored rows are rebuilt exactly, that GARCH-t's stored volatility is reproduced, and that the routine runs.
+# What the test showed (after the predictions were committed and the data downloaded): the 182,896 stored rows of the
+# 40 stocks rebuilt exactly, GARCH-t's volatility to 7e-6, 29 of the 40 with rows in 2025. The download reported that
+# the newer CRSP file agrees with the stored one on the last quarter of 2024 (93,665 rows in both, one differing by
+# more than 0.001 percent). The first full run then died without printing anything: the line that hands each stock
+# its stored rows read the whole stored file once per stock and ran out of memory. That line now reads the file
+# once; nothing else is changed, and no number of 2025 had been computed.
 #
 # Usage: python code/panels/download_crsp_universe_2025.py
 #        python code/panels/download_ibes_dates.py data/panels/crsp_universe/permnos.csv universe_2025 2025-01-01 2025-12-31
@@ -95,7 +101,7 @@ if __name__ == "__main__":
     Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); W = np.load(os.path.join(UD, "r127rows_wide.npz")); names = [int(k) for k in Z["names"]]; nid0 = Z["nid"]; cut0 = np.r_[0, np.flatnonzero(np.diff(nid0)) + 1, len(nid0)]; v7 = W["v"].astype(float)
     if MAXN: names = names[:MAXN]
     Dd = pd.concat([pd.read_pickle(os.path.join(UD, "daily.pkl"))[["permno", "date", "ret"]], pd.read_pickle(os.path.join(UD, "daily_2025.pkl")).query("date >= '2025-01-01'")], ignore_index=True); Dd = Dd[Dd.permno.isin(names) & np.isfinite(Dd.ret)].sort_values(["permno", "date"]); G = {int(k): g for k, g in Dd.groupby("permno")}; del Dd
-    jobs = [(k, G[k]["ret"].values.astype(float), G[k]["date"].values.astype("datetime64[ns]"), {c: Z[c][cut0[i]:cut0[i + 1]] for c in ("d", "y", "sig", "typ")}) for i, k in enumerate(names)]; del G
+    Zc = {c: Z[c] for c in ("d", "y", "sig", "typ")}; jobs = [(k, G[k]["ret"].values.astype(float), G[k]["date"].values.astype("datetime64[ns]"), {c: Zc[c][cut0[i]:cut0[i + 1]].copy() for c in Zc}) for i, k in enumerate(names)]; del G, Zc
     with Pool(NW) as pool: res = pool.map(build, jobs, chunksize=4)
     bad = [(k, r) for k, r in res if not isinstance(r, dict)]; assert not bad, "rows not rebuilt for %d stocks, e.g. %s" % (len(bad), bad[:3]); del jobs
     cat = lambda c: np.concatenate([r[c] for k, r in res]); dd, typ = cat("d"), np.ascontiguousarray(cat("typ").astype(np.int8)); y = np.ascontiguousarray(cat("y").astype(float)); sig = cat("sig").astype(float); nid = np.concatenate([np.full(len(r["d"]), i, dtype=np.int64) for i, (k, r) in enumerate(res)]); te = dd >= int((SPLIT - np.datetime64("1970-01-01")).astype(int)); is25 = dd >= Y25

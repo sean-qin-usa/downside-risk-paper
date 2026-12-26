@@ -6102,3 +6102,76 @@ announcement clock or the calibration of the announcement day (the tail moves th
 0.01 points). The model with a leverage term and an extreme-value tail gains 9.46% and 14.97% over GARCH-t,
 against 9.22% and 13.51% for CAViaR and 10.02% and 15.59% for the trees of Section 57, which are built on a scale
 that discounts large shocks.
+
+## 80. A year the model had not seen: 2025 (`tools/r160_a_year_the_model_has_not_seen.py`)
+
+Every parameter of the model is estimated on data to the end of 2015, but its form is not from before 2016. The
+firm's level replaced a pair of multiples, and the common level and the scale term were added, after earlier forms
+had been scored on 2016 to 2024 and found short on reaction days (Sections 38, 39, 44 and 45). The breach rate of
+2.54% on the reaction days of those years is therefore that of a form chosen with them in view, and the two other
+split dates do not settle it, since their scoring periods share 2019 to 2024. The data of this project stopped on
+31 December 2024. CRSP now has 2025, and no return or announcement date of 2025 had been downloaded, read or
+scored. Eight predictions (U1 to U8) were committed and pushed first; then the returns of 2025 for the same
+stocks were downloaded (`code/panels/download_crsp_universe_2025.py`; the newer CRSP file agrees with the stored
+one on the last quarter of 2024, 93,665 rows in both and one differing by more than 0.001 percent) and the
+announcement dates of 2025 from I/B/E/S by the existing script. The rows of Section 34's universe were rebuilt
+exactly and the days of 2025 appended. The model was estimated again on the rows before 2016, which are
+unchanged, and returned the paper's numbers (3.100, 0.1131, 0.8760, 0.4705, 0.00420, 1.804) and its stored
+forecasts for 2016 to 2024; its filters were then run forward through 2025 with nothing estimated again. 1,382 of
+the 1,830 stocks have rows in 2025: 337,902 stock-days, 5,217 reaction days.
+
+| 2025, parameters of 2015 | Breach on reaction days, 2.5% / 1% | Gain over GARCH-t, 2.5% / 1% (statistic) | Breach, days after / ordinary days, 2.5% |
+|---|---|---|---|
+| GARCH-t | 24.92% / 19.47% | | 4.10% / 2.20% |
+| GARCH-t with two multiples per stock | 6.23% / 3.35% | 9.42% (5.2) / 14.50% (4.7) | 3.80% / 2.60% |
+| The same, rescaled over 63 trading days | 2.76% / 1.40% | 9.61% (5.0) / 14.92% (4.6) | 3.80% / 2.60% |
+| The firm-only case | 4.58% / 1.92% | 9.99% (5.1) / 15.17% (4.6) | 3.62% / 2.62% |
+| The model | **2.51% / 1.11%** | 10.17% (5.0) / 15.38% (4.5) | 3.74% / 2.63% |
+| The model with a leverage term | 2.65% / 1.11% | 10.93% (5.7) / 16.42% (5.2) | 3.76% / 2.57% |
+
+The same run gives 8.42% and 13.35% and breach rates of 2.54% and 1.00% for the model in 2016 to 2024, as before.
+In 2025 the model is ahead of the two multiples per stock by 0.75 points of GARCH-t's loss at 2.5% (statistic 2.7)
+and 0.88 at 1% (2.4), of the rescaled multiples by 0.56 (2.9) and 0.46 (2.3), and of the firm-only case by 0.18
+(2.4) and 0.22 (1.8). The model with a leverage term is ahead of the model by 0.76 points (1.8) and 1.04 (1.7).
+
+| | Prediction | Outcome |
+|---|---|---|
+| U1 | GARCH-t breached on 17% to 27% of the reaction days of 2025 at 2.5% and 12% to 21% at 1% | Holds (24.92%, 19.47%) |
+| U2 | The model breached on 1.9% to 3.3% at 2.5% and 0.5% to 1.5% at 1% | Holds (2.51%, 1.11%) |
+| U3 | The model lowers GARCH-t's loss by 6% to 11% and 9.5% to 17%, statistics above 4 | Holds (10.17%, 5.0; 15.38%, 4.5) |
+| U4 | Two multiples per stock breached on 3.6% to 7.5%, the firm-only case on 2.8% to 5.2%, the model the lowest of the three | Holds (6.23%, 4.58%, 2.51%) |
+| U5 | The model ahead of the two multiples by 0.3 to 1.1 points (statistic above 2) and of the firm-only case by -0.05 to 0.45 | Holds (0.75, 2.7; 0.18) |
+| U6 | The rescaled multiples breached on 2.2% to 3.6%; the model ahead of them by 0.05 to 0.8 points (statistic above 1) | Holds (2.76%; 0.56, 2.9) |
+| U7 | The model with a leverage term ahead of the model by 0.0 to 0.8 points, its breach rate on reaction days within 0.3 points of the model's | Holds (0.76; 2.65% against 2.51%) |
+| U8 | The model breached on 2.6% to 4.8% of days after | Holds (3.74%) |
+
+**Reading.** The form that was chosen with 2016 to 2024 in view is calibrated on the announcement days of a year
+that had no part in choosing it. The model's 2.5% VaR is breached on 2.51% of the 5,217 reaction days of 2025 and
+its 1% VaR on 1.11%; if days were independent the standard errors would be 0.22 and 0.14 points, and Section 66
+puts the true ones at 1.4 to 2 times that, so both rates are within one standard error of nominal. The failure it
+repairs was larger in 2025 than before: GARCH-t is breached on a quarter of reaction days, and the mean squared
+GARCH-t residual on those days is 14.7 against 11.8 in 2016 to 2024. The level of announcement variance went on
+rising (the median of the model's announcement variance over its ordinary variance is 12.2 in 2025 against 9.6),
+and the forms without a level that follows it fell further behind than they had been: two multiples per stock
+fitted before 2016 are breached on 6.2% of reaction days where they had been on 4.9%, and the firm-only case on
+4.6% where it had been on 3.7%. The mean of the model's squared standardized surprise on reaction days is 0.985
+(0.987 in 2016 to 2024). The gain over GARCH-t, 10.2% and 15.4%, is above that of the nine years before, and
+the model's leads over the simpler forms are the size they were (0.75, 0.56 and 0.18 points, against 0.61, 0.38
+and 0.17), each with a statistic above 2 at the 2.5% level on one year of data.
+
+Two things this run does not show. The day after is still off (3.74%), as in the paper. And the leverage term's
+gain in 2025, 0.76 points, is as large as over the nine years and again has a statistic under 2; April 2025 held
+a market-wide fall, so this is one more year of the kind in which Section 79 found that term to earn its gain,
+and it does not change the reading there.
+
+*Seen after the results, not predicted.* By quarter of 2025 the model is breached on 2.05%, 3.01%, 2.94% and
+2.03% of reaction days at 2.5%, and the multiples rescaled over 63 days on 2.58%, 1.43%, 5.18% and 1.88% (1.06%,
+0.75%, 2.94% and 0.86% at 1%, against 1.06%, 1.21%, 1.39% and 0.78% for the model). Over the year the two cannot
+be told apart at 2.5%, as in Section 64; within it the rescaled forecast swings by a factor of three and the
+model does not. Four quarters are four observations, and we read no more into it than that Section 64's finding
+that the rescaled indicators were as steady as the model year by year does not carry to quarters of 2025.
+
+*What was seen before the full run.* A test on 40 stocks that stops before anything of 2025 is scored (the stored
+rows rebuilt exactly; 29 of the 40 with rows in 2025). The first full run then ran out of memory before printing
+anything, because one line read the whole stored file once per stock; that line was changed to read it once and
+nothing else was touched. The script's header records both.
