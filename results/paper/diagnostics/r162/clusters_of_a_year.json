@@ -1,0 +1,254 @@
+{
+ "note": "added after the results were seen; clusters are calendar years (nine), critical value Student-t with 8 degrees of freedom",
+ "critical value": 2.306,
+ "level 2.5%": {
+  "placebo calendars: standard deviation of the statistic, by season and by year": [
+   1.33,
+   1.33
+  ],
+  "placebo calendars: rejected at 5%, pct, by season and by year": [
+   8.8,
+   5.0
+  ],
+  "pooled test by forecast, clusters of a year": {
+   "GARCH-t": {
+    "breached on reaction days, pct": 22.265,
+    "standard error by year, points": 0.95,
+    "statistic": 20.81,
+    "rejected at 5%": true,
+    "interval, pct": [
+     20.07,
+     24.46
+    ]
+   },
+   "GARCH-t with two multiples per stock": {
+    "breached on reaction days, pct": 4.872,
+    "standard error by year, points": 0.486,
+    "statistic": 4.88,
+    "rejected at 5%": true,
+    "interval, pct": [
+     3.75,
+     5.99
+    ]
+   },
+   "the same, rescaled over 63 trading days": {
+    "breached on reaction days, pct": 2.659,
+    "standard error by year, points": 0.127,
+    "statistic": 1.25,
+    "rejected at 5%": false,
+    "interval, pct": [
+     2.37,
+     2.95
+    ]
+   },
+   "the firm-only case": {
+    "breached on reaction days, pct": 3.672,
+    "standard error by year, points": 0.301,
+    "statistic": 3.89,
+    "rejected at 5%": true,
+    "interval, pct": [
+     2.98,
+     4.37
+    ]
+   },
+   "the model": {
+    "breached on reaction days, pct": 2.537,
+    "standard error by year, points": 0.137,
+    "statistic": 0.27,
+    "rejected at 5%": false,
+    "interval, pct": [
+     2.22,
+     2.85
+    ]
+   },
+   "the model with a leverage term": {
+    "breached on reaction days, pct": 2.566,
+    "standard error by year, points": 0.133,
+    "statistic": 0.5,
+    "rejected at 5%": false,
+    "interval, pct": [
+     2.26,
+     2.87
+    ]
+   },
+   "CAViaR without the date": {
+    "breached on reaction days, pct": 22.837,
+    "standard error by year, points": 0.862,
+    "statistic": 23.6,
+    "rejected at 5%": true,
+    "interval, pct": [
+     20.85,
+     24.82
+    ]
+   },
+   "CAViaR with the model's announcement variance": {
+    "breached on reaction days, pct": 2.989,
+    "standard error by year, points": 0.121,
+    "statistic": 4.04,
+    "rejected at 5%": true,
+    "interval, pct": [
+     2.71,
+     3.27
+    ]
+   }
+  },
+  "breach rate on reaction days detected with 80% power, 1,830 stocks and nine years, pct": 2.94,
+  "ten-day windows of class A, clusters of a year": {
+   "G10": {
+    "class A: breached, pct": 7.621,
+    "standard error by year, points": 0.522,
+    "statistic": 9.82,
+    "rejected at 5%": true
+   },
+   "A10": {
+    "class A: breached, pct": 3.837,
+    "standard error by year, points": 0.383,
+    "statistic": 3.49,
+    "rejected at 5%": true
+   },
+   "M10": {
+    "class A: breached, pct": 2.713,
+    "standard error by year, points": 0.223,
+    "statistic": 0.96,
+    "rejected at 5%": false
+   },
+   "Ms": {
+    "class A: breached, pct": 7.506,
+    "standard error by year, points": 0.52,
+    "statistic": 9.63,
+    "rejected at 5%": true
+   },
+   "Mg": {
+    "class A: breached, pct": 3.143,
+    "standard error by year, points": 0.247,
+    "statistic": 2.6,
+    "rejected at 5%": true
+   }
+  }
+ },
+ "level 1%": {
+  "placebo calendars: standard deviation of the statistic, by season and by year": [
+   1.38,
+   1.41
+  ],
+  "placebo calendars: rejected at 5%, pct, by season and by year": [
+   12.5,
+   8.8
+  ],
+  "pooled test by forecast, clusters of a year": {
+   "GARCH-t": {
+    "breached on reaction days, pct": 17.027,
+    "standard error by year, points": 0.944,
+    "statistic": 16.97,
+    "rejected at 5%": true,
+    "interval, pct": [
+     14.85,
+     19.2
+    ]
+   },
+   "GARCH-t with two multiples per stock": {
+    "breached on reaction days, pct": 2.516,
+    "standard error by year, points": 0.278,
+    "statistic": 5.45,
+    "rejected at 5%": true,
+    "interval, pct": [
+     1.87,
+     3.16
+    ]
+   },
+   "the same, rescaled over 63 trading days": {
+    "breached on reaction days, pct": 1.219,
+    "standard error by year, points": 0.085,
+    "statistic": 2.57,
+    "rejected at 5%": true,
+    "interval, pct": [
+     1.02,
+     1.42
+    ]
+   },
+   "the firm-only case": {
+    "breached on reaction days, pct": 1.658,
+    "standard error by year, points": 0.17,
+    "statistic": 3.87,
+    "rejected at 5%": true,
+    "interval, pct": [
+     1.27,
+     2.05
+    ]
+   },
+   "the model": {
+    "breached on reaction days, pct": 1.003,
+    "standard error by year, points": 0.083,
+    "statistic": 0.04,
+    "rejected at 5%": false,
+    "interval, pct": [
+     0.81,
+     1.2
+    ]
+   },
+   "the model with a leverage term": {
+    "breached on reaction days, pct": 1.016,
+    "standard error by year, points": 0.075,
+    "statistic": 0.21,
+    "rejected at 5%": false,
+    "interval, pct": [
+     0.84,
+     1.19
+    ]
+   },
+   "CAViaR without the date": {
+    "breached on reaction days, pct": 17.911,
+    "standard error by year, points": 0.835,
+    "statistic": 20.25,
+    "rejected at 5%": true,
+    "interval, pct": [
+     15.99,
+     19.84
+    ]
+   },
+   "CAViaR with the model's announcement variance": {
+    "breached on reaction days, pct": 1.314,
+    "standard error by year, points": 0.086,
+    "statistic": 3.65,
+    "rejected at 5%": true,
+    "interval, pct": [
+     1.12,
+     1.51
+    ]
+   }
+  },
+  "breach rate on reaction days detected with 80% power, 1,830 stocks and nine years, pct": 1.27,
+  "ten-day windows of class A, clusters of a year": {
+   "G10": {
+    "class A: breached, pct": 4.313,
+    "standard error by year, points": 0.367,
+    "statistic": 9.03,
+    "rejected at 5%": true
+   },
+   "A10": {
+    "class A: breached, pct": 1.821,
+    "standard error by year, points": 0.231,
+    "statistic": 3.56,
+    "rejected at 5%": true
+   },
+   "M10": {
+    "class A: breached, pct": 1.154,
+    "standard error by year, points": 0.141,
+    "statistic": 1.09,
+    "rejected at 5%": false
+   },
+   "Ms": {
+    "class A: breached, pct": 4.31,
+    "standard error by year, points": 0.37,
+    "statistic": 8.95,
+    "rejected at 5%": true
+   },
+   "Mg": {
+    "class A: breached, pct": 1.391,
+    "standard error by year, points": 0.156,
+    "statistic": 2.5,
+    "rejected at 5%": true
+   }
+  }
+ }
+}

@@ -98,6 +98,7 @@
 # nominal one for half power, and the pooled test should need far less.
 #
 # Usage: python tools/r162_backtest_on_the_schedule.py      (needs the row files of r116, r119, r122, r127, r154, r157, r161)
+#        python tools/r162_backtest_on_the_schedule.py years    the addition made after the results: clusters of a year
 #        R162_TEST=1 python tools/r162_backtest_on_the_schedule.py    code test: Part I's check and the tests' sizes on independent breaches; no forecast is tested
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, math, time, warnings; warnings.filterwarnings("ignore")
@@ -171,11 +172,12 @@ def slope(hit, P, gdate, nd, gseas, nsn):   # rate where P less rate elsewhere, 
     x = P - P.mean(); sxx = float((x * x).sum()); b = float((x * hit).sum()) / sxx; u = x * (hit - hit.mean() - b * x); se = [math.sqrt(float((u * u).sum())) / sxx] + [math.sqrt(float((np.bincount(g, weights=u, minlength=n_) ** 2).sum())) / sxx for g, n_ in ((gdate, nd), (gseas, nsn))]; return b, se
 
 if __name__ == "__main__":
-    OUT = {"predictions_written_before_the_run": "see the script header (B1-B8)"}; OUT["part I: the Student-t that likelihood converges to on a scale mixture"] = part1(); lg("part I: %s" % json.dumps({k: v for k, v in OUT["part I: the Student-t that likelihood converges to on a scale mixture"].items() if k != "rows"}))
+    ADDRUN = len(sys.argv) > 1 and sys.argv[1] == "years"
+    OUT = {"predictions_written_before_the_run": "see the script header (B1-B9)"}; OUT["part I: the Student-t that likelihood converges to on a scale mixture"] = {} if ADDRUN else part1(); lg("part I: %s" % json.dumps({k: v for k, v in OUT["part I: the Student-t that likelihood converges to on a scale mixture"].items() if k != "rows"}))
     if TEST:   # the four tests on independent breaches at the nominal rate must reject for about 5%; the pooled routines on independent breaches must give equal standard errors
         rng = np.random.default_rng(1); n = 2250; d0 = np.zeros(n); d0[10::63] = 1; d1 = np.zeros(n); d1[11::63] = 1; rj = np.array([[s_ > c_ for s_, c_ in zip(battery(rng.random(n) < 0.025, rng.standard_normal(n), d0, d1, 0.025), CRIT)] for _ in range(2000)]).mean(0)
         hit = (rng.random(200000) < 0.025).astype(float); gd_ = rng.integers(0, 2000, 200000); gs_ = gd_ // 60; p, se, tt = pooled(hit, 0.025, gd_, 2000, gs_, 34); b, se2 = slope(hit, (rng.random(200000) < 0.05).astype(float), gd_, 2000, gs_, 34); lg("code test: rejections of the four tests on independent breaches %s; pooled standard errors on independent breaches %s, of a slope %s" % ([R(x) for x in rj], [float("%.3g" % x) for x in se], [float("%.3g" % x) for x in se2])); sys.exit(0)
-    OUT["part II: simulated worlds"] = part2(int(os.environ.get("R162_WORLD_N", "600")))
+    if not ADDRUN: OUT["part II: simulated worlds"] = part2(int(os.environ.get("R162_WORLD_N", "600")))
     Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); W = np.load(os.path.join(UD, "r127rows_wide.npz")); B = np.load(os.path.join(UD, "r122rows.npz")); K9 = np.load(os.path.join(UD, "r119rows.npz")); K4 = np.load(os.path.join(UD, "r154rows.npz")); K7 = np.load(os.path.join(UD, "r157rows.npz")); nid, dd, typ, te = Z["nid"].astype(np.int64), Z["d"].astype(np.int64), Z["typ"], Z["te"]; y, sig, mu0, nu0 = (Z[k].astype(float) for k in ("y", "sig", "mu", "nu")); r0 = typ == 0; r1 = typ == 1; ro = typ == 2
     import r148_level_against_recalibration as R8
     T.NW = NW; A = T.stage(y, typ, te, nid, None, 1.0); z2 = (y - A["mu"]) ** 2 / A["v"]; _, c63 = R8.factors(z2, dd, r0); lg("the first estimation pass run again: %s" % A["med"])
@@ -190,6 +192,25 @@ if __name__ == "__main__":
         if name == "CAViaR without the date": return K9["cav_%d" % li].astype(float)
         if name == "CAViaR with the model's announcement variance": return K4["cavk_%d" % li].astype(float)
     NAMES = ["GARCH-t", "GARCH-t with two multiples per stock", "the same, rescaled over 63 trading days", "the firm-only case", "the model", "the model with a leverage term", "CAViaR without the date", "CAViaR with the model's announcement variance"]
+    if len(sys.argv) > 1 and sys.argv[1] == "years":
+        # ADDED AFTER THE RESULTS WERE SEEN (2026-12-27); no predictions. On the placebo calendars the season statistic has a
+        # standard deviation of 1.33 and 1.38, not one, and Section 66's bootstrap in blocks of four quarters had given a
+        # standard deviation 1.26 times that of single quarters: neighbouring seasons are not independent. This block
+        # repeats parts a, c and d with the calendar year as the cluster (nine of them, Student-t with 8 degrees of freedom).
+        yrc = (dts.year.values - 2016); ny = 9; cv = stats.t.ppf(0.975, ny - 1); ADD = {"note": "added after the results were seen; clusters are calendar years (nine), critical value Student-t with 8 degrees of freedom", "critical value": R(cv)}; rr = np.flatnonzero(r0)
+        for li, a in enumerate(AL):
+            o = {}; hm = (y <= var_of("the model", li, a)).astype(float); m0 = te & r0; mo = te & ro; zs = []
+            for k in list(range(11, 51)) + list(range(-50, -10)):
+                j = rr + k; j = j[(j >= 0) & (j < len(y))]; j = j[nid[j] == nid[j - k]]; P = np.zeros(len(y)); P[j] = 1.0; b, se = slope(hm[mo], P[mo], seas[mo], nsn, yrc[mo], ny); zs.append([b / se[1], b / se[2]])
+            zs = np.array(zs); o["placebo calendars: standard deviation of the statistic, by season and by year"] = [R(zs[:, 0].std(), 2), R(zs[:, 1].std(), 2)]; o["placebo calendars: rejected at 5%, pct, by season and by year"] = [R(100 * np.mean(np.abs(zs[:, 0]) > stats.t.ppf(0.975, nsn - 1)), 1), R(100 * np.mean(np.abs(zs[:, 1]) > cv), 1)]; tab = {}
+            for nm in NAMES:
+                q = var_of(nm, li, a); ok = np.isfinite(q); hit = (y <= q).astype(float); m_ = m0 & ok; p, se, tt = pooled(hit[m_], a, seas[m_], nsn, yrc[m_], ny); tab[nm] = {"breached on reaction days, pct": R(100 * p, 3), "standard error by year, points": R(100 * se[2], 3), "statistic": R(tt, 2), "rejected at 5%": bool(abs(tt) > cv), "interval, pct": [R(100 * (p - cv * se[2]), 2), R(100 * (p + cv * se[2]), 2)]}
+            o["pooled test by forecast, clusters of a year"] = tab; se_m = tab["the model"]["standard error by year, points"] / 100; o["breach rate on reaction days detected with 80% power, 1,830 stocks and nine years, pct"] = R(100 * (a + (cv + stats.t.ppf(0.8, ny - 1)) * se_m), 2)
+            fn = os.path.join(UD, "r161rows.npz"); T10 = np.load(fn); row = T10["row"]; cls = T10["cls"]; Rr = T10["R"].astype(float); sA = cls == 0; t_ = {}
+            for k in ("G10", "A10", "M10", "Ms", "Mg"):
+                hit = (Rr <= T10[k][:, li].astype(float)).astype(float); p, se, tt = pooled(hit[sA], a, seas[row + 1][sA], nsn, yrc[row + 1][sA], ny); t_[k] = {"class A: breached, pct": R(100 * p, 3), "standard error by year, points": R(100 * se[2], 3), "statistic": R(tt, 2), "rejected at 5%": bool(abs(tt) > cv)}
+            o["ten-day windows of class A, clusters of a year"] = t_; ADD["level %g%%" % (100 * a)] = o; lg("%g%%: %s" % (100 * a, json.dumps(o)))
+        json.dump(ADD, open(os.path.join(OUTD, "clusters_of_a_year.json"), "w"), indent=1); sys.exit(0)
     P3 = {"reaction days, 2016-2024": int((te & r0).sum()), "trading dates": int(len(np.unique(dd[te]))), "seasons": nsn}; rows = np.arange(len(y)); rr = np.flatnonzero(r0); rng = np.random.default_rng(162)
     for li, a in enumerate(AL):
         o = {}; hm = (y <= var_of("the model", li, a)).astype(float); m0 = te & r0

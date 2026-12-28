@@ -6175,3 +6175,284 @@ that the rescaled indicators were as steady as the model year by year does not c
 rows rebuilt exactly; 29 of the 40 with rows in 2025). The first full run then ran out of memory before printing
 anything, because one line read the whole stored file once per stock; that line was changed to read it once and
 nothing else was touched. The script's header records both.
+
+## 81. The ten-day horizon (`tools/r161_ten_day_horizon.py`)
+
+Every result above is one day ahead, where a report touches 1.5% of a stock's days. Capital rules and most risk
+limits are set on ten trading days, and a report falls inside about one ten-day window in six. Two of the paper's
+statements say what should happen at that horizon and neither had been tested there: the reaction day's variance is
+about ten times an ordinary day's, so a window that holds a report has about twice the variance of one that does
+not, and the standard recursion carries the report's squared return forward as if it were the start of a volatile
+period. This run scores ten-day forecasts on the 1,830 stocks: for every evening such that the next ten trading
+days are scored days of 2016 to 2024 (3,684,900 windows), each forecaster gives the 2.5% and 1% quantiles and the
+2.5% expected shortfall of the sum of the stock's next ten daily returns. Every parameter is the one estimated
+before 2016; the three numbers of each stored recursion, which had not been saved, were recovered by exact least
+squares from the stored variance paths and return those paths to 1e-6. Nine predictions (T1 to T9) were committed
+and pushed before any ten-day forecast of the data was scored.
+
+The forecasters. **G10** is GARCH-t's own ten-day law, from 40,000 simulated paths of its recursion. **Gs** is
+GARCH-t's one-day VaR times the square root of ten, the rule of the capital accords. **A10** is GARCH-t with two
+multiples per stock, simulated with the schedule. **M10** is the model's own ten-day law with the schedule of the
+next ten days known: a reaction day in the window has the announcement variance the model gives it, with the
+common level as it stands on the evening of the forecast and not revised inside the window. **Ms** is the model's
+one-day VaR times root ten. **Mg** is the model with no schedule: the day of the coming report is drawn path by
+path from the hazard of Section 59, which uses only the firm's calendar of a year before. Windows are sorted by
+what the evening knows: **A**, a reaction day falls in the window (15.5% of windows); **B**, none does and the
+firm's last reaction day is at most nine days back (15.4%); **C**, the rest (69.1%).
+
+| Breached, 2.5% level / 1% level | All windows | A: a report in the window | B: just after a report | C: the rest |
+|---|---|---|---|---|
+| G10, GARCH-t's ten-day law | 2.98% / 1.52% | 7.62% / 4.31% | 1.69% / 0.82% | 2.24% / 1.05% |
+| Gs, GARCH-t's one-day VaR times root ten | 2.98% / 1.36% | 7.69% / 3.91% | 1.64% / 0.71% | 2.23% / 0.94% |
+| A10, two multiples per stock, with the schedule | 2.86% / 1.39% | 3.84% / 1.82% | 2.51% / 1.25% | 2.72% / 1.32% |
+| M10, the model, with the schedule | 2.71% / 1.30% | 2.71% / 1.15% | 2.59% / 1.29% | 2.74% / 1.33% |
+| Ms, the model's one-day VaR times root ten | 3.34% / 1.66% | 7.51% / 4.31% | 2.31% / 1.08% | 2.63% / 1.19% |
+| Mg, the model, date guessed | 2.69% / 1.28% | 3.14% / 1.39% | 2.60% / 1.30% | 2.61% / 1.25% |
+| The model's probability that G10 is breached, mean | 2.77% / 1.21% | 7.18% / 3.84% | 1.60% / 0.58% | 2.04% / 0.76% |
+
+| Fall in ten-day quantile loss against G10 (statistic) | 2.5% | 1% | By class at 2.5%: A, B, C |
+|---|---|---|---|
+| Gs | 0.08% (0.6) | 0.97% (1.1) | -0.7%, -0.2%, 0.4% |
+| A10 | 4.59% (9.1) | 5.75% (7.6) | 14.7%, 4.1%, 1.0% |
+| M10 | 5.61% (10.4) | 6.99% (9.3) | 19.7%, 4.0%, 0.8% |
+| Ms | -0.41% (-1.0) | -0.54% (-1.2) | -7.6%, 3.9%, 1.2% |
+| Mg | 5.27% (9.9) | 6.72% (9.6) | 18.7%, 4.0%, 0.6% |
+
+The statistic is Diebold-Mariano on the daily cross-sectional mean of the loss difference with 20 lags, since
+windows overlap by nine days. Class A holds 23% of G10's loss, B 15% and C 62%.
+
+What it shows.
+
+1. **The failure is not a property of the one-day horizon.** GARCH-t's own ten-day 2.5% quantile is breached in
+   7.6% of the windows that hold a report and its 1% quantile in 4.3%, three and four times the nominal rates, in
+   one window in six. The rate is the same whether the report is the first day of the window or the ninth (7.9% to
+   7.4% at 2.5%, 6.7% for the tenth). The model said so before the returns were seen: its probability that G10 is
+   breached, computed window by window from what the evening knows, averages 7.2% and 3.8% over class A.
+2. **The after-effect is there too, and it is the size the model gives.** In the windows that start within nine
+   days after a report GARCH-t's quantile is breached on 1.69% and 0.82%, less often than in the rest (2.24% and
+   1.05%); the model's probability for it averages 1.60% and 0.58%. The standard ten-day forecast is therefore too
+   narrow in the sixth of windows before a report and too wide in the sixth after it.
+3. **At ten days the two errors no longer cancel.** Over all windows G10 is breached on 2.98% and 1.52%, against
+   2.46% of days at the one-day horizon. Part of that is not the schedule, since the model is at 2.71% and 1.30%
+   (see 7 below); the difference between the two, a quarter of a point at both levels, is.
+4. **The model's ten-day law is calibrated across the schedule.** M10 is breached on 2.71% of class A windows,
+   2.59% of class B and 2.74% of class C at 2.5% (1.15%, 1.29%, 1.33% at 1%): no class of window stands apart. It
+   lowers G10's loss by 5.6% and 7.0%, and by 19.7% and 26.5% in class A. On the joint loss of the 2.5% VaR and
+   expected shortfall it is ahead of G10 with a statistic of 8.1, and in class A the mean return on its breached
+   windows is 1.01 times its forecast shortfall (G10: 1.11).
+5. **Scaling a one-day VaR by root ten discards the schedule.** The model's one-day VaR times root ten is breached
+   in 7.5% of class A windows, as often as GARCH-t, and its loss is 0.4% above G10's: all of the model's gain is
+   lost. The reason is plain once stated: on nine of the ten evenings before a report the one-day VaR is an
+   ordinary day's, and on the tenth it is more than twice the ten-day figure, because the rule treats all ten days
+   as reaction days. A desk
+   that has put the date into its one-day model and scales to ten days has not put it into its ten-day number.
+6. **The exact date matters much less than at one day.** With no schedule and the report's day drawn from the
+   firm's calendar of a year before, the model keeps 93.9% of its gain at 2.5% and 96.1% at 1% (67% and 74% at one
+   day, Section 59), and is breached on 3.14% and 1.39% of class A windows. The guess puts a probability of 0.84
+   on the report falling in a class A window, and 0.03 on it falling in the others. The paper's main stated limit,
+   that announced dates are taken as known the evening before, has little force at this horizon.
+7. **The common level is worth more at ten days.** M10 is ahead of the two multiples per stock by 1.03 points of
+   G10's loss at 2.5% and 1.24 at 1% (statistics 5.3 and 5.0), which is 18% of its gain at both levels; at one
+   day its lead over that form is 0.61 and 0.75 points of GARCH-t's loss, 7% and 6% of its gain (Section 80's
+   reproduction). A10 is breached on 3.84% and 1.82% of class A windows where M10 is on 2.71% and 1.15%.
+
+What it does not show, and what was seen after the results.
+
+- *The level over all windows is too high for every forecaster, and it moves with the year.* M10 is breached on
+  2.71% and 1.30% of all windows, and by year on 1.46% (2021) to 5.41% (2020) at 2.5%; G10 on 1.46% to 5.51%. A
+  market-wide fall over ten days breaches most stocks' quantiles at once, and no forecaster here has anything
+  that sees one coming. In 2020 the windows of class B, most of which began after the reports of late January
+  and February, were breached on 6.6% (G10) and 8.1% (M10) of occasions; without 2020 the three classes are at
+  2.59%, 1.92% and 2.42% for M10 and 7.62%, 1.08% and 1.91% for G10. The schedule result is the comparison across
+  classes and it holds with and without that year; the level is a statement about ordinary ten-day risk in nine
+  years that hold March 2020, and we do not claim the model's ten-day law is calibrated in level.
+- *By year the class A result is not uniform.* G10's class A rate is between 6.6% and 9.7% in eight of the nine
+  years and 3.8% in 2021; M10's is between 2.1% and 3.7% in eight and 1.35% in 2021. The fall in loss is positive
+  in every year but small in 2020 (0.85% and 0.16%), when the ten-day loss was dominated by the market.
+- *A bump four to five weeks after a report.* For windows that begin 20 to 27 trading days after a report both
+  forecasters are breached more often (G10 2.87%, M10 3.52% at 2.5%; 2.30% and 3.00% without 2020) than for those
+  that begin later (2.10% and 2.50%). The model's probability for G10 has no such bump. Reports cluster in the
+  calendar, so these windows cluster too, in the last weeks of each quarter; we have not established whether this
+  is those particular weeks of 2018, 2020 and 2022 or something recurrent, and it is not used.
+- *Expected shortfall after a report.* In class B the mean return on breached windows is 1.13 to 1.16 times the
+  forecast shortfall for every forecaster. That is 2020: without it the ratio is 0.98 for M10 and 0.94 for G10.
+- *Every tenth trading date.* On non-overlapping windows (226 dates) every rate over all windows is higher by
+  about half a point on that particular set of dates, and the comparison is unchanged: class A 7.70% for G10 and
+  2.80% for M10 at 2.5%.
+
+| | Prediction | Outcome |
+|---|---|---|
+| T1 | G10 breached on 5.5% to 9% of class A windows at 2.5% and 2.6% to 5% at 1%; over all windows 2.2% to 3.3% and 0.8% to 1.5% | Holds but for the last (7.62%, 4.31%; 2.98%; 1.52% is just outside) |
+| T2 | In class B G10 is breached on 1.2% to 2.3% and 0.35% to 1.0%, less often than in class C at both levels | Holds (1.69%, 0.82%; class C 2.24%, 1.05%) |
+| T3 | M10 breached on 2.0% to 3.4% of class A windows at 2.5% and 0.7% to 1.6% at 1%; its class A rate within 0.7 points of its class C rate, G10's more than 3 points apart | Holds (2.71%, 1.15%; 0.03 points; 5.4 points) |
+| T4 | The model's probability that G10 is breached is within 1.2 points of the realized rate in class A at 2.5% and 0.8 at 1%; in class B within 0.5 and 0.3 | Holds (0.44, 0.47; 0.09, 0.24) |
+| T5 | M10's loss 3.5% to 8% below G10's at 2.5% and 4.5% to 11% at 1%, statistics above 4; 10% to 22% below in class A at 2.5%; positive in each of nine years | Holds (5.61%, 6.99%; 10.4, 9.3; 19.7%; lowest year 0.85% and 0.16%, 2020) |
+| T6 | Ms breached on more than 5% of class A windows at 2.5%; M10 ahead of Ms by at least 2.5 points (statistic above 4); Gs within 1.5 points of G10 | Holds (7.51%; 6.03 points, 8.9; 0.08 and 0.97) |
+| T7 | A10 breached on 2.6% to 4.6% of class A windows at 2.5%, more often than M10; M10 ahead by 0.1 to 1.2 points | Holds (3.84% against 2.71%; 1.03 points) |
+| T8 | Mg keeps 75% to 95% of M10's gain at both levels; breached on 2.6% to 4.6% of class A windows at 2.5% | Holds at 2.5% (93.9%; 3.14%); **fails narrowly** at 1% on the favourable side (96.1%) |
+| T9 | On FZ0 M10 is ahead of G10 with a statistic above 4; on M10's breached windows the mean return is 0.92 to 1.12 times its forecast shortfall | Holds (8.1; 1.09) |
+
+*What was seen before the run.* A self-test in a simulated world: 120 stocks drawn from the model with the paper's
+median numbers, GARCH-t fitted to each. There M10 is breached on 2.50%, 2.60% and 2.48% of windows of class A, B
+and C at 2.5% (0.90%, 1.07%, 0.98% at 1%), which tests the code, and G10 on 7.8%, 1.7% and 2.1%; the predictions
+started from those numbers and were widened. A code test on 40 stocks that scores nothing: a one-day simulation
+returns the stored one-day VaR to within the sampling error of 40,000 paths, with a mean signed difference of
+0.0000 on reaction days. A first version of that check failed and was corrected before anything was scored: the
+stored daily clock was filtered with the announcement variance of the pass before the last, so its three numbers
+are recovered from the steps that follow ordinary days. The first full run was lost when the machine's session
+ended before it saved anything; the run reported here is the same script started again, unchanged.
+
+## 82. What a backtest can see of a failure that follows the schedule, and a pooled test (`tools/r162_backtest_on_the_schedule.py`)
+
+Sections 29 and 55 showed on this sample that the standard backtests pass a VaR that is breached on one
+announcement day in five, and Section 71 that the per-stock test on the date cannot certify a forecast. Three
+things were missing for that to be of use to someone with other data: a reason that does not depend on the sample,
+a setting in which the schedule is the only thing wrong, and a test with power. This run supplies them in three
+parts. Nine predictions (B1 to B9) were committed and pushed before it ran and before any result of Section 81 had
+been read.
+
+**Part I, no data: the tail that likelihood fits.** Returns in units of ordinary volatility are a scale mixture,
+with variance multiple kappa_0 on 1.56% of days, 1.84 on another 1.56% and one otherwise, and a Student-t
+innovation. The Student-t that maximum likelihood converges to is found numerically (the code returns the 4.65
+degrees of freedom of the paper's Proposition 2 for the paper's numbers), and from it the breach probability of
+its VaR by kind of day and the number of days each test needs for 80% power at the 5% level, from the
+noncentrality each statistic gains per day.
+
+| Innovation with 5.7 degrees of freedom; kappa_0 | Fitted degrees of freedom | Breach probability at 2.5%: reaction days / ordinary days / all days | At 1%: reaction days / all days | Years of daily data for 80% power at 2.5%: unconditional coverage / date test |
+|---|---|---|---|---|
+| 2 | 5.57 | 6.4% / 2.39% / 2.503% | 3.2% / 1.001% | 910,675 / 22.1 |
+| 4 | 5.28 | 12.6% / 2.28% / 2.494% | 7.6% / 1.001% | 233,629 / 5.2 |
+| 6 | 5.01 | 16.8% / 2.20% / 2.474% | 11.0% / 0.996% | 10,996 / 2.7 |
+| 9.42 (the paper's) | 4.65 | 21.4% / 2.08% / 2.432% | 15.3% / 0.984% | 1,626 / 1.55 |
+| 13 | 4.38 | 24.6% / 1.99% / 2.390% | 18.4% / 0.971% | 617 / 1.13 |
+| 20 | 4.03 | 28.4% / 1.86% / 2.320% | 22.4% / 0.949% | 229 / 0.79 |
+
+With 4.5 and with 8 degrees of freedom the table is the same in kind: over the 18 rows the all-day rate is between
+2.23% and 2.50% at the 2.5% level and between 0.89% and 1.00% at 1%. However large the announcement variance, the
+fitted tail moves the quantile out by what is needed to keep the count of breaches near the nominal one: the
+degrees of freedom fall, the VaR is too wide on ordinary days by the amount it is too narrow on the others, and the
+count over all days is what a test of unconditional coverage looks at. At the paper's numbers that test would need
+about 1,600 years of daily data at 2.5% and 11,000 at 1% to reject with 80% power; a Wald test of the two date
+terms needs a year and a half and just over one. Even for an announcement day with only twice the ordinary
+variance the date test needs 22 years where unconditional coverage needs 900,000.
+
+*Seen after, not predicted.* The four numbers of the paper's row are close to the data's: 21.4%, 5.2% (days
+after), 2.08% and 2.43% from two variance multiples and a tail index, against 22.3%, 4.6%, 2.11% and 2.46% for the
+GARCH-t fitted to the 1,830 stocks. The calculation has no variance recursion in it.
+
+**Part II, a world in which the schedule is the only fault.** 600 stocks follow the model with the paper's median
+numbers, and 600 the same model with no announcements. GARCH-t is fitted to the first half of each and tested on
+the first n days of the second half with asymptotic 5% critical values. Share of stocks rejected at the 2.5%
+level:
+
+| GARCH-t's VaR; n = 250 / 500 / 1,000 / 2,250 days | Unconditional coverage | Conditional coverage | Dynamic quantile, four lags and the VaR | The two date terms |
+|---|---|---|---|---|
+| The model's world | 10.5 / 8.8 / 6.7 / 13.3 | 5.2 / 5.3 / 6.3 / 11.5 | 8.4 / 8.0 / 7.2 / 10.5 | 63.3 / 67.8 / 89.0 / 98.3 |
+| The same world without announcements | 10.0 / 9.5 / 6.5 / 12.0 | 2.8 / 5.3 / 5.8 / 10.0 | 9.2 / 9.2 / 8.7 / 10.8 | 11.5 / 5.8 / 7.7 / 5.8 |
+| The true model's VaR in the model's world (size) | 7.8 / 5.8 / 3.7 / 4.0 | 3.5 / 3.5 / 4.3 / 3.3 | 6.3 / 8.0 / 7.8 / 4.8 | 17.2 / 8.5 / 10.2 / 6.7 |
+
+In the model's world GARCH-t's 2.5% VaR is breached on 23.6% of reaction days, 3.7% of days after, 2.04% of
+ordinary days and 2.41% of all days. With nine years of data the schedule adds 1.3 points to the share of stocks
+that unconditional coverage rejects, 1.5 to conditional coverage and nothing (-0.3) to the dynamic quantile test:
+each rejects about as many stocks as it does when there are no announcements at all, where what it rejects is the
+error of a GARCH-t estimated on nine years and used on the next nine. At 1% the three numbers are -1.1, -0.5 and
+-1.0. The date test rejects for 98% of stocks at both levels. With one year of data it rejects for 63%, but with
+four reaction days its asymptotic size is 17% and not 5%, so that figure overstates what a year can show; from
+1,000 days on its size is 7% to 10%.
+
+**Part III, a pooled test on the data.** The statistic is the breach rate on the reaction days of all stocks less
+the nominal rate, over its standard error. Three standard errors were tried: breaches independent; dependent
+within a trading date; dependent within a reporting season (36 calendar quarters, Student-t with 35 degrees of
+freedom).
+
+*Which standard error is valid.* Eighty placebo calendars move every firm's reaction days by 11 to 50 trading
+days either way, to ordinary days on which nothing is scheduled, and compare the model's breach rate there with
+its rate on the firm's other ordinary days. A valid standard error gives a statistic with a standard deviation of
+one across calendars and rejects for 5% of them.
+
+| Placebo calendars, the model's breaches | Standard deviation of the statistic, 2.5% / 1% | Calendars rejected at 5%, 2.5% / 1% |
+|---|---|---|
+| Breaches independent | 4.9 / 4.4 | 77.5% / 73.8% |
+| Dependent within a trading date | 1.74 / 1.76 | 31.2% / 33.8% |
+| Dependent within a season | 1.33 / 1.38 | 8.8% / 12.5% |
+| Added after: dependent within a calendar year (9 clusters, 8 degrees of freedom) | 1.33 / 1.41 | 5.0% / 8.8% |
+
+The binomial standard error is wrong by a factor of four to five on ordinary days, because a market fall breaches
+many stocks at once and the placebo days, like the real ones, crowd into a few weeks of each quarter. Allowing
+for dependence within a date is not enough. Within a season the statistic is still about a third more dispersed
+than it should be and rejects for 9% and 12% of calendars, and clusters of a year do not narrow it (they reject
+less often only because nine clusters have a wider critical value). The eighty calendars overlap heavily and are
+far fewer than eighty independent draws, so a standard deviation of 1.33 is not sharply different from one; we
+read the table as saying that the season standard error is of the right order and possibly a third too small,
+which agrees with Section 66, where a bootstrap in blocks of four quarters gave a standard deviation 1.26 times
+that of single quarters. On the real reaction days the model's standard error is 0.066 points with independent
+breaches, 0.076 by date, 0.107 by season and 0.137 by year.
+
+*The test by forecast.* Breach rate on the 57,004 reaction days of 2016 to 2024, with the season statistic and,
+added after, the year statistic (critical values 2.03 and 2.31).
+
+| | 2.5%: breached | Statistic by season / by year | 1%: breached | Statistic by season / by year |
+|---|---|---|---|---|
+| GARCH-t | 22.27% | 28.7 / 20.8 | 17.03% | 24.0 / 17.0 |
+| CAViaR without the date | 22.84% | 32.5 / 23.6 | 17.91% | 29.2 / 20.3 |
+| GARCH-t with two multiples per stock | 4.87% | 7.3 / 4.9 | 2.52% | 7.7 / 5.5 |
+| The firm-only case | 3.67% | 5.5 / 3.9 | 1.66% | 5.1 / 3.9 |
+| CAViaR with the model's announcement variance | 2.99% | 4.6 / 4.0 | 1.31% | 4.9 / 3.7 |
+| The two multiples rescaled over 63 trading days | 2.66% | 1.4 / 1.3 | 1.22% | 3.0 / 2.6 |
+| The model | 2.54% | 0.3 / 0.3 | 1.00% | 0.1 / 0.0 |
+| The model with a leverage term | 2.57% | 0.6 / 0.5 | 1.02% | 0.3 / 0.2 |
+
+The pooled test separates forecasts that the per-stock test cannot: it rejects the two multiples per stock, the
+firm-only case and CAViaR with the model's announcement variance, and at 1% the rescaled multiples, where the
+per-stock test rejects the firm-only case for 14% of stocks against 10.5% for the model (Section 71); it does not
+reject the model, with or without a leverage term, at either level. The two clusterings give the same verdict in all sixteen cells. On the
+days after, every forecast that has the schedule is rejected (3.3% to 3.5% at 2.5%, season statistics of 3.0 to
+3.2), which is the day-after shortfall of Section 51 and not new.
+
+*What the pooled test detects.* The breach rate on reaction days that it rejects with 80% power, from the season
+standard error of the model's breaches (median over 200 random panels):
+
+| 2.5% level (1% level) | 25 stocks | 100 stocks | 500 stocks | 1,830 stocks |
+|---|---|---|---|---|
+| Nine years | 4.07% (2.00%) | 3.33% (1.51%) | 2.93% (1.26%) | 2.81% (1.17%) |
+| Three years | 5.22% (2.68%) | 3.96% (1.91%) | 3.29% (1.45%) | 3.18% (1.33%) |
+| One year | 7.33% (4.61%) | 5.24% (2.62%) | 3.92% (1.80%) | 3.41% (1.50%) |
+
+With this panel the pooled test detects a rate 1.12 times the nominal one (1.18 times with clusters of a year);
+with 100 stocks and nine years 1.33 times; with 25 stocks 1.63 times. The per-stock test needs four times the
+nominal rate for half power (Section 71). Beyond a few hundred stocks more names add little, because what is left
+is the season's common component, and more years add more: 1,830 stocks for three years detect less than 500 for
+nine.
+
+*Ten days.* On the windows of Section 81 that hold a reaction day, G10's breach rate of 7.62% and 4.31% has
+season statistics of 7.5 and 6.9 against the nominal rates (9.8 and 9.0 by year), the model's one-day VaR times
+root ten 7.6 and 7.2, the two multiples per stock 2.9 and 2.9 (3.84% and 1.82%). M10's 2.71% and 1.15% have
+statistics of 0.65 and 0.80 (0.96 and 1.09 by year). With the date guessed (3.14% and 1.39%) the season statistic
+is 1.8 at both levels and the year statistic 2.6 and 2.5, so the guess is not cleared. The season standard error
+of a ten-day rate is 15 to 20 times the binomial one (0.69 points against 0.035 for G10): each reaction day is in
+ten windows, and ten-day returns of different stocks fall together.
+
+| | Prediction | Outcome |
+|---|---|---|
+| B1 | At 5.7 degrees of freedom and kappa_0 = 9.42 the fitted t's 2.5% VaR is breached on 19% to 25% of reaction days and 2.35% to 2.65% of all days, its 1% VaR on 0.9% to 1.1% of all days; in every row the all-day rate is within 0.3 points of 2.5% and 0.15 of 1% | Holds (21.4%, 2.43%, 0.98%; largest distances 0.27 and 0.11) |
+| B2 | The date test needs under 2.5 years for 80% power at both levels, unconditional coverage over 100 years | Holds (1.55 and 1.14 years; 1,626 and 11,461 years) |
+| B3 | At 2,250 days and 2.5% the schedule adds under 5 points to unconditional and to conditional coverage and between -3 and 20 to the dynamic quantile test; the date test rejects GARCH-t for over 95% of stocks in the model's world and 3% to 9% in the other; with 250 days 25% to 65% | Holds (1.3, 1.5, -0.3; 98.3% and 5.8%; 63.3%, of which the test's size at that length is 17%) |
+| B4 | The true model is rejected by each test for 3% to 9% of stocks at 2,250 days and 2.5% | Holds (4.0%, 3.3%, 4.8%, 6.7%) |
+| B5 | Placebo, 2.5%: independent, a standard deviation above 1.3 and over 15% of calendars rejected; by date 0.85 to 1.25 and 2% to 11%; by season 0.8 to 1.25 and 1% to 11% | The first holds (4.9; 77.5%). By date **fails** (1.74; 31.2%). By season the standard deviation **fails narrowly** (1.33) and the share holds (8.8%) |
+| B6 | On the real reaction days the model's standard error by date is 1.05 to 1.5 times the independent one and below the one by season | Holds (1.15 times; 0.076 against 0.107) |
+| B7 | Detected with 80% power at 2.5%: 2.75% to 3.0% with 1,830 stocks and nine years; 3.1% to 3.9% with 100 stocks; 3.7% to 5.2% with 25; 3.0% to 4.5% with 1,830 stocks and one year | Holds (2.81%, 3.33%, 4.07%, 3.41%) |
+| B8 | Rejected at 2.5%: GARCH-t, the two multiples, the firm-only case, CAViaR without the date (statistic above 15); not rejected: the model, the rescaled multiples, the model with a leverage term; CAViaR with the model's announcement variance between -2 and 5; at 1% the rescaled multiples rejected and the model not | Holds (32.5 for CAViaR without the date; 4.6 for CAViaR with the announcement variance, which is a rejection) |
+| B9 | Ten days, class A: G10's statistic above 5 at both levels, M10's between -2.5 and 2.5; the season standard error 2.5 to 6 times the independent one | The first two hold (7.5 and 6.9; 0.65 and 0.80); the third **fails** (15 to 20 times) |
+
+**Reading.** By the rule written before the run, B1 to B4 hold and the general statement can be made: a VaR whose
+tail is fitted by likelihood keeps its count of breaches over all days within about a quarter of a point of the
+nominal rate whatever the size of the announcement effect, for a reason that can be computed without data, and in
+a world where the schedule is the only fault the standard battery rejects no more stocks than it does with no
+announcements. B5 was to decide the standard error: the season statistic's dispersion on placebo calendars is 1.33
+and 1.38, under the 1.4 at which the rule said to fall back on the bootstrap, but it is not one, and we do not
+claim the season standard error is exact. The pooled test is therefore reported with both clusterings, which agree
+on every one-day forecast; if the season standard error is a third too small, the rate this panel detects is 2.9%
+and not 2.8%. The two
+failed predictions are both about dependence being stronger than expected (within a date it is not enough to
+allow for; at ten days it multiplies the standard error by fifteen and not by four), and both make the case for
+pooling with clusters stronger and the binomial standard error less usable.
