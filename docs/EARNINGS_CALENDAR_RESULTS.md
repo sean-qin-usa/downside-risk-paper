@@ -6456,3 +6456,200 @@ and not 2.8%. The two
 failed predictions are both about dependence being stronger than expected (within a date it is not enough to
 allow for; at ten days it multiplies the standard error by fifteen and not by four), and both make the case for
 pooling with clusters stronger and the binomial standard error less usable.
+
+## 83. How much of what a backtest could see the two date terms see, and a forecast fitted by quantile loss (`tools/r164_best_instrument.py`)
+
+Section 82 showed that the usual backtests have almost no power against a failure that follows the schedule and
+that a test on two date terms has a great deal. It did not say how much power there is to be had, and so it could
+not say whether the date test is a good test or only a better one. This run answers that with a bound, and adds
+the case Section 82 left out, a forecast fitted by quantile loss. Eleven predictions (A1 to A5, B1 to B4, C1, C2)
+were committed and pushed before it ran.
+
+**The bound.** A backtest of a VaR at level p asks whether E[(I_t - p) z] = 0 for instruments z known the evening
+before, I_t being the breach. If the breach probability given the past is p_t, the statistic with instruments z
+gains per day a noncentrality E[z(p_t - p)]' (p(1 - p) E[zz'])^-1 E[z(p_t - p)], which by the Cauchy-Schwarz
+inequality is at most E[(p_t - p)^2] / (p(1 - p)), with equality when p_t - p is a combination of the instruments.
+The share of the attainable power that a set of instruments reaches is therefore the uncentred R-squared of
+p_t - p on them. In the proportional case, with the standard model's volatility a fixed multiple of the ordinary
+one, p_t takes three values, one for each kind of day, and a constant with the two date terms reaches the bound:
+there the date test is the most powerful test there is. In the full model p_t also moves within each kind of day,
+and the share is a number the model states for each stock, since p_t for GARCH-t's VaR is F((q_t - mu) /
+sqrt(v_t)) with every parameter from before 2016.
+
+**Part A, the model's account (no breach enters).** For each of the 1,830 stocks over 2016 to 2024, u_t = p_t - p
+for GARCH-t's VaR, and the sum of u_t^2 is the stock's bound. Shares of the bound, summed over stocks (median
+stock in brackets):
+
+| Instruments | 2.5% | 1% |
+|---|---|---|
+| A constant (unconditional coverage) | 0.63% (0.23%) | 0.26% (0.10%) |
+| A constant, four lagged breaches and the VaR (the dynamic quantile test's) | 1.34% (0.83%) | 0.62% (0.43%) |
+| A constant and the two date terms | 90.5% (90.8%) | 91.1% (90.4%) |
+| The same with the reaction-day flag times the volatility state | 92.3% (93.1%) | 93.8% (93.8%) |
+| Not reached by the date terms: within reaction days / days after / ordinary days | 4.8% / 0.5% / 4.2% | 7.5% / 0.2% / 1.2% |
+
+The volatility state is the log of GARCH-t's variance over its mean in the stock's estimation sample, a number
+anyone has. By the model's account a constant and two indicators reach nine tenths of everything a backtest could
+use against GARCH-t; the instruments of the standard tests reach about one hundredth. What the date terms leave is
+which reaction days are worse than others (the firm's level, the common level, the state of volatility) and, at
+2.5%, the decay of the after-effect across ordinary days.
+
+**Part B, the breaches.** The same instrument sets, and the model's own instrument (a constant and p_t - p), in the
+moment test on GARCH-t's realized breaches, stock by stock. The mean statistic the model predicts is the explained
+sum of u plus the sum over days of the projection's diagonal times p_t(1 - p_t), over p(1 - p).
+
+| Instruments (degrees of freedom) | Stocks rejected at 5%: 2.5% / 1% | Mean statistic, realized / predicted, 2.5% | The same, 1% | Realized share of the model's instrument, 2.5% / 1% |
+|---|---|---|---|---|
+| Constant (1) | 21.9% / 19.1% | 2.7 / 1.4 | 2.4 / 1.2 | 2.4% / 1.1% |
+| Constant, four lagged breaches, the VaR (6) | 44.5% / 35.7% | 14.1 / 6.7 | 13.5 / 6.3 | 11.3% / 6.2% |
+| Constant and the two date terms (3) | 89.2% / 90.0% | 72.4 / 67.1 | 118.9 / 107.3 | 96.8% / 96.8% |
+| With the flag times the volatility state (4) | 89.4% / 89.4% | 80.4 / 74.2 | 135.4 / 121.1 | 106.6% / 109.8% |
+| The model's instrument (2) | 90.1% / 89.0% | 73.7 / 71.8 | 121.7 / 116.2 | 100% |
+
+The realized share is the sum over stocks of the statistic less its degrees of freedom, over the same for the
+model's instrument. In the breaches the date terms reach 97% of what the model's own instrument reaches, against
+the 90% to 91% the model's account gave; the realized mean statistics are 8% and 11% above the predicted ones for
+the date terms and 3% and 5% above for the model's instrument. The medians go the other way (49.9 against a
+predicted 64.1 for the date terms at 2.5%, 52.7 against 68.6 for the model's instrument), so the statistic is more
+dispersed across stocks than the model says: its account is right on average and too even across firms. Two
+things the model does not say are in the breaches. The lagged breaches and the VaR have a mean statistic of 14.1
+where the model predicts 6.7, about its degrees of freedom: GARCH-t's breaches follow one another for reasons that
+have nothing to do with the schedule; on the earlier panels that test rejected the forecasts that know the date
+about as often as it rejected GARCH-t (Section 29).
+And the flag times the volatility state reaches more than the model's instrument does (107% and 110%): the
+coefficient is negative for 77% and 78% of stocks, so GARCH-t is breached more on a reaction day when the stock's
+volatility is low, as gamma below one says, and somewhat more strongly than the model's 0.47 implies.
+
+**Part C, a forecast fitted by quantile loss.** Section 82's Part I was about a tail fitted by likelihood, which
+keeps the all-day breach rate near p approximately. For a forecast fitted by quantile loss the statement is exact
+and needs one line: if the family of forecasts contains q + c for every q in it and every constant c, the
+first-order condition for c of the expected quantile loss is P(r_t <= q_t) = p. In a sample of T days with k
+parameters the count of returns strictly below the fitted quantile is at most Tp and at most k returns lie on it,
+so the breach rate with ties counted is between p and p + k/T. CAViaR without the date (r119: asymmetric slope,
+four parameters, fitted stock by stock before 2016 on about 2,600 days) beside GARCH-t:
+
+| | CAViaR without the date, 2.5% (1%) | GARCH-t, 2.5% (1%) |
+|---|---|---|
+| Estimation sample: breached over all days, pooled | 2.564% (1.064%) | 2.263% (0.860%) |
+| The stock's all-day rate less the nominal one, points: 5th, 50th, 95th percentile | 0.035, 0.073, 0.111 (0.022, 0.059, 0.097) | -0.80, -0.23, 0.35 (-0.47, -0.14, 0.21) |
+| Estimation sample: breached on reaction days | 18.6% (13.6%) | 17.9% (12.7%) |
+| 2016 to 2024: breached over all days / on reaction days | 2.754% / 22.8% (1.262% / 17.9%) | 2.458% / 22.3% (1.047% / 17.0%) |
+| 2016 to 2024: stocks rejected by unconditional coverage / by the date test | 30.3% / 87.7% (32.2% / 87.7%) | 22.4% / 87.6% (19.2% / 88.0%) |
+
+In its estimation sample CAViaR's breach rate is above the nominal one for nineteen stocks in twenty and by one
+to three returns (one return is 0.04 points), inside the band from p to p + 4/T = p + 0.15 points; GARCH-t's is
+spread fifteen times as widely. Unconditional coverage in the estimation sample can find nothing in a
+quantile-fitted forecast by construction, while that forecast is breached on 18.6% of reaction days in the same
+sample. After the estimation sample nothing holds the level: CAViaR's all-day rate drifts to 2.75% and 1.26% and
+unconditional coverage rejects it for more stocks than GARCH-t, for a reason that is not the schedule (the date
+test rejects both for 88%).
+
+| | Prediction | Outcome |
+|---|---|---|
+| A1 | The constant alone reaches under 2% of the bound at both levels | Holds (0.63%, 0.26%) |
+| A2 | The constant and the two date terms reach 65% to 88% at 2.5% and 60% to 88% at 1% | **Fails**, above the range (90.5%, 91.1%) |
+| A3 | The constant, four lagged breaches and the VaR reach under 6% | Holds (1.34%, 0.62%) |
+| A4 | The flag times the volatility state adds 2 to 12 points | Holds at 1% (2.7); **fails narrowly** at 2.5% (1.8) |
+| A5 | Of the part the date terms do not reach, more than half is within reaction days | Holds (50.5%, by a hair; 85.0%) |
+| B1 | Rejected at 2.5%: the model's instrument at least 93% of stocks; the date terms 85% to 96%; the dynamic quantile set 20% to 50%; the constant 15% to 35% | The first **fails** (90.1%); the other three hold (89.2%, 44.5%, 21.9%) |
+| B2 | The realized share of the date terms is within 12 points of A2's share | Holds (96.8% against 90.5% and 91.1%) |
+| B3 | The realized mean statistic is within 20% of the predicted one for the date terms and within 25% for the model's instrument | Holds (8% and 11% above; 3% and 5% above) |
+| B4 | The coefficient on the flag times the volatility state is negative for at least 60% of stocks | Holds (76.9%, 77.8%) |
+| C1 | Estimation sample: CAViaR's all-day rate within 0.1 point of 2.5% for at least 90% of stocks (0.06 of 1%), and at least 18% of reaction days breached; GARCH-t's pooled all-day rate within 0.15 points of 2.5% and its spread across stocks at least three times CAViaR's | The thresholds **fail** (89.0% of stocks at 2.5%, 68.9% at 1%; GARCH-t's pooled rate is 0.24 points low); the reaction days hold (18.6%) and the spread holds (fifteen times). The band the first-order condition gives is p to p + 4/T, which the prediction should have used and which the rates are inside |
+| C2 | After 2015 unconditional coverage rejects CAViaR for a share within 10 points of GARCH-t's, and the date test rejects CAViaR for at least 85% | Holds at 2.5% (30.3% against 22.4%; 87.7%); the first **fails** at 1% (32.2% against 19.2%) |
+
+**Reading.** By the rule written before the run, A2 above 60% means the date test reaches most of what any test
+could, and the number is higher than expected: nine tenths by the model's account and 97% in the breaches. The
+statement the paper can now make has three parts. Against a failure that follows the schedule, a constant and two
+indicators are within a tenth of the best instrument that exists; the instruments of the standard battery reach a
+hundredth; and for a forecast fitted by quantile loss unconditional coverage reaches nothing at all in the
+estimation sample, exactly. B2 and B3 were the test of the account, and it holds on average. What it misses is
+stated above: the dispersion across stocks, and a dependence on the volatility state that is in the breaches a
+little more strongly than in the model. The failed prediction B1 is of the same kind as A2: we expected the
+model's own instrument to do visibly better than the indicators, and it rejects for one stock in a hundred more.
+
+## 84. Three readings in plain numbers: day by day around a report, the variance budget, and what gamma means (`tools/r165_plain_numbers.py`, `tools/fig_r165_plain_numbers.py`)
+
+The note states its core finding as three averages and its model as six estimates, and neither is easy to see.
+This run tabulates the stored forecasts of 2016 to 2024 three ways, for one figure and two sentences in the paper.
+Nothing is estimated and no claim is new. Four expectations (N1 to N4) were written in the script and pushed
+before it ran; two of them had been put to the author two days earlier as arithmetic on the estimates.
+
+**Day by day.** How often the VaR is breached on each trading day from ten before a reaction day to twenty after
+(about 56,900 stock-days at each), at 2.5%:
+
+| Trading day | GARCH-t | What the model says GARCH-t's rate should be | Two multiples per stock | The model |
+|---|---|---|---|---|
+| Ten to two days before | 2.16% | 2.27% | 2.40% | 2.40% |
+| The day before | 3.07% | 2.28% | 3.38% | 3.38% |
+| Reaction day | 22.27% | 22.49% | 4.87% | 2.54% |
+| Day after | 4.59% | 3.79% | 3.37% | 3.46% |
+| Second day after | 2.30% | 1.46% | 3.90% | 4.15% |
+| Third day after | 1.81% | 1.53% | 2.99% | 3.13% |
+| Fourth day after | 1.76% | 1.58% | 2.75% | 2.87% |
+| Days 5 to 10 after | 1.66% | 1.72% | 2.32% | 2.39% |
+| Days 11 to 20 after | 1.81% | 1.93% | 2.30% | 2.32% |
+| Further from any reaction day | 2.25% | 2.20% | 2.56% | 2.57% |
+
+At 1% the same rows are 0.75%, 1.09%, 17.03%, 1.86%, 0.77%, 0.60%, 0.55%, 0.59%, 0.68% and 0.85% for GARCH-t and
+0.96%, 1.34%, 1.00%, 1.53%, 1.74%, 1.21%, 1.12%, 0.97%, 0.96% and 1.08% for the model. The figure
+(`results/paper/diagnostics/r165/day_by_day.pdf`) is the paper's finding in one picture: GARCH-t's rate is nine
+times the nominal one on the reaction day and then below it for a month, and the model's account of GARCH-t (the
+dashed line, every number from before 2016) follows it from the fifth day on to within two tenths of a point.
+
+The table also shows two things that the averages of the earlier sections hid, and neither favours the model.
+*The second to fourth days after.* The model is breached on 4.15%, 3.13% and 2.87% of them at 2.5% (1.74%, 1.21%,
+1.12% at 1%), more than on the day after itself (3.46%), and so is the forecast with two multiples per stock. Both
+give those days the ordinary variance. GARCH-t is breached on 2.30% of second days where the model says its VaR
+should by then be much too wide (1.46%). Returns stay more volatile for two to four days after a report than the
+daily clock allows, by an amount the model's day-after multiple of 1.8 does not cover and its ordinary days after
+that do not have. *The day before.* Every forecast is breached more often on the trading day before the reaction
+day (GARCH-t 3.07%, the model 3.38%, against 2.2% and 2.4% on the nine days before that). If the recorded reaction
+day is a day late for about one report in twenty-five, that is the size of the excess (0.04 times a breach rate
+near 25%); we have not checked time stamps, and a rise in volatility ahead of the report would look the same.
+Sections 51 to 54 found the day after and an extension that takes a share of the announcement variance into
+it; this table says the same treatment is owed to the two days that follow, and that the day before needs the
+time-stamp check that is still on the list.
+
+**The variance budget.** Reaction days are 1.54% of the days of 2016 to 2024 and carry 11.6% of the sum of squared
+demeaned returns; the days after are another 1.54% and carry 2.4%. The model's forecast variance puts 12.7% and
+2.2% there, and 11.5% of all its forecast variance is announcement variance. Without 2020, when every day was
+volatile, the realized shares are 14.2% and 2.8% and the model's 14.9% and 2.3%. Across stocks the share on
+reaction days is 10.5% at the median, 2.7% at the tenth percentile and 24.3% at the ninetieth. Four days a year
+hold about an eighth of a stock's variance, and a forecast that does not know which four spreads it over the
+other 248.
+
+**Gamma.** The announcement variance is J = m a (h / hbar)^gamma with gamma 0.47, so the reaction day's multiple
+1 + J / h falls as the stock's volatility rises. Reaction days sorted into fifths by h over hbar (the stock's
+ordinary variance over its mean before 2016; the medians of the fifths are 0.25, 0.42, 0.58, 0.83 and 1.60, low
+because volatility fell after 2015):
+
+| Fifth of h over hbar | Lowest | 2 | 3 | 4 | Highest |
+|---|---|---|---|---|---|
+| The model's multiple (sum of v over sum of h) | 14.3 | 15.1 | 14.2 | 13.0 | 7.1 |
+| Realized multiple (sum of squared returns over sum of h) | 12.3 | 14.2 | 13.3 | 11.9 | 5.5 |
+| The model's multiple, median | 12.1 | 12.5 | 11.4 | 10.2 | 7.5 |
+| The multiple of the forecast with two multiples per stock, median | 6.5 | 8.2 | 8.8 | 8.9 | 9.0 |
+| Breached at 2.5%: GARCH-t | 22.2% | 24.7% | 22.8% | 22.9% | 18.7% |
+| Breached at 2.5%: two multiples per stock | 6.6% | 5.7% | 5.0% | 4.4% | 2.6% |
+| Breached at 2.5%: the model | 2.3% | 2.6% | 2.8% | 2.8% | 2.3% |
+| Breached at 1%: two multiples per stock / the model | 3.5% / 0.9% | 3.0% / 1.1% | 2.7% / 1.1% | 2.1% / 1.1% | 1.3% / 0.8% |
+
+A reaction day when the stock is calm has about fourteen times the ordinary variance; when its volatility is
+above its usual level, seven times by the model and five and a half as realized. A forecast with one multiple per
+stock cannot follow that: it is breached on 6.6% of reaction days in calm states and 2.6% in volatile ones, and
+the model on 2.3% to 2.8% in every fifth. From the median firm's level the multiple is 11.5 at half the usual
+variance, 8.3 at the usual variance and 6.1 at twice. (The fall is not even across the fifths: the lowest four
+differ little and the highest is far below. The sorting is across stocks and dates together, and the firm's level
+differs across stocks, so the fifths are not the same firm in different states.)
+
+| | Said beforehand | Outcome |
+|---|---|---|
+| N1 | Reaction days are 1.5% to 1.6% of days and carry 10% to 16% of the sum of squared returns; the model's forecast variance puts within 2 points of the realized share on them | Holds (1.54%; 11.6%; 12.7%) |
+| N2 | The model's median multiple falls from the lowest fifth to the highest by a factor of at least 1.6, the realized multiple by at least 1.4 | Holds (1.62; 2.23) |
+| N3 | The forecast with one multiple per stock is breached more often in the lowest fifth than the highest by at least 2 points at 2.5%; the model's rate differs by under 1.5 points between any two fifths | Holds (6.6% against 2.6%; 2.3% to 2.8%) |
+| N4 | GARCH-t's 2.5% VaR is breached on under 2.2% of each of days 2 to 10 after, the model's on 2.0% to 3.6% of every day from ten before to twenty after; the model's probability for GARCH-t is within 0.4 points of the realized rate on each of days 2 to 20 and each of the ten days before | **Fails** on the second day after (GARCH-t 2.30%; the model 4.15%; the probability 0.84 points low) and on the day before (0.79 points low); holds on the other days |
+
+The arithmetic put to the author on 28 December had reaction days at about 13% of the variance (11.6%, or 14.2%
+without 2020) and the multiple at about 13, 9 and 7 at half, one and twice the usual variance (11.5, 8.3, 6.1
+from the median firm's level: the arithmetic used the mean multiple of 9.42 where the median firm's is 8.3).

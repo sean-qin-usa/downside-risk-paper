@@ -132,7 +132,7 @@ import r161_ten_day_horizon as T10
 ROOT = M.ROOT; OUTD = os.path.join(ROOT, "results", "paper", "diagnostics", "r163"); os.makedirs(OUTD, exist_ok=True); UD = os.path.join(ROOT, "data", "panels", "crsp_universe")
 AL = (0.025, 0.01); GRID = (2, 3, 5, 10, 15, 22, 44); SIMH = (5, 22); NW = int(os.environ.get("R163_WORKERS", "14")); MAXN = int(os.environ.get("R163_MAXN", "0")); TEST = bool(os.environ.get("R163_TEST")); EARLY, LATE = T10.EARLY, T10.LATE
 t0 = time.time(); lg = lambda s: print("%5.0fs %s" % (time.time() - t0, s), flush=True); R = lambda x, k=3: round(float(x), k) if np.isfinite(x) else None
-tq = lambda a, nu: stats.t.ppf(a, nu) / math.sqrt(nu / (nu - 2)); ucdf = lambda x, nu: stdtr(nu, x * math.sqrt(nu / (nu - 2)))   # unit-variance Student-t: quantile and distribution function
+tq = lambda a, nu: stats.t.ppf(a, nu) / math.sqrt(nu / (nu - 2)); ucdf = lambda x, nu: stdtr(nu, x * np.sqrt(nu / (nu - 2)))   # unit-variance Student-t: quantile and distribution function
 K0, K1L, NU, PER = 9.42, 1.84, 5.7, 63
 def rho(H, k0=K0, k1=K1L): return 1.0 + ((k0 - 1.0) + (k1 - 1.0) * (1.0 - 1.0 / H)) / H
 def mixq(a, nu, pw, V1, V0):   # the a-quantile of a mixture: with probability pw a unit-variance Student-t scaled to variance V1, otherwise to V0
