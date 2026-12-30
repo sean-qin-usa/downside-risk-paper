@@ -1,0 +1,2139 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; every parameter estimated before 2016 and stored; windows whose days are all in 2016-2024",
+ "predictions_written_before_the_run": "see the script header",
+ "paths in the simulated forecasts": 40000,
+ "forecasters": {
+  "Gv": "GARCH-t, its variance sum with its one-day quantile",
+  "Gs": "GARCH-t, one-day VaR times root H",
+  "Av": "GARCH-t with two multiples per stock, variance sum with the schedule",
+  "Mv": "the model, the variance-sum rule with the schedule",
+  "Ms": "the model, one-day VaR times root H",
+  "Mgv": "the model, the variance-sum rule with the date guessed (a mixture of two)",
+  "sim_*": "r161's forecasters, each one's own law from simulated paths"
+ },
+ "H 2": {
+  "horizon": 2,
+  "windows": 3699540,
+  "windows by class A, B, C, pct": [
+   3.08,
+   3.08,
+   93.84
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 5.42,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.922,
+    4.952,
+    0.78,
+    0.815
+   ],
+   "the model": [
+    0.911,
+    0.888,
+    1.135,
+    0.908
+   ],
+   "GARCH-t, without 2020": [
+    0.897,
+    5.584,
+    0.736,
+    0.769
+   ],
+   "the model, without 2020": [
+    0.888,
+    0.894,
+    1.139,
+    0.878
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.011,
+   5.575,
+   0.687,
+   0.898
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.59,
+     17.55,
+     2.85,
+     2.1
+    ],
+    "Gs": [
+     2.59,
+     17.56,
+     2.82,
+     2.09
+    ],
+    "Av": [
+     2.61,
+     4.69,
+     3.6,
+     2.51
+    ],
+    "Mv": [
+     2.57,
+     2.6,
+     3.84,
+     2.53
+    ],
+    "Ms": [
+     2.74,
+     9.42,
+     3.19,
+     2.51
+    ],
+    "Mgv": [
+     2.54,
+     5.74,
+     3.84,
+     2.4
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     2.47,
+     18.17,
+     2.71,
+     1.94
+    ],
+    "Mv": [
+     2.44,
+     2.67,
+     3.73,
+     2.39
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.55,
+    17.09,
+    2.04,
+    2.09
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.06,
+     4.62
+    ],
+    "Av": [
+     7.88,
+     18.33
+    ],
+    "Mv": [
+     8.58,
+     18.64
+    ],
+    "Ms": [
+     4.83,
+     17.51
+    ],
+    "Mgv": [
+     6.5,
+     17.21
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    52.6,
+    2.62,
+    1.66
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.7,
+     11.18
+    ],
+    "Ms": [
+     3.75,
+     16.26
+    ],
+    "Mgv": [
+     2.08,
+     13.92
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 75.8,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 9.66,
+    "2017": 12.77,
+    "2018": 9.81,
+    "2019": 11.34,
+    "2020": 2.67,
+    "2021": 5.37,
+    "2022": 7.62,
+    "2023": 10.81,
+    "2024": 11.51
+   }
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.15,
+     12.2,
+     1.09,
+     0.79
+    ],
+    "Gs": [
+     1.15,
+     12.2,
+     1.09,
+     0.79
+    ],
+    "Av": [
+     1.1,
+     2.27,
+     1.5,
+     1.05
+    ],
+    "Mv": [
+     1.07,
+     1.04,
+     1.66,
+     1.05
+    ],
+    "Ms": [
+     1.23,
+     6.72,
+     1.29,
+     1.04
+    ],
+    "Mgv": [
+     1.05,
+     2.68,
+     1.66,
+     0.98
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     1.07,
+     12.71,
+     1.01,
+     0.69
+    ],
+    "Mv": [
+     0.97,
+     1.07,
+     1.55,
+     0.95
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.08,
+    11.56,
+    0.76,
+    0.75
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.07,
+     4.61
+    ],
+    "Av": [
+     12.03,
+     18.11
+    ],
+    "Mv": [
+     12.83,
+     18.15
+    ],
+    "Ms": [
+     6.84,
+     16.83
+    ],
+    "Mgv": [
+     10.4,
+     17.7
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    64.43,
+    4.25,
+    2.48
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.8,
+     9.86
+    ],
+    "Ms": [
+     5.99,
+     15.79
+    ],
+    "Mgv": [
+     2.43,
+     12.48
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 81.1,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 13.41,
+    "2017": 18.62,
+    "2018": 14.56,
+    "2019": 17.56,
+    "2020": 3.32,
+    "2021": 8.24,
+    "2022": 12.35,
+    "2023": 16.23,
+    "2024": 17.25
+   }
+  }
+ },
+ "seconds": 264.0,
+ "H 3": {
+  "horizon": 3,
+  "windows": 3697710,
+  "windows by class A, B, C, pct": [
+   4.62,
+   4.62,
+   90.75
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 3.993,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.916,
+    3.72,
+    0.713,
+    0.809
+   ],
+   "the model": [
+    0.905,
+    0.908,
+    1.099,
+    0.895
+   ],
+   "GARCH-t, without 2020": [
+    0.882,
+    4.162,
+    0.668,
+    0.752
+   ],
+   "the model, without 2020": [
+    0.873,
+    0.914,
+    1.088,
+    0.852
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.011,
+   4.098,
+   0.649,
+   0.904
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.75,
+     14.72,
+     2.21,
+     2.17
+    ],
+    "Gs": [
+     2.74,
+     14.72,
+     2.19,
+     2.15
+    ],
+    "Av": [
+     2.71,
+     4.45,
+     3.19,
+     2.59
+    ],
+    "Mv": [
+     2.65,
+     2.65,
+     3.37,
+     2.61
+    ],
+    "Ms": [
+     2.94,
+     10.37,
+     2.8,
+     2.57
+    ],
+    "Mgv": [
+     2.62,
+     4.74,
+     3.37,
+     2.47
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     2.56,
+     15.16,
+     2.04,
+     1.95
+    ],
+    "Mv": [
+     2.46,
+     2.68,
+     3.19,
+     2.41
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.62,
+    13.99,
+    1.75,
+    2.09
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.11,
+     3.64
+    ],
+    "Av": [
+     7.39,
+     15.57
+    ],
+    "Mv": [
+     8.14,
+     15.92
+    ],
+    "Ms": [
+     2.96,
+     11.92
+    ],
+    "Mgv": [
+     6.61,
+     14.67
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    45.5,
+    3.72,
+    1.42
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.75,
+     9.58
+    ],
+    "Ms": [
+     5.18,
+     13.89
+    ],
+    "Mgv": [
+     1.53,
+     10.32
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 81.2,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 9.14,
+    "2017": 12.88,
+    "2018": 9.62,
+    "2019": 11.28,
+    "2020": 2.12,
+    "2021": 4.7,
+    "2022": 7.35,
+    "2023": 10.26,
+    "2024": 11.03
+   }
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.22,
+     9.47,
+     0.78,
+     0.82
+    ],
+    "Gs": [
+     1.22,
+     9.5,
+     0.77,
+     0.82
+    ],
+    "Av": [
+     1.15,
+     2.16,
+     1.31,
+     1.1
+    ],
+    "Mv": [
+     1.11,
+     1.04,
+     1.43,
+     1.1
+    ],
+    "Ms": [
+     1.37,
+     7.07,
+     1.14,
+     1.09
+    ],
+    "Mgv": [
+     1.1,
+     2.14,
+     1.43,
+     1.03
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     1.1,
+     9.81,
+     0.66,
+     0.68
+    ],
+    "Mv": [
+     0.97,
+     1.06,
+     1.28,
+     0.95
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.12,
+    8.8,
+    0.63,
+    0.75
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.13,
+     3.63
+    ],
+    "Av": [
+     10.78,
+     15.35
+    ],
+    "Mv": [
+     11.65,
+     15.52
+    ],
+    "Ms": [
+     3.72,
+     9.48
+    ],
+    "Mgv": [
+     9.92,
+     15.2
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    56.26,
+    5.62,
+    2.11
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.86,
+     8.77
+    ],
+    "Ms": [
+     7.93,
+     13.46
+    ],
+    "Mgv": [
+     1.72,
+     8.55
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 85.2,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 12.48,
+    "2017": 18.11,
+    "2018": 14.08,
+    "2019": 16.76,
+    "2020": 2.03,
+    "2021": 7.12,
+    "2022": 11.35,
+    "2023": 14.63,
+    "2024": 15.84
+   }
+  }
+ },
+ "H 5": {
+  "horizon": 5,
+  "windows": 3694050,
+  "windows by class A, B, C, pct": [
+   7.71,
+   7.71,
+   84.58
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 2.818,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.891,
+    2.64,
+    0.648,
+    0.786
+   ],
+   "the model": [
+    0.88,
+    0.923,
+    0.979,
+    0.861
+   ],
+   "GARCH-t, without 2020": [
+    0.863,
+    2.905,
+    0.591,
+    0.736
+   ],
+   "the model, without 2020": [
+    0.854,
+    0.928,
+    0.937,
+    0.826
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.012,
+   2.86,
+   0.661,
+   0.912
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.88,
+     11.4,
+     1.81,
+     2.2
+    ],
+    "Gs": [
+     2.87,
+     11.45,
+     1.77,
+     2.19
+    ],
+    "Av": [
+     2.78,
+     4.26,
+     2.81,
+     2.64
+    ],
+    "Mv": [
+     2.68,
+     2.67,
+     2.95,
+     2.66
+    ],
+    "Ms": [
+     3.15,
+     9.72,
+     2.55,
+     2.6
+    ],
+    "Mgv": [
+     2.66,
+     3.88,
+     2.95,
+     2.52
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     2.68,
+     11.67,
+     1.54,
+     1.96
+    ],
+    "Mv": [
+     2.46,
+     2.64,
+     2.68,
+     2.43
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.7,
+    10.51,
+    1.63,
+    2.09
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.16,
+     2.68
+    ],
+    "Av": [
+     6.52,
+     12.89
+    ],
+    "Mv": [
+     7.36,
+     13.27
+    ],
+    "Ms": [
+     1.23,
+     4.54
+    ],
+    "Mgv": [
+     6.41,
+     12.27
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    35.08,
+    4.84,
+    1.15
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.85,
+     7.61
+    ],
+    "Ms": [
+     6.13,
+     11.36
+    ],
+    "Mgv": [
+     0.95,
+     7.58
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 87.1,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 8.59,
+    "2017": 12.33,
+    "2018": 8.61,
+    "2019": 10.86,
+    "2020": 1.73,
+    "2021": 3.94,
+    "2022": 6.73,
+    "2023": 8.96,
+    "2024": 10.3
+   }
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.28,
+     6.67,
+     0.66,
+     0.85
+    ],
+    "Gs": [
+     1.29,
+     6.75,
+     0.65,
+     0.85
+    ],
+    "Av": [
+     1.2,
+     1.98,
+     1.14,
+     1.13
+    ],
+    "Mv": [
+     1.13,
+     1.06,
+     1.21,
+     1.13
+    ],
+    "Ms": [
+     1.51,
+     6.26,
+     1.02,
+     1.12
+    ],
+    "Mgv": [
+     1.12,
+     1.64,
+     1.21,
+     1.06
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     1.12,
+     6.82,
+     0.47,
+     0.66
+    ],
+    "Mv": [
+     0.95,
+     1.03,
+     0.98,
+     0.94
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.14,
+    5.96,
+    0.57,
+    0.75
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.22,
+     2.89
+    ],
+    "Av": [
+     8.73,
+     11.93
+    ],
+    "Mv": [
+     9.66,
+     12.31
+    ],
+    "Ms": [
+     0.93,
+     1.65
+    ],
+    "Mgv": [
+     8.67,
+     12.44
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    42.89,
+    6.5,
+    1.64
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.94,
+     6.89
+    ],
+    "Ms": [
+     8.73,
+     10.79
+    ],
+    "Mgv": [
+     0.99,
+     5.18
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 89.8,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 11.06,
+    "2017": 16.21,
+    "2018": 11.97,
+    "2019": 15.16,
+    "2020": 0.9,
+    "2021": 5.64,
+    "2022": 9.36,
+    "2023": 12.11,
+    "2024": 14.28
+   }
+  }
+ },
+ "H 10": {
+  "horizon": 10,
+  "windows": 3684900,
+  "windows by class A, B, C, pct": [
+   15.45,
+   15.43,
+   69.12
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 1.918,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.85,
+    1.696,
+    0.674,
+    0.737
+   ],
+   "the model": [
+    0.838,
+    0.894,
+    0.93,
+    0.797
+   ],
+   "GARCH-t, without 2020": [
+    0.823,
+    1.813,
+    0.523,
+    0.717
+   ],
+   "the model, without 2020": [
+    0.813,
+    0.895,
+    0.748,
+    0.791
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.015,
+   1.897,
+   0.724,
+   0.925
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.95,
+     7.57,
+     1.67,
+     2.21
+    ],
+    "Gs": [
+     2.98,
+     7.69,
+     1.64,
+     2.23
+    ],
+    "Av": [
+     2.81,
+     3.77,
+     2.46,
+     2.67
+    ],
+    "Mv": [
+     2.66,
+     2.65,
+     2.56,
+     2.68
+    ],
+    "Ms": [
+     3.34,
+     7.51,
+     2.31,
+     2.63
+    ],
+    "Mgv": [
+     2.64,
+     3.08,
+     2.56,
+     2.56
+    ],
+    "sim_G10": [
+     2.98,
+     7.62,
+     1.69,
+     2.24
+    ],
+    "sim_A10": [
+     2.86,
+     3.84,
+     2.51,
+     2.72
+    ],
+    "sim_M10": [
+     2.71,
+     2.71,
+     2.59,
+     2.74
+    ],
+    "sim_Mg": [
+     2.69,
+     3.14,
+     2.6,
+     2.61
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     2.64,
+     7.56,
+     1.06,
+     1.89
+    ],
+    "Mv": [
+     2.32,
+     2.53,
+     1.88,
+     2.37
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.77,
+    6.89,
+    1.67,
+    2.1
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.29,
+     2.98
+    ],
+    "Av": [
+     4.66,
+     9.24
+    ],
+    "Mv": [
+     5.59,
+     10.34
+    ],
+    "Ms": [
+     -0.2,
+     -0.45
+    ],
+    "Mgv": [
+     5.24,
+     9.79
+    ],
+    "sim_G10": [
+     0.21,
+     3.85
+    ],
+    "sim_A10": [
+     4.79,
+     9.25
+    ],
+    "sim_M10": [
+     5.81,
+     10.81
+    ],
+    "sim_Mg": [
+     5.47,
+     10.45
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    19.51,
+    4.12,
+    0.8
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.93,
+     4.78
+    ],
+    "Ms": [
+     5.79,
+     8.12
+    ],
+    "Mgv": [
+     0.35,
+     3.67
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 93.8,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 6.52,
+    "2017": 10.7,
+    "2018": 6.69,
+    "2019": 9.21,
+    "2020": 0.88,
+    "2021": 2.49,
+    "2022": 4.53,
+    "2023": 7.09,
+    "2024": 9.05
+   },
+   "the simulated forecasts: fall in loss against the simulated GARCH-t law, pct of its loss (Diebold-Mariano)": {
+    "Gv": [
+     -0.21,
+     -3.85
+    ],
+    "Gs": [
+     0.08,
+     0.57
+    ],
+    "Av": [
+     4.46,
+     8.9
+    ],
+    "Mv": [
+     5.39,
+     9.83
+    ],
+    "Ms": [
+     -0.41,
+     -1.0
+    ],
+    "Mgv": [
+     5.04,
+     9.16
+    ],
+    "sim_A10": [
+     4.59,
+     9.05
+    ],
+    "sim_M10": [
+     5.61,
+     10.42
+    ],
+    "sim_Mg": [
+     5.27,
+     9.93
+    ]
+   },
+   "share of the simulated model's gain over the simulated GARCH-t law kept by: Mv, Ms, sim_Mg, Mgv, pct": [
+    96.0,
+    -7.3,
+    93.9,
+    89.8
+   ],
+   "the simulated model ahead of Mv, points of the simulated GARCH-t law's loss (Diebold-Mariano)": [
+    0.23,
+    3.04
+   ],
+   "the simulated model's gain by class, pct of the simulated GARCH-t law's loss in the class: A, B, C": [
+    19.66,
+    3.97,
+    0.8
+   ],
+   "the model's probability that the simulated GARCH-t quantile is breached, mean, pct (all, A, B, C): from the paths; in closed form": [
+    [
+     2.77,
+     7.18,
+     1.6,
+     2.04
+    ],
+    [
+     2.81,
+     6.94,
+     1.7,
+     2.14
+    ]
+   ],
+   "closed form against simulation, median of the ratio of quantiles by class (A, B, C): Mv over the simulated model; Gv over the simulated GARCH-t law; Mgv over the simulated guess": [
+    [
+     1.0073,
+     1.0053,
+     1.0053
+    ],
+    [
+     1.0029,
+     1.0029,
+     1.0031
+    ],
+    [
+     1.0062,
+     1.0052,
+     1.0055
+    ]
+   ]
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.33,
+     3.79,
+     0.72,
+     0.92
+    ],
+    "Gs": [
+     1.36,
+     3.91,
+     0.71,
+     0.94
+    ],
+    "Av": [
+     1.26,
+     1.68,
+     1.13,
+     1.2
+    ],
+    "Mv": [
+     1.17,
+     1.02,
+     1.17,
+     1.2
+    ],
+    "Ms": [
+     1.66,
+     4.31,
+     1.08,
+     1.19
+    ],
+    "Mgv": [
+     1.16,
+     1.25,
+     1.17,
+     1.13
+    ],
+    "sim_G10": [
+     1.52,
+     4.31,
+     0.82,
+     1.05
+    ],
+    "sim_A10": [
+     1.39,
+     1.82,
+     1.25,
+     1.32
+    ],
+    "sim_M10": [
+     1.3,
+     1.15,
+     1.29,
+     1.33
+    ],
+    "sim_Mg": [
+     1.28,
+     1.39,
+     1.3,
+     1.25
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     1.06,
+     3.7,
+     0.28,
+     0.64
+    ],
+    "Mv": [
+     0.86,
+     0.92,
+     0.62,
+     0.91
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.14,
+    3.37,
+    0.59,
+    0.76
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.37,
+     3.04
+    ],
+    "Av": [
+     5.37,
+     6.2
+    ],
+    "Mv": [
+     6.34,
+     7.96
+    ],
+    "Ms": [
+     -1.15,
+     -0.95
+    ],
+    "Mgv": [
+     6.06,
+     8.63
+    ],
+    "sim_G10": [
+     -0.61,
+     -0.72
+    ],
+    "sim_A10": [
+     5.18,
+     3.85
+    ],
+    "sim_M10": [
+     6.42,
+     5.22
+    ],
+    "sim_Mg": [
+     6.15,
+     5.68
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    22.47,
+    3.64,
+    1.22
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.97,
+     4.01
+    ],
+    "Ms": [
+     7.48,
+     7.14
+    ],
+    "Mgv": [
+     0.28,
+     1.6
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 95.6,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 7.69,
+    "2017": 12.82,
+    "2018": 8.94,
+    "2019": 11.74,
+    "2020": -0.7,
+    "2021": 3.88,
+    "2022": 5.77,
+    "2023": 8.51,
+    "2024": 11.03
+   },
+   "the simulated forecasts: fall in loss against the simulated GARCH-t law, pct of its loss (Diebold-Mariano)": {
+    "Gv": [
+     0.6,
+     0.72
+    ],
+    "Gs": [
+     0.97,
+     1.14
+    ],
+    "Av": [
+     5.94,
+     8.81
+    ],
+    "Mv": [
+     6.9,
+     8.73
+    ],
+    "Ms": [
+     -0.54,
+     -1.17
+    ],
+    "Mgv": [
+     6.62,
+     7.76
+    ],
+    "sim_A10": [
+     5.75,
+     7.6
+    ],
+    "sim_M10": [
+     6.99,
+     9.3
+    ],
+    "sim_Mg": [
+     6.72,
+     9.62
+    ]
+   },
+   "share of the simulated model's gain over the simulated GARCH-t law kept by: Mv, Ms, sim_Mg, Mgv, pct": [
+    98.8,
+    -7.7,
+    96.1,
+    94.8
+   ],
+   "the simulated model ahead of Mv, points of the simulated GARCH-t law's loss (Diebold-Mariano)": [
+    0.09,
+    0.16
+   ],
+   "the simulated model's gain by class, pct of the simulated GARCH-t law's loss in the class: A, B, C": [
+    26.53,
+    2.58,
+    0.63
+   ],
+   "the model's probability that the simulated GARCH-t quantile is breached, mean, pct (all, A, B, C): from the paths; in closed form": [
+    [
+     1.21,
+     3.84,
+     0.58,
+     0.76
+    ],
+    [
+     1.31,
+     3.83,
+     0.69,
+     0.89
+    ]
+   ],
+   "closed form against simulation, median of the ratio of quantiles by class (A, B, C): Mv over the simulated model; Gv over the simulated GARCH-t law; Mgv over the simulated guess": [
+    [
+     1.0309,
+     1.0336,
+     1.0336
+    ],
+    [
+     1.0472,
+     1.0464,
+     1.0464
+    ],
+    [
+     1.0296,
+     1.034,
+     1.0335
+    ]
+   ]
+  }
+ },
+ "H 15": {
+  "horizon": 15,
+  "windows": 3675750,
+  "windows by class A, B, C, pct": [
+   23.22,
+   23.15,
+   53.63
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 1.614,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.831,
+    1.36,
+    0.663,
+    0.717
+   ],
+   "the model": [
+    0.815,
+    0.864,
+    0.861,
+    0.767
+   ],
+   "GARCH-t, without 2020": [
+    0.791,
+    1.404,
+    0.521,
+    0.698
+   ],
+   "the model, without 2020": [
+    0.777,
+    0.849,
+    0.7,
+    0.761
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.018,
+   1.573,
+   0.769,
+   0.934
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.92,
+     5.75,
+     1.81,
+     2.17
+    ],
+    "Gs": [
+     2.98,
+     5.9,
+     1.8,
+     2.22
+    ],
+    "Av": [
+     2.78,
+     3.41,
+     2.49,
+     2.64
+    ],
+    "Mv": [
+     2.6,
+     2.55,
+     2.56,
+     2.65
+    ],
+    "Ms": [
+     3.36,
+     6.09,
+     2.39,
+     2.6
+    ],
+    "Mgv": [
+     2.59,
+     2.77,
+     2.56,
+     2.52
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     2.52,
+     5.59,
+     0.92,
+     1.89
+    ],
+    "Mv": [
+     2.19,
+     2.32,
+     1.59,
+     2.39
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.78,
+    5.39,
+    1.73,
+    2.11
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.34,
+     1.9
+    ],
+    "Av": [
+     3.42,
+     6.48
+    ],
+    "Mv": [
+     4.29,
+     8.76
+    ],
+    "Ms": [
+     -0.7,
+     -1.04
+    ],
+    "Mgv": [
+     4.14,
+     8.27
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    11.33,
+    2.93,
+    0.69
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.87,
+     2.95
+    ],
+    "Ms": [
+     4.99,
+     5.89
+    ],
+    "Mgv": [
+     0.15,
+     2.11
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 96.5,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 4.88,
+    "2017": 8.94,
+    "2018": 4.96,
+    "2019": 7.39,
+    "2020": 0.44,
+    "2021": 1.62,
+    "2022": 4.23,
+    "2023": 5.94,
+    "2024": 6.68
+   }
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.32,
+     2.64,
+     0.92,
+     0.92
+    ],
+    "Gs": [
+     1.38,
+     2.79,
+     0.91,
+     0.97
+    ],
+    "Av": [
+     1.28,
+     1.5,
+     1.28,
+     1.19
+    ],
+    "Mv": [
+     1.18,
+     1.04,
+     1.31,
+     1.19
+    ],
+    "Ms": [
+     1.7,
+     3.29,
+     1.24,
+     1.2
+    ],
+    "Mgv": [
+     1.17,
+     1.15,
+     1.31,
+     1.13
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     0.97,
+     2.42,
+     0.24,
+     0.66
+    ],
+    "Mv": [
+     0.81,
+     0.83,
+     0.51,
+     0.94
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.12,
+    2.44,
+    0.61,
+    0.76
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.41,
+     1.26
+    ],
+    "Av": [
+     3.45,
+     3.32
+    ],
+    "Mv": [
+     4.44,
+     6.17
+    ],
+    "Ms": [
+     -1.74,
+     -0.95
+    ],
+    "Mgv": [
+     4.37,
+     6.67
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    12.59,
+    1.54,
+    1.15
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.99,
+     2.19
+    ],
+    "Ms": [
+     6.18,
+     4.24
+    ],
+    "Mgv": [
+     0.07,
+     0.58
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 98.3,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 5.76,
+    "2017": 9.71,
+    "2018": 6.16,
+    "2019": 8.9,
+    "2020": -0.97,
+    "2021": 2.77,
+    "2022": 5.24,
+    "2023": 6.49,
+    "2024": 8.17
+   }
+  }
+ },
+ "H 22": {
+  "horizon": 22,
+  "windows": 3662940,
+  "windows by class A, B, C, pct": [
+   34.07,
+   33.67,
+   32.27
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 1.419,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.802,
+    1.127,
+    0.659,
+    0.665
+   ],
+   "the model": [
+    0.783,
+    0.824,
+    0.813,
+    0.703
+   ],
+   "GARCH-t, without 2020": [
+    0.75,
+    1.113,
+    0.54,
+    0.656
+   ],
+   "the model, without 2020": [
+    0.734,
+    0.786,
+    0.689,
+    0.704
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.023,
+   1.366,
+   0.81,
+   0.944
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.82,
+     4.43,
+     2.11,
+     1.87
+    ],
+    "Gs": [
+     2.93,
+     4.61,
+     2.1,
+     2.03
+    ],
+    "Av": [
+     2.72,
+     3.09,
+     2.76,
+     2.3
+    ],
+    "Mv": [
+     2.52,
+     2.44,
+     2.81,
+     2.3
+    ],
+    "Ms": [
+     3.34,
+     4.96,
+     2.65,
+     2.37
+    ],
+    "Mgv": [
+     2.51,
+     2.57,
+     2.8,
+     2.15
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     2.33,
+     4.07,
+     1.15,
+     1.73
+    ],
+    "Mv": [
+     2.01,
+     2.06,
+     1.8,
+     2.18
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.77,
+    4.34,
+    1.8,
+    2.13
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.43,
+     1.02
+    ],
+    "Av": [
+     2.37,
+     4.17
+    ],
+    "Mv": [
+     3.17,
+     6.93
+    ],
+    "Ms": [
+     -1.01,
+     -0.95
+    ],
+    "Mgv": [
+     3.1,
+     6.54
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    5.76,
+    2.1,
+    0.91
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.8,
+     1.88
+    ],
+    "Ms": [
+     4.17,
+     3.41
+    ],
+    "Mgv": [
+     0.06,
+     1.18
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 98.0,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 3.23,
+    "2017": 6.13,
+    "2018": 4.36,
+    "2019": 6.06,
+    "2020": 0.49,
+    "2021": 1.2,
+    "2022": 3.12,
+    "2023": 4.31,
+    "2024": 4.56
+   }
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.27,
+     1.92,
+     1.11,
+     0.76
+    ],
+    "Gs": [
+     1.36,
+     2.07,
+     1.13,
+     0.84
+    ],
+    "Av": [
+     1.28,
+     1.38,
+     1.45,
+     1.0
+    ],
+    "Mv": [
+     1.17,
+     1.02,
+     1.48,
+     1.0
+    ],
+    "Ms": [
+     1.69,
+     2.54,
+     1.45,
+     1.06
+    ],
+    "Mgv": [
+     1.16,
+     1.08,
+     1.47,
+     0.92
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     0.84,
+     1.55,
+     0.33,
+     0.61
+    ],
+    "Mv": [
+     0.72,
+     0.7,
+     0.6,
+     0.86
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.09,
+    1.84,
+    0.64,
+    0.78
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.41,
+     0.47
+    ],
+    "Av": [
+     2.12,
+     1.79
+    ],
+    "Mv": [
+     3.04,
+     4.87
+    ],
+    "Ms": [
+     -2.13,
+     -0.79
+    ],
+    "Mgv": [
+     3.04,
+     5.24
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    6.32,
+    0.67,
+    1.66
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.92,
+     1.34
+    ],
+    "Ms": [
+     5.16,
+     2.23
+    ],
+    "Mgv": [
+     -0.0,
+     -0.01
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 100.1,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 3.78,
+    "2017": 6.78,
+    "2018": 5.34,
+    "2019": 6.93,
+    "2020": -0.75,
+    "2021": 2.56,
+    "2022": 3.67,
+    "2023": 3.82,
+    "2024": 5.27
+   }
+  }
+ },
+ "H 44": {
+  "horizon": 44,
+  "windows": 3622680,
+  "windows by class A, B, C, pct": [
+   67.74,
+   29.14,
+   3.12
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 1.21,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.727,
+    0.811,
+    0.577,
+    0.605
+   ],
+   "the model": [
+    0.699,
+    0.71,
+    0.688,
+    0.626
+   ],
+   "GARCH-t, without 2020": [
+    0.653,
+    0.741,
+    0.504,
+    0.526
+   ],
+   "the model, without 2020": [
+    0.629,
+    0.643,
+    0.611,
+    0.542
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.037,
+   1.14,
+   0.836,
+   0.96
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.65,
+     3.07,
+     1.77,
+     1.71
+    ],
+    "Gs": [
+     2.86,
+     3.3,
+     1.8,
+     3.1
+    ],
+    "Av": [
+     2.66,
+     2.82,
+     2.36,
+     1.95
+    ],
+    "Mv": [
+     2.45,
+     2.49,
+     2.41,
+     1.84
+    ],
+    "Ms": [
+     3.3,
+     3.72,
+     2.34,
+     3.15
+    ],
+    "Mgv": [
+     2.44,
+     2.53,
+     2.32,
+     1.74
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     1.95,
+     2.34,
+     1.13,
+     1.02
+    ],
+    "Mv": [
+     1.74,
+     1.77,
+     1.73,
+     1.15
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.71,
+    3.11,
+    1.82,
+    2.43
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.52,
+     0.31
+    ],
+    "Av": [
+     1.05,
+     1.71
+    ],
+    "Mv": [
+     1.83,
+     3.02
+    ],
+    "Ms": [
+     -1.36,
+     -0.58
+    ],
+    "Mgv": [
+     1.92,
+     2.91
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    1.42,
+    3.01,
+    1.12
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.78,
+     0.88
+    ],
+    "Ms": [
+     3.19,
+     1.12
+    ],
+    "Mgv": [
+     -0.09,
+     -1.04
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 104.8,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 0.79,
+    "2017": 2.03,
+    "2018": 4.19,
+    "2019": 2.69,
+    "2020": 1.67,
+    "2021": 0.81,
+    "2022": 1.39,
+    "2023": 1.46,
+    "2024": 1.27
+   }
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.23,
+     1.42,
+     0.82,
+     0.8
+    ],
+    "Gs": [
+     1.4,
+     1.62,
+     0.9,
+     1.39
+    ],
+    "Av": [
+     1.32,
+     1.4,
+     1.18,
+     0.9
+    ],
+    "Mv": [
+     1.19,
+     1.2,
+     1.2,
+     0.87
+    ],
+    "Ms": [
+     1.76,
+     2.0,
+     1.25,
+     1.42
+    ],
+    "Mgv": [
+     1.18,
+     1.22,
+     1.14,
+     0.81
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     0.64,
+     0.78,
+     0.35,
+     0.31
+    ],
+    "Mv": [
+     0.6,
+     0.6,
+     0.63,
+     0.37
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.04,
+    1.21,
+    0.65,
+    0.97
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     -0.02,
+     -0.03
+    ],
+    "Av": [
+     1.07,
+     0.86
+    ],
+    "Mv": [
+     2.37,
+     3.95
+    ],
+    "Ms": [
+     -3.02,
+     -0.58
+    ],
+    "Mgv": [
+     2.55,
+     3.73
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    2.09,
+    3.25,
+    1.35
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     1.29,
+     0.86
+    ],
+    "Ms": [
+     5.39,
+     0.96
+    ],
+    "Mgv": [
+     -0.19,
+     -1.12
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 108.0,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 2.09,
+    "2017": 2.69,
+    "2018": 4.96,
+    "2019": 3.4,
+    "2020": 1.73,
+    "2021": 2.6,
+    "2022": 1.76,
+    "2023": 1.24,
+    "2024": 1.97
+   }
+  }
+ }
+}
