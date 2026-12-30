@@ -1,0 +1,2133 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; r163's closed-form forecasts; windows whose days are all in 2016-2024",
+ "predictions_written_before_the_run": "see the script header (H1-H8)",
+ "H 1": {
+  "horizon": 1,
+  "windows": 3701370,
+  "level 2.5%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.974,
+    3.268,
+    1.052,
+    0.938
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    1.54,
+    13.95,
+    1.53
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    2.458,
+    2.555
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     1.1,
+     25.285,
+     1.52,
+     0.731
+    ],
+    [
+     0.882,
+     0.762,
+     1.166,
+     0.882
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     49.96,
+     126.43,
+     40.82,
+     37.45
+    ],
+    [
+     37.88,
+     34.57,
+     38.08,
+     37.93
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     0.21,
+     0.27,
+     1.59,
+     4.59,
+     4.97,
+     3.42,
+     1.04,
+     1.16,
+     0.92,
+     0.59,
+     0.36,
+     0.29,
+     0.29
+    ],
+    [
+     2.1,
+     1.74,
+     1.89,
+     2.93,
+     3.21,
+     2.91,
+     1.89,
+     1.9,
+     2.24,
+     2.98,
+     3.42,
+     2.87,
+     1.79
+    ],
+    [
+     2.44,
+     1.94,
+     1.82,
+     2.4,
+     2.71,
+     2.76,
+     2.23,
+     2.09,
+     2.47,
+     3.38,
+     3.76,
+     3.22,
+     1.98
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    1.77,
+    1.81
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.082,
+    -0.0
+   ]
+  },
+  "level 1%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.951,
+    3.178,
+    1.024,
+    0.916
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    1.54,
+    25.05,
+    1.46
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    1.047,
+    1.056
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     0.45,
+     14.144,
+     0.502,
+     0.245
+    ],
+    [
+     0.32,
+     0.242,
+     0.4,
+     0.322
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     48.99,
+     93.6,
+     34.28,
+     34.07
+    ],
+    [
+     33.84,
+     28.91,
+     30.27,
+     34.0
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     0.21,
+     0.27,
+     1.59,
+     4.59,
+     4.97,
+     3.42,
+     1.04,
+     1.16,
+     0.92,
+     0.59,
+     0.36,
+     0.29,
+     0.29
+    ],
+    [
+     0.62,
+     0.65,
+     0.74,
+     1.39,
+     1.53,
+     1.4,
+     0.78,
+     0.75,
+     0.92,
+     1.38,
+     1.51,
+     1.12,
+     0.75
+    ],
+    [
+     0.82,
+     0.78,
+     0.67,
+     0.91,
+     1.02,
+     1.2,
+     0.89,
+     0.81,
+     1.01,
+     1.62,
+     1.75,
+     1.35,
+     0.84
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    2.2,
+    2.08
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.115,
+    -0.01
+   ]
+  }
+ },
+ "F. the newswire, reports of 2016-2024": {
+  "reports": 57004,
+  "with a story that names the date beforehand, pct": 39.0,
+  "trading days ahead, of those found: 10th percentile, quartile, median, quartile, 90th": [
+   5.0,
+   9.0,
+   11.0,
+   17.0,
+   22.0
+  ],
+  "of those found, pct with at least 5, 10, 15, 22, 44 trading days": [
+   91.1,
+   67.8,
+   35.8,
+   10.2,
+   1.0
+  ]
+ },
+ "F. the newswire, reports before 2016": {
+  "reports": 74343,
+  "with a story that names the date beforehand, pct": 24.25,
+  "trading days ahead, median and quartiles": [
+   10.0,
+   6.0,
+   16.0
+  ]
+ },
+ "H 2": {
+  "horizon": 2,
+  "windows": 3699540,
+  "F. class A windows whose report's date is named in a story: pct of class A; of those, pct in which the story had come by the evening of the forecast": [
+   39.0,
+   99.13
+  ],
+  "E. windows by band of pi (0-5%, 5-25%, 25-50%, 50-75%, 75-95%, 95-100%): pct of windows; mean pi, pct; pct that hold a report": [
+   [
+    91.91,
+    3.08,
+    1.76,
+    3.26,
+    0.0,
+    0.0
+   ],
+   [
+    0.24,
+    8.3,
+    41.36,
+    60.91,
+    null,
+    null
+   ],
+   [
+    0.2,
+    6.67,
+    38.76,
+    61.89,
+    null,
+    null
+   ]
+  ],
+  "E. windows with pi between 5% and 95%, pct": 8.09,
+  "level 2.5%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.981,
+    2.474,
+    0.858,
+    0.939
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    3.08,
+    20.85,
+    3.11
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    2.595,
+    2.574
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     1.119,
+     14.633,
+     0.825,
+     0.714
+    ],
+    [
+     0.869,
+     0.766,
+     1.272,
+     0.864
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     49.32,
+     93.23,
+     35.84,
+     37.84
+    ],
+    [
+     38.12,
+     33.49,
+     36.5,
+     38.36
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     0.43,
+     0.79,
+     4.32,
+     10.01,
+     9.83,
+     5.24,
+     2.06,
+     2.32,
+     1.51,
+     1.18,
+     0.61,
+     0.56,
+     0.58
+    ],
+    [
+     1.75,
+     1.82,
+     2.21,
+     3.46,
+     4.2,
+     2.44,
+     1.69,
+     2.61,
+     2.28,
+     4.1,
+     2.67,
+     3.0,
+     1.24
+    ],
+    [
+     1.99,
+     2.01,
+     1.94,
+     2.45,
+     3.38,
+     2.18,
+     1.88,
+     2.75,
+     2.52,
+     4.48,
+     2.98,
+     3.33,
+     1.37
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    2.51,
+    2.16
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.12,
+    0.01
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    24.21,
+    81.6,
+    [
+     4.46,
+     4.84,
+     6.77,
+     8.13,
+     0.0,
+     0.0
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    75.79,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "level 1%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.957,
+    2.406,
+    0.836,
+    0.917
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    3.08,
+    32.69,
+    2.98
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    1.15,
+    1.072
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     0.443,
+     7.381,
+     0.235,
+     0.238
+    ],
+    [
+     0.312,
+     0.233,
+     0.414,
+     0.315
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     45.03,
+     68.6,
+     27.69,
+     33.85
+    ],
+    [
+     33.74,
+     26.87,
+     28.17,
+     34.25
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     0.43,
+     0.79,
+     4.32,
+     10.01,
+     9.83,
+     5.24,
+     2.06,
+     2.32,
+     1.51,
+     1.18,
+     0.61,
+     0.56,
+     0.58
+    ],
+    [
+     0.61,
+     0.73,
+     0.93,
+     1.71,
+     2.16,
+     1.11,
+     0.69,
+     1.21,
+     0.93,
+     1.99,
+     1.12,
+     1.25,
+     0.41
+    ],
+    [
+     0.73,
+     0.84,
+     0.73,
+     0.92,
+     1.46,
+     0.78,
+     0.68,
+     1.24,
+     1.02,
+     2.23,
+     1.28,
+     1.48,
+     0.47
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    3.42,
+    2.76
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.149,
+    0.003
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    18.94,
+    76.0,
+    [
+     4.54,
+     4.44,
+     4.78,
+     5.19,
+     0.0,
+     0.0
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    81.06,
+    100.0,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "seconds": 331.0,
+ "H 3": {
+  "horizon": 3,
+  "windows": 3697710,
+  "F. class A windows whose report's date is named in a story: pct of class A; of those, pct in which the story had come by the evening of the forecast": [
+   39.0,
+   98.22
+  ],
+  "E. windows by band of pi (0-5%, 5-25%, 25-50%, 50-75%, 75-95%, 95-100%): pct of windows; mean pi, pct; pct that hold a report": [
+   [
+    88.9,
+    4.59,
+    0.21,
+    5.78,
+    0.53,
+    0.0
+   ],
+   [
+    0.23,
+    8.42,
+    42.19,
+    63.71,
+    76.27,
+    null
+   ],
+   [
+    0.2,
+    6.69,
+    44.25,
+    62.98,
+    78.68,
+    null
+   ]
+  ],
+  "E. windows with pi between 5% and 95%, pct": 11.1,
+  "level 2.5%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.985,
+    2.116,
+    0.828,
+    0.94
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    4.62,
+    24.77,
+    4.63
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    2.748,
+    2.646
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     1.161,
+     10.331,
+     0.641,
+     0.754
+    ],
+    [
+     0.91,
+     0.786,
+     1.148,
+     0.911
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     48.01,
+     78.63,
+     34.46,
+     38.1
+    ],
+    [
+     38.4,
+     33.11,
+     36.69,
+     38.79
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     0.64,
+     1.53,
+     7.38,
+     15.23,
+     14.58,
+     6.9,
+     3.18,
+     3.39,
+     2.13,
+     1.68,
+     0.89,
+     0.82,
+     0.83
+    ],
+    [
+     1.9,
+     1.99,
+     2.46,
+     3.63,
+     4.53,
+     2.29,
+     1.6,
+     3.03,
+     2.25,
+     4.62,
+     3.03,
+     2.9,
+     1.29
+    ],
+    [
+     2.14,
+     2.15,
+     2.02,
+     2.3,
+     3.39,
+     2.01,
+     1.66,
+     3.08,
+     2.44,
+     5.03,
+     3.33,
+     3.26,
+     1.44
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    2.67,
+    2.3
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.123,
+    0.004
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    18.76,
+    84.6,
+    [
+     2.88,
+     4.6,
+     0.55,
+     10.19,
+     0.54,
+     0.0
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    81.24,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "level 1%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.962,
+    2.057,
+    0.807,
+    0.919
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    4.62,
+    35.86,
+    4.33
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    1.222,
+    1.115
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     0.447,
+     4.849,
+     0.184,
+     0.253
+    ],
+    [
+     0.328,
+     0.237,
+     0.383,
+     0.335
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     42.28,
+     58.23,
+     28.91,
+     33.58
+    ],
+    [
+     33.36,
+     26.2,
+     29.41,
+     33.97
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     0.64,
+     1.53,
+     7.38,
+     15.23,
+     14.58,
+     6.9,
+     3.18,
+     3.39,
+     2.13,
+     1.68,
+     0.89,
+     0.82,
+     0.83
+    ],
+    [
+     0.69,
+     0.75,
+     1.09,
+     1.81,
+     2.3,
+     1.03,
+     0.67,
+     1.57,
+     0.85,
+     2.18,
+     1.31,
+     1.13,
+     0.42
+    ],
+    [
+     0.86,
+     0.86,
+     0.77,
+     0.86,
+     1.47,
+     0.72,
+     0.58,
+     1.61,
+     0.92,
+     2.49,
+     1.49,
+     1.36,
+     0.49
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    3.53,
+    3.12
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.153,
+    0.005
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    14.8,
+    80.4,
+    [
+     2.9,
+     4.16,
+     0.35,
+     7.12,
+     0.28,
+     0.0
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    85.2,
+    100.0,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "H 5": {
+  "horizon": 5,
+  "windows": 3694050,
+  "F. class A windows whose report's date is named in a story: pct of class A; of those, pct in which the story had come by the evening of the forecast": [
+   39.0,
+   96.04
+  ],
+  "E. windows by band of pi (0-5%, 5-25%, 25-50%, 50-75%, 75-95%, 95-100%): pct of windows; mean pi, pct; pct that hold a report": [
+   [
+    85.14,
+    5.34,
+    0.12,
+    3.23,
+    6.17,
+    0.0
+   ],
+   [
+    0.26,
+    9.77,
+    36.97,
+    63.67,
+    81.68,
+    null
+   ],
+   [
+    0.24,
+    7.66,
+    38.34,
+    63.42,
+    81.1,
+    null
+   ]
+  ],
+  "E. windows with pi between 5% and 95%, pct": 14.86,
+  "level 2.5%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.991,
+    1.762,
+    0.825,
+    0.942
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    7.71,
+    30.56,
+    7.68
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    2.877,
+    2.68
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     1.196,
+     6.561,
+     0.576,
+     0.801
+    ],
+    [
+     0.951,
+     0.816,
+     1.042,
+     0.964
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     47.34,
+     64.69,
+     37.74,
+     39.85
+    ],
+    [
+     39.76,
+     33.65,
+     38.88,
+     40.41
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     1.15,
+     4.31,
+     16.15,
+     25.36,
+     22.15,
+     9.18,
+     5.36,
+     5.3,
+     3.31,
+     2.46,
+     1.47,
+     1.38,
+     1.26
+    ],
+    [
+     2.09,
+     1.91,
+     3.09,
+     3.87,
+     4.85,
+     1.98,
+     1.75,
+     3.18,
+     2.82,
+     4.79,
+     3.26,
+     2.18,
+     1.33
+    ],
+    [
+     2.34,
+     1.95,
+     2.22,
+     2.14,
+     3.55,
+     1.7,
+     1.7,
+     3.17,
+     3.07,
+     5.15,
+     3.64,
+     2.46,
+     1.52
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    2.71,
+    2.51
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.133,
+    0.004
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    12.88,
+    84.9,
+    [
+     1.94,
+     3.58,
+     0.15,
+     3.37,
+     3.84,
+     0.0
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    87.12,
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  "level 1%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.967,
+    1.714,
+    0.805,
+    0.92
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    7.71,
+    40.18,
+    7.19
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    1.281,
+    1.134
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     0.453,
+     2.779,
+     0.192,
+     0.281
+    ],
+    [
+     0.355,
+     0.251,
+     0.382,
+     0.369
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     40.72,
+     47.53,
+     35.34,
+     36.21
+    ],
+    [
+     35.4,
+     26.71,
+     35.16,
+     36.17
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     1.15,
+     4.31,
+     16.15,
+     25.36,
+     22.15,
+     9.18,
+     5.36,
+     5.3,
+     3.31,
+     2.46,
+     1.47,
+     1.38,
+     1.26
+    ],
+    [
+     0.81,
+     0.69,
+     1.37,
+     1.91,
+     2.37,
+     0.89,
+     0.72,
+     1.64,
+     1.24,
+     2.5,
+     1.23,
+     0.72,
+     0.44
+    ],
+    [
+     1.0,
+     0.74,
+     0.81,
+     0.79,
+     1.49,
+     0.62,
+     0.6,
+     1.64,
+     1.35,
+     2.77,
+     1.46,
+     0.88,
+     0.52
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    3.64,
+    3.39
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.139,
+    0.004
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    10.22,
+    80.0,
+    [
+     2.04,
+     3.2,
+     -0.03,
+     2.29,
+     2.72,
+     0.0
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    89.78,
+    100.0,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "H 10": {
+  "horizon": 10,
+  "windows": 3684900,
+  "F. class A windows whose report's date is named in a story: pct of class A; of those, pct in which the story had come by the evening of the forecast": [
+   39.01,
+   86.94
+  ],
+  "E. windows by band of pi (0-5%, 5-25%, 25-50%, 50-75%, 75-95%, 95-100%): pct of windows; mean pi, pct; pct that hold a report": [
+   [
+    75.93,
+    6.88,
+    0.09,
+    3.2,
+    7.15,
+    6.76
+   ],
+   [
+    0.24,
+    10.13,
+    40.31,
+    64.89,
+    86.0,
+    96.52
+   ],
+   [
+    0.28,
+    7.69,
+    40.13,
+    64.28,
+    85.18,
+    96.66
+   ]
+  ],
+  "E. windows with pi between 5% and 95%, pct": 17.31,
+  "level 2.5%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.997,
+    1.427,
+    0.847,
+    0.944
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    15.45,
+    39.58,
+    15.41
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    2.955,
+    2.66
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     1.237,
+     3.44,
+     0.8,
+     0.881
+    ],
+    [
+     1.032,
+     0.832,
+     1.231,
+     1.051
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     48.5,
+     51.71,
+     51.02,
+     45.62
+    ],
+    [
+     44.35,
+     34.31,
+     50.17,
+     45.33
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     5.85,
+     20.64,
+     41.99,
+     47.52,
+     31.33,
+     14.76,
+     10.43,
+     8.41,
+     5.69,
+     3.95,
+     2.85,
+     2.64,
+     2.42
+    ],
+    [
+     2.17,
+     2.52,
+     3.52,
+     4.6,
+     3.38,
+     1.98,
+     2.79,
+     3.05,
+     4.54,
+     4.63,
+     2.2,
+     1.29,
+     1.56
+    ],
+    [
+     2.37,
+     2.03,
+     1.94,
+     2.69,
+     2.28,
+     1.73,
+     2.77,
+     3.01,
+     4.87,
+     5.08,
+     2.52,
+     1.41,
+     1.78
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    2.86,
+    2.64
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.124,
+    -0.006
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    6.22,
+    87.5,
+    [
+     1.05,
+     1.94,
+     0.17,
+     1.6,
+     1.73,
+     -0.27
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    93.78,
+    94.93,
+    100.0,
+    100.0
+   ]
+  },
+  "level 1%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.974,
+    1.388,
+    0.827,
+    0.923
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    15.45,
+    43.95,
+    13.51
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    1.334,
+    1.17
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     0.475,
+     1.281,
+     0.339,
+     0.338
+    ],
+    [
+     0.416,
+     0.267,
+     0.558,
+     0.431
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     41.38,
+     38.63,
+     49.61,
+     42.49
+    ],
+    [
+     41.05,
+     29.01,
+     48.72,
+     41.67
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     5.85,
+     20.64,
+     41.99,
+     47.52,
+     31.33,
+     14.76,
+     10.43,
+     8.41,
+     5.69,
+     3.95,
+     2.85,
+     2.64,
+     2.42
+    ],
+    [
+     0.8,
+     0.97,
+     1.53,
+     2.07,
+     1.51,
+     0.78,
+     1.33,
+     1.69,
+     2.55,
+     2.39,
+     0.7,
+     0.42,
+     0.55
+    ],
+    [
+     0.95,
+     0.75,
+     0.72,
+     1.01,
+     0.83,
+     0.6,
+     1.25,
+     1.64,
+     2.75,
+     2.65,
+     0.86,
+     0.48,
+     0.71
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    4.2,
+    3.93
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.095,
+    -0.007
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    4.38,
+    83.2,
+    [
+     1.41,
+     1.47,
+     0.14,
+     1.16,
+     0.88,
+     -0.67
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    95.62,
+    97.06,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "H 15": {
+  "horizon": 15,
+  "windows": 3675750,
+  "F. class A windows whose report's date is named in a story: pct of class A; of those, pct in which the story had come by the evening of the forecast": [
+   39.03,
+   73.04
+  ],
+  "E. windows by band of pi (0-5%, 5-25%, 25-50%, 50-75%, 75-95%, 95-100%): pct of windows; mean pi, pct; pct that hold a report": [
+   [
+    68.22,
+    6.87,
+    0.07,
+    3.18,
+    6.41,
+    15.26
+   ],
+   [
+    0.26,
+    10.9,
+    38.71,
+    65.05,
+    85.17,
+    97.78
+   ],
+   [
+    0.37,
+    8.22,
+    40.23,
+    64.27,
+    84.06,
+    97.92
+   ]
+  ],
+  "E. windows with pi between 5% and 95%, pct": 16.52,
+  "level 2.5%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    1.001,
+    1.29,
+    0.865,
+    0.946
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    23.22,
+    45.76,
+    22.7
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    2.916,
+    2.603
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     1.243,
+     2.46,
+     0.961,
+     0.875
+    ],
+    [
+     1.074,
+     0.895,
+     1.381,
+     1.044
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     52.22,
+     49.6,
+     65.44,
+     50.45
+    ],
+    [
+     50.77,
+     39.27,
+     64.86,
+     49.67
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     23.21,
+     45.99,
+     64.42,
+     56.69,
+     36.91,
+     19.91,
+     13.43,
+     10.61,
+     7.19,
+     5.36,
+     4.1,
+     3.86,
+     7.4
+    ],
+    [
+     2.59,
+     2.76,
+     3.84,
+     3.73,
+     2.72,
+     2.53,
+     2.96,
+     4.06,
+     5.14,
+     3.08,
+     1.55,
+     1.36,
+     1.48
+    ],
+    [
+     2.4,
+     1.78,
+     2.15,
+     2.21,
+     1.9,
+     2.34,
+     2.91,
+     4.12,
+     5.6,
+     3.48,
+     1.75,
+     1.54,
+     1.65
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    2.97,
+    2.67
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.103,
+    -0.008
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    3.48,
+    112.9,
+    [
+     0.65,
+     1.21,
+     0.12,
+     1.33,
+     1.28,
+     -1.1
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    96.52,
+    97.12,
+    97.88,
+    100.0
+   ]
+  },
+  "level 1%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.978,
+    1.256,
+    0.845,
+    0.925
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    23.22,
+    46.39,
+    20.3
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    1.319,
+    1.184
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     0.491,
+     0.903,
+     0.436,
+     0.348
+    ],
+    [
+     0.456,
+     0.32,
+     0.672,
+     0.44
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     47.02,
+     40.16,
+     61.39,
+     49.34
+    ],
+    [
+     49.5,
+     35.66,
+     63.64,
+     47.99
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     23.21,
+     45.99,
+     64.42,
+     56.69,
+     36.91,
+     19.91,
+     13.43,
+     10.61,
+     7.19,
+     5.36,
+     4.1,
+     3.86,
+     7.4
+    ],
+    [
+     1.03,
+     1.06,
+     1.58,
+     1.57,
+     1.12,
+     1.02,
+     1.54,
+     2.67,
+     2.87,
+     1.22,
+     0.5,
+     0.47,
+     0.49
+    ],
+    [
+     0.98,
+     0.66,
+     0.77,
+     0.83,
+     0.65,
+     0.91,
+     1.5,
+     2.71,
+     3.22,
+     1.43,
+     0.59,
+     0.59,
+     0.62
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    4.86,
+    4.16
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.067,
+    -0.005
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    1.65,
+    184.4,
+    [
+     0.91,
+     0.91,
+     0.21,
+     1.09,
+     0.84,
+     -2.3
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    98.35,
+    99.34,
+    100.02,
+    100.0
+   ]
+  }
+ },
+ "H 22": {
+  "horizon": 22,
+  "windows": 3662940,
+  "F. class A windows whose report's date is named in a story: pct of class A; of those, pct in which the story had come by the evening of the forecast": [
+   39.07,
+   56.0
+  ],
+  "E. windows by band of pi (0-5%, 5-25%, 25-50%, 50-75%, 75-95%, 95-100%): pct of windows; mean pi, pct; pct that hold a report": [
+   [
+    57.44,
+    6.83,
+    0.07,
+    3.16,
+    6.43,
+    26.07
+   ],
+   [
+    0.31,
+    11.6,
+    37.33,
+    65.07,
+    85.37,
+    98.51
+   ],
+   [
+    0.5,
+    8.75,
+    40.52,
+    64.38,
+    84.25,
+    98.6
+   ]
+  ],
+  "E. windows with pi between 5% and 95%, pct": 16.49,
+  "level 2.5%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    1.003,
+    1.191,
+    0.881,
+    0.948
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    34.07,
+    53.45,
+    33.04
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    2.822,
+    2.519
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     1.219,
+     1.862,
+     1.129,
+     0.677
+    ],
+    [
+     1.085,
+     0.942,
+     1.53,
+     0.82
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     55.68,
+     50.49,
+     75.96,
+     44.86
+    ],
+    [
+     56.21,
+     44.91,
+     74.75,
+     45.29
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     58.81,
+     72.76,
+     75.36,
+     64.66,
+     43.34,
+     24.0,
+     16.15,
+     12.6,
+     9.15,
+     7.02,
+     6.45,
+     14.58,
+     35.69
+    ],
+    [
+     2.77,
+     2.87,
+     3.12,
+     3.33,
+     2.79,
+     3.43,
+     3.69,
+     4.26,
+     3.26,
+     2.08,
+     1.37,
+     1.41,
+     2.21
+    ],
+    [
+     1.95,
+     1.73,
+     1.83,
+     2.22,
+     2.19,
+     3.3,
+     3.88,
+     4.56,
+     3.64,
+     2.33,
+     1.6,
+     1.51,
+     1.98
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    2.34,
+    2.5
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.08,
+    -0.01
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    1.97,
+    161.6,
+    [
+     0.32,
+     0.97,
+     0.08,
+     0.97,
+     1.18,
+     -1.53
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    98.03,
+    98.22,
+    98.55,
+    98.82
+   ]
+  },
+  "level 1%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.981,
+    1.16,
+    0.862,
+    0.929
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    34.07,
+    51.35,
+    29.87
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    1.275,
+    1.169
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     0.493,
+     0.7,
+     0.533,
+     0.246
+    ],
+    [
+     0.475,
+     0.37,
+     0.767,
+     0.318
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     52.45,
+     44.89,
+     73.01,
+     41.3
+    ],
+    [
+     56.6,
+     43.94,
+     75.33,
+     41.44
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     58.81,
+     72.76,
+     75.36,
+     64.66,
+     43.34,
+     24.0,
+     16.15,
+     12.6,
+     9.15,
+     7.02,
+     6.45,
+     14.58,
+     35.69
+    ],
+    [
+     0.99,
+     1.04,
+     1.15,
+     1.31,
+     1.11,
+     2.01,
+     2.23,
+     2.52,
+     1.5,
+     0.88,
+     0.46,
+     0.49,
+     0.84
+    ],
+    [
+     0.7,
+     0.57,
+     0.64,
+     0.81,
+     0.81,
+     1.92,
+     2.3,
+     2.71,
+     1.72,
+     1.04,
+     0.6,
+     0.57,
+     0.81
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    3.76,
+    3.97
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.044,
+    -0.005
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    -0.08,
+    null,
+    [
+     0.38,
+     0.58,
+     0.17,
+     0.95,
+     0.84,
+     -2.98
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    100.08,
+    100.51,
+    100.92,
+    101.21
+   ]
+  }
+ },
+ "H 44": {
+  "horizon": 44,
+  "windows": 3622680,
+  "F. class A windows whose report's date is named in a story: pct of class A; of those, pct in which the story had come by the evening of the forecast": [
+   39.27,
+   29.59
+  ],
+  "E. windows by band of pi (0-5%, 5-25%, 25-50%, 50-75%, 75-95%, 95-100%): pct of windows; mean pi, pct; pct that hold a report": [
+   [
+    24.28,
+    5.73,
+    0.76,
+    3.05,
+    6.21,
+    59.96
+   ],
+   [
+    0.66,
+    10.22,
+    41.4,
+    65.1,
+    85.35,
+    99.17
+   ],
+   [
+    1.26,
+    8.52,
+    25.25,
+    65.14,
+    84.5,
+    99.25
+   ]
+  ],
+  "E. windows with pi between 5% and 95%, pct": 15.76,
+  "level 2.5%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    1.005,
+    1.063,
+    0.883,
+    0.972
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    67.74,
+    78.56,
+    68.96
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    2.649,
+    2.449
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     1.038,
+     1.256,
+     0.626,
+     0.598
+    ],
+    [
+     0.951,
+     0.98,
+     0.925,
+     0.651
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     55.68,
+     57.06,
+     50.54,
+     51.61
+    ],
+    [
+     53.86,
+     54.1,
+     53.5,
+     51.24
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     90.81,
+     91.75,
+     89.11,
+     75.07,
+     50.97,
+     30.05,
+     25.91,
+     38.28,
+     57.06,
+     74.53,
+     81.47,
+     85.96,
+     89.33
+    ],
+    [
+     2.93,
+     3.84,
+     3.96,
+     3.59,
+     3.19,
+     2.45,
+     2.41,
+     2.64,
+     2.01,
+     1.7,
+     1.49,
+     1.86,
+     2.15
+    ],
+    [
+     2.4,
+     3.32,
+     3.41,
+     3.16,
+     3.09,
+     2.65,
+     2.69,
+     2.92,
+     2.05,
+     1.52,
+     1.23,
+     1.48,
+     1.72
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    2.26,
+    2.34
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.058,
+    0.017
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    -4.8,
+    null,
+    [
+     -0.24,
+     -0.41,
+     0.27,
+     -0.75,
+     -0.68,
+     -2.98
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    104.8,
+    104.46,
+    104.3,
+    104.32
+   ]
+  },
+  "level 1%": {
+   "A. the model's VaR over GARCH-t's, ratio of means: all windows, A, B, C": [
+    0.983,
+    1.038,
+    0.866,
+    0.968
+   ],
+   "B. share of windows in class A, pct; share of breaches in class A, pct: GARCH-t, the model": [
+    67.74,
+    78.47,
+    68.35
+   ],
+   "B. breached, pct, all windows: GARCH-t, the model": [
+    1.23,
+    1.193
+   ],
+   "C. mean loss beyond the VaR per window, pct of the mean VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     0.398,
+     0.488,
+     0.229,
+     0.223
+    ],
+    [
+     0.387,
+     0.402,
+     0.371,
+     0.247
+    ]
+   ],
+   "C. given a breach, mean excess over the VaR, pct of the VaR: GARCH-t (all, A, B, C); the model": [
+    [
+     49.23,
+     51.09,
+     42.38,
+     43.31
+    ],
+    [
+     47.94,
+     49.26,
+     45.24,
+     43.11
+    ]
+   ],
+   "D. by week of the quarter (1 to 13), pct: windows in class A; GARCH-t breached; the model breached": [
+    [
+     90.81,
+     91.75,
+     89.11,
+     75.07,
+     50.97,
+     30.05,
+     25.91,
+     38.28,
+     57.06,
+     74.53,
+     81.47,
+     85.96,
+     89.33
+    ],
+    [
+     1.33,
+     2.18,
+     2.23,
+     1.86,
+     1.74,
+     1.15,
+     1.18,
+     1.19,
+     0.72,
+     0.57,
+     0.42,
+     0.56,
+     0.71
+    ],
+    [
+     1.14,
+     1.96,
+     2.02,
+     1.71,
+     1.74,
+     1.31,
+     1.38,
+     1.4,
+     0.78,
+     0.56,
+     0.37,
+     0.46,
+     0.56
+    ]
+   ],
+   "D. three highest weeks over three lowest: GARCH-t, the model": [
+    4.04,
+    4.1
+   ],
+   "D. across evenings, correlation of the share of stocks in class A with the share breached: GARCH-t, the model": [
+    0.048,
+    0.023
+   ],
+   "E. loss the guess adds (Mgv less Mv), pct of Mv's gain; share of it in windows with pi between 5% and 95%, pct; by band of pi, pct of Mv's gain": [
+    -7.98,
+    null,
+    [
+     -0.25,
+     -0.53,
+     -0.28,
+     -1.19,
+     -1.33,
+     -4.41
+    ]
+   ],
+   "F. share of the known-date gain kept, pct: date guessed; known 5, 10, 15 trading days ahead and guessed before": [
+    107.98,
+    107.56,
+    107.34,
+    107.35
+   ]
+  }
+ }
+}
