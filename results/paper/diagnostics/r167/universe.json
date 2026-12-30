@@ -1,0 +1,3199 @@
+{
+ "universe": "the 1,830 stocks of r116 with 2025 appended as r160; every number estimated before 2016; the three records of report times from code/panels/download_report_times.py",
+ "predictions_written_before_the_run": "see the script header (T1-T5, X0-X6)",
+ "this script's filter against the routine's stored variances, 99th percentile of the relative difference": 0.00103,
+ "part A: the three records": {
+  "2005-2015": {
+   "reaction days": 74343,
+   "newswire found, pct": 97.72,
+   "newswire's first story against the I/B/E/S time, pct of found: more than 6 minutes earlier, within 6 minutes, more than 6 minutes later": [
+    9.59,
+    86.77,
+    3.64
+   ],
+   "newswire's reaction day against I/B/E/S's, pct of found: two or more days earlier, one day earlier, the same, one day later, two or more later": [
+    0.21,
+    1.64,
+    96.58,
+    1.51,
+    0.06
+   ],
+   "filing found within ten days, pct": 94.84,
+   "filing's reaction day against I/B/E/S's, pct of found: earlier, the same, later": [
+    2.57,
+    79.09,
+    18.34
+   ],
+   "Compustat's date found within ten days, pct": 98.91,
+   "Compustat's date against the I/B/E/S date, pct of found: earlier, the same, later": [
+    1.31,
+    97.54,
+    1.15
+   ],
+   "confirmed (newswire the same day, no filing before it), pct of all": 92.98,
+   "newswire one day earlier and a filing before I/B/E/S's day as well, pct of the newswire-earlier": 42.7
+  },
+  "2016-2024": {
+   "reaction days": 57004,
+   "newswire found, pct": 98.05,
+   "newswire's first story against the I/B/E/S time, pct of found: more than 6 minutes earlier, within 6 minutes, more than 6 minutes later": [
+    15.79,
+    80.97,
+    3.24
+   ],
+   "newswire's reaction day against I/B/E/S's, pct of found: two or more days earlier, one day earlier, the same, one day later, two or more later": [
+    0.13,
+    0.84,
+    98.45,
+    0.45,
+    0.14
+   ],
+   "filing found within ten days, pct": 96.43,
+   "filing's reaction day against I/B/E/S's, pct of found: earlier, the same, later": [
+    1.05,
+    92.15,
+    6.8
+   ],
+   "Compustat's date found within ten days, pct": 99.05,
+   "Compustat's date against the I/B/E/S date, pct of found: earlier, the same, later": [
+    0.89,
+    98.82,
+    0.29
+   ],
+   "confirmed (newswire the same day, no filing before it), pct of all": 96.18,
+   "newswire one day earlier and a filing before I/B/E/S's day as well, pct of the newswire-earlier": 49.1
+  },
+  "2025": {
+   "reaction days": 5217,
+   "newswire found, pct": 97.99,
+   "newswire's first story against the I/B/E/S time, pct of found: more than 6 minutes earlier, within 6 minutes, more than 6 minutes later": [
+    7.92,
+    88.97,
+    3.11
+   ],
+   "newswire's reaction day against I/B/E/S's, pct of found: two or more days earlier, one day earlier, the same, one day later, two or more later": [
+    0.16,
+    0.63,
+    98.96,
+    0.22,
+    0.04
+   ],
+   "filing found within ten days, pct": 97.49,
+   "filing's reaction day against I/B/E/S's, pct of found: earlier, the same, later": [
+    0.61,
+    97.05,
+    2.34
+   ],
+   "Compustat's date found within ten days, pct": 99.12,
+   "Compustat's date against the I/B/E/S date, pct of found: earlier, the same, later": [
+    0.97,
+    98.82,
+    0.21
+   ],
+   "confirmed (newswire the same day, no filing before it), pct of all": 96.84,
+   "newswire one day earlier and a filing before I/B/E/S's day as well, pct of the newswire-earlier": 34.4
+  }
+ },
+ "part A: by class of report, 2016-2024, by day relative to the I/B/E/S reaction day: GARCH-t breach pct, the model's breach pct, the model's mean squared standardized return, days (2.5% level)": {
+  "all": {
+   "reports": 57004,
+   "by day": {
+    "-3": [
+     2.25,
+     2.52,
+     0.988,
+     57004
+    ],
+    "-2": [
+     2.46,
+     2.75,
+     1.08,
+     57004
+    ],
+    "-1": [
+     3.07,
+     3.38,
+     1.28,
+     57004
+    ],
+    "0": [
+     22.27,
+     2.54,
+     0.987,
+     57004
+    ],
+    "1": [
+     4.59,
+     3.46,
+     1.23,
+     57001
+    ],
+    "2": [
+     2.3,
+     4.15,
+     1.404,
+     56996
+    ],
+    "3": [
+     1.81,
+     3.13,
+     1.16,
+     56990
+    ],
+    "4": [
+     1.76,
+     2.87,
+     1.105,
+     56988
+    ]
+   }
+  },
+  "confirmed": {
+   "reports": 54824,
+   "by day": {
+    "-3": [
+     2.25,
+     2.52,
+     0.981,
+     54824
+    ],
+    "-2": [
+     2.48,
+     2.78,
+     1.069,
+     54824
+    ],
+    "-1": [
+     3.02,
+     3.33,
+     1.226,
+     54824
+    ],
+    "0": [
+     22.75,
+     2.58,
+     1.002,
+     54824
+    ],
+    "1": [
+     4.58,
+     3.46,
+     1.22,
+     54824
+    ],
+    "2": [
+     2.31,
+     4.18,
+     1.411,
+     54824
+    ],
+    "3": [
+     1.78,
+     3.13,
+     1.163,
+     54821
+    ],
+    "4": [
+     1.75,
+     2.87,
+     1.105,
+     54820
+    ]
+   }
+  },
+  "newswire one day earlier": {
+   "reports": 468,
+   "by day": {
+    "-3": [
+     1.92,
+     1.92,
+     0.834,
+     468
+    ],
+    "-2": [
+     2.99,
+     2.99,
+     1.158,
+     468
+    ],
+    "-1": [
+     11.11,
+     11.32,
+     8.451,
+     468
+    ],
+    "0": [
+     8.76,
+     1.07,
+     0.491,
+     468
+    ],
+    "1": [
+     4.06,
+     2.14,
+     0.948,
+     468
+    ],
+    "2": [
+     1.5,
+     1.71,
+     1.09,
+     468
+    ],
+    "3": [
+     2.78,
+     4.06,
+     0.91,
+     468
+    ],
+    "4": [
+     0.85,
+     1.07,
+     0.904,
+     468
+    ]
+   }
+  },
+  "newswire two days earlier": {
+   "reports": 53,
+   "by day": {
+    "-3": [
+     7.55,
+     7.55,
+     1.266,
+     53
+    ],
+    "-2": [
+     0.0,
+     0.0,
+     5.631,
+     53
+    ],
+    "-1": [
+     1.89,
+     1.89,
+     1.049,
+     53
+    ],
+    "0": [
+     5.66,
+     0.0,
+     0.446,
+     53
+    ],
+    "1": [
+     5.66,
+     3.77,
+     1.728,
+     53
+    ],
+    "2": [
+     3.77,
+     3.77,
+     1.079,
+     53
+    ],
+    "3": [
+     1.89,
+     1.89,
+     0.994,
+     53
+    ],
+    "4": [
+     1.89,
+     3.77,
+     0.623,
+     53
+    ]
+   }
+  },
+  "newswire later": {
+   "reports": 328,
+   "by day": {
+    "-3": [
+     0.91,
+     1.22,
+     0.901,
+     328
+    ],
+    "-2": [
+     1.83,
+     1.83,
+     1.148,
+     328
+    ],
+    "-1": [
+     1.83,
+     2.13,
+     0.77,
+     328
+    ],
+    "0": [
+     5.49,
+     0.91,
+     0.426,
+     328
+    ],
+    "1": [
+     11.59,
+     8.84,
+     4.033,
+     328
+    ],
+    "2": [
+     4.88,
+     6.1,
+     1.539,
+     328
+    ],
+    "3": [
+     3.96,
+     4.88,
+     1.181,
+     328
+    ],
+    "4": [
+     2.44,
+     3.05,
+     0.944,
+     328
+    ]
+   }
+  },
+  "newswire not found": {
+   "reports": 1111,
+   "by day": {
+    "-3": [
+     2.79,
+     2.61,
+     1.319,
+     1111
+    ],
+    "-2": [
+     1.62,
+     1.62,
+     1.398,
+     1111
+    ],
+    "-1": [
+     2.88,
+     2.97,
+     1.099,
+     1111
+    ],
+    "0": [
+     9.81,
+     1.44,
+     0.658,
+     1111
+    ],
+    "1": [
+     3.25,
+     2.17,
+     1.025,
+     1108
+    ],
+    "2": [
+     1.81,
+     3.35,
+     1.204,
+     1103
+    ],
+    "3": [
+     1.82,
+     2.18,
+     1.155,
+     1100
+    ],
+    "4": [
+     2.46,
+     3.46,
+     1.317,
+     1099
+    ]
+   }
+  },
+  "newswire the same day but a filing before it": {
+   "reports": 200,
+   "by day": {
+    "-3": [
+     1.5,
+     2.0,
+     1.292,
+     200
+    ],
+    "-2": [
+     2.0,
+     2.5,
+     0.834,
+     200
+    ],
+    "-1": [
+     0.5,
+     1.0,
+     1.065,
+     200
+    ],
+    "0": [
+     21.5,
+     4.0,
+     0.94,
+     200
+    ],
+    "1": [
+     5.5,
+     5.5,
+     1.213,
+     200
+    ],
+    "2": [
+     1.5,
+     3.0,
+     1.13,
+     200
+    ],
+    "3": [
+     3.5,
+     4.0,
+     1.128,
+     200
+    ],
+    "4": [
+     1.5,
+     2.5,
+     0.974,
+     200
+    ]
+   }
+  }
+ },
+ "part A: the same at the 1% level, all and confirmed": {
+  "all": {
+   "-3": [
+    0.79,
+    1.01,
+    0.988,
+    57004
+   ],
+   "-2": [
+    0.82,
+    1.06,
+    1.08,
+    57004
+   ],
+   "-1": [
+    1.09,
+    1.35,
+    1.28,
+    57004
+   ],
+   "0": [
+    17.03,
+    1.0,
+    0.987,
+    57004
+   ],
+   "1": [
+    1.86,
+    1.53,
+    1.23,
+    57001
+   ],
+   "2": [
+    0.77,
+    1.74,
+    1.404,
+    56996
+   ],
+   "3": [
+    0.6,
+    1.21,
+    1.16,
+    56990
+   ],
+   "4": [
+    0.55,
+    1.12,
+    1.105,
+    56988
+   ]
+  },
+  "confirmed": {
+   "-3": [
+    0.78,
+    1.02,
+    0.981,
+    54824
+   ],
+   "-2": [
+    0.83,
+    1.07,
+    1.069,
+    54824
+   ],
+   "-1": [
+    1.05,
+    1.31,
+    1.226,
+    54824
+   ],
+   "0": [
+    17.43,
+    1.03,
+    1.002,
+    54824
+   ],
+   "1": [
+    1.84,
+    1.52,
+    1.22,
+    54824
+   ],
+   "2": [
+    0.77,
+    1.76,
+    1.411,
+    54824
+   ],
+   "3": [
+    0.59,
+    1.21,
+    1.163,
+    54821
+   ],
+   "4": [
+    0.56,
+    1.13,
+    1.105,
+    54820
+   ]
+  }
+ },
+ "part B: the model on days -3 to +6, each cell the reporting stocks and other stocks on the same dates": {
+  "confirmed reports, 2016-2024": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.525,
+     2.375
+    ],
+    "-2": [
+     2.784,
+     2.464
+    ],
+    "-1": [
+     3.332,
+     2.609
+    ],
+    "0": [
+     2.579,
+     2.473
+    ],
+    "1": [
+     3.46,
+     2.549
+    ],
+    "2": [
+     4.184,
+     2.622
+    ],
+    "3": [
+     3.13,
+     2.603
+    ],
+    "4": [
+     2.871,
+     2.789
+    ],
+    "5": [
+     2.56,
+     2.689
+    ],
+    "6": [
+     2.536,
+     2.765
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     2.116,
+     2.262
+    ],
+    "-2": [
+     2.335,
+     2.394
+    ],
+    "-1": [
+     2.822,
+     2.336
+    ],
+    "0": [
+     2.435,
+     2.331
+    ],
+    "1": [
+     3.513,
+     2.508
+    ],
+    "2": [
+     4.343,
+     2.578
+    ],
+    "3": [
+     3.107,
+     2.577
+    ],
+    "4": [
+     2.868,
+     2.696
+    ],
+    "5": [
+     2.696,
+     2.662
+    ],
+    "6": [
+     2.573,
+     2.679
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     49.716,
+     50.762
+    ],
+    "-2": [
+     48.927,
+     50.463
+    ],
+    "-1": [
+     46.941,
+     50.583
+    ],
+    "0": [
+     49.259,
+     50.409
+    ],
+    "1": [
+     45.87,
+     50.27
+    ],
+    "2": [
+     43.165,
+     49.954
+    ],
+    "3": [
+     47.045,
+     50.033
+    ],
+    "4": [
+     48.374,
+     49.908
+    ],
+    "5": [
+     49.368,
+     49.847
+    ],
+    "6": [
+     50.383,
+     50.072
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     0.981,
+     1.063
+    ],
+    "-2": [
+     1.069,
+     1.085
+    ],
+    "-1": [
+     1.226,
+     1.079
+    ],
+    "0": [
+     1.002,
+     1.085
+    ],
+    "1": [
+     1.22,
+     1.126
+    ],
+    "2": [
+     1.411,
+     1.132
+    ],
+    "3": [
+     1.163,
+     1.117
+    ],
+    "4": [
+     1.105,
+     1.138
+    ],
+    "5": [
+     1.029,
+     1.132
+    ],
+    "6": [
+     1.043,
+     1.151
+    ]
+   }
+  },
+  "all reports, 2016-2024": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.516,
+     2.382
+    ],
+    "-2": [
+     2.752,
+     2.47
+    ],
+    "-1": [
+     3.375,
+     2.605
+    ],
+    "0": [
+     2.537,
+     2.478
+    ],
+    "1": [
+     3.461,
+     2.558
+    ],
+    "2": [
+     4.153,
+     2.616
+    ],
+    "3": [
+     3.13,
+     2.614
+    ],
+    "4": [
+     2.866,
+     2.791
+    ],
+    "5": [
+     2.527,
+     2.685
+    ],
+    "6": [
+     2.554,
+     2.766
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     2.158,
+     2.276
+    ],
+    "-2": [
+     2.372,
+     2.4
+    ],
+    "-1": [
+     2.91,
+     2.352
+    ],
+    "0": [
+     2.4,
+     2.34
+    ],
+    "1": [
+     3.537,
+     2.509
+    ],
+    "2": [
+     4.344,
+     2.575
+    ],
+    "3": [
+     3.118,
+     2.567
+    ],
+    "4": [
+     2.871,
+     2.691
+    ],
+    "5": [
+     2.691,
+     2.658
+    ],
+    "6": [
+     2.582,
+     2.683
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     49.759,
+     50.746
+    ],
+    "-2": [
+     48.966,
+     50.472
+    ],
+    "-1": [
+     46.925,
+     50.581
+    ],
+    "0": [
+     49.825,
+     50.383
+    ],
+    "1": [
+     46.131,
+     50.253
+    ],
+    "2": [
+     43.307,
+     49.96
+    ],
+    "3": [
+     47.124,
+     50.03
+    ],
+    "4": [
+     48.485,
+     49.908
+    ],
+    "5": [
+     49.53,
+     49.877
+    ],
+    "6": [
+     50.391,
+     50.074
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     0.988,
+     1.066
+    ],
+    "-2": [
+     1.08,
+     1.086
+    ],
+    "-1": [
+     1.28,
+     1.081
+    ],
+    "0": [
+     0.987,
+     1.087
+    ],
+    "1": [
+     1.23,
+     1.126
+    ],
+    "2": [
+     1.404,
+     1.13
+    ],
+    "3": [
+     1.16,
+     1.117
+    ],
+    "4": [
+     1.105,
+     1.138
+    ],
+    "5": [
+     1.027,
+     1.13
+    ],
+    "6": [
+     1.05,
+     1.151
+    ]
+   }
+  },
+  "confirmed, before the open": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.568,
+     2.315
+    ],
+    "-2": [
+     2.769,
+     2.398
+    ],
+    "-1": [
+     3.346,
+     2.591
+    ],
+    "0": [
+     2.555,
+     2.458
+    ],
+    "1": [
+     3.829,
+     2.459
+    ],
+    "2": [
+     4.474,
+     2.6
+    ],
+    "3": [
+     3.086,
+     2.551
+    ],
+    "4": [
+     2.967,
+     2.691
+    ],
+    "5": [
+     2.774,
+     2.712
+    ],
+    "6": [
+     2.43,
+     2.669
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     2.002,
+     2.202
+    ],
+    "-2": [
+     2.243,
+     2.395
+    ],
+    "-1": [
+     2.508,
+     2.302
+    ],
+    "0": [
+     2.172,
+     2.328
+    ],
+    "1": [
+     3.762,
+     2.396
+    ],
+    "2": [
+     4.268,
+     2.567
+    ],
+    "3": [
+     3.038,
+     2.516
+    ],
+    "4": [
+     2.769,
+     2.672
+    ],
+    "5": [
+     2.711,
+     2.644
+    ],
+    "6": [
+     2.6,
+     2.666
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     50.174,
+     51.097
+    ],
+    "-2": [
+     48.952,
+     50.429
+    ],
+    "-1": [
+     47.712,
+     50.74
+    ],
+    "0": [
+     49.365,
+     50.446
+    ],
+    "1": [
+     44.539,
+     50.531
+    ],
+    "2": [
+     42.49,
+     50.038
+    ],
+    "3": [
+     46.962,
+     50.099
+    ],
+    "4": [
+     47.797,
+     49.979
+    ],
+    "5": [
+     49.22,
+     49.798
+    ],
+    "6": [
+     50.574,
+     50.003
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     0.996,
+     1.043
+    ],
+    "-2": [
+     1.06,
+     1.085
+    ],
+    "-1": [
+     1.202,
+     1.068
+    ],
+    "0": [
+     0.992,
+     1.075
+    ],
+    "1": [
+     1.288,
+     1.103
+    ],
+    "2": [
+     1.444,
+     1.13
+    ],
+    "3": [
+     1.178,
+     1.106
+    ],
+    "4": [
+     1.128,
+     1.13
+    ],
+    "5": [
+     1.054,
+     1.128
+    ],
+    "6": [
+     1.029,
+     1.141
+    ]
+   }
+  },
+  "confirmed, at or after 16:00": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.487,
+     2.422
+    ],
+    "-2": [
+     2.782,
+     2.519
+    ],
+    "-1": [
+     3.353,
+     2.636
+    ],
+    "0": [
+     2.617,
+     2.485
+    ],
+    "1": [
+     3.131,
+     2.631
+    ],
+    "2": [
+     3.951,
+     2.643
+    ],
+    "3": [
+     3.17,
+     2.652
+    ],
+    "4": [
+     2.786,
+     2.872
+    ],
+    "5": [
+     2.388,
+     2.67
+    ],
+    "6": [
+     2.659,
+     2.849
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     2.205,
+     2.326
+    ],
+    "-2": [
+     2.405,
+     2.404
+    ],
+    "-1": [
+     3.117,
+     2.373
+    ],
+    "0": [
+     2.694,
+     2.338
+    ],
+    "1": [
+     3.275,
+     2.624
+    ],
+    "2": [
+     4.363,
+     2.593
+    ],
+    "3": [
+     3.177,
+     2.644
+    ],
+    "4": [
+     2.973,
+     2.738
+    ],
+    "5": [
+     2.687,
+     2.698
+    ],
+    "6": [
+     2.529,
+     2.705
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     49.167,
+     50.431
+    ],
+    "-2": [
+     48.794,
+     50.482
+    ],
+    "-1": [
+     46.248,
+     50.399
+    ],
+    "0": [
+     48.737,
+     50.337
+    ],
+    "1": [
+     46.97,
+     49.999
+    ],
+    "2": [
+     43.832,
+     49.843
+    ],
+    "3": [
+     47.13,
+     49.945
+    ],
+    "4": [
+     48.875,
+     49.805
+    ],
+    "5": [
+     49.357,
+     49.848
+    ],
+    "6": [
+     50.16,
+     50.102
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     0.966,
+     1.081
+    ],
+    "-2": [
+     1.08,
+     1.084
+    ],
+    "-1": [
+     1.257,
+     1.092
+    ],
+    "0": [
+     1.021,
+     1.094
+    ],
+    "1": [
+     1.155,
+     1.148
+    ],
+    "2": [
+     1.38,
+     1.136
+    ],
+    "3": [
+     1.153,
+     1.127
+    ],
+    "4": [
+     1.09,
+     1.148
+    ],
+    "5": [
+     1.011,
+     1.137
+    ],
+    "6": [
+     1.061,
+     1.158
+    ]
+   }
+  },
+  "confirmed, lowest third of the absolute standardized reaction-day return": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.479,
+     2.338
+    ],
+    "-2": [
+     2.889,
+     2.465
+    ],
+    "-1": [
+     3.114,
+     2.631
+    ],
+    "0": [
+     0.0,
+     2.365
+    ],
+    "1": [
+     3.157,
+     2.525
+    ],
+    "2": [
+     4.027,
+     2.589
+    ],
+    "3": [
+     2.944,
+     2.597
+    ],
+    "4": [
+     2.808,
+     2.807
+    ],
+    "5": [
+     2.453,
+     2.7
+    ],
+    "6": [
+     2.705,
+     2.756
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     2.37,
+     2.289
+    ],
+    "-2": [
+     2.583,
+     2.42
+    ],
+    "-1": [
+     2.878,
+     2.368
+    ],
+    "0": [
+     0.0,
+     2.262
+    ],
+    "1": [
+     3.382,
+     2.504
+    ],
+    "2": [
+     4.153,
+     2.612
+    ],
+    "3": [
+     3.098,
+     2.589
+    ],
+    "4": [
+     2.824,
+     2.615
+    ],
+    "5": [
+     2.622,
+     2.62
+    ],
+    "6": [
+     2.563,
+     2.644
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     50.372,
+     50.71
+    ],
+    "-2": [
+     49.335,
+     50.434
+    ],
+    "-1": [
+     48.399,
+     50.578
+    ],
+    "0": [
+     99.989,
+     50.92
+    ],
+    "1": [
+     47.852,
+     50.358
+    ],
+    "2": [
+     44.482,
+     50.02
+    ],
+    "3": [
+     47.619,
+     50.027
+    ],
+    "4": [
+     49.439,
+     49.984
+    ],
+    "5": [
+     49.915,
+     49.902
+    ],
+    "6": [
+     50.964,
+     50.142
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     0.997,
+     1.054
+    ],
+    "-2": [
+     1.21,
+     1.088
+    ],
+    "-1": [
+     1.362,
+     1.086
+    ],
+    "0": [
+     0.042,
+     1.074
+    ],
+    "1": [
+     1.155,
+     1.125
+    ],
+    "2": [
+     1.366,
+     1.135
+    ],
+    "3": [
+     1.132,
+     1.136
+    ],
+    "4": [
+     1.092,
+     1.137
+    ],
+    "5": [
+     1.014,
+     1.135
+    ],
+    "6": [
+     1.044,
+     1.159
+    ]
+   }
+  },
+  "confirmed, middle third": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.633,
+     2.436
+    ],
+    "-2": [
+     2.862,
+     2.467
+    ],
+    "-1": [
+     3.798,
+     2.69
+    ],
+    "0": [
+     0.0,
+     2.484
+    ],
+    "1": [
+     3.464,
+     2.542
+    ],
+    "2": [
+     4.208,
+     2.642
+    ],
+    "3": [
+     3.212,
+     2.618
+    ],
+    "4": [
+     2.911,
+     2.765
+    ],
+    "5": [
+     2.633,
+     2.638
+    ],
+    "6": [
+     2.6,
+     2.757
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     2.113,
+     2.27
+    ],
+    "-2": [
+     2.397,
+     2.388
+    ],
+    "-1": [
+     2.928,
+     2.333
+    ],
+    "0": [
+     0.0,
+     2.279
+    ],
+    "1": [
+     3.136,
+     2.511
+    ],
+    "2": [
+     4.471,
+     2.549
+    ],
+    "3": [
+     3.081,
+     2.581
+    ],
+    "4": [
+     2.824,
+     2.72
+    ],
+    "5": [
+     2.764,
+     2.701
+    ],
+    "6": [
+     2.819,
+     2.707
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     48.733,
+     50.619
+    ],
+    "-2": [
+     48.952,
+     50.439
+    ],
+    "-1": [
+     45.89,
+     50.387
+    ],
+    "0": [
+     47.789,
+     50.356
+    ],
+    "1": [
+     45.951,
+     50.267
+    ],
+    "2": [
+     42.902,
+     49.916
+    ],
+    "3": [
+     46.998,
+     49.92
+    ],
+    "4": [
+     47.748,
+     49.86
+    ],
+    "5": [
+     48.859,
+     49.877
+    ],
+    "6": [
+     49.609,
+     49.952
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     1.02,
+     1.073
+    ],
+    "-2": [
+     1.03,
+     1.082
+    ],
+    "-1": [
+     1.202,
+     1.09
+    ],
+    "0": [
+     0.369,
+     1.075
+    ],
+    "1": [
+     1.156,
+     1.123
+    ],
+    "2": [
+     1.411,
+     1.129
+    ],
+    "3": [
+     1.137,
+     1.11
+    ],
+    "4": [
+     1.122,
+     1.135
+    ],
+    "5": [
+     1.049,
+     1.129
+    ],
+    "6": [
+     1.077,
+     1.157
+    ]
+   }
+  },
+  "confirmed, highest third": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.463,
+     2.352
+    ],
+    "-2": [
+     2.599,
+     2.462
+    ],
+    "-1": [
+     3.086,
+     2.508
+    ],
+    "0": [
+     7.737,
+     2.571
+    ],
+    "1": [
+     3.759,
+     2.581
+    ],
+    "2": [
+     4.317,
+     2.636
+    ],
+    "3": [
+     3.234,
+     2.593
+    ],
+    "4": [
+     2.895,
+     2.796
+    ],
+    "5": [
+     2.594,
+     2.73
+    ],
+    "6": [
+     2.304,
+     2.782
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     1.866,
+     2.227
+    ],
+    "-2": [
+     2.025,
+     2.376
+    ],
+    "-1": [
+     2.659,
+     2.307
+    ],
+    "0": [
+     7.305,
+     2.453
+    ],
+    "1": [
+     4.022,
+     2.507
+    ],
+    "2": [
+     4.405,
+     2.572
+    ],
+    "3": [
+     3.141,
+     2.56
+    ],
+    "4": [
+     2.955,
+     2.754
+    ],
+    "5": [
+     2.703,
+     2.667
+    ],
+    "6": [
+     2.337,
+     2.686
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     50.044,
+     50.958
+    ],
+    "-2": [
+     48.492,
+     50.516
+    ],
+    "-1": [
+     46.534,
+     50.783
+    ],
+    "0": [
+     0.0,
+     49.95
+    ],
+    "1": [
+     43.808,
+     50.185
+    ],
+    "2": [
+     42.112,
+     49.928
+    ],
+    "3": [
+     46.517,
+     50.151
+    ],
+    "4": [
+     47.934,
+     49.88
+    ],
+    "5": [
+     49.33,
+     49.763
+    ],
+    "6": [
+     50.577,
+     50.122
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     0.925,
+     1.062
+    ],
+    "-2": [
+     0.967,
+     1.087
+    ],
+    "-1": [
+     1.114,
+     1.062
+    ],
+    "0": [
+     2.595,
+     1.107
+    ],
+    "1": [
+     1.349,
+     1.128
+    ],
+    "2": [
+     1.456,
+     1.133
+    ],
+    "3": [
+     1.218,
+     1.104
+    ],
+    "4": [
+     1.1,
+     1.144
+    ],
+    "5": [
+     1.024,
+     1.132
+    ],
+    "6": [
+     1.008,
+     1.137
+    ]
+   }
+  },
+  "confirmed reports, 2025": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.893,
+     2.293
+    ],
+    "-2": [
+     2.159,
+     2.115
+    ],
+    "-1": [
+     2.772,
+     2.305
+    ],
+    "0": [
+     2.514,
+     2.212
+    ],
+    "1": [
+     3.741,
+     2.203
+    ],
+    "2": [
+     3.682,
+     2.331
+    ],
+    "3": [
+     2.257,
+     2.324
+    ],
+    "4": [
+     1.979,
+     2.52
+    ],
+    "5": [
+     2.337,
+     2.439
+    ],
+    "6": [
+     2.119,
+     2.607
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     1.922,
+     2.331
+    ],
+    "-2": [
+     1.763,
+     2.468
+    ],
+    "-1": [
+     1.96,
+     2.311
+    ],
+    "0": [
+     2.652,
+     2.082
+    ],
+    "1": [
+     3.286,
+     2.468
+    ],
+    "2": [
+     4.889,
+     2.782
+    ],
+    "3": [
+     3.187,
+     2.837
+    ],
+    "4": [
+     2.395,
+     2.847
+    ],
+    "5": [
+     2.198,
+     2.301
+    ],
+    "6": [
+     2.515,
+     2.692
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     52.705,
+     52.017
+    ],
+    "-2": [
+     52.813,
+     52.275
+    ],
+    "-1": [
+     52.089,
+     52.253
+    ],
+    "0": [
+     50.673,
+     52.201
+    ],
+    "1": [
+     48.238,
+     51.811
+    ],
+    "2": [
+     44.834,
+     51.235
+    ],
+    "3": [
+     50.851,
+     51.87
+    ],
+    "4": [
+     51.108,
+     51.578
+    ],
+    "5": [
+     52.396,
+     51.945
+    ],
+    "6": [
+     51.366,
+     51.085
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     0.897,
+     1.128
+    ],
+    "-2": [
+     0.91,
+     1.082
+    ],
+    "-1": [
+     1.071,
+     1.098
+    ],
+    "0": [
+     0.995,
+     1.007
+    ],
+    "1": [
+     1.217,
+     1.098
+    ],
+    "2": [
+     1.407,
+     1.241
+    ],
+    "3": [
+     1.034,
+     1.177
+    ],
+    "4": [
+     0.997,
+     1.19
+    ],
+    "5": [
+     0.971,
+     1.086
+    ],
+    "6": [
+     0.955,
+     1.151
+    ]
+   }
+  },
+  "all reports, 2005-2015": {
+   "lower 2.5% breached, pct": {
+    "-3": [
+     2.565,
+     2.438
+    ],
+    "-2": [
+     2.64,
+     2.489
+    ],
+    "-1": [
+     3.043,
+     2.575
+    ],
+    "0": [
+     2.448,
+     2.713
+    ],
+    "1": [
+     2.56,
+     2.65
+    ],
+    "2": [
+     3.707,
+     2.642
+    ],
+    "3": [
+     2.74,
+     2.618
+    ],
+    "4": [
+     2.651,
+     2.765
+    ],
+    "5": [
+     2.559,
+     2.845
+    ],
+    "6": [
+     2.428,
+     2.738
+    ]
+   },
+   "upper 2.5% breached, pct": {
+    "-3": [
+     2.625,
+     2.525
+    ],
+    "-2": [
+     2.718,
+     2.548
+    ],
+    "-1": [
+     3.649,
+     2.708
+    ],
+    "0": [
+     3.222,
+     2.755
+    ],
+    "1": [
+     2.822,
+     2.627
+    ],
+    "2": [
+     3.729,
+     2.736
+    ],
+    "3": [
+     3.082,
+     2.647
+    ],
+    "4": [
+     2.661,
+     2.607
+    ],
+    "5": [
+     2.455,
+     2.66
+    ],
+    "6": [
+     2.417,
+     2.596
+    ]
+   },
+   "inside the central 50% band, pct": {
+    "-3": [
+     49.674,
+     50.091
+    ],
+    "-2": [
+     48.431,
+     49.907
+    ],
+    "-1": [
+     45.721,
+     49.589
+    ],
+    "0": [
+     50.901,
+     49.327
+    ],
+    "1": [
+     50.909,
+     49.853
+    ],
+    "2": [
+     45.561,
+     49.641
+    ],
+    "3": [
+     48.578,
+     49.779
+    ],
+    "4": [
+     49.755,
+     49.548
+    ],
+    "5": [
+     50.431,
+     49.374
+    ],
+    "6": [
+     50.903,
+     49.986
+    ]
+   },
+   "mean squared standardized return": {
+    "-3": [
+     1.029,
+     1.048
+    ],
+    "-2": [
+     1.042,
+     1.067
+    ],
+    "-1": [
+     1.223,
+     1.1
+    ],
+    "0": [
+     1.052,
+     1.097
+    ],
+    "1": [
+     1.041,
+     1.07
+    ],
+    "2": [
+     1.265,
+     1.087
+    ],
+    "3": [
+     1.086,
+     1.076
+    ],
+    "4": [
+     1.011,
+     1.088
+    ],
+    "5": [
+     0.992,
+     1.085
+    ],
+    "6": [
+     1.183,
+     1.068
+    ]
+   }
+  }
+ },
+ "part C: a short decay": {
+  "estimates": {
+   "E2": {
+    "pooled numbers, first pass": [
+     0.841,
+     0.368,
+     0.238
+    ],
+    "pooled numbers": [
+     0.844,
+     0.372,
+     0.242
+    ],
+    "announcement variance (theta, phi, rho, gamma, lambda)": [
+     3.1629,
+     0.1128,
+     0.8763,
+     0.4761,
+     0.0043
+    ],
+    "median clock": {
+     "alpha": 0.072,
+     "beta": 0.918,
+     "nu": 5.7
+    },
+    "log-likelihood before 2016": -10112642.2
+   },
+   "E1": {
+    "pooled numbers, first pass": [
+     0.825,
+     0.354
+    ],
+    "pooled numbers": [
+     0.827,
+     0.357
+    ],
+    "announcement variance (theta, phi, rho, gamma, lambda)": [
+     3.1118,
+     0.113,
+     0.8761,
+     0.47,
+     0.0042
+    ],
+    "median clock": {
+     "alpha": 0.072,
+     "beta": 0.918,
+     "nu": 5.691
+    },
+    "log-likelihood before 2016": -10113235.5
+   },
+   "E3": {
+    "pooled numbers, first pass": [
+     0.851,
+     0.283,
+     0.123,
+     0.06,
+     0.238
+    ],
+    "pooled numbers": [
+     0.855,
+     0.287,
+     0.126,
+     0.062,
+     0.241
+    ],
+    "announcement variance (theta, phi, rho, gamma, lambda)": [
+     3.1635,
+     0.1128,
+     0.8764,
+     0.4765,
+     0.0043
+    ],
+    "median clock": {
+     "alpha": 0.072,
+     "beta": 0.918,
+     "nu": 5.699
+    },
+    "log-likelihood before 2016": -10112644.1
+   }
+  },
+  "E2's multiples on days 1 to 5 after and on the day before": [
+   1.844,
+   1.314,
+   1.117,
+   1.043,
+   1.016,
+   1.242
+  ],
+  "the paper's kappa_1": 1.804,
+  "mean squared standardized return by position and period": {
+   "the paper's model": {
+    "2005-2015 (estimation)": {
+     "day before": 1.223,
+     "reaction day": 1.052,
+     "day after": 1.041,
+     "second day after": 1.265,
+     "third day after": 1.086,
+     "fourth day after": 1.011,
+     "fifth to tenth day after": 1.001,
+     "more than ten days after": 1.009
+    },
+    "2016-2024": {
+     "day before": 1.28,
+     "reaction day": 0.987,
+     "day after": 1.23,
+     "second day after": 1.404,
+     "third day after": 1.16,
+     "fourth day after": 1.105,
+     "fifth to tenth day after": 1.021,
+     "more than ten days after": 1.03
+    },
+    "2025": {
+     "day before": 1.095,
+     "reaction day": 0.985,
+     "day after": 1.237,
+     "second day after": 1.434,
+     "third day after": 1.045,
+     "fourth day after": 1.001,
+     "fifth to tenth day after": 0.959,
+     "more than ten days after": 1.117
+    }
+   },
+   "E2, the decay and the day before": {
+    "2005-2015 (estimation)": {
+     "day before": 0.99,
+     "reaction day": 1.052,
+     "day after": 1.038,
+     "second day after": 0.983,
+     "third day after": 1.014,
+     "fourth day after": 1.011,
+     "fifth to tenth day after": 1.032,
+     "more than ten days after": 1.019
+    },
+    "2016-2024": {
+     "day before": 1.036,
+     "reaction day": 0.987,
+     "day after": 1.227,
+     "second day after": 1.089,
+     "third day after": 1.082,
+     "fourth day after": 1.106,
+     "fifth to tenth day after": 1.052,
+     "more than ten days after": 1.04
+    },
+    "2025": {
+     "day before": 0.885,
+     "reaction day": 0.985,
+     "day after": 1.23,
+     "second day after": 1.111,
+     "third day after": 0.971,
+     "fourth day after": 1.002,
+     "fifth to tenth day after": 0.986,
+     "more than ten days after": 1.126
+    }
+   }
+  },
+  "level 2.5%": {
+   "2005-2015 (estimation)": {
+    "breach, pct, by position": {
+     "GARCH-t": {
+      "all days": 2.263,
+      "day before": 2.76,
+      "reaction day": 17.88,
+      "day after": 3.93,
+      "second day after": 2.33,
+      "third day after": 1.77,
+      "fourth day after": 1.85,
+      "fifth to tenth day after": 1.78,
+      "more than ten days after": 1.99
+     },
+     "the paper's model": {
+      "all days": 2.355,
+      "day before": 3.04,
+      "reaction day": 2.45,
+      "day after": 2.56,
+      "second day after": 3.71,
+      "third day after": 2.74,
+      "fourth day after": 2.65,
+      "fifth to tenth day after": 2.42,
+      "more than ten days after": 2.29
+     },
+     "E1, the decay": {
+      "all days": 2.355,
+      "day before": 3.05,
+      "reaction day": 2.45,
+      "day after": 2.53,
+      "second day after": 2.52,
+      "third day after": 2.42,
+      "fourth day after": 2.62,
+      "fifth to tenth day after": 2.5,
+      "more than ten days after": 2.31
+     },
+     "E2, the decay and the day before": {
+      "all days": 2.354,
+      "day before": 2.14,
+      "reaction day": 2.45,
+      "day after": 2.56,
+      "second day after": 2.53,
+      "third day after": 2.43,
+      "fourth day after": 2.64,
+      "fifth to tenth day after": 2.54,
+      "more than ten days after": 2.32
+     },
+     "E3, five free multiples": {
+      "all days": 2.355,
+      "day before": 2.14,
+      "reaction day": 2.45,
+      "day after": 2.53,
+      "second day after": 2.63,
+      "third day after": 2.4,
+      "fourth day after": 2.57,
+      "fifth to tenth day after": 2.55,
+      "more than ten days after": 2.32
+     }
+    },
+    "upper tail breached, pct, by position": {
+     "the paper's model": {
+      "day before": 3.65,
+      "reaction day": 3.22,
+      "day after": 2.82,
+      "second day after": 3.73,
+      "third day after": 3.08,
+      "fourth day after": 2.66,
+      "fifth to tenth day after": 2.36,
+      "more than ten days after": 2.59
+     },
+     "E2, the decay and the day before": {
+      "day before": 2.57,
+      "reaction day": 3.22,
+      "day after": 2.82,
+      "second day after": 2.56,
+      "third day after": 2.79,
+      "fourth day after": 2.68,
+      "fifth to tenth day after": 2.47,
+      "more than ten days after": 2.63
+     }
+    },
+    "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+     "the paper's model": [
+      5.504,
+      17.79
+     ],
+     "E1, the decay": [
+      5.537,
+      17.84
+     ],
+     "E2, the decay and the day before": [
+      5.55,
+      17.84
+     ],
+     "E3, five free multiples": [
+      5.547,
+      17.83
+     ]
+    },
+    "ahead of the paper's model, points of GARCH-t's loss (Diebold-Mariano)": {
+     "E1, the decay": [
+      0.034,
+      2.37
+     ],
+     "E2, the decay and the day before": [
+      0.046,
+      2.3
+     ],
+     "E3, five free multiples": [
+      0.044,
+      2.27
+     ]
+    },
+    "E2 ahead of E1 and of E3, points (Diebold-Mariano)": [
+     [
+      0.012,
+      1.53
+     ],
+     [
+      0.002,
+      1.35
+     ]
+    ],
+    "days by position": {
+     "day before": 74338,
+     "reaction day": 74349,
+     "day after": 74345,
+     "second day after": 74342,
+     "third day after": 74334,
+     "fourth day after": 74332,
+     "fifth to tenth day after": 445769,
+     "more than ten days after": 3821938
+    }
+   },
+   "2016-2024": {
+    "breach, pct, by position": {
+     "GARCH-t": {
+      "all days": 2.458,
+      "day before": 3.07,
+      "reaction day": 22.27,
+      "day after": 4.59,
+      "second day after": 2.3,
+      "third day after": 1.81,
+      "fourth day after": 1.76,
+      "fifth to tenth day after": 1.66,
+      "more than ten days after": 2.15
+     },
+     "the paper's model": {
+      "all days": 2.555,
+      "day before": 3.38,
+      "reaction day": 2.54,
+      "day after": 3.46,
+      "second day after": 4.15,
+      "third day after": 3.13,
+      "fourth day after": 2.87,
+      "fifth to tenth day after": 2.38,
+      "more than ten days after": 2.49
+     },
+     "E1, the decay": {
+      "all days": 2.553,
+      "day before": 3.39,
+      "reaction day": 2.54,
+      "day after": 3.42,
+      "second day after": 2.75,
+      "third day after": 2.77,
+      "fourth day after": 2.84,
+      "fifth to tenth day after": 2.46,
+      "more than ten days after": 2.52
+     },
+     "E2, the decay and the day before": {
+      "all days": 2.551,
+      "day before": 2.37,
+      "reaction day": 2.55,
+      "day after": 3.45,
+      "second day after": 2.75,
+      "third day after": 2.78,
+      "fourth day after": 2.88,
+      "fifth to tenth day after": 2.5,
+      "more than ten days after": 2.53
+     },
+     "E3, five free multiples": {
+      "all days": 2.55,
+      "day before": 2.36,
+      "reaction day": 2.55,
+      "day after": 3.42,
+      "second day after": 2.84,
+      "third day after": 2.74,
+      "fourth day after": 2.78,
+      "fifth to tenth day after": 2.51,
+      "more than ten days after": 2.53
+     }
+    },
+    "upper tail breached, pct, by position": {
+     "the paper's model": {
+      "day before": 2.91,
+      "reaction day": 2.4,
+      "day after": 3.54,
+      "second day after": 4.34,
+      "third day after": 3.12,
+      "fourth day after": 2.87,
+      "fifth to tenth day after": 2.43,
+      "more than ten days after": 2.23
+     },
+     "E2, the decay and the day before": {
+      "day before": 2.02,
+      "reaction day": 2.4,
+      "day after": 3.5,
+      "second day after": 2.99,
+      "third day after": 2.82,
+      "fourth day after": 2.87,
+      "fifth to tenth day after": 2.55,
+      "more than ten days after": 2.27
+     }
+    },
+    "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+     "the paper's model": [
+      8.415,
+      14.88
+     ],
+     "E1, the decay": [
+      8.465,
+      14.9
+     ],
+     "E2, the decay and the day before": [
+      8.476,
+      14.88
+     ],
+     "E3, five free multiples": [
+      8.477,
+      14.88
+     ]
+    },
+    "ahead of the paper's model, points of GARCH-t's loss (Diebold-Mariano)": {
+     "E1, the decay": [
+      0.05,
+      2.86
+     ],
+     "E2, the decay and the day before": [
+      0.06,
+      2.55
+     ],
+     "E3, five free multiples": [
+      0.062,
+      2.63
+     ]
+    },
+    "E2 ahead of E1 and of E3, points (Diebold-Mariano)": [
+     [
+      0.01,
+      1.24
+     ],
+     [
+      -0.001,
+      -0.83
+     ]
+    ],
+    "days by position": {
+     "day before": 57003,
+     "reaction day": 57004,
+     "day after": 56999,
+     "second day after": 56994,
+     "third day after": 56987,
+     "fourth day after": 56984,
+     "fifth to tenth day after": 341711,
+     "more than ten days after": 3017692
+    }
+   },
+   "2025": {
+    "breach, pct, by position": {
+     "GARCH-t": {
+      "all days": 2.58,
+      "day before": 2.43,
+      "reaction day": 24.92,
+      "day after": 4.1,
+      "second day after": 1.63,
+      "third day after": 1.13,
+      "fourth day after": 1.05,
+      "fifth to tenth day after": 1.22,
+      "more than ten days after": 2.36
+     },
+     "the paper's model": {
+      "all days": 2.643,
+      "day before": 2.8,
+      "reaction day": 2.51,
+      "day after": 3.74,
+      "second day after": 3.66,
+      "third day after": 2.24,
+      "fourth day after": 2.03,
+      "fifth to tenth day after": 2.12,
+      "more than ten days after": 2.68
+     },
+     "E1, the decay": {
+      "all days": 2.644,
+      "day before": 2.8,
+      "reaction day": 2.51,
+      "day after": 3.68,
+      "second day after": 2.36,
+      "third day after": 1.96,
+      "fourth day after": 2.05,
+      "fifth to tenth day after": 2.19,
+      "more than ten days after": 2.71
+     },
+     "E2, the decay and the day before": {
+      "all days": 2.643,
+      "day before": 2.01,
+      "reaction day": 2.51,
+      "day after": 3.68,
+      "second day after": 2.32,
+      "third day after": 1.99,
+      "fourth day after": 2.09,
+      "fifth to tenth day after": 2.24,
+      "more than ten days after": 2.71
+     },
+     "E3, five free multiples": {
+      "all days": 2.646,
+      "day before": 2.01,
+      "reaction day": 2.51,
+      "day after": 3.66,
+      "second day after": 2.42,
+      "third day after": 1.97,
+      "fourth day after": 2.03,
+      "fifth to tenth day after": 2.26,
+      "more than ten days after": 2.71
+     }
+    },
+    "upper tail breached, pct, by position": {
+     "the paper's model": {
+      "day before": 2.03,
+      "reaction day": 2.63,
+      "day after": 3.41,
+      "second day after": 4.93,
+      "third day after": 3.3,
+      "fourth day after": 2.45,
+      "fifth to tenth day after": 2.5,
+      "more than ten days after": 2.65
+     },
+     "E2, the decay and the day before": {
+      "day before": 1.55,
+      "reaction day": 2.63,
+      "day after": 3.34,
+      "second day after": 3.36,
+      "third day after": 3.01,
+      "fourth day after": 2.51,
+      "fifth to tenth day after": 2.64,
+      "more than ten days after": 2.68
+     }
+    },
+    "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+     "the paper's model": [
+      10.169,
+      5.03
+     ],
+     "E1, the decay": [
+      10.189,
+      5.01
+     ],
+     "E2, the decay and the day before": [
+      10.185,
+      5.01
+     ],
+     "E3, five free multiples": [
+      10.185,
+      5.01
+     ]
+    },
+    "ahead of the paper's model, points of GARCH-t's loss (Diebold-Mariano)": {
+     "E1, the decay": [
+      0.02,
+      0.61
+     ],
+     "E2, the decay and the day before": [
+      0.016,
+      0.36
+     ],
+     "E3, five free multiples": [
+      0.016,
+      0.37
+     ]
+    },
+    "E2 ahead of E1 and of E3, points (Diebold-Mariano)": [
+     [
+      -0.004,
+      -0.16
+     ],
+     [
+      -0.0,
+      -0.14
+     ]
+    ],
+    "days by position": {
+     "day before": 5216,
+     "reaction day": 5217,
+     "day after": 5216,
+     "second day after": 5216,
+     "third day after": 5217,
+     "fourth day after": 5218,
+     "fifth to tenth day after": 31306,
+     "more than ten days after": 275297
+    }
+   }
+  },
+  "level 1%": {
+   "2005-2015 (estimation)": {
+    "breach, pct, by position": {
+     "GARCH-t": {
+      "all days": 0.86,
+      "day before": 1.05,
+      "reaction day": 12.74,
+      "day after": 1.61,
+      "second day after": 0.79,
+      "third day after": 0.57,
+      "fourth day after": 0.56,
+      "fifth to tenth day after": 0.61,
+      "more than ten days after": 0.65
+     },
+     "the paper's model": {
+      "all days": 0.874,
+      "day before": 1.26,
+      "reaction day": 1.01,
+      "day after": 1.06,
+      "second day after": 1.55,
+      "third day after": 1.03,
+      "fourth day after": 0.97,
+      "fifth to tenth day after": 0.92,
+      "more than ten days after": 0.84
+     },
+     "E1, the decay": {
+      "all days": 0.872,
+      "day before": 1.26,
+      "reaction day": 1.02,
+      "day after": 1.04,
+      "second day after": 0.94,
+      "third day after": 0.89,
+      "fourth day after": 0.97,
+      "fifth to tenth day after": 0.96,
+      "more than ten days after": 0.84
+     },
+     "E2, the decay and the day before": {
+      "all days": 0.873,
+      "day before": 0.87,
+      "reaction day": 1.02,
+      "day after": 1.06,
+      "second day after": 0.94,
+      "third day after": 0.89,
+      "fourth day after": 0.98,
+      "fifth to tenth day after": 0.98,
+      "more than ten days after": 0.85
+     },
+     "E3, five free multiples": {
+      "all days": 0.873,
+      "day before": 0.87,
+      "reaction day": 1.02,
+      "day after": 1.05,
+      "second day after": 0.98,
+      "third day after": 0.87,
+      "fourth day after": 0.94,
+      "fifth to tenth day after": 0.98,
+      "more than ten days after": 0.85
+     }
+    },
+    "upper tail breached, pct, by position": {
+     "the paper's model": {
+      "day before": 1.46,
+      "reaction day": 1.34,
+      "day after": 1.19,
+      "second day after": 1.61,
+      "third day after": 1.29,
+      "fourth day after": 1.11,
+      "fifth to tenth day after": 0.92,
+      "more than ten days after": 1.02
+     },
+     "E2, the decay and the day before": {
+      "day before": 0.97,
+      "reaction day": 1.35,
+      "day after": 1.18,
+      "second day after": 1.08,
+      "third day after": 1.14,
+      "fourth day after": 1.11,
+      "fifth to tenth day after": 0.97,
+      "more than ten days after": 1.04
+     }
+    },
+    "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+     "the paper's model": [
+      9.129,
+      18.03
+     ],
+     "E1, the decay": [
+      9.172,
+      18.22
+     ],
+     "E2, the decay and the day before": [
+      9.194,
+      18.28
+     ],
+     "E3, five free multiples": [
+      9.191,
+      18.27
+     ]
+    },
+    "ahead of the paper's model, points of GARCH-t's loss (Diebold-Mariano)": {
+     "E1, the decay": [
+      0.043,
+      2.03
+     ],
+     "E2, the decay and the day before": [
+      0.065,
+      2.22
+     ],
+     "E3, five free multiples": [
+      0.062,
+      2.22
+     ]
+    },
+    "E2 ahead of E1 and of E3, points (Diebold-Mariano)": [
+     [
+      0.022,
+      2.12
+     ],
+     [
+      0.003,
+      1.09
+     ]
+    ],
+    "days by position": {
+     "day before": 74338,
+     "reaction day": 74349,
+     "day after": 74345,
+     "second day after": 74342,
+     "third day after": 74334,
+     "fourth day after": 74332,
+     "fifth to tenth day after": 445769,
+     "more than ten days after": 3821938
+    }
+   },
+   "2016-2024": {
+    "breach, pct, by position": {
+     "GARCH-t": {
+      "all days": 1.047,
+      "day before": 1.09,
+      "reaction day": 17.03,
+      "day after": 1.86,
+      "second day after": 0.77,
+      "third day after": 0.6,
+      "fourth day after": 0.55,
+      "fifth to tenth day after": 0.59,
+      "more than ten days after": 0.8
+     },
+     "the paper's model": {
+      "all days": 1.056,
+      "day before": 1.35,
+      "reaction day": 1.0,
+      "day after": 1.53,
+      "second day after": 1.74,
+      "third day after": 1.21,
+      "fourth day after": 1.12,
+      "fifth to tenth day after": 0.97,
+      "more than ten days after": 1.03
+     },
+     "E1, the decay": {
+      "all days": 1.053,
+      "day before": 1.35,
+      "reaction day": 1.01,
+      "day after": 1.49,
+      "second day after": 1.03,
+      "third day after": 1.01,
+      "fourth day after": 1.1,
+      "fifth to tenth day after": 1.0,
+      "more than ten days after": 1.05
+     },
+     "E2, the decay and the day before": {
+      "all days": 1.054,
+      "day before": 0.9,
+      "reaction day": 1.0,
+      "day after": 1.52,
+      "second day after": 1.04,
+      "third day after": 1.02,
+      "fourth day after": 1.12,
+      "fifth to tenth day after": 1.02,
+      "more than ten days after": 1.05
+     },
+     "E3, five free multiples": {
+      "all days": 1.054,
+      "day before": 0.9,
+      "reaction day": 1.0,
+      "day after": 1.51,
+      "second day after": 1.08,
+      "third day after": 0.99,
+      "fourth day after": 1.07,
+      "fifth to tenth day after": 1.03,
+      "more than ten days after": 1.05
+     }
+    },
+    "upper tail breached, pct, by position": {
+     "the paper's model": {
+      "day before": 1.14,
+      "reaction day": 0.84,
+      "day after": 1.52,
+      "second day after": 1.91,
+      "third day after": 1.27,
+      "fourth day after": 1.21,
+      "fifth to tenth day after": 1.02,
+      "more than ten days after": 0.86
+     },
+     "E2, the decay and the day before": {
+      "day before": 0.77,
+      "reaction day": 0.84,
+      "day after": 1.5,
+      "second day after": 1.17,
+      "third day after": 1.1,
+      "fourth day after": 1.21,
+      "fifth to tenth day after": 1.08,
+      "more than ten days after": 0.87
+     }
+    },
+    "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+     "the paper's model": [
+      13.354,
+      14.75
+     ],
+     "E1, the decay": [
+      13.394,
+      14.71
+     ],
+     "E2, the decay and the day before": [
+      13.4,
+      14.69
+     ],
+     "E3, five free multiples": [
+      13.4,
+      14.69
+     ]
+    },
+    "ahead of the paper's model, points of GARCH-t's loss (Diebold-Mariano)": {
+     "E1, the decay": [
+      0.04,
+      1.68
+     ],
+     "E2, the decay and the day before": [
+      0.046,
+      1.36
+     ],
+     "E3, five free multiples": [
+      0.047,
+      1.41
+     ]
+    },
+    "E2 ahead of E1 and of E3, points (Diebold-Mariano)": [
+     [
+      0.006,
+      0.4
+     ],
+     [
+      -0.001,
+      -0.4
+     ]
+    ],
+    "days by position": {
+     "day before": 57003,
+     "reaction day": 57004,
+     "day after": 56999,
+     "second day after": 56994,
+     "third day after": 56987,
+     "fourth day after": 56984,
+     "fifth to tenth day after": 341711,
+     "more than ten days after": 3017692
+    }
+   },
+   "2025": {
+    "breach, pct, by position": {
+     "GARCH-t": {
+      "all days": 1.203,
+      "day before": 1.02,
+      "reaction day": 19.47,
+      "day after": 1.59,
+      "second day after": 0.63,
+      "third day after": 0.21,
+      "fourth day after": 0.46,
+      "fifth to tenth day after": 0.41,
+      "more than ten days after": 0.99
+     },
+     "the paper's model": {
+      "all days": 1.168,
+      "day before": 1.13,
+      "reaction day": 1.11,
+      "day after": 1.73,
+      "second day after": 1.44,
+      "third day after": 0.73,
+      "fourth day after": 0.75,
+      "fifth to tenth day after": 0.8,
+      "more than ten days after": 1.21
+     },
+     "E1, the decay": {
+      "all days": 1.167,
+      "day before": 1.13,
+      "reaction day": 1.11,
+      "day after": 1.71,
+      "second day after": 1.0,
+      "third day after": 0.58,
+      "fourth day after": 0.75,
+      "fifth to tenth day after": 0.81,
+      "more than ten days after": 1.22
+     },
+     "E2, the decay and the day before": {
+      "all days": 1.169,
+      "day before": 0.82,
+      "reaction day": 1.11,
+      "day after": 1.69,
+      "second day after": 1.0,
+      "third day after": 0.58,
+      "fourth day after": 0.75,
+      "fifth to tenth day after": 0.84,
+      "more than ten days after": 1.23
+     },
+     "E3, five free multiples": {
+      "all days": 1.17,
+      "day before": 0.82,
+      "reaction day": 1.11,
+      "day after": 1.67,
+      "second day after": 1.05,
+      "third day after": 0.54,
+      "fourth day after": 0.75,
+      "fifth to tenth day after": 0.86,
+      "more than ten days after": 1.23
+     }
+    },
+    "upper tail breached, pct, by position": {
+     "the paper's model": {
+      "day before": 0.96,
+      "reaction day": 1.0,
+      "day after": 1.59,
+      "second day after": 2.07,
+      "third day after": 1.48,
+      "fourth day after": 1.07,
+      "fifth to tenth day after": 0.97,
+      "more than ten days after": 1.15
+     },
+     "E2, the decay and the day before": {
+      "day before": 0.63,
+      "reaction day": 1.02,
+      "day after": 1.55,
+      "second day after": 1.21,
+      "third day after": 1.25,
+      "fourth day after": 1.07,
+      "fifth to tenth day after": 1.03,
+      "more than ten days after": 1.17
+     }
+    },
+    "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+     "the paper's model": [
+      15.382,
+      4.54
+     ],
+     "E1, the decay": [
+      15.403,
+      4.53
+     ],
+     "E2, the decay and the day before": [
+      15.401,
+      4.53
+     ],
+     "E3, five free multiples": [
+      15.396,
+      4.52
+     ]
+    },
+    "ahead of the paper's model, points of GARCH-t's loss (Diebold-Mariano)": {
+     "E1, the decay": [
+      0.02,
+      0.42
+     ],
+     "E2, the decay and the day before": [
+      0.018,
+      0.3
+     ],
+     "E3, five free multiples": [
+      0.014,
+      0.22
+     ]
+    },
+    "E2 ahead of E1 and of E3, points (Diebold-Mariano)": [
+     [
+      -0.002,
+      -0.03
+     ],
+     [
+      0.005,
+      1.73
+     ]
+    ],
+    "days by position": {
+     "day before": 5216,
+     "reaction day": 5217,
+     "day after": 5216,
+     "second day after": 5216,
+     "third day after": 5217,
+     "fourth day after": 5218,
+     "fifth to tenth day after": 31306,
+     "more than ten days after": 275297
+    }
+   }
+  }
+ },
+ "part D: the calendar with reports moved to the newswire's earlier day": {
+  "reports moved to the newswire's earlier day": 1840,
+  "of them in 2016-2024": 521,
+  "the model's estimates on this calendar (theta, phi, rho, gamma, lambda, kappa_1)": [
+   3.0877,
+   0.1114,
+   0.8775,
+   0.4883,
+   0.0044,
+   1.833
+  ],
+  "level 2.5%": {
+   "2016-2024": {
+    "GARCH-t breached on reaction days, pct: I/B/E/S's calendar, this calendar": [
+     22.27,
+     22.28
+    ],
+    "the model's gain over GARCH-t, pct (Diebold-Mariano): I/B/E/S's calendar, this calendar": [
+     [
+      8.415,
+      14.88
+     ],
+     [
+      8.455,
+      14.95
+     ]
+    ],
+    "the model breached, pct, on reaction days, days after and days before: I/B/E/S's calendar": [
+     2.54,
+     3.46,
+     3.38
+    ],
+    "the same on this calendar, with the model estimated on it": [
+     2.51,
+     3.43,
+     3.32
+    ],
+    "this calendar's model ahead of the paper's, points of GARCH-t's loss (Diebold-Mariano)": [
+     0.039,
+     4.23
+    ]
+   },
+   "2025": {
+    "GARCH-t breached on reaction days, pct: I/B/E/S's calendar, this calendar": [
+     24.92,
+     24.88
+    ],
+    "the model's gain over GARCH-t, pct (Diebold-Mariano): I/B/E/S's calendar, this calendar": [
+     [
+      10.169,
+      5.03
+     ],
+     [
+      10.215,
+      5.02
+     ]
+    ],
+    "the model breached, pct, on reaction days, days after and days before: I/B/E/S's calendar": [
+     2.51,
+     3.74,
+     2.8
+    ],
+    "the same on this calendar, with the model estimated on it": [
+     2.43,
+     3.78,
+     2.78
+    ],
+    "this calendar's model ahead of the paper's, points of GARCH-t's loss (Diebold-Mariano)": [
+     0.047,
+     1.37
+    ]
+   }
+  },
+  "level 1%": {
+   "2016-2024": {
+    "GARCH-t breached on reaction days, pct: I/B/E/S's calendar, this calendar": [
+     17.03,
+     17.02
+    ],
+    "the model's gain over GARCH-t, pct (Diebold-Mariano): I/B/E/S's calendar, this calendar": [
+     [
+      13.354,
+      14.75
+     ],
+     [
+      13.426,
+      14.81
+     ]
+    ],
+    "the model breached, pct, on reaction days, days after and days before: I/B/E/S's calendar": [
+     1.0,
+     1.53,
+     1.35
+    ],
+    "the same on this calendar, with the model estimated on it": [
+     1.0,
+     1.51,
+     1.31
+    ],
+    "this calendar's model ahead of the paper's, points of GARCH-t's loss (Diebold-Mariano)": [
+     0.073,
+     4.77
+    ]
+   },
+   "2025": {
+    "GARCH-t breached on reaction days, pct: I/B/E/S's calendar, this calendar": [
+     19.47,
+     19.46
+    ],
+    "the model's gain over GARCH-t, pct (Diebold-Mariano): I/B/E/S's calendar, this calendar": [
+     [
+      15.382,
+      4.54
+     ],
+     [
+      15.435,
+      4.54
+     ]
+    ],
+    "the model breached, pct, on reaction days, days after and days before: I/B/E/S's calendar": [
+     1.11,
+     1.73,
+     1.13
+    ],
+    "the same on this calendar, with the model estimated on it": [
+     1.09,
+     1.71,
+     1.09
+    ],
+    "this calendar's model ahead of the paper's, points of GARCH-t's loss (Diebold-Mariano)": [
+     0.053,
+     1.09
+    ]
+   }
+  }
+ },
+ "seconds": 1200.0
+}
