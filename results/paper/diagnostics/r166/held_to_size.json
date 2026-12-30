@@ -1,0 +1,57 @@
+{
+ "note": "added after the main run was seen; no predictions. For each stock 400 breach sequences from the model's probability that GARCH-t's VaR is breached and 400 with the nominal probability; both tests take their cutoff from the null sequences, so both have size 5% up to the ties of a discrete statistic (third number)",
+ "level 2.5%": {
+  "first 1 year": {
+   "power of the two date terms, pct": 40.03,
+   "power of the test that knows p_t, pct": 54.42,
+   "the date terms' rejection rate on the null draws, pct": 4.05
+  },
+  "first 2 years": {
+   "power of the two date terms, pct": 64.48,
+   "power of the test that knows p_t, pct": 74.24,
+   "the date terms' rejection rate on the null draws, pct": 4.72
+  },
+  "first 3 years": {
+   "power of the two date terms, pct": 76.22,
+   "power of the test that knows p_t, pct": 84.1,
+   "the date terms' rejection rate on the null draws, pct": 4.86
+  },
+  "first 5 years": {
+   "power of the two date terms, pct": 85.66,
+   "power of the test that knows p_t, pct": 91.21,
+   "the date terms' rejection rate on the null draws, pct": 4.85
+  },
+  "first 9 years": {
+   "power of the two date terms, pct": 90.93,
+   "power of the test that knows p_t, pct": 94.55,
+   "the date terms' rejection rate on the null draws, pct": 4.92
+  }
+ },
+ "level 1%": {
+  "first 1 year": {
+   "power of the two date terms, pct": 42.65,
+   "power of the test that knows p_t, pct": 51.31,
+   "the date terms' rejection rate on the null draws, pct": 4.13
+  },
+  "first 2 years": {
+   "power of the two date terms, pct": 59.62,
+   "power of the test that knows p_t, pct": 71.44,
+   "the date terms' rejection rate on the null draws, pct": 3.97
+  },
+  "first 3 years": {
+   "power of the two date terms, pct": 72.42,
+   "power of the test that knows p_t, pct": 80.62,
+   "the date terms' rejection rate on the null draws, pct": 4.24
+  },
+  "first 5 years": {
+   "power of the two date terms, pct": 83.41,
+   "power of the test that knows p_t, pct": 88.13,
+   "the date terms' rejection rate on the null draws, pct": 4.74
+  },
+  "first 9 years": {
+   "power of the two date terms, pct": 88.76,
+   "power of the test that knows p_t, pct": 92.47,
+   "the date terms' rejection rate on the null draws, pct": 4.74
+  }
+ }
+}

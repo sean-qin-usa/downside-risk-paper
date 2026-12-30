@@ -86,6 +86,12 @@
 # F8 is the finite-sample form of Section 83's 90%: if the gap at five years is above 6 points, the date terms leave
 # more on the table than the projection said.
 #
+# ADDED AFTER THE RUN WAS SEEN (2026-12-30; no predictions). F8 compared the test that knows p_t, whose cutoff is
+# simulated and whose size is therefore 5%, with the exact date test, whose size on these calendars is 1.6% to 3.6%.
+# Part of the gap F8 found is that difference in size. `python tools/r166_finite_sample_backtest.py held` gives the
+# date statistic the same treatment as the oracle (cutoff from the 400 null sequences on the stock's own calendar)
+# and writes held_to_size.json: the two tests at one size.
+#
 # Usage: python tools/r166_finite_sample_backtest.py      (needs r116rows.npz, r122rows.npz, r127rows_wide.npz)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json, math, time, warnings; warnings.filterwarnings("ignore")
@@ -158,15 +164,33 @@ def one(job):
             w["centred"] = [float((ns * (gm - ub) ** 2).sum()), float(((u[:m] - ub) ** 2).sum()), float((ns * gm ** 2).sum()), float((u[:m] ** 2).sum()), float(m * ub * ub)]; o[N] = w
         out[a] = o
     return out
+def wstat(X, ns):   # the statistic of the two date terms with the rate left free
+    T = ns.sum(); K = X.sum(1); p = K / T; ex = (X * X / np.maximum(ns, 1)).sum(1) - K * K / T; return np.divide(ex, p * (1 - p), out=np.zeros(len(K)), where=(p > 0) & (p < 1))
+def one_held(job):   # added after the run: the date statistic and the oracle, both with the cutoff from the null draws
+    i, y, typ, te, F, seed = job; rng = np.random.default_rng(seed); out = {}; tt = typ[te]; n = len(tt); G = np.column_stack([tt == 0, tt == 1, tt == 2]).astype(np.float32)
+    for a in AL:
+        mu0, sig, nu0 = F["GARCH-t"]; qG = mu0 + sig * tq(a, nu0); muM, sM, nuM = F["the model"]; pM = np.clip(stdtr(nuM, (qG - muM) / sM * math.sqrt(nuM / (nuM - 2)))[te], 1e-9, 1 - 1e-9); HA = (rng.random((B, n)) < pM).astype(np.float32); HN = (rng.random((B, n)) < a).astype(np.float32); dl = (np.log(pM / a) - np.log((1 - pM) / (1 - a))).astype(np.float32); o = {}
+        for N in NY:
+            m = n if N == 9 else min(252 * N, n); ns = G[:m].sum(0).astype(np.int64)
+            if ns[0] < 1 or ns[1] < 1 or (N < 9 and m < 252 * N): continue
+            WA = wstat((HA[:, :m] @ G[:m]).astype(np.int64), ns); WN = wstat((HN[:, :m] @ G[:m]).astype(np.int64), ns); SA = HA[:, :m] @ dl[:m]; SN = HN[:, :m] @ dl[:m]; o[N] = [float((WA > np.quantile(WN, 0.95)).mean()), float((SA > np.quantile(SN, 0.95)).mean()), float((WN > np.quantile(WN, 0.95)).mean())]
+        out[a] = o
+    return out
 if __name__ == "__main__":
     if os.environ.get("R166_TEST"):
         e = enum(390, 6, 0.025, mix(9.42, 0.025)); lg("code test, 390 days and 6 reports: %s" % json.dumps(e))
         for n in (2, 5, 9, 14): e = enum(63 * n, n, 0.025, mix(9.42, 0.025)); lg("code test, %d reports: exact conditional size and power %s, Fisher %s" % (n, e["the exact conditional test"], e["Fisher's one-sided test on reaction days"]))
         sys.exit(0)
+    HELD = len(sys.argv) > 1 and sys.argv[1] == "held"
     OUT = {"universe": "Part I: no data. Part II: the 1,830 stocks and rows of r116; stored forecasts; windows are the first 1, 2, 3, 5 and 9 years of 2016-2024", "predictions_written_before_the_run": "see the script header (F1-F9)", "draws per stock": B}
-    OUT["part I: the static mixture, by enumeration"] = part1(list(range(2, 49)))
+    if not HELD: OUT["part I: the static mixture, by enumeration"] = part1(list(range(2, 49)))
     Z = np.load(os.path.join(UD, "r116rows.npz"), allow_pickle=True); W = np.load(os.path.join(UD, "r127rows_wide.npz")); Q = np.load(os.path.join(UD, "r122rows.npz")); nid = Z["nid"].astype(np.int64); NF = int(nid.max()) + 1; cut = np.searchsorted(nid, np.arange(NF + 1)); Z = {k: Z[k] for k in ("y", "typ", "te", "sig", "mu", "nu")}; W = {k: W[k] for k in ("v", "mu", "nu")}; Q = {k: Q[k] for k in ("v", "mu", "nu")}; f = lambda A_, k, s: A_[k][s].astype(float); lg("rows read")
     jobs = [(i, f(Z, "y", s), Z["typ"][s], Z["te"][s], {"GARCH-t": (float(Z["mu"][s][0]), f(Z, "sig", s), float(Z["nu"][s][0])), "the firm-only form": (float(Q["mu"][s][0]), np.sqrt(f(Q, "v", s)), float(Q["nu"][s][0])), "the model": (float(W["mu"][s][0]), np.sqrt(f(W, "v", s)), float(W["nu"][s][0]))}, 166000 + i) for i in range(NF) for s in (slice(cut[i], cut[i + 1]),)]
+    if HELD:
+        with Pool(NW) as pool: res = pool.map(one_held, jobs, chunksize=8)
+        O2 = {"note": "added after the main run was seen; no predictions. For each stock 400 breach sequences from the model's probability that GARCH-t's VaR is breached and 400 with the nominal probability; both tests take their cutoff from the null sequences, so both have size 5% up to the ties of a discrete statistic (third number)"}
+        for a in AL: O2["level %g%%" % (100 * a)] = {"first %d year%s" % (N, "" if N == 1 else "s"): dict(zip(("power of the two date terms, pct", "power of the test that knows p_t, pct", "the date terms' rejection rate on the null draws, pct"), [R(100 * np.mean([x[a][N][j] for x in res if N in x[a]]), 2) for j in range(3)])) for N in NY}
+        json.dump(O2, open(os.path.join(OUTD, "held_to_size.json"), "w"), indent=1); print(json.dumps(O2, indent=1)); sys.exit(0)
     with Pool(NW) as pool: res = pool.map(one, jobs, chunksize=8)
     TN = ("the usual cutoff", "the exact conditional test", "Fisher's one-sided test on reaction days"); P2 = {}
     for a in AL:
