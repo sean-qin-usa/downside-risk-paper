@@ -279,7 +279,7 @@
    }
   }
  },
- "seconds": 264.0,
+ "seconds": 9115.0,
  "H 3": {
   "horizon": 3,
   "windows": 3697710,
@@ -2134,6 +2134,1038 @@
     "2023": 1.24,
     "2024": 1.97
    }
+  }
+ },
+ "H 5, with the simulated forecasts": {
+  "horizon": 5,
+  "windows": 3694050,
+  "windows by class A, B, C, pct": [
+   7.71,
+   7.71,
+   84.58
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 2.818,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.891,
+    2.64,
+    0.648,
+    0.786
+   ],
+   "the model": [
+    0.88,
+    0.923,
+    0.979,
+    0.861
+   ],
+   "GARCH-t, without 2020": [
+    0.863,
+    2.905,
+    0.591,
+    0.736
+   ],
+   "the model, without 2020": [
+    0.854,
+    0.928,
+    0.937,
+    0.826
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.012,
+   2.86,
+   0.661,
+   0.912
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.88,
+     11.4,
+     1.81,
+     2.2
+    ],
+    "Gs": [
+     2.87,
+     11.45,
+     1.77,
+     2.19
+    ],
+    "Av": [
+     2.78,
+     4.26,
+     2.81,
+     2.64
+    ],
+    "Mv": [
+     2.68,
+     2.67,
+     2.95,
+     2.66
+    ],
+    "Ms": [
+     3.15,
+     9.72,
+     2.55,
+     2.6
+    ],
+    "Mgv": [
+     2.66,
+     3.88,
+     2.95,
+     2.52
+    ],
+    "sim_G10": [
+     2.89,
+     11.41,
+     1.82,
+     2.21
+    ],
+    "sim_A10": [
+     2.82,
+     4.3,
+     2.85,
+     2.68
+    ],
+    "sim_M10": [
+     2.72,
+     2.72,
+     3.0,
+     2.69
+    ],
+    "sim_Mg": [
+     2.69,
+     3.91,
+     2.99,
+     2.56
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     2.68,
+     11.67,
+     1.54,
+     1.96
+    ],
+    "Mv": [
+     2.46,
+     2.64,
+     2.68,
+     2.43
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.7,
+    10.51,
+    1.63,
+    2.09
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.16,
+     2.68
+    ],
+    "Av": [
+     6.52,
+     12.89
+    ],
+    "Mv": [
+     7.36,
+     13.27
+    ],
+    "Ms": [
+     1.23,
+     4.54
+    ],
+    "Mgv": [
+     6.41,
+     12.27
+    ],
+    "sim_G10": [
+     0.07,
+     4.01
+    ],
+    "sim_A10": [
+     6.53,
+     12.94
+    ],
+    "sim_M10": [
+     7.43,
+     13.44
+    ],
+    "sim_Mg": [
+     6.48,
+     12.56
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    35.08,
+    4.84,
+    1.15
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.85,
+     7.61
+    ],
+    "Ms": [
+     6.13,
+     11.36
+    ],
+    "Mgv": [
+     0.95,
+     7.58
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 87.1,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 8.59,
+    "2017": 12.33,
+    "2018": 8.61,
+    "2019": 10.86,
+    "2020": 1.73,
+    "2021": 3.94,
+    "2022": 6.73,
+    "2023": 8.96,
+    "2024": 10.3
+   },
+   "the simulated forecasts: fall in loss against the simulated GARCH-t law, pct of its loss (Diebold-Mariano)": {
+    "Gv": [
+     -0.07,
+     -4.01
+    ],
+    "Gs": [
+     0.1,
+     1.31
+    ],
+    "Av": [
+     6.45,
+     12.76
+    ],
+    "Mv": [
+     7.3,
+     13.14
+    ],
+    "Ms": [
+     1.17,
+     4.38
+    ],
+    "Mgv": [
+     6.35,
+     12.09
+    ],
+    "sim_A10": [
+     6.46,
+     12.84
+    ],
+    "sim_M10": [
+     7.36,
+     13.34
+    ],
+    "sim_Mg": [
+     6.42,
+     12.4
+    ]
+   },
+   "share of the simulated model's gain over the simulated GARCH-t law kept by: Mv, Ms, sim_Mg, Mgv, pct": [
+    99.1,
+    15.8,
+    87.1,
+    86.2
+   ],
+   "the simulated model ahead of Mv, points of the simulated GARCH-t law's loss (Diebold-Mariano)": [
+    0.06,
+    1.91
+   ],
+   "the simulated model's gain by class, pct of the simulated GARCH-t law's loss in the class: A, B, C": [
+    35.06,
+    4.73,
+    1.16
+   ],
+   "the model's probability that the simulated GARCH-t quantile is breached, mean, pct (all, A, B, C): from the paths; in closed form": [
+    [
+     2.68,
+     10.89,
+     1.57,
+     2.04
+    ],
+    [
+     2.72,
+     10.54,
+     1.65,
+     2.11
+    ]
+   ],
+   "closed form against simulation, median of the ratio of quantiles by class (A, B, C): Mv over the simulated model; Gv over the simulated GARCH-t law; Mgv over the simulated guess": [
+    [
+     1.0054,
+     1.0041,
+     1.0041
+    ],
+    [
+     1.0017,
+     1.0017,
+     1.0017
+    ],
+    [
+     1.0035,
+     1.0042,
+     1.0045
+    ]
+   ]
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.28,
+     6.67,
+     0.66,
+     0.85
+    ],
+    "Gs": [
+     1.29,
+     6.75,
+     0.65,
+     0.85
+    ],
+    "Av": [
+     1.2,
+     1.98,
+     1.14,
+     1.13
+    ],
+    "Mv": [
+     1.13,
+     1.06,
+     1.21,
+     1.13
+    ],
+    "Ms": [
+     1.51,
+     6.26,
+     1.02,
+     1.12
+    ],
+    "Mgv": [
+     1.12,
+     1.64,
+     1.21,
+     1.06
+    ],
+    "sim_G10": [
+     1.43,
+     7.26,
+     0.76,
+     0.96
+    ],
+    "sim_A10": [
+     1.32,
+     2.1,
+     1.27,
+     1.25
+    ],
+    "sim_M10": [
+     1.26,
+     1.16,
+     1.35,
+     1.26
+    ],
+    "sim_Mg": [
+     1.23,
+     1.76,
+     1.35,
+     1.17
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     1.12,
+     6.82,
+     0.47,
+     0.66
+    ],
+    "Mv": [
+     0.95,
+     1.03,
+     0.98,
+     0.94
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.14,
+    5.96,
+    0.57,
+    0.75
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.22,
+     2.89
+    ],
+    "Av": [
+     8.73,
+     11.93
+    ],
+    "Mv": [
+     9.66,
+     12.31
+    ],
+    "Ms": [
+     0.93,
+     1.65
+    ],
+    "Mgv": [
+     8.67,
+     12.44
+    ],
+    "sim_G10": [
+     -0.51,
+     -1.08
+    ],
+    "sim_A10": [
+     8.55,
+     9.26
+    ],
+    "sim_M10": [
+     9.62,
+     10.04
+    ],
+    "sim_Mg": [
+     8.65,
+     10.47
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    42.89,
+    6.5,
+    1.64
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.94,
+     6.89
+    ],
+    "Ms": [
+     8.73,
+     10.79
+    ],
+    "Mgv": [
+     0.99,
+     5.18
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 89.8,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 11.06,
+    "2017": 16.21,
+    "2018": 11.97,
+    "2019": 15.16,
+    "2020": 0.9,
+    "2021": 5.64,
+    "2022": 9.36,
+    "2023": 12.11,
+    "2024": 14.28
+   },
+   "the simulated forecasts: fall in loss against the simulated GARCH-t law, pct of its loss (Diebold-Mariano)": {
+    "Gv": [
+     0.51,
+     1.08
+    ],
+    "Gs": [
+     0.73,
+     1.39
+    ],
+    "Av": [
+     9.19,
+     12.07
+    ],
+    "Mv": [
+     10.12,
+     12.1
+    ],
+    "Ms": [
+     1.43,
+     4.44
+    ],
+    "Mgv": [
+     9.14,
+     11.03
+    ],
+    "sim_A10": [
+     9.01,
+     11.99
+    ],
+    "sim_M10": [
+     10.08,
+     12.32
+    ],
+    "sim_Mg": [
+     9.12,
+     12.17
+    ]
+   },
+   "share of the simulated model's gain over the simulated GARCH-t law kept by: Mv, Ms, sim_Mg, Mgv, pct": [
+    100.4,
+    14.2,
+    90.5,
+    90.7
+   ],
+   "the simulated model ahead of Mv, points of the simulated GARCH-t law's loss (Diebold-Mariano)": [
+    -0.04,
+    -0.1
+   ],
+   "the simulated model's gain by class, pct of the simulated GARCH-t law's loss in the class: A, B, C": [
+    45.89,
+    5.09,
+    1.02
+   ],
+   "the model's probability that the simulated GARCH-t quantile is breached, mean, pct (all, A, B, C): from the paths; in closed form": [
+    [
+     1.19,
+     6.64,
+     0.57,
+     0.75
+    ],
+    [
+     1.28,
+     6.5,
+     0.66,
+     0.86
+    ]
+   ],
+   "closed form against simulation, median of the ratio of quantiles by class (A, B, C): Mv over the simulated model; Gv over the simulated GARCH-t law; Mgv over the simulated guess": [
+    [
+     1.0229,
+     1.0312,
+     1.0311
+    ],
+    [
+     1.0399,
+     1.0394,
+     1.0394
+    ],
+    [
+     1.0208,
+     1.0311,
+     1.0304
+    ]
+   ]
+  }
+ },
+ "H 22, with the simulated forecasts": {
+  "horizon": 22,
+  "windows": 3662940,
+  "windows by class A, B, C, pct": [
+   34.07,
+   33.67,
+   32.27
+  ],
+  "rho(H) from the formula with kappa_0 9.42 and kappa_1 1.84": 1.419,
+  "sum of squared H-day returns over the sum of the forecast variance, by class (all, A, B, C)": {
+   "GARCH-t": [
+    0.802,
+    1.127,
+    0.659,
+    0.665
+   ],
+   "the model": [
+    0.783,
+    0.824,
+    0.813,
+    0.703
+   ],
+   "GARCH-t, without 2020": [
+    0.75,
+    1.113,
+    0.54,
+    0.656
+   ],
+   "the model, without 2020": [
+    0.734,
+    0.786,
+    0.689,
+    0.704
+   ]
+  },
+  "the model's variance over GARCH-t's, ratio of sums, by class (all, A, B, C)": [
+   1.023,
+   1.366,
+   0.81,
+   0.944
+  ],
+  "level 2.5%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     2.82,
+     4.43,
+     2.11,
+     1.87
+    ],
+    "Gs": [
+     2.93,
+     4.61,
+     2.1,
+     2.03
+    ],
+    "Av": [
+     2.72,
+     3.09,
+     2.76,
+     2.3
+    ],
+    "Mv": [
+     2.52,
+     2.44,
+     2.81,
+     2.3
+    ],
+    "Ms": [
+     3.34,
+     4.96,
+     2.65,
+     2.37
+    ],
+    "Mgv": [
+     2.51,
+     2.57,
+     2.8,
+     2.15
+    ],
+    "sim_G10": [
+     2.87,
+     4.49,
+     2.14,
+     1.93
+    ],
+    "sim_A10": [
+     2.79,
+     3.17,
+     2.81,
+     2.36
+    ],
+    "sim_M10": [
+     2.59,
+     2.53,
+     2.86,
+     2.37
+    ],
+    "sim_Mg": [
+     2.58,
+     2.65,
+     2.86,
+     2.22
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     2.33,
+     4.07,
+     1.15,
+     1.73
+    ],
+    "Mv": [
+     2.01,
+     2.06,
+     1.8,
+     2.18
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    2.77,
+    4.34,
+    1.8,
+    2.13
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.43,
+     1.02
+    ],
+    "Av": [
+     2.37,
+     4.17
+    ],
+    "Mv": [
+     3.17,
+     6.93
+    ],
+    "Ms": [
+     -1.01,
+     -0.95
+    ],
+    "Mgv": [
+     3.1,
+     6.54
+    ],
+    "sim_G10": [
+     0.66,
+     4.42
+    ],
+    "sim_A10": [
+     2.82,
+     4.41
+    ],
+    "sim_M10": [
+     3.81,
+     8.78
+    ],
+    "sim_Mg": [
+     3.76,
+     8.48
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    5.76,
+    2.1,
+    0.91
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.8,
+     1.88
+    ],
+    "Ms": [
+     4.17,
+     3.41
+    ],
+    "Mgv": [
+     0.06,
+     1.18
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 98.0,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 3.23,
+    "2017": 6.13,
+    "2018": 4.36,
+    "2019": 6.06,
+    "2020": 0.49,
+    "2021": 1.2,
+    "2022": 3.12,
+    "2023": 4.31,
+    "2024": 4.56
+   },
+   "the simulated forecasts: fall in loss against the simulated GARCH-t law, pct of its loss (Diebold-Mariano)": {
+    "Gv": [
+     -0.66,
+     -4.42
+    ],
+    "Gs": [
+     -0.23,
+     -0.86
+    ],
+    "Av": [
+     1.72,
+     3.23
+    ],
+    "Mv": [
+     2.52,
+     4.85
+    ],
+    "Ms": [
+     -1.68,
+     -1.75
+    ],
+    "Mgv": [
+     2.46,
+     4.52
+    ],
+    "sim_A10": [
+     2.18,
+     3.8
+    ],
+    "sim_M10": [
+     3.17,
+     7.03
+    ],
+    "sim_Mg": [
+     3.12,
+     6.63
+    ]
+   },
+   "share of the simulated model's gain over the simulated GARCH-t law kept by: Mv, Ms, sim_Mg, Mgv, pct": [
+    79.5,
+    -52.9,
+    98.3,
+    77.6
+   ],
+   "the simulated model ahead of Mv, points of the simulated GARCH-t law's loss (Diebold-Mariano)": [
+    0.65,
+    4.05
+   ],
+   "the simulated model's gain by class, pct of the simulated GARCH-t law's loss in the class: A, B, C": [
+    5.99,
+    1.92,
+    0.8
+   ],
+   "the model's probability that the simulated GARCH-t quantile is breached, mean, pct (all, A, B, C): from the paths; in closed form": [
+    [
+     2.78,
+     4.47,
+     1.74,
+     2.08
+    ],
+    [
+     2.87,
+     4.44,
+     1.87,
+     2.24
+    ]
+   ],
+   "closed form against simulation, median of the ratio of quantiles by class (A, B, C): Mv over the simulated model; Gv over the simulated GARCH-t law; Mgv over the simulated guess": [
+    [
+     1.0092,
+     1.0065,
+     1.0073
+    ],
+    [
+     1.0043,
+     1.0043,
+     1.0052
+    ],
+    [
+     1.0086,
+     1.0065,
+     1.0077
+    ]
+   ]
+  },
+  "level 1%": {
+   "breached, pct: all windows, A, B, C": {
+    "Gv": [
+     1.27,
+     1.92,
+     1.11,
+     0.76
+    ],
+    "Gs": [
+     1.36,
+     2.07,
+     1.13,
+     0.84
+    ],
+    "Av": [
+     1.28,
+     1.38,
+     1.45,
+     1.0
+    ],
+    "Mv": [
+     1.17,
+     1.02,
+     1.48,
+     1.0
+    ],
+    "Ms": [
+     1.69,
+     2.54,
+     1.45,
+     1.06
+    ],
+    "Mgv": [
+     1.16,
+     1.08,
+     1.47,
+     0.92
+    ],
+    "sim_G10": [
+     1.46,
+     2.25,
+     1.22,
+     0.88
+    ],
+    "sim_A10": [
+     1.39,
+     1.51,
+     1.55,
+     1.1
+    ],
+    "sim_M10": [
+     1.28,
+     1.16,
+     1.58,
+     1.11
+    ],
+    "sim_Mg": [
+     1.28,
+     1.23,
+     1.57,
+     1.02
+    ]
+   },
+   "breached without 2020, pct: all windows, A, B, C": {
+    "Gv": [
+     0.84,
+     1.55,
+     0.33,
+     0.61
+    ],
+    "Mv": [
+     0.72,
+     0.7,
+     0.6,
+     0.86
+    ]
+   },
+   "the model's probability in closed form that Gv is breached, mean, pct: all, A, B, C": [
+    1.09,
+    1.84,
+    0.64,
+    0.78
+   ],
+   "fall in H-day quantile loss against Gv, pct of its loss (Diebold-Mariano)": {
+    "Gs": [
+     0.41,
+     0.47
+    ],
+    "Av": [
+     2.12,
+     1.79
+    ],
+    "Mv": [
+     3.04,
+     4.87
+    ],
+    "Ms": [
+     -2.13,
+     -0.79
+    ],
+    "Mgv": [
+     3.04,
+     5.24
+    ],
+    "sim_G10": [
+     0.02,
+     0.02
+    ],
+    "sim_A10": [
+     2.25,
+     1.23
+    ],
+    "sim_M10": [
+     3.54,
+     2.83
+    ],
+    "sim_Mg": [
+     3.54,
+     3.03
+    ]
+   },
+   "the same by class for Mv, pct of Gv's loss in the class: A, B, C": [
+    6.32,
+    0.67,
+    1.66
+   ],
+   "Mv ahead of each, points of Gv's loss (Diebold-Mariano)": {
+    "Av": [
+     0.92,
+     1.34
+    ],
+    "Ms": [
+     5.16,
+     2.23
+    ],
+    "Mgv": [
+     -0.0,
+     -0.01
+    ]
+   },
+   "share of Mv's gain kept when the date is guessed (Mgv), pct": 100.1,
+   "fall in loss of Mv against Gv by year, pct": {
+    "2016": 3.78,
+    "2017": 6.78,
+    "2018": 5.34,
+    "2019": 6.93,
+    "2020": -0.75,
+    "2021": 2.56,
+    "2022": 3.67,
+    "2023": 3.82,
+    "2024": 5.27
+   },
+   "the simulated forecasts: fall in loss against the simulated GARCH-t law, pct of its loss (Diebold-Mariano)": {
+    "Gv": [
+     -0.02,
+     -0.02
+    ],
+    "Gs": [
+     0.39,
+     0.75
+    ],
+    "Av": [
+     2.1,
+     3.7
+    ],
+    "Mv": [
+     3.02,
+     3.5
+    ],
+    "Ms": [
+     -2.14,
+     -1.33
+    ],
+    "Mgv": [
+     3.02,
+     3.21
+    ],
+    "sim_A10": [
+     2.24,
+     2.62
+    ],
+    "sim_M10": [
+     3.52,
+     7.05
+    ],
+    "sim_Mg": [
+     3.53,
+     6.87
+    ]
+   },
+   "share of the simulated model's gain over the simulated GARCH-t law kept by: Mv, Ms, sim_Mg, Mgv, pct": [
+    85.8,
+    -60.9,
+    100.2,
+    85.9
+   ],
+   "the simulated model ahead of Mv, points of the simulated GARCH-t law's loss (Diebold-Mariano)": [
+    0.5,
+    0.68
+   ],
+   "the simulated model's gain by class, pct of the simulated GARCH-t law's loss in the class: A, B, C": [
+    8.75,
+    -0.04,
+    0.8
+   ],
+   "the model's probability that the simulated GARCH-t quantile is breached, mean, pct (all, A, B, C): from the paths; in closed form": [
+    [
+     1.18,
+     2.06,
+     0.65,
+     0.8
+    ],
+    [
+     1.29,
+     2.16,
+     0.77,
+     0.93
+    ]
+   ],
+   "closed form against simulation, median of the ratio of quantiles by class (A, B, C): Mv over the simulated model; Gv over the simulated GARCH-t law; Mgv over the simulated guess": [
+    [
+     1.0362,
+     1.0331,
+     1.0337
+    ],
+    [
+     1.0505,
+     1.0493,
+     1.0492
+    ],
+    [
+     1.0351,
+     1.0321,
+     1.0327
+    ]
+   ]
   }
  }
 }

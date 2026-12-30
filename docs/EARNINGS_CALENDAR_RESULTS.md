@@ -6653,3 +6653,170 @@ differs across stocks, so the fifths are not the same firm in different states.)
 The arithmetic put to the author on 28 December had reaction days at about 13% of the variance (11.6%, or 14.2%
 without 2020) and the multiple at about 13, 9 and 7 at half, one and twice the usual variance (11.5, 8.3, 6.1
 from the median firm's level: the arithmetic used the mean multiple of 9.42 where the median firm's is 8.3).
+
+## 85. The schedule at any horizon: a formula for the H-day variance, what it says of 5 and 22 days, and a rule without simulation (`tools/r163_horizon_law.py`, `tools/fig_r163_horizons.py`)
+
+Section 81 scored ten-day forecasts and found three things: GARCH-t's ten-day quantile is breached three times
+too often in the windows that hold a report, a one-day VaR times root ten throws the schedule away, and a guessed
+date keeps 94% to 96% of the gain where it keeps 67% to 74% at one day. Those were facts about one horizon. This
+run asks whether the model gives them, and their counterparts at other horizons, from one identity, and whether
+a forecaster needs the 40,000 simulated paths that Section 81 used.
+
+**The identity.** The daily clock is revised by the standardized surprise on every kind of day, so its expected
+value k days ahead is m_k with m_1 = h(s+1) and m_(k+1) = omega + (alpha + beta) m_k, whatever the schedule. The
+variance of the sum of the next H returns is the sum over the window's days of the expected variance: m_k on an
+ordinary day, kappa_1 m_k on a day after, m_k plus the announcement variance on a reaction day. In the
+proportional case with the clock at its mean, a window that holds a report has
+
+    rho(H) = 1 + [(kappa_0 - 1) + (kappa_1 - 1)(1 - 1/H)] / H
+
+times the variance of a window that holds none: 9.42 at one day, 5.42 at two, 2.82 at five, 1.92 at ten, 1.42 at
+22 and 1.21 at 44. Three statements follow. (i) A forecaster without the schedule gives a window before a report
+about the variance of an ordinary one, so its quantile is breached at a rate that falls with rho(H) and not
+faster. (ii) A quantile without simulation: H mu + c_p(nu) times the square root of that sum ("the variance-sum
+rule"). A one-day VaR times root H is the same with the sum replaced by H times tomorrow's variance. (iii) If the
+date is not known the window's law is a mixture of the law with a report and the law without, and the exact date
+matters only when a report is near one end of the window.
+
+**What was computed before the predictions (Part I; no return of 2016 to 2024).** A world of independent days
+with multiples 9.42 and 1.84, an innovation with 5.7 degrees of freedom, and a forecaster who uses the Student-t
+that likelihood fits to the mixture (Section 82) and whose variance carries the after-effect of the last report.
+Two million draws of the H-day sum give its breach rate in windows that hold a report: 22.7%, 17.2%, 14.1%, 10.7%,
+7.1%, 5.7%, 4.6% and 3.3% at 2.5% for H of 1, 2, 3, 5, 10, 15, 22 and 44 (16.6%, 11.7%, 9.2%, 6.6%, 3.9%, 3.0%,
+2.3%, 1.5% at 1%). With the day of the report drawn from the offsets of the 67,029 reports before 2016, the
+mixture of (iii) keeps 58.8%, 69.2%, 74.9%, 81.7%, 89.4%, 92.7%, 94.9% and 97.2% of the gain. The self-test world
+of Section 81 was also run at 5 and 22 days. The predictions L1 to L9 were then written in the script and pushed
+(commit `fcafc11`) before a forecast at any horizon but ten, or any closed-form forecast at any horizon, was
+scored. A code test on 40 stocks at ten days compared the closed-form quantiles with the stored simulated ones
+window by window and scored nothing: medians within 0.3% to 0.8% at the 2.5% level and 3% to 4.7% wider at 1%.
+
+**The grid, closed forms.** 1,830 stocks, every evening such that the next H days lie in 2016 to 2024 (3.62 to
+3.70 million windows). Gv is GARCH-t by the variance-sum rule, Mv the model, Mgv the model with the date guessed,
+Ms the model's one-day VaR times root H. Class A: the window holds a reaction day.
+
+| H | Windows in class A | Gv breached in A: said beforehand | found | The model's probability for Gv, closed form | Mv breached in A | Fall in loss, Mv against Gv (DM) | In class A | Share kept by Mgv | Ms against Gv |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 3.1% | 17.2% | 17.55% | 17.09% | 2.60% | 8.58% (18.6) | 52.6% | 75.8% | 4.83% |
+| 3 | 4.6% | 14.1% | 14.72% | 13.99% | 2.65% | 8.14% (15.9) | 45.5% | 81.2% | 2.96% |
+| 5 | 7.7% | 10.7% | 11.40% | 10.51% | 2.67% | 7.36% (13.3) | 35.1% | 87.1% | 1.23% |
+| 10 | 15.5% | 7.1% | 7.57% | 6.89% | 2.65% | 5.59% (10.3) | 19.5% | 93.8% | -0.20% |
+| 15 | 23.2% | 5.7% | 5.75% | 5.39% | 2.55% | 4.29% (8.8) | 11.3% | 96.5% | -0.70% |
+| 22 | 34.1% | 4.6% | 4.43% | 4.34% | 2.44% | 3.17% (6.9) | 5.8% | 98.0% | -1.01% |
+| 44 | 67.7% | 3.3% | 3.07% | 3.11% | 2.49% | 1.83% (3.0) | 1.4% | 104.8% | -1.36% |
+
+At the 1% level:
+
+| H | Gv breached in A: said | found | The model's probability | Mv breached in A | Fall in loss (DM) | In class A | Share kept by Mgv | Ms against Gv |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 11.7% | 12.20% | 11.56% | 1.04% | 12.83% (18.2) | 64.4% | 81.1% | 6.84% |
+| 3 | 9.2% | 9.47% | 8.80% | 1.04% | 11.65% (15.5) | 56.3% | 85.2% | 3.72% |
+| 5 | 6.6% | 6.67% | 5.96% | 1.06% | 9.66% (12.3) | 42.9% | 89.8% | 0.93% |
+| 10 | 3.9% | 3.79% | 3.37% | 1.02% | 6.34% (8.0) | 22.5% | 95.6% | -1.15% |
+| 15 | 3.0% | 2.64% | 2.44% | 1.04% | 4.44% (6.2) | 12.6% | 98.3% | -1.74% |
+| 22 | 2.3% | 1.92% | 1.84% | 1.02% | 3.04% (4.9) | 6.3% | 100.1% | -2.13% |
+| 44 | 1.5% | 1.42% | 1.21% | 1.20% | 2.37% (4.0) | 2.1% | 108.0% | -3.02% |
+
+The curve written from two multiples is within 0.8 points of GARCH-t's breach rate at every horizon and both
+levels, and the model's own closed-form probability, stock by stock with the parameters of 2015, is within 0.9.
+The model's rule is breached in 2.4% to 2.7% of the windows that hold a report at every horizon (1.0% to 1.2% at
+1%). Its gain over GARCH-t falls from 8.6% of loss at two days to 1.8% at 44 as the windows that hold a report
+become most windows and their excess variance a fifth, and in those windows from 53% to 1.4%. The figure
+(`results/paper/diagnostics/r163/by_horizon.pdf`) shows both.
+
+*The root-H rule.* The model's one-day VaR times root H keeps 56% of the model's gain at two days, 36% at three,
+and 17% at five, and from ten days on its loss is above that of a GARCH-t that never saw the schedule. It is breached in 9.4%, 10.4%, 9.7%, 7.5%, 6.1%, 5.0% and 3.7% of the windows that hold a report.
+Scaling by root H does not carry the schedule at any horizon beyond one day.
+
+*The date.* With the date guessed the model keeps 75.8% of its gain at two days and 98.0% at 22, rising at every
+step, against 67% at one day. The mixture computed beforehand had the direction and was 3 to 8 points low at
+every horizon, as it was at the two horizons known when it was written. At 44 days the guess does better than
+the date (104.8% and 108.0%), where under 2.4% of loss is at stake and the model's variance in the windows that
+hold a report is too high (below).
+
+*The two multiples per stock.* By the variance-sum rule they are breached in 4.7%, 4.5%, 4.3%, 3.8%, 3.4%, 3.1%
+and 2.8% of the windows that hold a report, and the model is ahead of them by 0.7 to 0.9 points of GARCH-t's loss
+at every horizon to 22 days (statistics from 11.2 at two days to 1.9 at 22).
+
+**The variance.** The sum of squared H-day returns over the sum of each forecast's H-day variance:
+
+| H | 2 | 3 | 5 | 10 | 15 | 22 | 44 |
+|---|---|---|---|---|---|---|---|
+| GARCH-t, windows that hold a report | 4.95 | 3.72 | 2.64 | 1.70 | 1.36 | 1.13 | 0.81 |
+| GARCH-t, windows far from a report | 0.82 | 0.81 | 0.79 | 0.74 | 0.72 | 0.67 | 0.61 |
+| The model, windows that hold a report | 0.89 | 0.91 | 0.92 | 0.89 | 0.86 | 0.82 | 0.71 |
+| The same without 2020 | 0.89 | 0.91 | 0.93 | 0.90 | 0.85 | 0.79 | 0.64 |
+| GARCH-t, all windows | 0.92 | 0.92 | 0.89 | 0.85 | 0.83 | 0.80 | 0.73 |
+| The model, all windows | 0.91 | 0.91 | 0.88 | 0.84 | 0.82 | 0.78 | 0.70 |
+| rho(H) | 5.42 | 3.99 | 2.82 | 1.92 | 1.61 | 1.42 | 1.21 |
+
+GARCH-t's ratio in the windows that hold a report falls at every step as the formula says, and the model's is
+flat near 0.9 to ten days. Two things in the table are limits. Every forecaster's H-day variance is too high,
+and more so the longer the horizon: over all windows the realized sum is 92% of GARCH-t's at two days, 80% at 22
+and 73% at 44, and the model's ratios are one to three points lower. Daily returns that partly reverse, or
+variances that return to a mean estimated on the more volatile years before 2016, would each do this; the run
+does not separate them. Without 2020 the model's rule is breached on 2.46%, 2.32%, 2.01% and 1.74% of all windows
+at 5, 10, 22 and 44 days. And at short horizons the windows that begin on the day after a report or the next are
+breached too often, 3.84% at two days and 3.37% at three (1.66% and 1.43% at 1%), which is Section 84's excess on
+the second to fourth days after a report seen from another side.
+
+*Added after the results were seen.* The first two rows divided give the realized variance of a window that holds
+a report in units of one that is far from any: 6.1, 4.6, 3.4, 2.3, 1.9, 1.7 and 1.3, a tenth to a fifth above rho(H). The formula's 9.42 is the multiple of the proportional fit; the realized multiple of
+the reaction day, as a ratio of sums, is nearer 12 (Section 84), and rho with 12 in place of 9.42 is 6.7, 4.9,
+3.3, 2.2, 1.8, 1.5 and 1.3.
+
+**The simulated forecasts at 5 and 22 days.** Each forecaster's own H-day law from 40,000 paths per window, as at
+ten days in Section 81 (2.5% level, 1% in parentheses):
+
+| | 5 days | 10 days (Section 81) | 22 days |
+|---|---|---|---|
+| GARCH-t's law breached, windows that hold a report | 11.41% (7.26%) | 7.62% (4.31%) | 4.49% (2.25%) |
+| The model's probability for it, from its own paths | 10.89% (6.64%) | 7.18% (3.84%) | 4.47% (2.06%) |
+| GARCH-t's law breached, windows just after a report | 1.82% (0.76%) | 1.69% (0.82%) | 2.14% (1.22%) |
+| The model's law breached: report inside, just after, the rest | 2.72%, 3.00%, 2.69% (1.16%, 1.35%, 1.26%) | 2.71%, 2.59%, 2.74% (1.15%, 1.29%, 1.33%) | 2.53%, 2.86%, 2.37% (1.16%, 1.58%, 1.11%) |
+| Fall in loss, the model's law against GARCH-t's (DM) | 7.36% (13.3); 10.08% (12.3) | 5.61% (10.4); 6.99% (9.3) | 3.17% (7.0); 3.52% (7.1) |
+| The same in windows that hold a report | 35.1%; 45.9% | 19.7%; 26.5% | 6.0%; 8.8% |
+| Share kept with the date guessed | 87.1%; 90.5% | 93.9%; 96.1% | 98.3%; 100.2% |
+| Share kept by the variance-sum rule (Mv) | 99.1%; 100.4% | 96.0%; 98.8% | 79.5%; 85.8% |
+| The simulated model ahead of Mv, points (DM) | 0.06 (1.9); -0.04 (-0.1) | 0.23 (3.0); 0.09 (0.2) | 0.65 (4.1); 0.50 (0.7) |
+| Share kept by the one-day VaR times root H | 15.8%; 14.2% | -7.3%; -7.7% | -52.9%; -60.9% |
+| Closed-form quantile over simulated, median | 1.002 to 1.005; 1.02 to 1.04 | 1.003 to 1.007; 1.03 to 1.05 | 1.004 to 1.009; 1.03 to 1.05 |
+
+The simulated forecasts repeat the closed-form ones at five days: the same breach rates to a few hundredths of a
+point at 2.5%, the same fall in loss (7.36% by either), and a rule that keeps all of the simulated model's gain.
+At 22 days the two part. The simulated model is 0.65 points of loss ahead of the rule at 2.5% (statistic 4.1),
+and the simulated GARCH-t law is 0.66 points ahead of GARCH-t's own variance sum (4.4): over a month a simulated
+law is worth about two thirds of a point to either forecaster, because the sum of 22 days of a GARCH process does
+not have the shape of one Student-t day. What the schedule is worth is the same computed either way, 3.17% by
+simulation and 3.17% by the rule at 2.5% (3.52% and 3.04% at 1%). The script's header said beforehand that if the
+rule kept under 80% it would be reported as an approximation and the simulated law would stay the forecast; at
+22 days it keeps 79.5% at the 2.5% level, so that is how it is reported: exact enough to ten days, an
+approximation at a month.
+
+**Predictions.**
+
+| | Prediction | Outcome | |
+|---|---|---|---|
+| L1 | Five days: simulated GARCH-t law breached in 9.5% to 12.5% and 5.6% to 8.0% of windows that hold a report, 1.2% to 2.3% and 0.4% to 1.1% just after; the simulated model 2.0% to 3.4% and 0.7% to 1.6% | 11.41%, 7.26%; 1.82%, 0.76%; 2.72%, 1.16% | held |
+| L2 | 22 days: 4.0% to 5.8% and 1.8% to 3.0%; 1.3% to 2.5% and 0.45% to 1.2%; the model 2.0% to 3.4% and 0.7% to 1.6% | 4.49%, 2.25%; 2.14%, 1.22%; 2.53%, 1.16% | in part: 1.22% is above 1.2% |
+| L3 | The model's probability for the simulated GARCH-t quantile within 1.2 and 0.8 points of the realized rate at five days, 0.8 and 0.5 at 22 | 0.52 and 0.62; 0.02 and 0.19 | held |
+| L4 | The simulated model's loss 5.5% to 8.5% and 7.5% to 11.5% below at five days (DM above 4), 2.5% to 5.0% and 3.0% to 6.0% at 22 (above 3); in windows that hold a report 30% to 40% and 40% to 52%, 5.5% to 8.5% and 6.5% to 10% | 7.36% (13.3), 10.08% (12.3); 3.17% (7.0), 3.52% (7.1); 35.1%, 45.9%; 6.0%, 8.8% | held |
+| L5 | With the date guessed the simulated model keeps 84% to 93% and 87% to 95% at five days, 95% to 99.5% at 22; in closed form the share rises at every step | 87.1%, 90.5%; 98.3%, 100.2%; rises at every step at both levels | in part: 100.2% is above 99.5% |
+| L6 | Squared returns over GARCH-t's variance in windows that hold a report 2.3 to 3.4 at five days, 1.6 to 2.3 at ten, 1.2 to 1.75 at 22, falling at every step; over the model's 0.85 to 1.3 without 2020 at the three | 2.64, 1.70, 1.13, falling at every step; 0.93, 0.90, 0.79 | in part: both miss at 22 days |
+| L7 | Mv keeps at least 90% and 85% of the simulated model's gain at 5, 10 and 22 days, the simulated model ahead by under 0.5 points; Mv breached in 2.0% to 3.4% of windows that hold a report | 99.1%, 100.4%; 96.0%, 98.8%; 79.5%, 85.8%; ahead by 0.06, 0.23 and 0.65 at 2.5%; 2.67%, 2.65%, 2.44% | in part: fails at 22 days |
+| L8 | Ms keeps under 35% at five days and under 15% at 22, and is breached in more than 8% and more than 4% of windows that hold a report | 15.8%, -52.9%; 9.72%, 4.96% | held |
+| L9 | Gv's breach rate in windows that hold a report falls at every step and is within 1.5 points of the curve; Mv's gain there falls at every step; over all windows lower at 44 than 22 than 10, and 0.5% to 4% at 44 | falls at every step at both levels, within 0.8 points; 52.6% to 1.4%; 5.59%, 3.17%, 1.83% (6.34%, 3.04%, 2.37%) | held |
+
+Five held and four held in part; none failed outright. Two of the four misses are ranges overshot by 0.02 and 0.7
+points. The other two are at 22 days and are the two limits above: the forecast variance of every model is too
+high over a month, and the one-day shape is not the shape of a month's return.
+
+**What it means for the paper.** Section 81's three findings are one point on a curve the model draws without data.
+(1) The breach rate of a forecaster without the schedule in the windows that hold a report, written from two
+multiples before the horizons were scored, is within 0.8 points of GARCH-t's at every horizon from one day to 44,
+and the model's forecast is breached in 2.4% to 2.7% of those windows throughout. (2) The gain from the schedule
+falls from 8.6% of loss at two days to 3.2% at a month and 1.8% at two, as the formula's rho says it should.
+(3) The exact date is worth less at every step, and a guessed date keeps 98% at a month. (4) A one-day VaR
+scaled by root H loses most of the gain at two days and all of it by ten. (5) Summing forecast variances over the
+window needs no simulation and gives up nothing to ten days; at 22 days simulation is worth two thirds of a point
+of loss to any forecaster. Limits: forecast variances too high over a month for every model, the windows that
+begin within two days after a report at short horizons, and the level in 2020 as in Section 81.
