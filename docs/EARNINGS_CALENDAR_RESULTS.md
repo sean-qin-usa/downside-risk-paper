@@ -6336,6 +6336,14 @@ about 1,600 years of daily data at 2.5% and 11,000 at 1% to reject with 80% powe
 terms needs a year and a half and just over one. Even for an announcement day with only twice the ordinary
 variance the date test needs 22 years where unconditional coverage needs 900,000.
 
+*Corrected in Section 86.* The date test's sample lengths in this paragraph, in the last column of the table above
+and in the result recorded for B2 below (a year and a half, just over one, 1.55 and 1.14 years) come from a
+chi-squared approximation that does not hold with a handful of reports and an alternative this far from the null;
+they are withdrawn. By enumeration an exact test of the two date terms needs sixteen reports (four years) for 80%
+power at the 2.5% level and seventeen at 1%, the best test against this alternative twelve and thirteen, and no
+test of any kind fewer than seven. The lengths for unconditional coverage stand. B2's grade is left as recorded:
+the prediction was of the approximation's number, and the approximation was the error.
+
 *Seen after, not predicted.* The four numbers of the paper's row are close to the data's: 21.4%, 5.2% (days
 after), 2.08% and 2.43% from two variance multiples and a tail index, against 22.3%, 4.6%, 2.11% and 2.46% for the
 GARCH-t fitted to the 1,830 stocks. The calculation has no variance recursion in it.
@@ -6820,3 +6828,153 @@ scaled by root H loses most of the gain at two days and all of it by ten. (5) Su
 window needs no simulation and gives up nothing to ten days; at 22 days simulation is worth two thirds of a point
 of loss to any forecaster. Limits: forecast variances too high over a month for every model, the windows that
 begin within two days after a report at short horizons, and the level in 2020 as in Section 81.
+
+## 86. What the date test can establish in a finite sample: a correction, an exact test and a bound on any backtest (`tools/r166_finite_sample_backtest.py`)
+
+**A correction first.** Sections 82 and 83 measured a backtest by the noncentrality a day of data adds to its
+statistic, and from it Section 82 said that the test on the two date terms needs "a year and a half" of daily
+returns for 80% power against GARCH-t. That sentence is wrong and is withdrawn. The number came from a chi-squared
+approximation in a sample that holds six reports, against an alternative that is nowhere near local (the breach
+probability on a reaction day is 21%, not a little above 2.5%). An enumeration of the three counts shows what the
+approximation hides: with 390 days and six reports the usual cutoff rejects a true null 9.4% of the time and a
+false one 64.6%; held to its nominal 5% the same statistic has 54% power. This section puts exact statements in
+the place of that sentence and takes them to the data. Nine predictions (F1 to F9) were committed and pushed
+before the run; the earlier enumeration and the code test are named in the script's header as known beforehand.
+The 1,600 years for unconditional coverage stands (1,641 by the same calculation, and there the alternative is
+local: 2.43% against 2.5%).
+
+**Three statements that need no large sample.**
+
+*S1, an exact test.* Fix the calendar. If the breach probability is the same on every day, whatever its value, and
+the breaches are exchangeable, then given the total number of breaches the counts on reaction days, days after and
+other days are multivariate hypergeometric. The test that rejects when the tables with a statistic at least as
+large as the observed one have conditional probability of at most 5% has size at most 5% at every sample length
+and every breach rate. It is the test of the two date terms with the breach rate left free, made exact; with
+reaction days against all other days and one side it is Fisher's test.
+
+*S2, the most any backtest can do at any length.* Let a test of size alpha be any function of the breaches and of
+variables known the evening before, with power pi against breach probabilities p_t. Then the sum over days of
+E[kl(p_t, p)] is at least pi log(pi / alpha) + (1 - pi) log((1 - pi) / (1 - alpha)), where kl(a, b) = a log(a / b)
++ (1 - a) log((1 - a) / (1 - b)); with fixed p_t the same holds with the two measures exchanged. This is the chain
+rule for relative entropy and the data-processing inequality, and it is the finite-sample form of Section 83's
+bound: for p_t near p, kl(p_t, p) is (p_t - p)^2 / (2p(1 - p)), half the noncentrality. Far from p the two part
+company. On a reaction day at 21.4% against 2.5% the noncentrality is 1.47 and twice the relative entropy 0.58
+(2.05 and 0.57 at the 1% level): the approximation overstates what a reaction day tells a test by a factor of two
+and a half to three and a half, which is the whole of the error corrected above.
+
+*S3, sufficiency.* When p_t takes one value on each kind of day, the three counts are sufficient for the breach
+sequence, so no test of the sequence does better than the best test of the three counts, and for a stated
+alternative that is the likelihood-ratio test.
+
+**Part I, no data.** The static mixture of Section 82 (innovation with 5.7 degrees of freedom, the Student-t that
+likelihood converges to, reaction-day multiple 9.42, day-after multiple 1.84; breach probabilities 21.4%, 5.2% and
+2.08% at the 2.5% level, 15.3%, 2.3% and 0.73% at 1%), a report every 63 days. Size and power by enumeration, in
+percent, 2.5% level:
+
+| Reports (years) | Usual cutoff: size / power | Same statistic held to 5%: power | Exact conditional test: size / power | Fisher, one side, reaction days: size / power | Likelihood ratio for this alternative, held to 5%: power |
+|---|---|---|---|---|---|
+| 4 (1) | 13.8 / 63.5 | 41.8 | 1.6 / 29.0 | 0.8 / 24.4 | 49.1 |
+| 6 (1.5) | 10.0 / 65.6 | 54.3 | 2.7 / 47.0 | 0.9 / 38.4 | 59.3 |
+| 8 (2) | 6.5 / 67.8 | 64.1 | 3.2 / 58.7 | 1.6 / 53.7 | 68.4 |
+| 12 (3) | 7.0 / 80.4 | 77.0 | 3.0 / 71.2 | 2.7 / 74.1 | 81.6 |
+| 16 (4) | 8.4 / 89.5 | 85.6 | 3.0 / 81.4 | 2.0 / 80.0 | 89.2 |
+| 20 (5) | 6.3 / 92.5 | 91.3 | 3.4 / 88.8 | 1.6 / 85.3 | 93.7 |
+| 36 (9) | 5.8 / 99.0 | 98.8 | 3.7 / 98.3 | 2.2 / 98.1 | 99.3 |
+
+| Reports at which power first reaches 80% | 2.5% | 1% |
+|---|---|---|
+| S2: no test of size 5% with fewer than | 7.1 | 8.5 |
+| The likelihood-ratio test for this alternative (the best test there is, S3) | 12 | 13 |
+| The date statistic held to 5% by randomizing | 14 | 15 |
+| The exact conditional test | 16 | 17 |
+| Fisher's one-sided test on reaction days | 16 | 19 |
+| The withdrawn calculation (noncentrality) | 6 (1.52 years) | 4.5 (1.12 years) |
+
+So the answer to "how long a sample" is four years for the exact test, three for the best test that could be
+built against this alternative, and no fewer than seven reports for any test whatever. With a reaction-day
+multiple of 20 the exact test needs 10 reports and the best test 7; with a multiple of 2 no test reaches 80%
+within twelve years (S2 asks for 48 reports at least). The usual cutoff is not a usable test at these lengths: its
+size is between 5.4% and 13.8% and does not fall steadily, because the statistic's distribution with a handful of
+reaction days is a few atoms. The quadratic form of Section 83, with three instruments and the breach rate held at
+p, behaves the same way (size 19% at four reports, 8.0% at twelve).
+
+**Part II, the 1,830 stocks.** The first 1, 2, 3, 5 and 9 years of 2016 to 2024, stored forecasts, nothing
+estimated. Beside each realized share is what the model predicts: 400 breach sequences per stock drawn from the
+model's own probability that GARCH-t's VaR is breached (Remark 1, every parameter from before 2016). Stocks
+rejected at 5% by the exact conditional test, percent:
+
+| Window | GARCH-t, 2.5%: realized / the model's draws | GARCH-t, 1%: realized / draws | The model, 2.5% / 1% | Firm-only, 2.5% / 1% | Nominal probability on every day (the test's size), 2.5% / 1% |
+|---|---|---|---|---|---|
+| First year (4 reports) | 28.8 / 28.5 | 22.0 / 23.6 | 2.0 / 1.0 | 2.6 / 1.5 | 1.6 / 0.9 |
+| First two years (8) | 61.2 / 59.1 | 48.6 / 46.7 | 6.1 / 2.7 | 7.5 / 3.5 | 3.2 / 1.2 |
+| First three (12) | 69.4 / 70.9 | 64.4 / 65.9 | 7.3 / 5.3 | 9.5 / 7.2 | 3.0 / 2.1 |
+| First five (20) | 76.6 / 83.1 | 73.9 / 80.8 | 7.7 / 5.4 | 9.9 / 7.1 | 3.3 / 3.3 |
+| All nine (36) | 85.7 / 89.5 | 81.9 / 86.4 | 8.8 / 6.2 | 11.7 / 9.5 | 3.6 / 2.9 |
+
+The same with the usual chi-squared cutoff, for comparison: GARCH-t 61.1%, 71.0%, 76.5%, 80.5%, 87.6% at 2.5%;
+the model 14.4%, 12.6%, 13.3%, 10.9%, 11.9%; and with the nominal probability on every day 13.8%, 6.6%, 6.9%, 6.3%,
+6.0% (at the 1% level 7.7%, 13.2%, 12.9%, 7.0%, 8.7%). On the stocks' own calendars the usual cutoff rejects a
+correct forecast between one and a fifth and two and three quarter times as often as it should.
+
+Three things follow. First, the model's account of GARCH-t's breaches predicts what a backtest finds in a short
+sample: on one, two and three years the realized share of stocks rejected is within 2.1 points of the share the
+model's draws give, at both levels. On five and nine years the draws are 4 to 7 points too high: over a long
+sample some stocks' breaches follow the schedule less than the model says, the dispersion across firms that
+Section 83 found in the medians. Second, the model itself is rejected for 8.8% and 6.2% of stocks on nine years by
+a test whose size there is 3.6% and 2.9%: about twice chance, which is also what the usual cutoff said once its
+own size is set beside it (11.9% against 6.0%). The excess is real and small (5 stocks in 100), and Section 87
+looks for where it comes from. Third, one year of data is not enough to test a single stock for this failure by
+any exact method (29% power), and S2 says that for six stocks in ten no test of any kind could reach 80% in that
+year.
+
+**The date terms against the test that knows p_t, at one size** (added after the run was seen; no predictions).
+F8 compared the exact date test, whose size on these calendars is 1.6% to 3.6%, with a likelihood-ratio test
+that uses p_t itself and takes its cutoff from simulated null sequences, so has size 5%. With the date statistic
+given the same simulated cutoff, power in percent:
+
+| Window | 2.5%: date terms / the test that knows p_t | 1% |
+|---|---|---|
+| First year | 40.0 / 54.4 | 42.7 / 51.3 |
+| Two years | 64.5 / 74.2 | 59.6 / 71.4 |
+| Three years | 76.2 / 84.1 | 72.4 / 80.6 |
+| Five years | 85.7 / 91.2 | 83.4 / 88.1 |
+| Nine years | 90.9 / 94.6 | 88.8 / 92.5 |
+
+From two years on the two date terms have 83% to 96% of the power of a test that knows the model's breach
+probability on every day, which is the finite-sample form of Section 83's "nine tenths of the bound". In one year
+they have three quarters of it at 2.5% and five sixths at 1%.
+
+**Section 83's shares with the breach rate left free.** Section 83 projected p_t - p on a constant and the two date
+terms, which is the test that holds the breach rate at p; the paper's date test leaves it free. The centred share
+(the part of the variance of p_t that the two date terms reach) is 90.4% at 2.5% and 91.1% at 1% on nine years,
+against 90.5% and 91.1%: the constant carries 0.6% and 0.3% of the bound, so the two are the same number. On
+shorter windows the share is higher (95.7% and 97.6% in the first year), because the decay of the after-effect and
+the common level have less time to move.
+
+**The predictions.**
+
+| | Prediction | Result | |
+|---|---|---|---|
+| F1 | Exact conditional test first at 80% with 13 to 18 reports at 2.5%, 15 to 22 at 1%; the likelihood ratio at 11 or 12 at 2.5% | 16 and 17; 12 | held |
+| F2 | Fisher's one-sided test gets there with 1 to 4 fewer reports than the two-term exact test | the same number at 2.5% (16), two more at 1% (19) | failed |
+| F3 | S2 allows 80% power with no fewer than 6 to 8 reports at 2.5%; the likelihood ratio needs at most twice S2's number | 7.05; 12 against 14.1 | held |
+| F4 | GARCH-t rejected by the exact test for 20-38%, 40-58%, 52-70%, 68-82% of stocks on one, two, three, five years at 2.5%; each share 3 to 12 points lower at 1% | 28.8, 61.2, 69.4, 76.6; lower by 6.8, 12.6, 5.0, 2.8 | in part (two years above the range; two of the four differences outside) |
+| F5 | The model's draws predict each of the eight shares within 8 points | largest difference 6.9 | held |
+| F6 | The model rejected by the exact test for 3% to 8% at each shorter length (2% to 8% at 1%); the usual cutoff rejects it more often by at least 2 points | 2.0, 6.1, 7.3, 7.7 (1.0, 2.7, 5.3, 5.4); 14.4, 12.6, 13.3, 10.9 | in part (the one-year shares are below the range: the exact test's size there is 1.6% and 0.9%) |
+| F7 | Nominal probability on every day: the usual cutoff rejects 6% to 11% on one to three years at 2.5%, 7% to 14% at 1%; the exact test never more than 5% and at least 2.5% from three years on at 2.5% | 13.8, 6.6, 6.9 (7.7, 13.2, 12.9); at most 3.6; 3.0, 3.3, 3.6 | in part (the usual cutoff's size in one year is above the range) |
+| F8 | The test that knows p_t has 4 to 14 points more power than the exact date test at two years and under 6 at five (2.5%) | 15.2 and 8.1 | failed |
+| F9 | The noncentrality's power is at least 10 points above the exact test's at one and two years and within 4 at nine | 33 and 23 above; 6.0 above at nine | in part |
+
+Three held, four held in part and two failed. Both failures are in one direction: the exact tests are more
+conservative than I allowed for. Fisher's test, with one count of at most a few dozen, is the most discrete of
+them and loses its one-sided advantage to that; and the exact date test gives up 1.5 to 2 points of size, which is
+5 points of power at two years and 3 at five (the table at one size shows the rest of the gap in F8: 9.8 points at
+two years and 5.5 at five).
+
+**What it means for the paper.** The sentence "a year and a half" is replaced by the exact numbers: sixteen reports
+for the exact test, twelve for the best test, and at least seven for any. The date test should be reported in its
+exact form, which costs GARCH-t two points (85.7% of stocks rejected at 2.5% against 87.6%) and shows the model
+rejected for 8.8% against a size of 3.6%. The proposition on the most a backtest can see keeps its projection, now
+stated as the local form of S2, and gains the finite-sample half: an exact test, a bound that holds at any length
+and any distance from the null, and the measured power of the date terms against a test that knows everything
+(83% to 96% of it from two years on).

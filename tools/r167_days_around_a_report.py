@@ -53,6 +53,16 @@
 # printed E2's numbers (c 0.65, d 0.56, b 0.26) and E3's (0.60, 0.45, 0.16, 0.10 for days one to four after and
 # 0.26 for the day before), which bears on X2 and X0. Nothing in the predictions was changed.
 #
+# A fault and its repair (30 December, after the predictions below were committed and pushed). The first full run
+# estimated the three forms and then stopped in the step that reads the filings: a filter was applied to the file
+# before the times were attached to it, so the lengths differed (the line for Compustat's date had the same fault).
+# The repair attaches the time first. The newswire is now joined to the reports by day and not every story-day of a
+# stock to every report (the same pairs, less memory), and the estimates are written to a checkpoint so that a fault
+# in the scoring does not cost the estimation again. The matching step was then run alone on all the data; it
+# reproduced the figures for reports before 2016 given below and printed, for the three periods together, that the
+# newswire is found for 97.9% of reports, a filing for 95.6% and Compustat's date for 99.0%, which bears on the
+# first clauses of T1 and T2. Neither the predictions nor the specification was changed.
+#
 # PREDICTIONS, WRITTEN BEFORE THE RUN (2026-12-30). Known beforehand: the results note to Section 85 (Section 84:
 # the model breached on 3.38% of days before, 3.47% of days after, 4.15%, 3.13% and 2.87% of days two to four after,
 # in windows with one report; r160: in 2025 the model is breached on 2.51% of reaction days and 3.74% of days
@@ -100,7 +110,7 @@
 # Usage: python code/panels/download_report_times.py 2005 2025
 #        python tools/r167_days_around_a_report.py      (needs r116rows, r127rows_wide, daily.pkl, daily_2025.pkl and gcc)
 import os, sys; os.environ["OMP_NUM_THREADS"] = "1"; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import json, math, time, ctypes, hashlib, tempfile, subprocess, warnings; warnings.filterwarnings("ignore")
+import json, math, time, ctypes, hashlib, pickle, tempfile, subprocess, warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from multiprocessing import Pool
 from scipy import stats, optimize
@@ -110,7 +120,7 @@ import r124_three_checks as T
 import r127_common_level as C7
 import r157_model_with_a_leverage_term as L7
 import r160_a_year_the_model_has_not_seen as Y
-ROOT = M.ROOT; OUTD = os.path.join(ROOT, "results", "paper", "diagnostics", "r167"); os.makedirs(OUTD, exist_ok=True); UD = os.path.join(ROOT, "data", "panels", "crsp_universe"); RT = os.path.join(ROOT, "data", "panels", "report_times"); DP = Y.DP; AL = (0.025, 0.01); MAXN = int(os.environ.get("R167_MAXN", "0")); NW = int(os.environ.get("R167_WORKERS", "14")); KD = 10
+ROOT = M.ROOT; OUTD = os.path.join(ROOT, "results", "paper", "diagnostics", "r167"); os.makedirs(OUTD, exist_ok=True); UD = os.path.join(ROOT, "data", "panels", "crsp_universe"); RT = os.path.join(ROOT, "data", "panels", "report_times"); DP = Y.DP; AL = (0.025, 0.01); MAXN = int(os.environ.get("R167_MAXN", "0")); NW = int(os.environ.get("R167_WORKERS", "14")); KD = 10; CK = os.path.join(UD, "r167_checkpoint_%d.pkl")   # the estimates, kept so that a fault in the scoring does not cost the estimation again
 t0 = time.time(); lg = lambda s: print("%5.0fs %s" % (time.time() - t0, s), flush=True); R = lambda x, k=3: round(float(x), k) if np.isfinite(x) else None; tq = Y.tq; pin = Y.pin
 CSRC = """void nbone(const double* e2, const signed char* typ, const double* J, const double* mult, int n, double om, double al, double be, double h0, double* h, double* v){ double c = h0; for (int t = 0; t < n; t++){ h[t] = c; double s = typ[t] == 0 ? 1.0 + J[t] / c : mult[t]; v[t] = s * c; c = om + al * e2[t] / s + be * c; } }
 void nball(const double* e2, const signed char* typ, const double* J, const double* mult, const long* cut, int nf, const double* om, const double* al, const double* be, const double* h0, double* h, double* v){ for (int i = 0; i < nf; i++) nbone(e2 + cut[i], typ + cut[i], J + cut[i], mult + cut[i], (int)(cut[i + 1] - cut[i]), om[i], al[i], be[i], h0[i], h + cut[i], v + cut[i]); }
@@ -161,14 +171,14 @@ def records(D):   # one line per I/B/E/S reaction day with the three other recor
             m = ok & (ii == i); ds = dd[cut[i]:cut[i + 1]].astype(np.int64); p = rowof(ds, (tm[m] // 1440).astype(np.int64), (tm[m] % 1440).astype(np.int64)); out[m] = np.where(p >= 0, cut[i] + p, -1)
         return out
     # the filing
-    k8 = pd.read_csv(os.path.join(RT, "sec8k.csv")); k8["permno"] = k8.permno.astype(int); ta = pd.to_datetime(k8.secadate.astype(str) + " " + k8.secatime.astype(str), errors="coerce"); k8 = k8[ta.notna() & k8.permno.isin(ix)].assign(ft=(ta[ta.notna()].values.astype("datetime64[m]").astype(np.int64))); k8 = k8.sort_values("ft")
+    k8 = pd.read_csv(os.path.join(RT, "sec8k.csv")); k8["permno"] = k8.permno.astype(int); ta = pd.to_datetime(k8.secadate.astype(str) + " " + k8.secatime.astype(str), errors="coerce"); k8 = k8.assign(ta=ta); k8 = k8[k8.ta.notna() & k8.permno.isin(ix)]; k8 = k8.assign(ft=k8.ta.values.astype("datetime64[m]").astype(np.int64)).sort_values("ft")
     m = pd.merge_asof(E.sort_values("tm")[["permno", "i", "row", "tm"]], k8[["permno", "ft"]].assign(ftk=k8.ft), left_on="tm", right_on="ftk", by="permno", direction="nearest", tolerance=14400).set_index(["i", "row"]); E = E.join(m[["ft"]], on=["i", "row"])
     # the newswire
-    rp = pd.read_csv(os.path.join(RT, "rp_news.csv"), usecols=["rp_entity_id", "timestamp_utc", "grp", "category", "news_type", "relevance"]); rp = rp[rp.grp.isin(["earnings", "revenues"]) & rp.news_type.isin(["NEWS-FLASH", "HOT-NEWS-FLASH", "PRESS-RELEASE"]) & (rp.relevance >= 100) & ~rp.category.str.contains("guidance|opinion|same-store|volume|interest-income")]
+    rp = pd.read_csv(os.path.join(RT, "rp_news.csv"), usecols=["rp_entity_id", "timestamp_utc", "grp", "category", "news_type", "relevance"]); rp = rp[rp.grp.isin(["earnings", "revenues"]) & rp.news_type.isin(["NEWS-FLASH", "HOT-NEWS-FLASH", "PRESS-RELEASE"]) & (rp.relevance >= 100) & ~rp.category.str.contains("guidance|opinion|same-store|volume|interest-income", na=False)]
     rp = rp.merge(pd.read_csv(os.path.join(RT, "rp_map.csv")), on="rp_entity_id"); rp = rp[rp.permno.isin(ix)]; ts = pd.to_datetime(rp.timestamp_utc).dt.tz_localize("UTC").dt.tz_convert("America/New_York").dt.tz_localize(None); rp = rp.assign(wt=ts.values.astype("datetime64[m]").astype(np.int64)); rp["wday"] = rp.wt // 1440
-    cnt = rp.groupby(["permno", "wday"]).agg(n=("wt", "size"), wt=("wt", "min")).reset_index(); c = cnt.merge(E[["permno", "i", "row", "day"]], on="permno"); c = c[(c.wday - c.day).abs() <= 3].sort_values(["i", "row", "n", "wt"], ascending=[True, True, False, True]).drop_duplicates(["i", "row"]).set_index(["i", "row"]); E = E.join(c[["wt", "n"]], on=["i", "row"])
+    cnt = rp.groupby(["permno", "wday"]).agg(n=("wt", "size"), wt=("wt", "min")).reset_index(); c = pd.concat([E[["permno", "i", "row", "day"]].assign(wday=E.day + k).merge(cnt, on=["permno", "wday"]) for k in range(-3, 4)], ignore_index=True); c = c.sort_values(["i", "row", "n", "wt"], ascending=[True, True, False, True]).drop_duplicates(["i", "row"]).set_index(["i", "row"]); E = E.join(c[["wt", "n"]], on=["i", "row"])
     # Compustat's date
-    rd = pd.read_csv(os.path.join(RT, "rdq.csv")); rd["permno"] = rd.permno.astype(int); rd = rd[rd.permno.isin(ix)].assign(rq=pd.to_datetime(rd.rdq).values.astype("datetime64[D]").astype(np.int64)).sort_values("rq")
+    rd = pd.read_csv(os.path.join(RT, "rdq.csv")); rd["permno"] = rd.permno.astype(int); rd = rd[rd.permno.isin(ix) & rd.rdq.notna()]; rd = rd.assign(rq=pd.to_datetime(rd.rdq).values.astype("datetime64[D]").astype(np.int64)).sort_values("rq")
     m = pd.merge_asof(E.sort_values("day")[["permno", "i", "row", "day"]], rd[["permno", "rq"]].assign(rqk=rd.rq), left_on="day", right_on="rqk", by="permno", direction="nearest", tolerance=10).set_index(["i", "row"]); E = E.join(m[["rq"]], on=["i", "row"])
     E["wrow"] = torow(E.rename(columns={"tm": "x", "wt": "tm"})[["i", "tm"]]); E["frow"] = torow(E.rename(columns={"tm": "x", "ft": "tm"})[["i", "tm"]]); E["dw"] = np.where(E.wrow >= 0, E.wrow - E.row, np.nan); E["df"] = np.where(E.frow >= 0, E.frow - E.row, np.nan); E["dq"] = E.rq - E.day; E["gap"] = E.wt - E.tm
     E["confirmed"] = (E.dw == 0) & ~(E["df"] < 0); return E
@@ -176,46 +186,52 @@ def share(x, cond, base): return R(100 * float(cond[base].mean()), 2) if base.an
 if __name__ == "__main__":
     with Pool(NW) as pool:
         D = assemble(pool); y, typ, te, nid, cut, dd, is25 = D["y"], D["typ"], D["te"], D["nid"], D["cut"], D["dd"], D["is25"]; n = len(y); nf = len(cut) - 1; pre = ~te; o9 = te & ~is25; r0 = typ == 0; DD = (y, typ, te, nid, cut); T.NW = NW; dm = T.dmf(dd)
-        ALIB = C7._lib(); Clock, gd, nrs = C7.clock_factory(ALIB, y, nid, dd, typ, te, 0.01, 100.0); S0 = L7.routine(DD, Clock, False, None, pool); lg("the paper's model: theta %.3f, phi %.4f, rho %.4f, gamma %.4f, lambda %.5f, kappa_1 %.3f" % (*S0["p5"], S0["k5"]))
-        if not MAXN: assert abs(S0["p5"][0] - 3.10) < 0.03 and abs(S0["p5"][3] - 0.471) < 0.003 and abs(S0["k5"] - 1.80) < 0.01, "the routine does not reproduce the paper's estimates"
         # ---- positions relative to the stock's reports
         idx = np.arange(n); last = np.full(n, -10 ** 9);
         for i in range(nf):
             s, e = cut[i], cut[i + 1]; last[s:e] = np.maximum.accumulate(np.where(r0[s:e], idx[s:e], -10 ** 9))
         kaf = np.where(last >= 0, idx - last, 10 ** 6); bef = np.zeros(n, bool); bef[:-1] = r0[1:] & (nid[1:] == nid[:-1]) & ~r0[:-1]
-        def mult_of(form, p):
-            m = np.ones(n)
-            if form in ("E1", "E2"): k = (kaf >= 1) & (kaf <= KD); m[k] = 1.0 + p[0] * p[1] ** (kaf[k] - 1.0); b = p[2] if form == "E2" else 0.0
-            elif form == "E3":
-                for j in range(4): m[kaf == j + 1] = 1.0 + p[j]
-                b = p[4]
-            else: m[kaf == 1] = p[0]; b = 0.0   # the paper's: kappa_1 on the day after
-            m[bef] *= 1.0 + b; return m
-        XS = np.array(S0["X"]["S"]); J5 = np.ascontiguousarray(np.where(r0, S0["v"] - S0["h"], 0.0)); v0s = np.array([float(np.var(y[cut[i]:cut[i + 1]][pre[cut[i]:cut[i + 1]] & (typ[cut[i]:cut[i + 1]] == 2)])) for i in range(nf)])
-        def filt(X, J, mult):   # every stock's clock run forward with its numbers, the announcement variance and the multiples by row
-            e = y - X[nid, 0]; e2 = np.ascontiguousarray(e * e); h = np.empty(n); v = np.empty(n); om, al, be = (np.ascontiguousarray(X[:, j]) for j in (1, 2, 3)); mult = np.ascontiguousarray(mult); LIB.nball(P_(e2), P_(typ), P_(J), P_(mult), P_(cut), nf, P_(om), P_(al), P_(be), P_(v0s), P_(h), P_(v)); return e, h, v
-        def pooled(form, X, J, x0):   # the pooled numbers by likelihood on rows before 2016, every clock run again at each trial value
-            nu = X[nid, 4]; cst = (gammaln((nu + 1) / 2) - gammaln(nu / 2) - 0.5 * np.log(math.pi * (nu - 2)))[pre].sum(); nup = nu[pre]
-            def f(p):
-                if form in ("E1", "E2") and (p[0] <= -0.9 or p[0] > 10 or p[1] <= 0.0 or p[1] >= 0.98 or (form == "E2" and not -0.5 < p[2] < 5)): return 1e12
-                if form == "E3" and (min(p) <= -0.9 or max(p) > 10): return 1e12
-                e, h, v = filt(X, J, mult_of(form, p)); return -(cst - 0.5 * np.log(v[pre]).sum() - ((nup + 1) / 2 * np.log1p(e[pre] ** 2 / ((nup - 2) * v[pre]))).sum())
-            best = None
-            for s0 in x0:
-                r = optimize.minimize(f, s0, method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-3, "maxiter": 800, "maxfev": 800})
-                if best is None or r.fun < best.fun: best = r
-            return [float(v) for v in best.x], -float(best.fun)
-        e_, h_, v_ = filt(XS, J5, mult_of("paper", [S0["k5"]])); chk = float(np.quantile(np.abs(v_ / S0["v"] - 1), 0.99)); lg("this script's filter against the routine's stored variances: 99th percentile of the relative difference %.5f" % chk)
-        STARTS = {"E1": ([S0["k5"] - 1, 0.3], [S0["k5"] - 1, 0.6]), "E2": ([S0["k5"] - 1, 0.3, 0.1], [S0["k5"] - 1, 0.6, 0.05]), "E3": ([S0["k5"] - 1, 0.2, 0.05, 0.0, 0.1],)}; EXT = {}
-        for form in ("E2", "E1", "E3"):
-            p1, ll1 = pooled(form, XS, J5, STARTS[form]); m1 = mult_of(form, p1); jobs = [(i, y[s:e], typ[s:e], te[s:e], J5[s:e], m1[s:e], XS[i]) for i, (s, e) in enumerate(zip(cut[:-1], cut[1:]))]; res = pool.map(workx, jobs, chunksize=4); bad = [k for k, r in res if not isinstance(r, dict)]; assert not bad, "failed fits: %s" % bad[:5]
-            X2 = np.array([r["x"] for k, r in res]); e2_, h2, v2 = filt(X2, J5, m1); mu2 = X2[nid, 0]; nu2 = X2[nid, 4]; Cx = Clock(h2, mu2, nu2); p5x, _ = Cx.fit(True, True, S0["p5"][:3]); Jx = np.ascontiguousarray(Cx.rows(p5x)[0]); p3, ll3 = pooled(form, X2, Jx, (p1,)); e3, h3, v3 = filt(X2, Jx, mult_of(form, p3))
-            EXT[form] = dict(p1=p1, p3=p3, p5=p5x, mu=mu2, nu=nu2, h=h3, v=v3, ll=ll3, med={c: R(np.median(X2[:, j])) for j, c in ((2, "alpha"), (3, "beta"), (4, "nu"))}); lg("%s: pooled numbers first %s, last %s; announcement variance %s; clocks %s" % (form, [R(x) for x in p1], [R(x) for x in p3], [R(x, 4) for x in p5x], EXT[form]["med"]))
-        if MAXN: lg("test run on %d stocks ends here" % MAXN); sys.exit(0)
+        if os.path.exists(CK % 1) and not MAXN: S0, EXT, chk = pickle.load(open(CK % 1, "rb")); lg("the estimates read from the checkpoint: the paper's model %s, kappa_1 %.3f; E2 %s" % ([R(x, 4) for x in S0["p5"]], S0["k5"], [R(x) for x in EXT["E2"]["p3"]]))
+        else:
+            ALIB = C7._lib(); Clock, gd, nrs = C7.clock_factory(ALIB, y, nid, dd, typ, te, 0.01, 100.0); S0 = L7.routine(DD, Clock, False, None, pool); lg("the paper's model: theta %.3f, phi %.4f, rho %.4f, gamma %.4f, lambda %.5f, kappa_1 %.3f" % (*S0["p5"], S0["k5"]))
+            if not MAXN: assert abs(S0["p5"][0] - 3.10) < 0.03 and abs(S0["p5"][3] - 0.471) < 0.003 and abs(S0["k5"] - 1.80) < 0.01, "the routine does not reproduce the paper's estimates"
+            def mult_of(form, p):
+                m = np.ones(n)
+                if form in ("E1", "E2"): k = (kaf >= 1) & (kaf <= KD); m[k] = 1.0 + p[0] * p[1] ** (kaf[k] - 1.0); b = p[2] if form == "E2" else 0.0
+                elif form == "E3":
+                    for j in range(4): m[kaf == j + 1] = 1.0 + p[j]
+                    b = p[4]
+                else: m[kaf == 1] = p[0]; b = 0.0   # the paper's: kappa_1 on the day after
+                m[bef] *= 1.0 + b; return m
+            XS = np.array(S0["X"]["S"]); J5 = np.ascontiguousarray(np.where(r0, S0["v"] - S0["h"], 0.0)); v0s = np.array([float(np.var(y[cut[i]:cut[i + 1]][pre[cut[i]:cut[i + 1]] & (typ[cut[i]:cut[i + 1]] == 2)])) for i in range(nf)])
+            def filt(X, J, mult):   # every stock's clock run forward with its numbers, the announcement variance and the multiples by row
+                e = y - X[nid, 0]; e2 = np.ascontiguousarray(e * e); h = np.empty(n); v = np.empty(n); om, al, be = (np.ascontiguousarray(X[:, j]) for j in (1, 2, 3)); mult = np.ascontiguousarray(mult); LIB.nball(P_(e2), P_(typ), P_(J), P_(mult), P_(cut), nf, P_(om), P_(al), P_(be), P_(v0s), P_(h), P_(v)); return e, h, v
+            def pooled(form, X, J, x0):   # the pooled numbers by likelihood on rows before 2016, every clock run again at each trial value
+                nu = X[nid, 4]; cst = (gammaln((nu + 1) / 2) - gammaln(nu / 2) - 0.5 * np.log(math.pi * (nu - 2)))[pre].sum(); nup = nu[pre]
+                def f(p):
+                    if form in ("E1", "E2") and (p[0] <= -0.9 or p[0] > 10 or p[1] <= 0.0 or p[1] >= 0.98 or (form == "E2" and not -0.5 < p[2] < 5)): return 1e12
+                    if form == "E3" and (min(p) <= -0.9 or max(p) > 10): return 1e12
+                    e, h, v = filt(X, J, mult_of(form, p)); return -(cst - 0.5 * np.log(v[pre]).sum() - ((nup + 1) / 2 * np.log1p(e[pre] ** 2 / ((nup - 2) * v[pre]))).sum())
+                best = None
+                for s0 in x0:
+                    r = optimize.minimize(f, s0, method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-3, "maxiter": 800, "maxfev": 800})
+                    if best is None or r.fun < best.fun: best = r
+                return [float(v) for v in best.x], -float(best.fun)
+            e_, h_, v_ = filt(XS, J5, mult_of("paper", [S0["k5"]])); chk = float(np.quantile(np.abs(v_ / S0["v"] - 1), 0.99)); lg("this script's filter against the routine's stored variances: 99th percentile of the relative difference %.5f" % chk)
+            STARTS = {"E1": ([S0["k5"] - 1, 0.3], [S0["k5"] - 1, 0.6]), "E2": ([S0["k5"] - 1, 0.3, 0.1], [S0["k5"] - 1, 0.6, 0.05]), "E3": ([S0["k5"] - 1, 0.2, 0.05, 0.0, 0.1],)}; EXT = {}
+            for form in ("E2", "E1", "E3"):
+                p1, ll1 = pooled(form, XS, J5, STARTS[form]); m1 = mult_of(form, p1); jobs = [(i, y[s:e], typ[s:e], te[s:e], J5[s:e], m1[s:e], XS[i]) for i, (s, e) in enumerate(zip(cut[:-1], cut[1:]))]; res = pool.map(workx, jobs, chunksize=4); bad = [k for k, r in res if not isinstance(r, dict)]; assert not bad, "failed fits: %s" % bad[:5]
+                X2 = np.array([r["x"] for k, r in res]); e2_, h2, v2 = filt(X2, J5, m1); mu2 = X2[nid, 0]; nu2 = X2[nid, 4]; Cx = Clock(h2, mu2, nu2); p5x, _ = Cx.fit(True, True, S0["p5"][:3]); Jx = np.ascontiguousarray(Cx.rows(p5x)[0]); p3, ll3 = pooled(form, X2, Jx, (p1,)); e3, h3, v3 = filt(X2, Jx, mult_of(form, p3))
+                EXT[form] = dict(p1=p1, p3=p3, p5=p5x, mu=mu2, nu=nu2, h=h3, v=v3, ll=ll3, med={c: R(np.median(X2[:, j])) for j, c in ((2, "alpha"), (3, "beta"), (4, "nu"))}); lg("%s: pooled numbers first %s, last %s; announcement variance %s; clocks %s" % (form, [R(x) for x in p1], [R(x) for x in p3], [R(x, 4) for x in p5x], EXT[form]["med"]))
+            if MAXN: lg("test run on %d stocks ends here" % MAXN); sys.exit(0)
+            S0 = {k: S0[k] for k in ("p5", "k5", "mu", "v", "nu", "h")}; pickle.dump((S0, EXT, chk), open(CK % 1, "wb"), protocol=4)
         # ---- Part A and B need the records
         E = records(D); E["per"] = np.where(dd[E.row.values] >= Y.Y25, "2025", np.where(te[E.row.values], "2016-2024", "2005-2015")); lg("records matched: %d reaction days" % len(E))
         # ---- Part D: the calendar with reports moved to the newswire's earlier day
-        mv = E[(E.dw < 0) & (E.dw >= -2)]; r0d = r0.copy(); r0d[mv.row.values] = False; r0d[mv.wrow.values] = True; r1d = np.zeros(n, bool); r1d[1:] = r0d[:-1] & (nid[1:] == nid[:-1]); r1d &= ~r0d; typd = np.ascontiguousarray(np.where(r0d, 0, np.where(r1d, 1, 2)).astype(np.int8)); Dd_ = (y, typd, te, nid, cut); Clockd, _, _ = C7.clock_factory(ALIB, y, nid, dd, typd, te, 0.01, 100.0); SD = L7.routine(Dd_, Clockd, False, None, pool); lg("Part D, %d reports moved: theta %.3f, phi %.4f, rho %.4f, gamma %.4f, lambda %.5f, kappa_1 %.3f" % (len(mv), *SD["p5"], SD["k5"]))
+        mv = E[(E.dw < 0) & (E.dw >= -2)]; r0d = r0.copy(); r0d[mv.row.values] = False; r0d[mv.wrow.values] = True; r1d = np.zeros(n, bool); r1d[1:] = r0d[:-1] & (nid[1:] == nid[:-1]); r1d &= ~r0d; typd = np.ascontiguousarray(np.where(r0d, 0, np.where(r1d, 1, 2)).astype(np.int8));
+        if os.path.exists(CK % 2): SD = pickle.load(open(CK % 2, "rb"))
+        else: Dd_ = (y, typd, te, nid, cut); Clockd, _, _ = C7.clock_factory(C7._lib(), y, nid, dd, typd, te, 0.01, 100.0); SD = L7.routine(Dd_, Clockd, False, None, pool); SD = {k: SD[k] for k in ("p5", "k5", "mu", "v", "nu", "h")}; pickle.dump(SD, open(CK % 2, "wb"), protocol=4)
+        lg("Part D, %d reports moved: theta %.3f, phi %.4f, rho %.4f, gamma %.4f, lambda %.5f, kappa_1 %.3f" % (len(mv), *SD["p5"], SD["k5"]))
     mu, sig, nu = D["mu"], D["sig"], D["nu"]; G0, MD = "GARCH-t", "the paper's model"; F = {G0: (mu, sig ** 2, nu), MD: (S0["mu"], S0["v"], S0["nu"]), "E1, the decay": (EXT["E1"]["mu"], EXT["E1"]["v"], EXT["E1"]["nu"]), "E2, the decay and the day before": (EXT["E2"]["mu"], EXT["E2"]["v"], EXT["E2"]["nu"]), "E3, five free multiples": (EXT["E3"]["mu"], EXT["E3"]["v"], EXT["E3"]["nu"])}; E2N = "E2, the decay and the day before"
     Zs = {k: (y - c) / np.sqrt(v) for k, (c, v, n_) in F.items()}; POS = {"day before": bef & ~r0, "reaction day": r0, "day after": (kaf == 1) & ~r0, "second day after": (kaf == 2) & ~r0, "third day after": (kaf == 3) & ~r0, "fourth day after": (kaf == 4) & ~r0, "fifth to tenth day after": (kaf >= 5) & (kaf <= 10) & ~r0 & ~bef, "more than ten days after": (kaf > 10) & ~bef & ~r0}; PER = {"2005-2015 (estimation)": pre, "2016-2024": o9, "2025": is25}
     OUT = {"universe": "the 1,830 stocks of r116 with 2025 appended as r160; every number estimated before 2016; the three records of report times from code/panels/download_report_times.py", "predictions_written_before_the_run": "see the script header (T1-T5, X0-X6)", "this script's filter against the routine's stored variances, 99th percentile of the relative difference": R(chk, 5)}
