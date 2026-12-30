@@ -49,7 +49,12 @@ if __name__ == "__main__":
         if len(r) == 0: continue
         nx = np.searchsorted(r, idx, "left"); ahead = np.where(nx < len(r), r[np.minimum(nx, len(r) - 1)] - idx, 10 ** 6); pv = np.searchsorted(r, idx, "right") - 1; since = np.where(pv >= 0, idx - r[np.maximum(pv, 0)], 10 ** 6); kk[s:e] = np.where(since <= 20, since, np.where(ahead <= 10, -ahead, 99))
     OUT = {"universe": "the 1,830 stocks and rows of r116; stored forecasts with every parameter from before 2016; days of 2016-2024", "said_beforehand": "see the script header (N1-N4)"}
-    Q = lambda name, a: (mu0 + sig * M.tq(a, nu0)) if name == "GARCH-t" else (A["mu"] + np.sqrt(A["v"]) * M.tq(a, A["nu"])) if name == "two multiples per stock" else (mu + np.sqrt(v) * M.tq(a, nu)); NAMES = ("GARCH-t", "two multiples per stock", "the model")
+    def tqu(a, n_):   # the unit-variance Student-t quantile, computed once for each distinct number of degrees of freedom
+        u, inv = np.unique(n_, return_inverse=True); return M.tq(a, u)[inv]
+    QC = {}; NAMES = ("GARCH-t", "two multiples per stock", "the model")
+    def Q(name, a):
+        if (name, a) not in QC: QC[(name, a)] = (mu0 + sig * tqu(a, nu0)) if name == "GARCH-t" else (A["mu"] + np.sqrt(A["v"]) * tqu(a, A["nu"])) if name == "two multiples per stock" else (mu + np.sqrt(v) * tqu(a, nu))
+        return QC[(name, a)]
     # (a) day by day
     ks = list(range(-10, 21)); prof = {"days from the reaction day": ks, "stock-days": [int((te & (kk == k)).sum()) for k in ks]}
     for a in AL:

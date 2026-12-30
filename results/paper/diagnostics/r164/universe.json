@@ -1,0 +1,283 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; stored forecasts; 2016-2024 unless said",
+ "predictions_written_before_the_run": "see the script header (A1-A5, B1-B4, C1-C2)",
+ "stocks": 1830,
+ "instrument sets": [
+  "constant",
+  "constant and the two date terms",
+  "constant, four lagged breaches and the VaR",
+  "date terms and the reaction-day flag times the volatility state",
+  "the model's instrument"
+ ],
+ "level 2.5%": {
+  "A. the bound per day, E[(p_t - p)^2] / (p (1 - p)), pooled": 0.03162,
+  "A. share of the bound reached, pct (sums over stocks): the constant; with the two date terms; the constant, four lagged breaches and the VaR; the date terms and the reaction-day flag times the volatility state": [
+   0.63,
+   90.5,
+   1.34,
+   92.3
+  ],
+  "A. the same, median stock, pct": [
+   0.23,
+   90.75,
+   0.83,
+   93.12
+  ],
+  "A. the part the date terms do not reach, pct of the bound: within reaction days, within days after, within ordinary days": [
+   4.8,
+   0.48,
+   4.23
+  ],
+  "A. share of that part that is within reaction days, pct": 50.5,
+  "A. the model's probability that GARCH-t's VaR is breached, mean over stocks, pct: reaction days, days after, ordinary days; and the realized rates": [
+   [
+    22.29,
+    3.8,
+    2.09
+   ],
+   [
+    22.27,
+    4.59,
+    2.11
+   ]
+  ],
+  "B. by instrument set": {
+   "constant": {
+    "degrees of freedom": 1,
+    "stocks rejected at 5%, pct": 21.9,
+    "mean statistic": 2.73,
+    "mean statistic the model predicts": 1.35,
+    "median statistic and the model's": [
+     1.28,
+     1.07
+    ]
+   },
+   "constant and the two date terms": {
+    "degrees of freedom": 3,
+    "stocks rejected at 5%, pct": 89.2,
+    "mean statistic": 72.35,
+    "mean statistic the model predicts": 67.05,
+    "median statistic and the model's": [
+     49.89,
+     64.12
+    ]
+   },
+   "constant, four lagged breaches and the VaR": {
+    "degrees of freedom": 6,
+    "stocks rejected at 5%, pct": 44.5,
+    "mean statistic": 14.12,
+    "mean statistic the model predicts": 6.73,
+    "median statistic and the model's": [
+     11.44,
+     6.36
+    ]
+   },
+   "date terms and the reaction-day flag times the volatility state": {
+    "degrees of freedom": 4,
+    "stocks rejected at 5%, pct": 89.4,
+    "mean statistic": 80.37,
+    "mean statistic the model predicts": 74.15,
+    "median statistic and the model's": [
+     59.51,
+     71.59
+    ]
+   },
+   "the model's instrument": {
+    "degrees of freedom": 2,
+    "stocks rejected at 5%, pct": 90.1,
+    "mean statistic": 73.66,
+    "mean statistic the model predicts": 71.82,
+    "median statistic and the model's": [
+     52.69,
+     68.63
+    ]
+   }
+  },
+  "B. realized share of the model's instrument, pct: sum of the statistic less its degrees of freedom over the same for the model's instrument": {
+   "constant": 2.4,
+   "constant and the two date terms": 96.8,
+   "constant, four lagged breaches and the VaR": 11.3,
+   "date terms and the reaction-day flag times the volatility state": 106.6
+  },
+  "B. coefficient on the reaction-day flag times the volatility state: share of stocks negative, pct; median": [
+   76.9,
+   -0.0739
+  ],
+  "C. forecasts fitted by quantile loss and by likelihood": {
+   "CAViaR": {
+    "estimation sample: breached over all days, pooled, pct": 2.564,
+    "estimation sample: breached on reaction days, pooled, pct": 18.55,
+    "estimation sample: the stock's all-day rate less the nominal one, points: 5th, 50th, 95th percentile": [
+     0.035,
+     0.073,
+     0.111
+    ],
+    "estimation sample: share of stocks within 0.1 point (0.06 at 1%) of the nominal rate, pct": 89.0,
+    "2016-2024: breached over all days and on reaction days, pooled, pct": [
+     2.754,
+     22.84
+    ],
+    "2016-2024: stocks rejected at 5% by unconditional coverage and by the date test, pct": [
+     30.3,
+     87.7
+    ],
+    "stocks": 1830
+   },
+   "GARCH-t": {
+    "estimation sample: breached over all days, pooled, pct": 2.263,
+    "estimation sample: breached on reaction days, pooled, pct": 17.88,
+    "estimation sample: the stock's all-day rate less the nominal one, points: 5th, 50th, 95th percentile": [
+     -0.797,
+     -0.23,
+     0.352
+    ],
+    "estimation sample: share of stocks within 0.1 point (0.06 at 1%) of the nominal rate, pct": 16.4,
+    "2016-2024: breached over all days and on reaction days, pooled, pct": [
+     2.458,
+     22.27
+    ],
+    "2016-2024: stocks rejected at 5% by unconditional coverage and by the date test, pct": [
+     22.4,
+     87.6
+    ],
+    "stocks": 1830
+   }
+  }
+ },
+ "level 1%": {
+  "A. the bound per day, E[(p_t - p)^2] / (p (1 - p)), pooled": 0.04967,
+  "A. share of the bound reached, pct (sums over stocks): the constant; with the two date terms; the constant, four lagged breaches and the VaR; the date terms and the reaction-day flag times the volatility state": [
+   0.26,
+   91.13,
+   0.62,
+   93.79
+  ],
+  "A. the same, median stock, pct": [
+   0.1,
+   90.38,
+   0.43,
+   93.81
+  ],
+  "A. the part the date terms do not reach, pct of the bound: within reaction days, within days after, within ordinary days": [
+   7.53,
+   0.17,
+   1.16
+  ],
+  "A. share of that part that is within reaction days, pct": 85.0,
+  "A. the model's probability that GARCH-t's VaR is breached, mean over stocks, pct: reaction days, days after, ordinary days; and the realized rates": [
+   [
+    16.68,
+    1.6,
+    0.75
+   ],
+   [
+    17.03,
+    1.86,
+    0.78
+   ]
+  ],
+  "B. by instrument set": {
+   "constant": {
+    "degrees of freedom": 1,
+    "stocks rejected at 5%, pct": 19.1,
+    "mean statistic": 2.37,
+    "mean statistic the model predicts": 1.23,
+    "median statistic and the model's": [
+     0.96,
+     1.04
+    ]
+   },
+   "constant and the two date terms": {
+    "degrees of freedom": 3,
+    "stocks rejected at 5%, pct": 90.0,
+    "mean statistic": 118.87,
+    "mean statistic the model predicts": 107.34,
+    "median statistic and the model's": [
+     71.38,
+     96.95
+    ]
+   },
+   "constant, four lagged breaches and the VaR": {
+    "degrees of freedom": 6,
+    "stocks rejected at 5%, pct": 35.7,
+    "mean statistic": 13.47,
+    "mean statistic the model predicts": 6.32,
+    "median statistic and the model's": [
+     8.57,
+     6.08
+    ]
+   },
+   "date terms and the reaction-day flag times the volatility state": {
+    "degrees of freedom": 4,
+    "stocks rejected at 5%, pct": 89.4,
+    "mean statistic": 135.37,
+    "mean statistic the model predicts": 121.14,
+    "median statistic and the model's": [
+     90.37,
+     112.42
+    ]
+   },
+   "the model's instrument": {
+    "degrees of freedom": 2,
+    "stocks rejected at 5%, pct": 89.0,
+    "mean statistic": 121.68,
+    "mean statistic the model predicts": 116.17,
+    "median statistic and the model's": [
+     75.72,
+     108.0
+    ]
+   }
+  },
+  "B. realized share of the model's instrument, pct: sum of the statistic less its degrees of freedom over the same for the model's instrument": {
+   "constant": 1.1,
+   "constant and the two date terms": 96.8,
+   "constant, four lagged breaches and the VaR": 6.2,
+   "date terms and the reaction-day flag times the volatility state": 109.8
+  },
+  "B. coefficient on the reaction-day flag times the volatility state: share of stocks negative, pct; median": [
+   77.8,
+   -0.068
+  ],
+  "C. forecasts fitted by quantile loss and by likelihood": {
+   "CAViaR": {
+    "estimation sample: breached over all days, pooled, pct": 1.064,
+    "estimation sample: breached on reaction days, pooled, pct": 13.56,
+    "estimation sample: the stock's all-day rate less the nominal one, points: 5th, 50th, 95th percentile": [
+     0.022,
+     0.059,
+     0.097
+    ],
+    "estimation sample: share of stocks within 0.1 point (0.06 at 1%) of the nominal rate, pct": 68.9,
+    "2016-2024: breached over all days and on reaction days, pooled, pct": [
+     1.262,
+     17.91
+    ],
+    "2016-2024: stocks rejected at 5% by unconditional coverage and by the date test, pct": [
+     32.2,
+     87.7
+    ],
+    "stocks": 1830
+   },
+   "GARCH-t": {
+    "estimation sample: breached over all days, pooled, pct": 0.86,
+    "estimation sample: breached on reaction days, pooled, pct": 12.74,
+    "estimation sample: the stock's all-day rate less the nominal one, points: 5th, 50th, 95th percentile": [
+     -0.47,
+     -0.139,
+     0.211
+    ],
+    "estimation sample: share of stocks within 0.1 point (0.06 at 1%) of the nominal rate, pct": 22.1,
+    "2016-2024: breached over all days and on reaction days, pooled, pct": [
+     1.047,
+     17.03
+    ],
+    "2016-2024: stocks rejected at 5% by unconditional coverage and by the date test, pct": [
+     19.2,
+     88.0
+    ],
+    "stocks": 1830
+   }
+  }
+ },
+ "seconds": 4.0
+}
