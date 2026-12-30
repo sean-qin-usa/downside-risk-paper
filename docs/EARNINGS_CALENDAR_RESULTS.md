@@ -6978,3 +6978,333 @@ rejected for 8.8% against a size of 3.6%. The proposition on the most a backtest
 stated as the local form of S2, and gains the finite-sample half: an exact test, a bound that holds at any length
 and any distance from the null, and the measured power of the date terms against a test that knows everything
 (83% to 96% of it from two years on).
+
+## 87. The days around a report: are the dates right, and how long does announcement risk last? (`code/panels/download_report_times.py`, `tools/r167_days_around_a_report.py`)
+
+**Why.** Section 84 found the model's 2.5% VaR breached on 3.4% of the days before a reaction day and on 4.2%,
+3.1% and 2.9% of the second, third and fourth days after it, and left two explanations open. Either the dates are
+wrong (every reaction day in this project comes from one record, the I/B/E/S date and time, and a report dated a
+day late would put its reaction on "the day before"), or the model is wrong (it gives the day after a multiple and
+every later day none). This section tests the first with three records that do not come from I/B/E/S and then
+estimates the second. Twelve predictions (T1 to T5, X0 to X6) were committed and pushed before the run. The first
+full run estimated the three forms of the extension and then stopped at a fault in the step that reads the
+filings; the fault was repaired, the repair is described in the script's header, and the second run reproduced the
+estimates to the last digit.
+
+**The three records.** The newswire: Dow Jones news flashes and press releases about the firm's results, to the
+millisecond; a report's newswire time is the first such story on the day, within three calendar days of the
+I/B/E/S date, that has the most of them. The filing: the time EDGAR accepted the firm's 8-K with Item 2.02, which
+can follow the release by hours or days and so bounds it from above. Compustat's report date, without a time.
+Each is turned into a reaction day by the rule used for I/B/E/S (the first trading day on which the market can
+respond; the next one at 16:00 or later). A report is *confirmed* when the newswire gives the same reaction day
+and no filing was accepted before it.
+
+| | 2005-2015 | 2016-2024 | 2025 |
+|---|---|---|---|
+| Reaction days | 74,343 | 57,004 | 5,217 |
+| Newswire found | 97.7% | 98.1% | 98.0% |
+| Its first story within 6 minutes of the I/B/E/S time / earlier / later | 86.8 / 9.6 / 3.6 | 81.0 / 15.8 / 3.2 | 89.0 / 7.9 / 3.1 |
+| Its reaction day: the same / one day earlier / two or more earlier / later | 96.6 / 1.6 / 0.2 / 1.6 | 98.4 / 0.8 / 0.1 / 0.6 | 99.0 / 0.6 / 0.2 / 0.3 |
+| A filing found within ten days | 94.8% | 96.4% | 97.5% |
+| Its reaction day: earlier / the same / later | 2.6 / 79.1 / 18.3 | 1.1 / 92.2 / 6.8 | 0.6 / 97.1 / 2.3 |
+| Compustat's date: earlier / the same / later | 1.3 / 97.5 / 1.2 | 0.9 / 98.8 / 0.3 | 1.0 / 98.8 / 0.2 |
+| Confirmed | 93.0% | 96.2% | 96.8% |
+
+An independent record of the time, to the minute, gives the same reaction day as I/B/E/S for 98.4% of the reports
+of the evaluation period. The newswire is often minutes ahead of the I/B/E/S time (16% of reports), which does not
+move the reaction day.
+
+**The dates are not the explanation.** GARCH-t's breach rate, the model's, and the model's mean squared
+standardized return, by day relative to the I/B/E/S reaction day, 2016 to 2024, 2.5% level:
+
+| Reports (number) | Day before | Reaction day | Day after | Second day after |
+|---|---|---|---|---|
+| All (57,004) | 3.07 / 3.38 / 1.28 | 22.27 / 2.54 / 0.99 | 4.59 / 3.46 / 1.23 | 2.30 / 4.15 / 1.40 |
+| Confirmed (54,824) | 3.02 / 3.33 / 1.23 | 22.75 / 2.58 / 1.00 | 4.58 / 3.46 / 1.22 | 2.31 / 4.18 / 1.41 |
+| Newswire one day earlier (468) | 11.11 / 11.32 / 8.45 | 8.76 / 1.07 / 0.49 | 4.06 / 2.14 / 0.95 | 1.50 / 1.71 / 1.09 |
+| Newswire later (328) | 1.83 / 2.13 / 0.77 | 5.49 / 0.91 / 0.43 | 11.59 / 8.84 / 4.03 | 4.88 / 6.10 / 1.54 |
+| Newswire not found (1,111) | 2.88 / 2.97 / 1.10 | 9.81 / 1.44 / 0.66 | 3.25 / 2.17 / 1.03 | 1.81 / 3.35 / 1.20 |
+
+Among the 96% of reports whose date two records agree on, the model's rates on the day before and the second day
+after are 3.33% and 4.18%, against 3.38% and 4.15% for all reports. Confirming the date takes nothing off them.
+Where the records disagree the returns side with the newswire more often than not: when it puts the reaction a
+day earlier, GARCH-t's VaR is breached on 11.1% of the newswire's days and 8.8% of I/B/E/S's, and the model's
+squared standardized return on the newswire's day averages 8.5; when it puts it later, 11.6% against 5.5%. Those
+are real dating errors and the model fails on them, but they are 1.5% of reports. With every report whose newswire
+day is one or two days earlier moved to it (1,840 reports, 521 of them in 2016 to 2024) and the model estimated
+again from the first pass (theta 3.09, gamma 0.488, kappa_1 1.83), GARCH-t's reaction-day rate is 22.28% against
+22.27%, the model's gain over GARCH-t is 8.455% against 8.415% (13.43% against 13.35% at 1%), and its rate on the
+day before falls from 3.38% to 3.32%. The corrected calendar is ahead of the paper's by 0.04 and 0.07 points of
+GARCH-t's loss (Diebold-Mariano 4.2 and 4.8): detectable, and of no consequence for any number in the paper.
+
+**What the misses are.** Confirmed reports of 2016 to 2024, the model's forecasts, each cell beside the same
+quantity (in parentheses) for other stocks on the same dates that are not within ten days before or twenty after
+a report of their own:
+
+| Day | Lower 2.5% breached | Upper 2.5% breached | Inside the central 50% band | Mean squared standardized return |
+|---|---|---|---|---|
+| -1 | 3.33 (2.61) | 2.82 (2.34) | 46.9 (50.6) | 1.23 (1.08) |
+| 0 | 2.58 (2.47) | 2.44 (2.33) | 49.3 (50.4) | 1.00 (1.09) |
+| +1 | 3.46 (2.55) | 3.51 (2.51) | 45.9 (50.3) | 1.22 (1.13) |
+| +2 | 4.18 (2.62) | 4.34 (2.58) | 43.2 (50.0) | 1.41 (1.13) |
+| +3 | 3.13 (2.60) | 3.11 (2.58) | 47.0 (50.0) | 1.16 (1.12) |
+| +4 | 2.87 (2.79) | 2.87 (2.70) | 48.4 (49.9) | 1.11 (1.14) |
+| +5 | 2.56 (2.69) | 2.70 (2.66) | 49.4 (49.8) | 1.03 (1.13) |
+| +6 | 2.54 (2.77) | 2.57 (2.68) | 50.4 (50.1) | 1.04 (1.15) |
+
+Both tails are breached too often and the centre is too thin: the forecast variance is too small on those days,
+and it is not a matter of skewness or of the tail's shape. The pattern is the same for reports before the open
+and after the close (second day after: 1.44 and 1.38), in each third of reports by the size of the reaction-day
+surprise (1.37, 1.41, 1.46), in 2025 (1.41 against 1.24 for other stocks) and in the estimation years (1.27
+against 1.09; day before 1.22 against 1.10). One thing differs by period: before 2016 the day after is right
+(1.04) because its multiple was estimated there, and after 2015 it is not (1.22 to 1.23 in 2016 to 2024 and in
+2025). Not predicted: the day before is most off (1.36) in the third of reports with the smallest reaction-day
+surprise and least (1.11) in the third with the largest, as it would be if part of the news were sometimes out a
+day early.
+
+**A short decay.** The extension gives day k after a report the variance (1 + c d^(k-1)) h for k = 1 to 10 and the
+day before a reaction day (1 + b) h, in place of kappa_1 on the day after alone. Estimated before 2016 by the
+paper's alternation (pooled numbers given every stock's clock, each clock run again at every trial value; the
+clocks again; the five numbers of the announcement variance again; the pooled numbers again):
+
+| Form | Estimates | Multiples: day before; days 1 to 4 after | Log-likelihood before 2016, less E2's |
+|---|---|---|---|
+| The paper's model | kappa_1 1.804 | 1; 1.80, 1, 1, 1 | |
+| E1, the decay alone | c 0.827, d 0.357 | 1; 1.83, 1.30, 1.11, 1.04 | -593 |
+| E2, the decay and the day before | c 0.844, d 0.372, b 0.242 | 1.24; 1.84, 1.31, 1.12, 1.04 | 0 |
+| E3, five free multiples | | 1.24; 1.86, 1.29, 1.13, 1.06 | -2 |
+
+The announcement variance and the daily clocks do not move (theta 3.16, gamma 0.476; median alpha 0.072, beta
+0.918, 5.70 degrees of freedom). The five free multiples of E3 lie on E2's curve, so the geometric decay is not a
+restriction that matters. Excess variance falls by a factor of 0.37 a day: 84% of an ordinary day's variance on
+the day after, 31%, 12% and 4% on the three that follow, and 24% on the day before. Summed, the days around a
+report carry 1.6 ordinary days of extra variance where the paper's model allows 0.8, beside the 8.4 of the
+reaction day itself.
+
+Breach rates of the 2.5% VaR by position (1% in parentheses):
+
+| | Day before | Reaction day | Day after | Second | Third | Fourth | Fifth to tenth | Later | All days |
+|---|---|---|---|---|---|---|---|---|---|
+| 2016-2024, the paper's model | 3.38 (1.35) | 2.54 (1.00) | 3.46 (1.53) | 4.15 (1.74) | 3.13 (1.21) | 2.87 (1.12) | 2.38 (0.97) | 2.49 (1.03) | 2.555 (1.056) |
+| 2016-2024, E2 | 2.37 (0.90) | 2.55 (1.00) | 3.45 (1.52) | 2.75 (1.04) | 2.78 (1.02) | 2.88 (1.12) | 2.50 (1.02) | 2.53 (1.05) | 2.551 (1.054) |
+| 2025, the paper's model | 2.80 (1.13) | 2.51 (1.11) | 3.74 (1.73) | 3.66 (1.44) | 2.24 (0.73) | 2.03 (0.75) | 2.12 (0.80) | 2.68 (1.21) | 2.643 (1.168) |
+| 2025, E2 | 2.01 (0.82) | 2.51 (1.11) | 3.68 (1.69) | 2.32 (1.00) | 1.99 (0.58) | 2.09 (0.75) | 2.24 (0.84) | 2.71 (1.23) | 2.643 (1.169) |
+| 2005-2015 (estimation), the paper's model | 3.04 (1.26) | 2.45 (1.01) | 2.56 (1.06) | 3.71 (1.55) | 2.74 (1.03) | 2.65 (0.97) | 2.42 (0.92) | 2.29 (0.84) | 2.355 (0.874) |
+| 2005-2015 (estimation), E2 | 2.14 (0.87) | 2.45 (1.02) | 2.56 (1.06) | 2.53 (0.94) | 2.43 (0.89) | 2.64 (0.98) | 2.54 (0.98) | 2.32 (0.85) | 2.354 (0.873) |
+
+In the evaluation period the second day after goes from 4.15% to 2.75% and from 1.74% to 1.04%, the third from
+3.13% to 2.78%, and the day before from 3.38% to 2.37%; the upper tail moves the same way (second day after 4.34%
+to 2.99%, day before 2.91% to 2.02%). In 2025, a year that had no part in any of this, the paper's model shows the
+same misses on the day after and the second day after (3.74% and 3.66%) and E2 removes the second. The quantile
+loss hardly moves, because these are six days in a hundred and the variance on them was off by a twentieth to a
+third:
+
+| | Gain over GARCH-t, the paper's model | E2 | E2 ahead, points of GARCH-t's loss (Diebold-Mariano) |
+|---|---|---|---|
+| 2016-2024, 2.5% | 8.415% | 8.476% | 0.060 (2.55) |
+| 2016-2024, 1% | 13.354% | 13.400% | 0.046 (1.36) |
+| 2025, 2.5% | 10.169% | 10.185% | 0.016 (0.36) |
+| 2025, 1% | 15.382% | 15.401% | 0.018 (0.30) |
+
+E1 is ahead of the paper's model by 0.050 and 0.040 points in 2016 to 2024 and E3 by 0.062 and 0.047.
+
+**What the decay does not repair.** The day after. Its multiple is 1.84 in E2 and 1.80 in the paper's model, both
+right before 2016 (2.56%) and both too small after (3.45% in 2016 to 2024, 3.68% in 2025; squared standardized
+return 1.23 in both). That is a change of level after the estimation sample and not a matter of the decay's
+shape, and it is the largest part of what the calendar test still finds against the model (Section 86). The day
+before is slightly over-corrected in the lower tail (2.37% and, in the estimation years, 2.14%): before 2016 its
+extra variance sat more in the upper tail (3.65% against 3.04%), and one multiple cannot say so.
+
+**The predictions.**
+
+| | Prediction | Result | |
+|---|---|---|---|
+| T1 | 2016-2024: newswire found for at least 95%; same reaction day for at least 93% of found, earlier for 1.5% to 5%, later for 0.3% to 2.5% | 98.1%; 98.4%, 1.0%, 0.6% | in part (the records agree more than predicted) |
+| T2 | A filing found for at least 93%; an earlier reaction day for 1% to 5%, a later one for 12% to 35% | 96.4%; 1.05%, 6.8% | in part (filings after 2015 are prompter than before) |
+| T3 | Confirmed reports: the model breached on at least 3.1% of days before and 3.9% of second days after; confirming takes less than 0.3 points off either | 3.33% and 4.18%; 0.05 off and 0.03 on | held |
+| T4 | Newswire one day earlier: GARCH-t breached on 8% to 20% of the newswire's days and 8% to 18% of I/B/E/S's | 11.1% and 8.8% | held |
+| T5 | Corrected calendar: GARCH-t's reaction-day rate 0.1 to 0.8 points higher; the model's gain changes by -0.05 to +0.30; its reaction-day rate 2.3% to 2.9%; its day-before rate falls by at most 0.3 | +0.01; +0.04; 2.51%; 0.06 | in part (too few reports move to change GARCH-t's rate) |
+| X0 | Before 2016 the model's squared standardized return on days before and second days after is at least 8% above its mean more than ten days after | 21% and 25% above (1.223 and 1.265 against 1.009) | held |
+| X1 | 2025, the paper's model: 2.9% to 4.2% on days before, 3.3% to 5.0% on second days after, 2.6% to 3.8% on third | 2.80%, 3.66%, 2.24% | in part (one of three) |
+| X2 | c 0.6 to 1.2, d 0.15 to 0.45, b 0.08 to 0.30 | 0.844, 0.372, 0.242 | held |
+| X3 | 2016-2024, E2: 2.5% to 3.1% on days before, 2.9% to 3.7% on second days after, 2.6% to 3.2% on third, 2.3% to 2.8% on reaction days | 2.37%, 2.75%, 2.78%, 2.55% | in part (the first two are lower, nearer the nominal rate, than predicted) |
+| X4 | E2 ahead of the paper's model by 0.02 to 0.15 points at 2.5% and 0.02 to 0.20 at 1%, Diebold-Mariano above 2 | 0.060 (2.55) and 0.046 (1.36) | in part (not significant at 1%) |
+| X5 | 2025: E2's rates on the day before, second and third days after each below the paper's model's; ahead in loss by -0.05 to +0.20 | 2.01 < 2.80, 2.32 < 3.66, 1.99 < 2.24; 0.016 | held |
+| X6 | E3 within 0.02 points of E2; E1 behind E2 by 0.005 to 0.06 | 0.001; 0.010 | held |
+
+Six held and six held in part; none failed outright. The partial failures are of two kinds. The records agree
+with I/B/E/S more than I expected (T1, T2, T5), which strengthens the conclusion they were meant to test. And the
+year 2025 is one year: its third day after was 2.24% for the paper's model where 2016 to 2024 had 3.13% (X1), and
+no difference in loss is significant in it.
+
+**What it means for the paper.** (1) The reaction days are validated: a newswire time stamp agrees on the
+reaction day for 98.4% of reports and a regulatory filing contradicts 1%. The paper can say so in its data
+section and give the three records. (2) The limit of Section 84 is the model's and not the data's. Announcement
+risk does not end on the day after: its excess variance decays by about 0.37 a day and a quarter of an ordinary
+day's variance arrives the day before. (3) Three numbers estimated before 2016 repair the calibration on those
+days in 2016 to 2024 and in 2025, and change the headline loss by 0.06 points of 8.4. The script's header said
+beforehand that if X5 held the decay would take the place of the day-after multiple in the paper's model. X5
+held. Every table of the paper is computed with the day-after multiple, so that replacement is a re-basing of the
+whole paper for a gain of 0.06 points; until it is decided, the paper reports the extension beside the model and
+says which misses it removes. (4) The day after remains, as a change of level after 2015.
+
+## 88. The horizon in a risk manager's terms, and when the date has to be known (`tools/r168_horizons_in_plain_terms.py`)
+
+**Why.** Section 85 gave the schedule's effect at seven horizons as breach rates and falls in quantile loss. It
+left three things unsaid. What the error is to someone who holds capital against an H-day loss; what the horizon
+formula assumes, since firms announce a report's date some weeks ahead and not a quarter ahead; and why a guessed
+date is worth more as the horizon grows, as a statement and not as a table. Everything here is computed from
+Section 85's closed-form forecasts (nothing estimated again), for every window of 2016 to 2024. Eight predictions
+(H1 to H8) were committed and pushed before the run.
+
+**What the horizon formula assumes.** The variance identity of Section 85 holds on evening s if the schedule of
+the next H days is known on that evening. The ratio rho(H) further assumes one report in the window, every
+position in it equally likely, the daily clock at its mean and no report in the days just before the window (so
+no after-effect is carried in). And a variance is not a quantile: the rule gave the H-day sum the shape of one
+day's return, and it is the simulated forecasts of Section 85 that say how good that is (nothing lost to ten
+days, two thirds of a point of loss at 22).
+
+**The cost of not knowing the date.** On evening s let pi be the probability, given what is public, that the
+awaited report falls in the next H days, l1(q) and l0(q) the expected quantile loss of a forecast q with and
+without the report in the window, and q1, q0 the forecasts that minimise them. A forecaster who knows only pi
+forecasts the quantile of the mixture and has expected loss l(pi) = min over q of [pi l1(q) + (1 - pi) l0(q)],
+a minimum of functions linear in pi and so concave. The cost of not knowing the date,
+
+    c(pi) = l(pi) - pi l1(q1) - (1 - pi) l0(q0),
+
+is therefore concave in pi, zero at pi = 0 and pi = 1, and (take q = q0, then q = q1)
+
+    c(pi) <= min{ pi G1, (1 - pi) G0 },    G1 = l1(q0) - l1(q1),    G0 = l0(q1) - l0(q0):
+
+no more than the probability of the report times the cost of ignoring it, and no more than the probability of no
+report times the cost of allowing for one. The exact date is worth something only on evenings when it is in doubt
+whether the report falls inside the window. At one day that is every evening near the expected date. At H days
+it is the evenings on which an edge of the window is near the expected date: their number is set by the
+uncertainty of the date and does not grow with H, while the windows that hold a report, where the schedule earns
+its gain, are H per report.
+
+**Capital is moved in time, not raised** (2.5% level; at the 1% level every ratio is 2% to 3% lower).
+
+| Horizon, days | 1 | 2 | 3 | 5 | 10 | 15 | 22 | 44 |
+|---|---|---|---|---|---|---|---|---|
+| Windows that hold a report (class A), % | 1.5 | 3.1 | 4.6 | 7.7 | 15.5 | 23.2 | 34.1 | 67.7 |
+| The model's VaR over GARCH-t's, all windows | 0.974 | 0.981 | 0.985 | 0.991 | 0.997 | 1.001 | 1.003 | 1.005 |
+| In windows that hold a report | 3.27 | 2.47 | 2.12 | 1.76 | 1.43 | 1.29 | 1.19 | 1.06 |
+| In windows with no scheduled day (class C) | 0.938 | 0.939 | 0.940 | 0.942 | 0.944 | 0.946 | 0.948 | 0.972 |
+| Share of GARCH-t's breaches in class A, % (1%) | 14.0 (25.1) | 20.9 (32.7) | 24.8 (35.9) | 30.6 (40.2) | 39.6 (44.0) | 45.8 (46.4) | 53.5 (51.4) | 78.6 (78.5) |
+| Share of the model's breaches in class A, % | 1.5 | 3.1 | 4.6 | 7.7 | 15.4 | 22.7 | 33.0 | 69.0 |
+
+Averaged over all windows the model asks for the capital GARCH-t asks for, to within 3% at one day and half a
+percent from ten days on. It asks for 3.3 times as much on a reaction day, 1.8 times as much in a week that holds
+a report, 1.4 times in a fortnight and 1.2 times in a month, and for 5% to 6% less in windows where nothing is
+scheduled (3% less at two months). The standard forecast holds about the right capital on average and holds it at the wrong times: a
+report is in 15% of ten-day windows and those windows hold 40% of its breaches (44% at the 1% level); for the
+model the share of breaches is the share of windows at every horizon (15.4% against 15.5%).
+
+**The shortfall.** Mean loss beyond the VaR per window, in percent of the mean VaR, in windows that hold a report:
+
+| Horizon, days | 1 | 2 | 3 | 5 | 10 | 15 | 22 | 44 |
+|---|---|---|---|---|---|---|---|---|
+| GARCH-t | 25.3 | 14.6 | 10.3 | 6.56 | 3.44 | 2.46 | 1.86 | 1.26 |
+| The model | 0.76 | 0.77 | 0.79 | 0.82 | 0.83 | 0.90 | 0.94 | 0.98 |
+| Ratio | 33 | 19 | 13 | 8.0 | 4.1 | 2.7 | 2.0 | 1.3 |
+| Given a breach of GARCH-t's VaR, mean excess over it, % of the VaR: class A / class C | 126 / 37 | 93 / 38 | 79 / 38 | 65 / 40 | 52 / 46 | 50 / 50 | 50 / 45 | 57 / 52 |
+
+Over a window with a report the expected loss beyond GARCH-t's VaR is 33 times the model's at one day, 8 times
+at a week, 4 times at ten days and twice at a month. Most of that is frequency. The size of a breach matters only
+at short horizons: on a reaction day a breach of GARCH-t's VaR exceeds it by 126% of the VaR on average, against
+37% on other days; at five days by 65% against 40%; from ten days on the excess given a breach is the same in the
+two classes.
+
+**The season.** By week of the calendar quarter in which a ten-day window starts, percent:
+
+| Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Windows that hold a report | 6 | 21 | 42 | 48 | 31 | 15 | 10 | 8 | 6 | 4 | 3 | 3 | 2 |
+| GARCH-t breached | 2.17 | 2.52 | 3.52 | 4.60 | 3.38 | 1.98 | 2.79 | 3.05 | 4.54 | 4.63 | 2.20 | 1.29 | 1.56 |
+| The model breached | 2.37 | 2.03 | 1.94 | 2.69 | 2.28 | 1.73 | 2.77 | 3.01 | 4.87 | 5.08 | 2.52 | 1.41 | 1.78 |
+
+In the three weeks in which most windows hold a report (3 to 5) GARCH-t's ten-day VaR is breached on 3.8% of
+windows and the model's on 2.3%, on average over the weeks; in the other ten, 2.7% and 2.8%. The model removes the hump of the reporting
+season. It does not remove the one in weeks 9 and 10, which both forecasts share and which is not the schedule
+(few reports fall there; those weeks hold the market falls of March 2020 among others). That is why the statistic
+I predicted, the three highest weeks over the three lowest, does not separate the two forecasts (2.86 and 2.64):
+it is set by the common weeks. The clean statistic was computed in the same run and not predicted: across
+evenings, the correlation between the share of stocks whose window holds a report and the share whose VaR is
+breached is 0.08 to 0.13 for GARCH-t at horizons from one day to 22 (0.06 at 44) and between -0.01 and 0.02 for
+the model.
+
+**The guess.** The probability pi that the awaited report falls in the window, from the dates of past reports:
+
+| Horizon, days | 2 | 3 | 5 | 10 | 15 | 22 | 44 |
+|---|---|---|---|---|---|---|---|
+| Windows with pi under 5% / between 5% and 95% / over 95%, % | 91.9 / 8.1 / 0 | 88.9 / 11.1 / 0 | 85.1 / 14.9 / 0 | 75.9 / 17.3 / 6.8 | 68.2 / 16.5 / 15.3 | 57.4 / 16.5 / 26.1 | 24.3 / 15.8 / 60.0 |
+| Loss the guess adds, % of the known-date gain (2.5%) | 24.2 | 18.8 | 12.9 | 6.2 | 3.5 | 2.0 | -4.8 |
+| Share of it in windows with pi between 5% and 95%, % | 82 | 85 | 85 | 88 | over 100 | over 100 | |
+| The same loss times the horizon | 0.48 | 0.56 | 0.64 | 0.62 | 0.52 | 0.43 | |
+
+The guess is calibrated: in each band of pi the share of windows that hold a report is within 3.2 points of the
+mean pi at 5, 10 and 22 days (for instance 10.1%, 40.3%, 64.9% and 86.0% against 7.7%, 40.1%, 64.3% and 85.2% at
+ten days). The windows in doubt are 15% to 17% of all windows at every horizon from five days on, as the
+statement says they should be, and they carry 82% to 88% of what the guess costs; where the share is above 100%
+the guess does slightly better than the known date in the windows where pi is over 95%. The cost as a share of the
+gain is close to one half divided by the horizon in days, from two days to 22 (last row; seen after, not
+predicted).
+
+**Notice.** When is the date public? For each report the first newswire story that names its date beforehand
+(RavenPack's scheduled-event field within a day of the report):
+
+| | 2005-2015 | 2016-2024 |
+|---|---|---|
+| Reports with such a story | 24.3% | 39.0% |
+| Trading days ahead: 10th percentile, quartile, median, quartile, 90th | median 10 (quartiles 6, 16) | 5, 9, 11, 17, 22 |
+| Of those found, with at least 5 / 10 / 15 / 22 / 44 trading days | | 91% / 68% / 36% / 10% / 1% |
+
+Where a story is found the date was public a median of eleven trading days ahead and a month ahead for one report
+in ten. So the "known date" forecast of Section 85 uses, at 22 and 44 days, a date that was often not yet
+public: of the windows that hold a report with a story, the story had come by the evening of the forecast in 96%
+at five days, 87% at ten, 73% at 15, 56% at 22 and 30% at 44. A forecast that uses the true date only from L
+trading days before the report, and the guess before that, keeps these shares of the known-date gain (2.5%
+level; 1% in parentheses):
+
+| Horizon, days | 10 | 15 | 22 | 44 |
+|---|---|---|---|---|
+| Date guessed throughout | 93.8 (95.6) | 96.5 (98.4) | 98.0 (100.1) | 104.8 (108.0) |
+| Known from 5 trading days ahead | 94.9 (97.1) | 97.1 (99.3) | 98.2 (100.5) | 104.5 (107.6) |
+| Known from 10 | 100 | 97.9 (100.0) | 98.6 (100.9) | 104.3 (107.3) |
+| Known from 15 | 100 | 100 | 98.8 (101.2) | 104.3 (107.4) |
+
+(At horizons no longer than the notice the forecast is the known-date forecast by construction. The forecast
+with notice is a lower bound on what notice is worth: when the report is further off it uses the guess as it
+stands and not the fact that no report falls in the next L days.) The assumption that the schedule is known H
+days ahead fails beyond about two weeks, and it costs nothing: with ten days of notice the forecast keeps
+97.9% or more of the gain at every horizon, because where the date is not yet public the horizon is long enough
+for a guess.
+
+**The predictions.**
+
+| | Prediction | Result | |
+|---|---|---|---|
+| H1 | The model's VaR over GARCH-t's is 0.98 to 1.03 over all windows at every horizon; in class A 2.1 to 2.6 at two days, 1.30 to 1.45 at ten, 1.12 to 1.22 at 22; in class C 0.92 to 0.98 at every horizon | 0.981 to 1.005 at the seven horizons and 0.974 at one day; 2.47, 1.43, 1.19; 0.938 to 0.972 | in part (one day is 0.006 below the range) |
+| H2 | GARCH-t's breaches in class A: 30% to 42% at five days, 40% to 55% at ten, 55% to 72% at 22; the model's within 4 points of class A's share of windows | 30.6%, 39.6%, 53.5%; within 1.0 | in part (ten and 22 days are 0.4 and 1.5 points under) |
+| H3 | Ten days: three highest weeks over three lowest 1.6 to 3.0 for GARCH-t; under 1.6 for the model and below GARCH-t's | 2.86; 2.64 | in part (the model's ratio is set by weeks that are not the season) |
+| H4 | Given a breach of GARCH-t, the excess is 1.2 to 1.9 times as large in class A as in C at ten days, 1.4 to 2.4 at five; GARCH-t's loss beyond the VaR per window in class A at least 3 times the model's at five days and twice at ten | 1.13 and 1.62; 8.0 and 4.1 | in part (no difference in size at ten days) |
+| H5 | In each band of pi the share of windows with a report is within 10 points of the mean pi at 5, 10, 22 days | within 3.2 | held |
+| H6 | Windows with pi between 5% and 95% are 15% to 40% of windows at 5, 10 and 22 days and hold at least 65% of the loss the guess adds | 14.9%, 17.3%, 16.5%; 85%, 88%, over 100% | in part (14.86% at five days) |
+| H7 | Known ten trading days ahead and guessed before: at least 96% of the gain at every horizon; five days: at least 93% | at least 97.9%; at least 94.9% | held |
+| H8 | 2016-2024: a story naming the date for 22% to 38% of reports, a median of 9 to 11 trading days ahead, 22 or more for under 15% of those found | 39.0%; 11; 10.2% | in part (more reports have a story than predicted) |
+
+Two held and six held in part; none failed outright. Five of the six partial failures are a number just outside
+its range (by 0.006, 0.4 and 1.5 points, 0.14 points and one point). The sixth, H3, is a wrong expectation: I
+thought the model would flatten the breach rate across the weeks of the quarter, and it flattens only the part
+that is the reporting season.
+
+**What it means for the paper.** (1) The horizon result has an economic reading that the breach rates did not
+give: the schedule does not ask for more capital, it asks for the same capital at other times, and the standard
+forecast's losses beyond its VaR are concentrated in the windows that hold a report, by a factor that falls from
+33 at one day to 4 at ten and 2 at a month. (2) The horizon proposition is restated with its assumptions, and the
+forecasts at 22 and 44 days are reported with the notice firms give and not with a date nobody had; the numbers
+barely change (97.9% or more of the gain kept with ten days of notice). (3) The uncertain date gets a statement: the cost of a guessed date
+is bounded by the probability that the report's place in the window is in doubt, and that probability is 15% to
+17% of windows at any horizon while the windows that earn the gain grow with H, which is why the cost is about
+one half over the horizon.
