@@ -7308,3 +7308,236 @@ barely change (97.9% or more of the gain kept with ten days of notice). (3) The 
 is bounded by the probability that the report's place in the window is in doubt, and that probability is 15% to
 17% of windows at any horizon while the windows that earn the gain grow with H, which is why the cost is about
 one half over the horizon.
+
+## 89. What a flexible model learns, rung by rung, and what a conventional model with the same inputs reproduces (`tools/r169_what_the_learner_learns.py`)
+
+**Why.** Section 57 and the sections that followed it established that pooled boosted trees
+without the date gain two to three percent over GARCH-t and are breached on reaction days as often as it is, that
+the date is worth three times as much to them as everything they learn from past returns, and that given the date
+the best trees finish ahead of the model by a point or so. They did not say what the trees learn, nor how much of
+it is left once a conventional forecast is given the same inputs. Three things had not been done on the 1,830
+stocks: the same trees stacked on each conventional scale, so that what is left for them is measured rung by rung;
+a conventional form that uses the trees' own five inputs, so that the information is equal and only the functional
+form differs; and the same comparison without the date. Eight predictions (L1 to L8) were committed and pushed
+before the run. A code test on 40 stocks run before the commit printed the rule's coefficients; the header says
+what was seen and the predictions were not changed.
+
+**Design.** Three scales carry the date differently: GARCH-t (no date), the model, and the model with a leverage
+term (Section 76's routine, estimated again; it reproduces the stored forecasts). On each scale the quantile of
+the standardised return z takes six forms: the stock's own Student-t quantile; an extreme-value tail fitted per
+stock; one pooled empirical quantile for all stocks; **the rule**, which multiplies the scale by exp(x'b), with b
+from a single least-squares regression of log|z| (floored at 0.02) on the trees' five inputs over all stock-days
+before 2016, followed by one pooled quantile or an extreme-value tail per stock; and **the trees**, the pooled
+boosted trees of Section 57 for the quantile of z on those five inputs with the settings of that section. The
+rule is seven numbers (a constant, the log scale less its pooled mean, the positive and the negative part of
+yesterday's z, the logs of the mean |z| of five days and of the standard deviation of z over 21, and the share of
+down days in five). On a given scale the pair *trees against the rule with one pooled quantile* holds the
+information and the pooling fixed and differs in form alone: a log-linear multiplier with one quantile against
+trees whose quantile may bend and change shape with the inputs. That pair is the one the conclusions below rest
+on. A GJR-GARCH with a skewed t and no date (Section 67's benchmark, fitted again), with the rule on its own inputs, gives the ladder without the date.
+
+**The ladder.** Gain over GARCH-t, percent of its quantile loss, 3,701,370 stock-days of 2016 to 2024, at the
+2.5% level (1% in parentheses):
+
+| Quantile of z | GARCH-t's scale | The model's scale | With a leverage term | GJR, skewed t, no date |
+|---|---|---|---|---|
+| The scale's own Student-t | 0 | 8.42 (13.36) | 9.26 (14.51) | 0.99 (1.37) |
+| An extreme-value tail by stock | 0.23 (0.33) | 8.62 (13.83) | 9.46 (14.97) | 1.05 (1.48) |
+| One pooled quantile | -0.09 (0.13) | 8.23 (13.56) | 9.16 (14.80) | 0.79 (1.33) |
+| The rule and one pooled quantile | 1.69 (2.30) | 9.51 (15.14) | 10.05 (15.85) | 2.17 (2.95) |
+| The rule and a tail by stock | 1.70 (2.21) | 9.63 (15.11) | 10.16 (15.81) | 2.19 (2.86) |
+| Trees on the five inputs | 2.07 (2.44) | 9.71 (15.15) | 10.08 (15.71) | |
+
+For reference, the stored trees of Section 57 on the robust scale gain 2.80 (3.38) without the date, 9.31 (14.70)
+with calendar inputs, and 10.02 (15.59) with the model's announcement variance and calendar inputs, which was the
+best forecast in this note. Every earlier number on these stocks is reproduced to the last digit (GARCH with an
+extreme-value tail 0.23 and 0.33, the GJR benchmark 0.99 and 1.37, trees on GARCH-t's scale 2.07 and 2.44 and on
+the model's 9.71 and 15.15, the leverage scale with a tail 9.46 and 14.97).
+
+**The like-for-like pair.** Points of GARCH-t's loss, with the Diebold-Mariano statistic on daily mean
+differences in parentheses:
+
+| | GARCH-t's scale | The model's scale | With a leverage term |
+|---|---|---|---|
+| 2.5%: the trees ahead of one pooled quantile | 2.17 (11.3) | 1.49 (8.1) | 0.92 (4.9) |
+| 2.5%: the rule ahead of one pooled quantile | 1.78 (4.2) | 1.29 (3.8) | 0.89 (4.0) |
+| 2.5%: the trees ahead of the rule | 0.39 (1.1) | 0.20 (0.8) | 0.02 (0.1) |
+| 2.5%: share of the trees' gain the rule reproduces | 82% | 86% | 97% |
+| 1%: the trees ahead of one pooled quantile | 2.31 (8.2) | 1.59 (5.8) | 0.92 (4.0) |
+| 1%: the rule ahead of one pooled quantile | 2.18 (3.3) | 1.58 (2.9) | 1.05 (3.2) |
+| 1%: the trees ahead of the rule | 0.14 (0.3) | 0.01 (0.1) | -0.13 (-0.2) |
+| 1%: share of the trees' gain the rule reproduces | 94% | 99% | 114% |
+
+Two things are read from this table, and a third is hidden by it. Less is left for a learner on each rung: what
+the trees add to a pooled quantile falls from 2.2 points on GARCH-t's scale to 1.5 on the model's and 0.9 once the
+scale has a leverage term, so that the better the conventional scale, the less there is to learn from past
+returns. And over the nine years the rule has the trees' loss: seven regression numbers, fitted by least squares
+to a mean and not to a quantile, gain 82% to 97% of what the trees gain at the 2.5% level and 94% or more at 1%,
+and on no scale and at neither level is the remaining difference distinguishable from zero (statistics between
+-0.2 and 1.1). What the table hides is that equal loss is not the same forecast. The difference on the best scale
+is 0.02 points with a standard error of 0.25 (from its statistic), so the nine-year comparison cannot tell a
+rule that reproduces all of the trees' gain from one that reproduces half of it; and the next paragraph but one shows that the
+equality is a sum of two differences of opposite sign.
+
+**At the top.** The model with a leverage term, the rule and one pooled quantile gains 10.05% and 15.85%; with a
+tail by stock, 10.16% and 15.81%. The best trees of this note gain 10.02% and 15.59%. The trees are behind the
+first by 0.03 points at 2.5% and 0.26 at 1% (statistics -0.0 and -0.4) and behind the second by 0.14 and 0.23
+(-0.2 and -0.3). Before the rule the trees were ahead of the leverage scale with a tail by 0.57 and 0.62 points
+(1.4 and 1.2). Over the nine years the lead of the best learner in this note over the best conventional forecast is therefore
+gone once the conventional forecast is allowed the learner's inputs in a log-linear form; by period it is the
+same cancellation as below (against the rule with one pooled quantile the best trees are behind by 0.44 points
+in 2020 and ahead by 0.41 in the other eight years, statistics -0.8 and 4.1).
+
+**Equal loss, different forecasts: eight years and three months** (`tools/r169_by_year.py`, written after the results
+above were seen; description, no predictions; it reproduces the all-years figures of the result file and was
+checked against an independent recomputation from the stored rows). The trees less the rule with one pooled
+quantile on the same scale, points of GARCH-t's loss, 2.5% level (1% in parentheses):
+
+| | GARCH-t's scale | The model's scale | With a leverage term |
+|---|---|---|---|
+| All years | 0.39 (0.14) | 0.20 (0.01) | 0.02 (-0.13) |
+| February to April 2020 (62 days) | -0.42 (-0.66) | -0.30 (-0.41) | -0.39 (-0.53) |
+| All other days | 0.81 (0.79) | 0.51 (0.42) | 0.41 (0.40) |
+| Statistic, all other days | 11.7 (11.7) | 7.8 (6.4) | 5.7 (5.3) |
+| Years of nine in which the trees are ahead | 8 (8) | 8 (8) | 8 (8) |
+| Months of 108 in which the trees are ahead | 98 (97) | 92 (87) | 94 (88) |
+| Share of the trees' gain the rule reproduces, all years | 82% (94%) | 86% (99%) | 97% (114%) |
+| The same without 2020 | 56% (60%) | 56% (61%) | 51% (53%) |
+
+Year by year on the scale with a leverage term at 2.5% the trees are ahead by 0.03, 0.05, 0.05, 0.04, -0.35,
+0.09, 0.03, 0.04 and 0.05 points from 2016 to 2024 (statistic above 2 in five of the eight years in which they
+lead, and -1.1 in 2020). The one year in which they are behind is 2020 on every scale and at both levels, and
+within 2020 it is February to April: in the rest of that year they are ahead again. Four days carry it (9, 12, 16
+and 18 March 2020, together -0.38 points on the scale with a leverage term), and with the three days worst for
+the trees removed the nine-year difference on that scale is 0.35 points with a statistic of 3.1. In those three
+months the rule gains 0.40 points over the pooled quantile and the trees gain 0.01: the trees add nothing in the
+crash, where a log-linear multiplier keeps widening the quantile as the inputs move beyond what the estimation
+years held, and trees, which are constant beyond the last split, do not (that is a conjecture about the cause,
+to be tested with its own prediction in r172). Outside those weeks the rule reproduces a little over half of what
+the trees learn, on every scale.
+
+Outside February to April 2020 the remainder on the scale with a leverage term is 0.17 points on ordinary days
+after a stock's own large shock (7.8% of days; statistic 8.7 on daily means, 7.3 on daily sums) and 0.23 points
+on other ordinary days (4.6, 4.5), and nothing on reaction days, the day after, or after market-wide shocks. (In
+the result file the statistic printed beside the points of a kind of day is computed on the daily mean over the
+rows of that kind, each day counting once, and is not a test of the points, which are a sum over rows; over all
+years the two can differ in sign, for instance +0.12 points on other ordinary days with a statistic of -0.03.
+`r169_by_year.py` gives both versions, and outside the crash they agree.) Over all years the trees are ahead of
+the leverage scale with an extreme-value tail by 0.25 points after firm-specific shocks, of which the rule closes
+57%, and the rule with a tail by stock 72%.
+
+So the honest statement has two halves, and neither may be dropped. Over the test period a conventional model
+with the same inputs has the learner's loss, at both levels and on every scale. In ordinary times the learner
+keeps a lead of 0.4 points (4% of what the date and the leverage term give), found in eight years of nine and
+94 months of 108, which the log-linear rule does not reproduce and whose form is not identified here (an
+interaction, a kink in the response to yesterday's return, or a quantile that changes shape); and it gives that
+lead back in three months of crisis. Which of the two a risk desk should prefer is not a question of average loss.
+
+**What the rule says.** Coefficients of the regression of log|z| on the five inputs, all stock-days before 2016:
+
+| | Log scale | Yesterday's z, positive part | negative part | Log mean abs z, 5 days | Log sd of z, 21 days | Share of down days, 5 |
+|---|---|---|---|---|---|---|
+| GARCH-t's scale | -0.069 | 0.034 | 0.066 | 0.125 | -0.098 | 0.181 |
+| The model's scale | -0.059 | 0.025 | 0.056 | 0.102 | -0.086 | 0.180 |
+| With a leverage term | -0.048 | 0.043 | 0.039 | 0.098 | -0.087 | 0.115 |
+
+Each term names a fault of the scale. The scale overstates risk when it is high (the negative coefficient on its
+own log, as Sections 11 and 13 found on the two 200-stock panels). It responds too little to the last few
+days (positive on yesterday's shock and on the five-day mean) and gives too much weight to the last month
+(negative on the 21-day standard deviation, where I predicted a positive sign: the month's level is already in
+the scale, and what the rule adds is the contrast between the last week and the last month, a faster decay than
+one GARCH persistence allows). Without a leverage term a fall yesterday counts twice as much as a rise (0.066
+against 0.034; 0.056 against 0.025), and the leverage term removes that asymmetry (0.039 against 0.043), which is
+how one knows that this part of what the trees learned on the model's scale was leverage. Out of sample the rule
+explains 1.07%, 0.68% and 0.53% of the variance of log|z| on the three scales: what is left to learn falls as the
+scale improves, and it is small on every scale. Over scored ordinary days the log of the trees' standardised
+quantile has a correlation of 0.72, 0.70 and 0.60 with the rule's x'b.
+
+**Without the date.** The best conventional forecast without the date, the GJR model with a skewed t and the
+rule, gains 2.17% to 2.19% (2.95% and 2.86% at 1%), level with the trees on GARCH-t's scale (2.07%, 2.44%; the
+trees behind by 0.10 and 0.51 points, statistics -0.1 and -0.4) and behind the trees on the robust scale (2.80%,
+3.38%) by 0.63 and 0.44 points (statistics 1.3 and 0.7). Every forecast without the date, conventional or
+learned, is breached on 22.3% to 22.8% of reaction days at the 2.5% level and on 17.0% to 18.0% at 1%. Nothing
+that either kind of model learns from past returns touches the error the paper is about.
+
+**A fault the rule shares with the trees.** Stacked on a scale that carries the date, both make reaction days
+worse: on the scale with a leverage term the breach rate on reaction days is 2.57% for the scale's own quantile,
+3.21% with the rule and 3.36% with the trees (1.02%, 1.42% and 1.47% at the 1% level); on the model's scale
+2.54%, 3.27% and 3.47%. The cause is the log-scale input. On a scheduled day it includes the announcement
+variance, the rule's negative coefficient (and the trees' learned equivalent) reads that as high ordinary
+volatility that will overstate risk, and the quantile is narrowed on exactly the days on which the announcement
+multiple had it right. Reaction days are 1.5% of days and the effect on the all-day loss is small (-0.02 points),
+but it is a calibration fault on the days that matter, and a follow-up run that gives that one input the ordinary
+variance, with its own predictions, is the next step (r172). The stored trees with calendar inputs are less
+affected (2.85%).
+
+**The benchmark for scale information.** Section 13 called (1/2) kappa Var(E[log s | I]) a ceiling. As computed it is
+not one. From the rule's fitted values it gives 1.24%, 0.91% and 0.67% of the loss with one pooled quantile on
+the three scales, and the rule itself realises 1.78%, 1.40% and 0.99%: more than its own "ceiling", because the
+covariance estimate understates the variance of the conditional mean and a bound for errors of scale says
+nothing about a quantile that changes shape. From boosted trees fitted to log|z| the figure is 2.45%, 2.08% and
+1.65% (2.91%, 2.47% and 2.07% from explained variance; the result file's key calls this one the lower of the two, and it is the higher), and the quantile trees realise 2.16%, 1.62% and 1.01%,
+between 0.5 and 0.9 of it. It is a rough benchmark of how much scale information the inputs hold, and I shall
+not call it a ceiling again. kappa at 2.5% is 2.11, 2.37 and 2.42 on the three scales.
+
+**Limits of the design, to be carried into the paper.** (1) The conventional and the learned sides were not given
+the same use of the test years. The leverage term and the extreme-value tail were added to the model after their
+gains on 2016 to 2024 had been seen in earlier sections (three quarters of the leverage term's gain is 2020),
+whereas the trees' settings were fixed in Section 57 and never tuned. The rule's form was fixed before this run
+and its coefficients use only data before 2016, so the like-for-like pair on a given scale is clean; the
+comparison across scales is not, and the year 2025 (r171) is where it will be tested. (2) The floor of 0.02 on
+|z| in the rule matters (a code test on 300 stocks gave gains of 1.71, 1.55 and 1.24 points on GARCH-t's scale at
+floors of 0.02, 0.1 and 0.3); the sensitivity will be reported on the universe in r172. (3) The trees use
+scikit-learn's default early stopping, which holds out a random tenth of the estimation rows; the rule uses all
+of them. (4) The trees are one learner with five inputs. A network and a recurrent model on the same ladder
+(r173), and a conventional model pooled across stocks (r174), are needed before the statement is about learners
+and not about these trees. (5) The comparison "at the top" sets the rule on the leverage scale against stored
+trees on another scale with calendar inputs, which mixes form and information, and the tail by stock gives the
+conventional side 1,830 numbers the pooled trees do not have; that is why the conclusions rest on the
+like-for-like pair with one pooled quantile on both sides.
+
+**The predictions.**
+
+| | Prediction | Result | |
+|---|---|---|---|
+| L1 | Trees stacked on the scale with a leverage term gain 0.65 to 1.15 points over its own quantile (statistic above 3) and 9.9% to 10.4% over GARCH-t | 0.82 (3.04); 10.08% | held |
+| L2 | The rule's coefficient on the log scale is -0.15 to -0.02; on the log 21-day standard deviation 0.1 to 0.5; yesterday's fall counts more than a rise on GARCH-t's scale and the model's, less than half that difference with a leverage term; 0.3% to 1.5% of the variance of log abs z explained | -0.069, -0.059, -0.048; **-0.098, -0.086, -0.087**; 0.032 and 0.031 against -0.004; 1.07%, 0.68%, 0.53% | in part (the sign on the 21-day standard deviation is wrong, as the 40-stock test had warned) |
+| L3 | With one pooled quantile the rule gains 0.8 to 1.8, 0.5 to 1.3 and 0.3 to 0.9 points on the three scales and at least 55% of the trees' gain; with a leverage term the trees stay ahead of the rule by 0.1 to 0.5 points (statistic above 2); a pooled quantile for the stock's own moves the loss by under 0.3 points on the two scales with the date | 1.78, 1.29, 0.89 (each at the top of its range); 82%, 86%, 97%; **0.02 (0.1)**; -0.19 and -0.10 | in part (over nine years the trees do not stay ahead; the predicted lead is there outside three months of 2020) |
+| L4 | The leverage scale with the rule and a tail gains 9.7% to 10.2% and 15.2% to 15.9%; within 0.35 and 0.5 points of the best trees with statistics under 2; at least 96% of their gain | 10.05% and 15.85% (pooled), 10.16% and 15.81% (by stock); ahead by 0.03 to 0.26, statistics -0.4 to 0.0; 100% to 102% | held (under either tail) |
+| L5 | Without the date the best conventional forecast gains 1.7% to 2.7%, is under 1.0 points behind the trees on the robust scale, every such forecast is breached on over 20% of reaction days; the rule alone on GARCH-t's scale gains 1.0% to 2.0% | 2.19%; 0.62; 22.3% to 22.8%; 1.69% | held |
+| L6 | After firm-specific shocks the trees are ahead of the leverage scale with a tail by 0.10 to 0.35 points (above 3) and the rule closes at least half; under 0.03 points apart on reaction days; after market-wide shocks the trees' statistic against the rule is under 1 | 0.25 (10.4), 57% and 72% closed; 0.004; -1.3 | held |
+| L7 | kappa at 2.5% is 2.2 to 2.8; the ceiling from boosted trees on the scale with a leverage term is 0.3% to 1.2% of the loss and the trees realise 0.5 to 1.6 times it | 2.42 on that scale (2.11 on GARCH-t's); **1.65% (2.07% from explained variance)**; 0.61 (0.49) | failed (the benchmark is larger than predicted and is not a ceiling; the other two clauses are not decided by the wording) |
+| L8 | The log of the trees' standardised quantile and the rule's x'b have a correlation of 0.6 to 0.9 on each scale | 0.72, 0.70, 0.60 | held |
+
+Clause by clause (an independent grading from the result file and the stored rows, which also recomputed 2,144
+of the file's numbers and found none outside one unit in the last printed place): of 32 numerical clauses 26
+hold, 4 fail and 2 are not decided by the wording (L7 does not say on which scale kappa is meant, nor which of
+the two estimates of the benchmark). By prediction: L1, L4, L5, L6 and L8 hold; L2, L3 and L7 each have a failed
+clause. Two of the passes are narrow (L1's statistic is 3.04 against "above 3", L8's correlation on the scale
+with a leverage term is 0.6007 against 0.6), and the three ranges of L3 for the rule's gain are each met within
+0.02 points of their upper end. L2's failure is a wrong sign that the 40-stock test had shown; L7's is a
+benchmark that is larger than I predicted and is not a ceiling. L3's failed clause is the one that predicted a
+remaining lead for the trees on the best scale (0.1 to 0.5 points, statistic above 2): over the nine years there
+is none, and outside three months of 2020 there is exactly that (0.41, statistic 5.7). L3's bar of 55% for the
+rule's share is cleared on every scale over all years and would be missed on the scale with a leverage term
+without 2020 (51%).
+
+The header said how the result would be read: if L3 and L4 hold, a conventional model reproduces the learner to
+within sampling error; if the trees stay more than 0.5 points ahead of the best conventional form, a remainder
+belongs to the flexible form; if the rule reproduces less than half of the trees' gain on a scale, a linear
+response to five summaries is the wrong description. Read literally none of the three is selected: L4 holds in
+full, L3 fails in one clause (in the conventional form's favour over nine years), the trees are not ahead of the
+best conventional form, and the rule's share is above one half on every scale (and only just, at 51% to 56%,
+without 2020). The first reading is the nearest and I do not claim it as written. What the results support is
+the two-part statement above.
+
+**What it means for the paper.** The question of what the learner learns now has an answer with names on it, for
+these trees and these inputs. Without the date it learns that the scale overstates risk when it is high, reacts
+too slowly to the last week and ignores the sign of yesterday's return: about two points, most of which a
+log-linear rule with seven numbers and a GJR term also has, and none of which touches reaction days. With the
+date it learns the announcement variance, which is six to seven points and is the model. What remains for it on
+the model's scale is 1.5 points; a leverage term and the rule leave 0.02 of it over the nine years, and 0.4 in
+ordinary times, which the learner pays back in the three months of the 2020 crash. The paper's sentence should rest
+on the like-for-like pair, be stated at both levels with its statistic and its standard error, and carry three
+things with it: the remainder in ordinary times, the crash, and the reaction-day fault that the rule and the
+trees share. It is a statement about one learner with five inputs until r173 and r174 say otherwise.

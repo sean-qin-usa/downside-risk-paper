@@ -1,0 +1,4363 @@
+{
+ "universe": "the 1,830 stocks and rows of r116; every form estimated on days before 2016 and scored on 2016-2024",
+ "predictions_written_before_run": "see the script header (L1-L8)",
+ "stocks": 1830,
+ "stock-days before 2016 in the pooled fits": {
+  "GARCH-t": 4699094,
+  "the model": 4699094,
+  "the model with a leverage term": 4699094,
+  "GJR with a skewed t, no date": 4699094
+ },
+ "stock-days scored": 3701370,
+ "scored rows where an input is missing (the rule is switched off there)": {
+  "GARCH-t": 0,
+  "the model": 0,
+  "the model with a leverage term": 0,
+  "GJR with a skewed t, no date": 0
+ },
+ "tree settings": {
+  "max_iter": 250,
+  "max_depth": 3,
+  "learning_rate": 0.06
+ },
+ "inputs": [
+  "logsig",
+  "zl1",
+  "absz5",
+  "zstd21",
+  "fracdn5"
+ ],
+ "the rule's terms": [
+  "constant",
+  "log scale less its pooled mean",
+  "positive part of yesterday's z",
+  "negative part of yesterday's z",
+  "log mean |z| of the last 5 days",
+  "log standard deviation of z over the last 21 days",
+  "share of down days in the last 5, less one half"
+ ],
+ "share of scored days, pct": {
+  "reaction days": 1.54,
+  "day after": 1.54,
+  "ordinary days": 96.92,
+  "ordinary days after a firm-specific shock": 7.8,
+  "ordinary days after a market-wide shock": 2.01,
+  "other ordinary days": 87.1
+ },
+ "the rule's coefficients": {
+  "GARCH-t": {
+   "constant": -0.8148,
+   "log scale less its pooled mean": -0.0688,
+   "positive part of yesterday's z": 0.0339,
+   "negative part of yesterday's z": 0.0662,
+   "log mean |z| of the last 5 days": 0.125,
+   "log standard deviation of z over the last 21 days": -0.0984,
+   "share of down days in the last 5, less one half": 0.1807
+  },
+  "the model": {
+   "constant": -0.777,
+   "log scale less its pooled mean": -0.0585,
+   "positive part of yesterday's z": 0.0251,
+   "negative part of yesterday's z": 0.0558,
+   "log mean |z| of the last 5 days": 0.1016,
+   "log standard deviation of z over the last 21 days": -0.086,
+   "share of down days in the last 5, less one half": 0.1802
+  },
+  "the model with a leverage term": {
+   "constant": -0.7732,
+   "log scale less its pooled mean": -0.0481,
+   "positive part of yesterday's z": 0.0433,
+   "negative part of yesterday's z": 0.0392,
+   "log mean |z| of the last 5 days": 0.0979,
+   "log standard deviation of z over the last 21 days": -0.0866,
+   "share of down days in the last 5, less one half": 0.1147
+  },
+  "GJR with a skewed t, no date": {
+   "constant": -0.8123,
+   "log scale less its pooled mean": -0.0609,
+   "positive part of yesterday's z": 0.0526,
+   "negative part of yesterday's z": 0.0465,
+   "log mean |z| of the last 5 days": 0.1168,
+   "log standard deviation of z over the last 21 days": -0.0982,
+   "share of down days in the last 5, less one half": 0.1145
+  }
+ },
+ "level 2.5%": {
+  "pooled quantiles of z before 2016: plain, after the rule": {
+   "GARCH-t": [
+    -1.9081,
+    -1.9009
+   ],
+   "the model": [
+    -1.9505,
+    -1.9476
+   ],
+   "the model with a leverage term": [
+    -1.9498,
+    -1.9477
+   ],
+   "GJR with a skewed t, no date": [
+    -1.9115,
+    -1.9072
+   ]
+  },
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "GARCH-t, extreme-value tail by stock": [
+    0.23,
+    1.71
+   ],
+   "GARCH-t, one pooled quantile": [
+    -0.09,
+    -0.52
+   ],
+   "GARCH-t, the rule and one pooled quantile": [
+    1.69,
+    5.6
+   ],
+   "GARCH-t, the rule and an extreme-value tail by stock": [
+    1.7,
+    5.26
+   ],
+   "trees on GARCH-t's scale": [
+    2.07,
+    9.03
+   ],
+   "the model": [
+    8.42,
+    14.89
+   ],
+   "the model, extreme-value tail by stock": [
+    8.62,
+    15.37
+   ],
+   "the model, one pooled quantile": [
+    8.23,
+    14.52
+   ],
+   "the model, the rule and one pooled quantile": [
+    9.51,
+    15.53
+   ],
+   "the model, the rule and an extreme-value tail by stock": [
+    9.63,
+    15.55
+   ],
+   "trees on the model's scale": [
+    9.71,
+    17.64
+   ],
+   "the model with a leverage term": [
+    9.26,
+    12.45
+   ],
+   "the model with a leverage term, extreme-value tail by stock": [
+    9.46,
+    13.51
+   ],
+   "the model with a leverage term, one pooled quantile": [
+    9.16,
+    13.15
+   ],
+   "the model with a leverage term, the rule and one pooled quantile": [
+    10.05,
+    12.37
+   ],
+   "the model with a leverage term, the rule and an extreme-value tail by stock": [
+    10.16,
+    12.36
+   ],
+   "trees on the scale of the model with a leverage term": [
+    10.08,
+    16.16
+   ],
+   "GJR with a skewed t, no date": [
+    0.99,
+    2.14
+   ],
+   "GJR with a skewed t, no date, extreme-value tail by stock": [
+    1.05,
+    2.55
+   ],
+   "GJR with a skewed t, no date, one pooled quantile": [
+    0.79,
+    2.02
+   ],
+   "GJR with a skewed t, no date, the rule and one pooled quantile": [
+    2.17,
+    3.49
+   ],
+   "GJR with a skewed t, no date, the rule and an extreme-value tail by stock": [
+    2.19,
+    3.39
+   ],
+   "trees on the robust scale": [
+    2.8,
+    12.08
+   ],
+   "trees on the robust scale, calendar inputs": [
+    9.31,
+    17.63
+   ],
+   "trees on the robust scale with the model's announcement variance, calendar inputs": [
+    10.02,
+    17.41
+   ]
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 2.46,
+    "reaction days": 22.27,
+    "day after": 4.59,
+    "ordinary days": 2.11,
+    "ordinary days after a firm-specific shock": 1.91,
+    "ordinary days after a market-wide shock": 4.05,
+    "other ordinary days": 2.08
+   },
+   "GARCH-t, extreme-value tail by stock": {
+    "all days": 2.61,
+    "reaction days": 22.64,
+    "day after": 4.89,
+    "ordinary days": 2.26,
+    "ordinary days after a firm-specific shock": 2.06,
+    "ordinary days after a market-wide shock": 4.17,
+    "other ordinary days": 2.23
+   },
+   "GARCH-t, one pooled quantile": {
+    "all days": 2.67,
+    "reaction days": 22.76,
+    "day after": 4.99,
+    "ordinary days": 2.32,
+    "ordinary days after a firm-specific shock": 2.08,
+    "ordinary days after a market-wide shock": 4.41,
+    "other ordinary days": 2.29
+   },
+   "GARCH-t, the rule and one pooled quantile": {
+    "all days": 2.6,
+    "reaction days": 22.55,
+    "day after": 3.99,
+    "ordinary days": 2.26,
+    "ordinary days after a firm-specific shock": 1.95,
+    "ordinary days after a market-wide shock": 3.65,
+    "other ordinary days": 2.26
+   },
+   "GARCH-t, the rule and an extreme-value tail by stock": {
+    "all days": 2.56,
+    "reaction days": 22.48,
+    "day after": 3.98,
+    "ordinary days": 2.22,
+    "ordinary days after a firm-specific shock": 1.93,
+    "ordinary days after a market-wide shock": 3.54,
+    "other ordinary days": 2.22
+   },
+   "trees on GARCH-t's scale": {
+    "all days": 2.66,
+    "reaction days": 22.7,
+    "day after": 4.5,
+    "ordinary days": 2.31,
+    "ordinary days after a firm-specific shock": 2.16,
+    "ordinary days after a market-wide shock": 4.43,
+    "other ordinary days": 2.27
+   },
+   "the model": {
+    "all days": 2.56,
+    "reaction days": 2.54,
+    "day after": 3.46,
+    "ordinary days": 2.54,
+    "ordinary days after a firm-specific shock": 2.07,
+    "ordinary days after a market-wide shock": 3.93,
+    "other ordinary days": 2.55
+   },
+   "the model, extreme-value tail by stock": {
+    "all days": 2.66,
+    "reaction days": 2.67,
+    "day after": 3.61,
+    "ordinary days": 2.64,
+    "ordinary days after a firm-specific shock": 2.17,
+    "ordinary days after a market-wide shock": 3.95,
+    "other ordinary days": 2.66
+   },
+   "the model, one pooled quantile": {
+    "all days": 2.7,
+    "reaction days": 2.69,
+    "day after": 3.7,
+    "ordinary days": 2.68,
+    "ordinary days after a firm-specific shock": 2.17,
+    "ordinary days after a market-wide shock": 4.13,
+    "other ordinary days": 2.7
+   },
+   "the model, the rule and one pooled quantile": {
+    "all days": 2.63,
+    "reaction days": 3.27,
+    "day after": 3.69,
+    "ordinary days": 2.6,
+    "ordinary days after a firm-specific shock": 2.07,
+    "ordinary days after a market-wide shock": 3.57,
+    "other ordinary days": 2.63
+   },
+   "the model, the rule and an extreme-value tail by stock": {
+    "all days": 2.6,
+    "reaction days": 3.24,
+    "day after": 3.66,
+    "ordinary days": 2.58,
+    "ordinary days after a firm-specific shock": 2.06,
+    "ordinary days after a market-wide shock": 3.49,
+    "other ordinary days": 2.6
+   },
+   "trees on the model's scale": {
+    "all days": 2.66,
+    "reaction days": 3.47,
+    "day after": 3.8,
+    "ordinary days": 2.63,
+    "ordinary days after a firm-specific shock": 2.28,
+    "ordinary days after a market-wide shock": 4.27,
+    "other ordinary days": 2.63
+   },
+   "the model with a leverage term": {
+    "all days": 2.49,
+    "reaction days": 2.57,
+    "day after": 3.38,
+    "ordinary days": 2.48,
+    "ordinary days after a firm-specific shock": 2.23,
+    "ordinary days after a market-wide shock": 3.36,
+    "other ordinary days": 2.48
+   },
+   "the model with a leverage term, extreme-value tail by stock": {
+    "all days": 2.61,
+    "reaction days": 2.71,
+    "day after": 3.57,
+    "ordinary days": 2.59,
+    "ordinary days after a firm-specific shock": 2.33,
+    "ordinary days after a market-wide shock": 3.43,
+    "other ordinary days": 2.6
+   },
+   "the model with a leverage term, one pooled quantile": {
+    "all days": 2.64,
+    "reaction days": 2.69,
+    "day after": 3.61,
+    "ordinary days": 2.62,
+    "ordinary days after a firm-specific shock": 2.35,
+    "ordinary days after a market-wide shock": 3.6,
+    "other ordinary days": 2.62
+   },
+   "the model with a leverage term, the rule and one pooled quantile": {
+    "all days": 2.59,
+    "reaction days": 3.21,
+    "day after": 3.58,
+    "ordinary days": 2.57,
+    "ordinary days after a firm-specific shock": 2.22,
+    "ordinary days after a market-wide shock": 3.17,
+    "other ordinary days": 2.58
+   },
+   "the model with a leverage term, the rule and an extreme-value tail by stock": {
+    "all days": 2.57,
+    "reaction days": 3.18,
+    "day after": 3.56,
+    "ordinary days": 2.54,
+    "ordinary days after a firm-specific shock": 2.19,
+    "ordinary days after a market-wide shock": 3.07,
+    "other ordinary days": 2.56
+   },
+   "trees on the scale of the model with a leverage term": {
+    "all days": 2.63,
+    "reaction days": 3.36,
+    "day after": 3.69,
+    "ordinary days": 2.6,
+    "ordinary days after a firm-specific shock": 2.41,
+    "ordinary days after a market-wide shock": 3.84,
+    "other ordinary days": 2.59
+   },
+   "GJR with a skewed t, no date": {
+    "all days": 2.49,
+    "reaction days": 22.49,
+    "day after": 4.78,
+    "ordinary days": 2.14,
+    "ordinary days after a firm-specific shock": 2.04,
+    "ordinary days after a market-wide shock": 3.34,
+    "other ordinary days": 2.12
+   },
+   "GJR with a skewed t, no date, extreme-value tail by stock": {
+    "all days": 2.57,
+    "reaction days": 22.71,
+    "day after": 4.96,
+    "ordinary days": 2.22,
+    "ordinary days after a firm-specific shock": 2.1,
+    "ordinary days after a market-wide shock": 3.43,
+    "other ordinary days": 2.2
+   },
+   "GJR with a skewed t, no date, one pooled quantile": {
+    "all days": 2.64,
+    "reaction days": 22.78,
+    "day after": 5.02,
+    "ordinary days": 2.28,
+    "ordinary days after a firm-specific shock": 2.15,
+    "ordinary days after a market-wide shock": 3.61,
+    "other ordinary days": 2.26
+   },
+   "GJR with a skewed t, no date, the rule and one pooled quantile": {
+    "all days": 2.58,
+    "reaction days": 22.5,
+    "day after": 4.06,
+    "ordinary days": 2.24,
+    "ordinary days after a firm-specific shock": 1.99,
+    "ordinary days after a market-wide shock": 3.15,
+    "other ordinary days": 2.24
+   },
+   "GJR with a skewed t, no date, the rule and an extreme-value tail by stock": {
+    "all days": 2.53,
+    "reaction days": 22.45,
+    "day after": 4.01,
+    "ordinary days": 2.19,
+    "ordinary days after a firm-specific shock": 1.95,
+    "ordinary days after a market-wide shock": 3.06,
+    "other ordinary days": 2.19
+   },
+   "trees on the robust scale": {
+    "all days": 2.68,
+    "reaction days": 22.79,
+    "day after": 4.56,
+    "ordinary days": 2.33,
+    "ordinary days after a firm-specific shock": 2.5,
+    "ordinary days after a market-wide shock": 4.39,
+    "other ordinary days": 2.27
+   },
+   "trees on the robust scale, calendar inputs": {
+    "all days": 2.65,
+    "reaction days": 4.63,
+    "day after": 3.08,
+    "ordinary days": 2.61,
+    "ordinary days after a firm-specific shock": 2.67,
+    "ordinary days after a market-wide shock": 4.61,
+    "other ordinary days": 2.56
+   },
+   "trees on the robust scale with the model's announcement variance, calendar inputs": {
+    "all days": 2.62,
+    "reaction days": 2.85,
+    "day after": 3.1,
+    "ordinary days": 2.61,
+    "ordinary days after a firm-specific shock": 2.62,
+    "ordinary days after a market-wide shock": 4.47,
+    "other ordinary days": 2.57
+   }
+  },
+  "the ladder on each scale: points of GARCH-t's loss (Diebold-Mariano), by kind of day": {
+   "GARCH-t": {
+    "an extreme-value tail by stock in place of the scale's own quantile": {
+     "all days": [
+      0.233,
+      1.71
+     ],
+     "reaction days": [
+      -0.236,
+      -19.5
+     ],
+     "day after": [
+      -0.021,
+      -3.51
+     ],
+     "ordinary days": [
+      0.491,
+      3.86
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.102,
+      11.55
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.034,
+      -0.42
+     ],
+     "other ordinary days": [
+      0.422,
+      2.49
+     ]
+    },
+    "one pooled quantile in place of the scale's own quantile": {
+     "all days": [
+      -0.091,
+      -0.52
+     ],
+     "reaction days": [
+      -0.164,
+      -26.46
+     ],
+     "day after": [
+      -0.022,
+      -3.39
+     ],
+     "ordinary days": [
+      0.095,
+      0.64
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.013,
+      2.71
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.062,
+      -0.77
+     ],
+     "other ordinary days": [
+      0.144,
+      0.7
+     ]
+    },
+    "the rule, one pooled quantile on both sides": {
+     "all days": [
+      1.777,
+      4.24
+     ],
+     "reaction days": [
+      0.048,
+      0.94
+     ],
+     "day after": [
+      0.001,
+      -0.45
+     ],
+     "ordinary days": [
+      1.728,
+      4.28
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.341,
+      9.1
+     ],
+     "ordinary days after a market-wide shock": [
+      0.269,
+      1.78
+     ],
+     "other ordinary days": [
+      1.118,
+      4.17
+     ]
+    },
+    "the rule, an extreme-value tail by stock on both sides": {
+     "all days": [
+      1.47,
+      3.48
+     ],
+     "reaction days": [
+      0.093,
+      3.54
+     ],
+     "day after": [
+      0.001,
+      -0.01
+     ],
+     "ordinary days": [
+      1.376,
+      3.38
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.26,
+      7.14
+     ],
+     "ordinary days after a market-wide shock": [
+      0.256,
+      1.74
+     ],
+     "other ordinary days": [
+      0.86,
+      3.12
+     ]
+    },
+    "trees ahead of the scale's own quantile": {
+     "all days": [
+      2.074,
+      9.03
+     ],
+     "reaction days": [
+      -0.211,
+      -10.05
+     ],
+     "day after": [
+      0.024,
+      0.76
+     ],
+     "ordinary days": [
+      2.26,
+      10.03
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.562,
+      16.9
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.068,
+      0.55
+     ],
+     "other ordinary days": [
+      1.766,
+      10.95
+     ]
+    },
+    "trees ahead of one pooled quantile": {
+     "all days": [
+      2.165,
+      11.3
+     ],
+     "reaction days": [
+      -0.046,
+      -3.77
+     ],
+     "day after": [
+      0.046,
+      1.62
+     ],
+     "ordinary days": [
+      2.165,
+      11.67
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.549,
+      16.93
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.006,
+      1.37
+     ],
+     "other ordinary days": [
+      1.622,
+      8.67
+     ]
+    },
+    "trees ahead of the rule with one pooled quantile": {
+     "all days": [
+      0.388,
+      1.13
+     ],
+     "reaction days": [
+      -0.095,
+      -5.07
+     ],
+     "day after": [
+      0.045,
+      1.45
+     ],
+     "ordinary days": [
+      0.437,
+      1.36
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.208,
+      7.55
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.275,
+      -1.19
+     ],
+     "other ordinary days": [
+      0.504,
+      3.21
+     ]
+    },
+    "trees ahead of the rule with an extreme-value tail by stock": {
+     "all days": [
+      0.37,
+      1.02
+     ],
+     "reaction days": [
+      -0.068,
+      -2.79
+     ],
+     "day after": [
+      0.044,
+      1.49
+     ],
+     "ordinary days": [
+      0.394,
+      1.16
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.199,
+      7.12
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.289,
+      -1.12
+     ],
+     "other ordinary days": [
+      0.484,
+      2.89
+     ]
+    },
+    "share of the trees' gain over one pooled quantile that the rule reproduces, pct": 82.1
+   },
+   "the model": {
+    "an extreme-value tail by stock in place of the scale's own quantile": {
+     "all days": [
+      0.2,
+      2.61
+     ],
+     "reaction days": [
+      -0.003,
+      -0.81
+     ],
+     "day after": [
+      -0.008,
+      -1.93
+     ],
+     "ordinary days": [
+      0.211,
+      2.85
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.087,
+      13.27
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.009,
+      0.73
+     ],
+     "other ordinary days": [
+      0.132,
+      0.78
+     ]
+    },
+    "one pooled quantile in place of the scale's own quantile": {
+     "all days": [
+      -0.19,
+      -1.93
+     ],
+     "reaction days": [
+      0.002,
+      -0.68
+     ],
+     "day after": [
+      -0.01,
+      -5.87
+     ],
+     "ordinary days": [
+      -0.182,
+      -1.9
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.021,
+      -1.75
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.037,
+      -0.82
+     ],
+     "other ordinary days": [
+      -0.124,
+      -2.15
+     ]
+    },
+    "the rule, one pooled quantile on both sides": {
+     "all days": [
+      1.285,
+      3.76
+     ],
+     "reaction days": [
+      -0.029,
+      -1.65
+     ],
+     "day after": [
+      0.016,
+      1.74
+     ],
+     "ordinary days": [
+      1.299,
+      3.84
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.303,
+      9.45
+     ],
+     "ordinary days after a market-wide shock": [
+      0.205,
+      1.96
+     ],
+     "other ordinary days": [
+      0.791,
+      3.36
+     ]
+    },
+    "the rule, an extreme-value tail by stock on both sides": {
+     "all days": [
+      1.009,
+      2.94
+     ],
+     "reaction days": [
+      -0.035,
+      -2.03
+     ],
+     "day after": [
+      0.015,
+      1.07
+     ],
+     "ordinary days": [
+      1.029,
+      3.04
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.233,
+      7.64
+     ],
+     "ordinary days after a market-wide shock": [
+      0.193,
+      1.93
+     ],
+     "other ordinary days": [
+      0.603,
+      2.54
+     ]
+    },
+    "trees ahead of the scale's own quantile": {
+     "all days": [
+      1.297,
+      6.55
+     ],
+     "reaction days": [
+      -0.02,
+      -1.08
+     ],
+     "day after": [
+      0.007,
+      -0.51
+     ],
+     "ordinary days": [
+      1.31,
+      7.02
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.449,
+      13.77
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.03,
+      0.95
+     ],
+     "other ordinary days": [
+      0.891,
+      5.61
+     ]
+    },
+    "trees ahead of one pooled quantile": {
+     "all days": [
+      1.487,
+      8.09
+     ],
+     "reaction days": [
+      -0.022,
+      -1.03
+     ],
+     "day after": [
+      0.016,
+      0.09
+     ],
+     "ordinary days": [
+      1.493,
+      8.44
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.47,
+      14.21
+     ],
+     "ordinary days after a market-wide shock": [
+      0.007,
+      1.69
+     ],
+     "other ordinary days": [
+      1.016,
+      5.75
+     ]
+    },
+    "trees ahead of the rule with one pooled quantile": {
+     "all days": [
+      0.202,
+      0.8
+     ],
+     "reaction days": [
+      0.007,
+      -0.19
+     ],
+     "day after": [
+      0.0,
+      -0.51
+     ],
+     "ordinary days": [
+      0.194,
+      0.82
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.167,
+      7.22
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.198,
+      -1.22
+     ],
+     "other ordinary days": [
+      0.225,
+      1.56
+     ]
+    },
+    "trees ahead of the rule with an extreme-value tail by stock": {
+     "all days": [
+      0.089,
+      0.37
+     ],
+     "reaction days": [
+      0.018,
+      0.15
+     ],
+     "day after": [
+      -0.0,
+      -0.48
+     ],
+     "ordinary days": [
+      0.071,
+      0.34
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.129,
+      5.91
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.214,
+      -1.18
+     ],
+     "other ordinary days": [
+      0.156,
+      1.08
+     ]
+    },
+    "share of the trees' gain over one pooled quantile that the rule reproduces, pct": 86.4
+   },
+   "the model with a leverage term": {
+    "an extreme-value tail by stock in place of the scale's own quantile": {
+     "all days": [
+      0.198,
+      2.34
+     ],
+     "reaction days": [
+      -0.002,
+      -0.9
+     ],
+     "day after": [
+      -0.007,
+      -1.21
+     ],
+     "ordinary days": [
+      0.206,
+      2.52
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.069,
+      11.09
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.015,
+      -0.15
+     ],
+     "other ordinary days": [
+      0.152,
+      0.95
+     ]
+    },
+    "one pooled quantile in place of the scale's own quantile": {
+     "all days": [
+      -0.1,
+      -1.03
+     ],
+     "reaction days": [
+      0.002,
+      -1.61
+     ],
+     "day after": [
+      -0.008,
+      -4.8
+     ],
+     "ordinary days": [
+      -0.094,
+      -0.99
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.015,
+      -0.62
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.033,
+      -0.68
+     ],
+     "other ordinary days": [
+      -0.046,
+      -1.08
+     ]
+    },
+    "the rule, one pooled quantile on both sides": {
+     "all days": [
+      0.894,
+      3.96
+     ],
+     "reaction days": [
+      -0.018,
+      -1.18
+     ],
+     "day after": [
+      0.008,
+      1.14
+     ],
+     "ordinary days": [
+      0.905,
+      4.06
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.228,
+      9.8
+     ],
+     "ordinary days after a market-wide shock": [
+      0.127,
+      1.64
+     ],
+     "other ordinary days": [
+      0.549,
+      3.59
+     ]
+    },
+    "the rule, an extreme-value tail by stock on both sides": {
+     "all days": [
+      0.701,
+      3.05
+     ],
+     "reaction days": [
+      -0.023,
+      -1.6
+     ],
+     "day after": [
+      0.008,
+      0.8
+     ],
+     "ordinary days": [
+      0.716,
+      3.15
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.183,
+      8.27
+     ],
+     "ordinary days after a market-wide shock": [
+      0.121,
+      1.6
+     ],
+     "other ordinary days": [
+      0.412,
+      2.6
+     ]
+    },
+    "trees ahead of the scale's own quantile": {
+     "all days": [
+      0.817,
+      3.04
+     ],
+     "reaction days": [
+      -0.005,
+      -1.14
+     ],
+     "day after": [
+      -0.004,
+      -0.64
+     ],
+     "ordinary days": [
+      0.827,
+      3.26
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.322,
+      11.53
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.117,
+      -0.72
+     ],
+     "other ordinary days": [
+      0.622,
+      3.16
+     ]
+    },
+    "trees ahead of one pooled quantile": {
+     "all days": [
+      0.918,
+      4.89
+     ],
+     "reaction days": [
+      -0.007,
+      -1.01
+     ],
+     "day after": [
+      0.004,
+      -0.04
+     ],
+     "ordinary days": [
+      0.921,
+      5.26
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.337,
+      12.76
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.083,
+      -0.71
+     ],
+     "other ordinary days": [
+      0.668,
+      5.36
+     ]
+    },
+    "trees ahead of the rule with one pooled quantile": {
+     "all days": [
+      0.023,
+      0.1
+     ],
+     "reaction days": [
+      0.011,
+      -0.54
+     ],
+     "day after": [
+      -0.004,
+      -0.44
+     ],
+     "ordinary days": [
+      0.016,
+      0.09
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.108,
+      4.78
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.21,
+      -1.26
+     ],
+     "other ordinary days": [
+      0.118,
+      -0.03
+     ]
+    },
+    "trees ahead of the rule with an extreme-value tail by stock": {
+     "all days": [
+      -0.081,
+      -0.2
+     ],
+     "reaction days": [
+      0.019,
+      -0.26
+     ],
+     "day after": [
+      -0.006,
+      -0.61
+     ],
+     "ordinary days": [
+      -0.095,
+      -0.23
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.07,
+      3.56
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.223,
+      -1.21
+     ],
+     "other ordinary days": [
+      0.058,
+      -0.27
+     ]
+    },
+    "share of the trees' gain over one pooled quantile that the rule reproduces, pct": 97.5
+   },
+   "GJR with a skewed t, no date": {
+    "an extreme-value tail by stock in place of the scale's own quantile": {
+     "all days": [
+      0.062,
+      0.95
+     ],
+     "reaction days": [
+      -0.12,
+      -20.63
+     ],
+     "day after": [
+      -0.011,
+      -3.7
+     ],
+     "ordinary days": [
+      0.193,
+      3.15
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.028,
+      7.97
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.021,
+      -0.77
+     ],
+     "other ordinary days": [
+      0.186,
+      2.64
+     ]
+    },
+    "one pooled quantile in place of the scale's own quantile": {
+     "all days": [
+      -0.198,
+      -1.99
+     ],
+     "reaction days": [
+      -0.058,
+      -5.17
+     ],
+     "day after": [
+      -0.011,
+      -1.13
+     ],
+     "ordinary days": [
+      -0.128,
+      -1.28
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.037,
+      -3.59
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.037,
+      -0.67
+     ],
+     "other ordinary days": [
+      -0.054,
+      -1.15
+     ]
+    },
+    "the rule, one pooled quantile on both sides": {
+     "all days": [
+      1.377,
+      5.47
+     ],
+     "reaction days": [
+      0.061,
+      2.73
+     ],
+     "day after": [
+      0.002,
+      -0.77
+     ],
+     "ordinary days": [
+      1.314,
+      5.39
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.277,
+      10.39
+     ],
+     "ordinary days after a market-wide shock": [
+      0.15,
+      1.51
+     ],
+     "other ordinary days": [
+      0.887,
+      5.41
+     ]
+    },
+    "the rule, an extreme-value tail by stock on both sides": {
+     "all days": [
+      1.132,
+      4.48
+     ],
+     "reaction days": [
+      0.106,
+      5.03
+     ],
+     "day after": [
+      0.003,
+      -0.27
+     ],
+     "ordinary days": [
+      1.023,
+      4.18
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.217,
+      8.73
+     ],
+     "ordinary days after a market-wide shock": [
+      0.141,
+      1.51
+     ],
+     "other ordinary days": [
+      0.665,
+      3.8
+     ]
+    }
+   }
+  },
+  "the top: a forecast with trees ahead of a conventional one, points (Diebold-Mariano), by period and kind of day": {
+   "trees on the robust scale with the model's announcement variance, calendar inputs | the model with a leverage term, extreme-value tail by stock": {
+    "all years": {
+     "all days": [
+      0.566,
+      1.42
+     ],
+     "reaction days": [
+      0.013,
+      -0.86
+     ],
+     "day after": [
+      0.055,
+      1.88
+     ],
+     "ordinary days": [
+      0.497,
+      1.33
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.29,
+      8.44
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.307,
+      -1.12
+     ],
+     "other ordinary days": [
+      0.515,
+      2.65
+     ]
+    },
+    "2020": {
+     "all days": [
+      0.027,
+      0.08
+     ],
+     "reaction days": [
+      0.009,
+      0.74
+     ],
+     "day after": [
+      0.014,
+      -0.61
+     ],
+     "ordinary days": [
+      0.004,
+      0.04
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.003,
+      1.8
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.302,
+      -1.28
+     ],
+     "other ordinary days": [
+      0.309,
+      1.63
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.539,
+      6.14
+     ],
+     "reaction days": [
+      0.005,
+      -1.1
+     ],
+     "day after": [
+      0.041,
+      3.47
+     ],
+     "ordinary days": [
+      0.493,
+      5.88
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.293,
+      9.32
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.005,
+      -0.03
+     ],
+     "other ordinary days": [
+      0.206,
+      3.08
+     ]
+    }
+   },
+   "trees on the robust scale with the model's announcement variance, calendar inputs | the model with a leverage term, the rule and one pooled quantile": {
+    "all years": {
+     "all days": [
+      -0.03,
+      -0.01
+     ],
+     "reaction days": [
+      0.028,
+      -0.33
+     ],
+     "day after": [
+      0.048,
+      1.87
+     ],
+     "ordinary days": [
+      -0.107,
+      -0.13
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.145,
+      4.58
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.416,
+      -1.3
+     ],
+     "other ordinary days": [
+      0.164,
+      0.05
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.436,
+      -0.79
+     ],
+     "reaction days": [
+      0.003,
+      0.33
+     ],
+     "day after": [
+      0.008,
+      -0.83
+     ],
+     "ordinary days": [
+      -0.447,
+      -0.81
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.06,
+      0.18
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.396,
+      -1.48
+     ],
+     "other ordinary days": [
+      0.009,
+      -0.57
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.406,
+      4.07
+     ],
+     "reaction days": [
+      0.025,
+      -0.42
+     ],
+     "day after": [
+      0.041,
+      4.23
+     ],
+     "ordinary days": [
+      0.34,
+      3.58
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.205,
+      6.66
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.02,
+      -0.36
+     ],
+     "other ordinary days": [
+      0.155,
+      2.23
+     ]
+    }
+   },
+   "trees on the robust scale with the model's announcement variance, calendar inputs | the model with a leverage term, the rule and an extreme-value tail by stock": {
+    "all years": {
+     "all days": [
+      -0.135,
+      -0.19
+     ],
+     "reaction days": [
+      0.036,
+      -0.05
+     ],
+     "day after": [
+      0.047,
+      1.68
+     ],
+     "ordinary days": [
+      -0.218,
+      -0.32
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.107,
+      3.73
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.428,
+      -1.26
+     ],
+     "other ordinary days": [
+      0.103,
+      -0.13
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.457,
+      -0.81
+     ],
+     "reaction days": [
+      0.004,
+      0.38
+     ],
+     "day after": [
+      0.009,
+      -0.75
+     ],
+     "ordinary days": [
+      -0.47,
+      -0.83
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.069,
+      -0.1
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.414,
+      -1.47
+     ],
+     "other ordinary days": [
+      0.013,
+      -0.55
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.322,
+      3.13
+     ],
+     "reaction days": [
+      0.032,
+      -0.17
+     ],
+     "day after": [
+      0.038,
+      3.61
+     ],
+     "ordinary days": [
+      0.252,
+      2.6
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.176,
+      5.69
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.015,
+      -0.1
+     ],
+     "other ordinary days": [
+      0.091,
+      1.37
+     ]
+    }
+   },
+   "trees on the scale of the model with a leverage term | the model with a leverage term, extreme-value tail by stock": {
+    "all years": {
+     "all days": [
+      0.619,
+      3.14
+     ],
+     "reaction days": [
+      -0.004,
+      -1.04
+     ],
+     "day after": [
+      0.002,
+      -0.34
+     ],
+     "ordinary days": [
+      0.621,
+      3.36
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.252,
+      10.45
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.102,
+      -0.81
+     ],
+     "other ordinary days": [
+      0.47,
+      4.16
+     ]
+    },
+    "2020": {
+     "all days": [
+      0.114,
+      0.6
+     ],
+     "reaction days": [
+      0.009,
+      0.21
+     ],
+     "day after": [
+      0.0,
+      -0.95
+     ],
+     "ordinary days": [
+      0.104,
+      0.6
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.016,
+      2.4
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.109,
+      -1.08
+     ],
+     "other ordinary days": [
+      0.198,
+      1.85
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.506,
+      10.84
+     ],
+     "reaction days": [
+      -0.013,
+      -1.23
+     ],
+     "day after": [
+      0.002,
+      0.9
+     ],
+     "ordinary days": [
+      0.516,
+      12.33
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.237,
+      11.99
+     ],
+     "ordinary days after a market-wide shock": [
+      0.007,
+      1.2
+     ],
+     "other ordinary days": [
+      0.272,
+      8.52
+     ]
+    }
+   },
+   "trees on the scale of the model with a leverage term | the model with a leverage term, the rule and one pooled quantile": {
+    "all years": {
+     "all days": [
+      0.023,
+      0.1
+     ],
+     "reaction days": [
+      0.011,
+      -0.54
+     ],
+     "day after": [
+      -0.004,
+      -0.44
+     ],
+     "ordinary days": [
+      0.016,
+      0.09
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.108,
+      4.78
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.21,
+      -1.26
+     ],
+     "other ordinary days": [
+      0.118,
+      -0.03
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.35,
+      -1.06
+     ],
+     "reaction days": [
+      0.003,
+      -0.15
+     ],
+     "day after": [
+      -0.006,
+      -1.13
+     ],
+     "ordinary days": [
+      -0.347,
+      -1.08
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.041,
+      0.15
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.203,
+      -1.54
+     ],
+     "other ordinary days": [
+      -0.103,
+      -1.1
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.373,
+      6.79
+     ],
+     "reaction days": [
+      0.008,
+      -0.52
+     ],
+     "day after": [
+      0.002,
+      1.36
+     ],
+     "ordinary days": [
+      0.363,
+      6.99
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.149,
+      8.55
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.007,
+      0.15
+     ],
+     "other ordinary days": [
+      0.221,
+      5.75
+     ]
+    }
+   },
+   "trees on the scale of the model with a leverage term | the model with a leverage term, the rule and an extreme-value tail by stock": {
+    "all years": {
+     "all days": [
+      -0.081,
+      -0.2
+     ],
+     "reaction days": [
+      0.019,
+      -0.26
+     ],
+     "day after": [
+      -0.006,
+      -0.61
+     ],
+     "ordinary days": [
+      -0.095,
+      -0.23
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.07,
+      3.56
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.223,
+      -1.21
+     ],
+     "other ordinary days": [
+      0.058,
+      -0.27
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.37,
+      -1.07
+     ],
+     "reaction days": [
+      0.004,
+      -0.07
+     ],
+     "day after": [
+      -0.005,
+      -1.04
+     ],
+     "ordinary days": [
+      -0.37,
+      -1.09
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.051,
+      -0.21
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.221,
+      -1.53
+     ],
+     "other ordinary days": [
+      -0.099,
+      -1.09
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.289,
+      4.74
+     ],
+     "reaction days": [
+      0.015,
+      -0.25
+     ],
+     "day after": [
+      -0.001,
+      0.65
+     ],
+     "ordinary days": [
+      0.275,
+      4.76
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.12,
+      6.9
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.002,
+      0.59
+     ],
+     "other ordinary days": [
+      0.157,
+      3.64
+     ]
+    }
+   }
+  },
+  "the top: the best trees so far ahead of the trees on the scale of the model with a leverage term": {
+   "all years": [
+    -0.054,
+    -0.15
+   ],
+   "2020": [
+    -0.086,
+    -0.37
+   ],
+   "other years": [
+    0.033,
+    0.59
+   ]
+  },
+  "the top: share of the best trees' gain over GARCH-t that each conventional form reproduces, pct": {
+   "the model with a leverage term, extreme-value tail by stock": 94.4,
+   "the model with a leverage term, the rule and one pooled quantile": 100.3,
+   "the model with a leverage term, the rule and an extreme-value tail by stock": 101.3
+  },
+  "without the date: trees ahead of a conventional forecast, points (Diebold-Mariano), by kind of day": {
+   "trees on GARCH-t's scale | GARCH-t, the rule and one pooled quantile": {
+    "all days": [
+     0.388,
+     1.13
+    ],
+    "reaction days": [
+     -0.095,
+     -5.07
+    ],
+    "day after": [
+     0.045,
+     1.45
+    ],
+    "ordinary days": [
+     0.437,
+     1.36
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.208,
+     7.55
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.275,
+     -1.19
+    ],
+    "other ordinary days": [
+     0.504,
+     3.21
+    ]
+   },
+   "trees on GARCH-t's scale | GARCH-t, the rule and an extreme-value tail by stock": {
+    "all days": [
+     0.37,
+     1.02
+    ],
+    "reaction days": [
+     -0.068,
+     -2.79
+    ],
+    "day after": [
+     0.044,
+     1.49
+    ],
+    "ordinary days": [
+     0.394,
+     1.16
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.199,
+     7.12
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.289,
+     -1.12
+    ],
+    "other ordinary days": [
+     0.484,
+     2.89
+    ]
+   },
+   "trees on GARCH-t's scale | GJR with a skewed t, no date": {
+    "all days": [
+     1.082,
+     1.93
+    ],
+    "reaction days": [
+     -0.096,
+     -4.27
+    ],
+    "day after": [
+     0.022,
+     0.39
+    ],
+    "ordinary days": [
+     1.156,
+     2.14
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.37,
+     11.55
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.436,
+     -1.26
+    ],
+    "other ordinary days": [
+     1.222,
+     3.65
+    ]
+   },
+   "trees on GARCH-t's scale | GJR with a skewed t, no date, the rule and one pooled quantile": {
+    "all days": [
+     -0.097,
+     -0.1
+    ],
+    "reaction days": [
+     -0.099,
+     -3.83
+    ],
+    "day after": [
+     0.032,
+     0.79
+    ],
+    "ordinary days": [
+     -0.03,
+     0.01
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.13,
+     4.36
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.549,
+     -1.43
+    ],
+    "other ordinary days": [
+     0.389,
+     0.42
+    ]
+   },
+   "trees on GARCH-t's scale | GJR with a skewed t, no date, the rule and an extreme-value tail by stock": {
+    "all days": [
+     -0.112,
+     -0.12
+    ],
+    "reaction days": [
+     -0.082,
+     -2.59
+    ],
+    "day after": [
+     0.03,
+     0.85
+    ],
+    "ordinary days": [
+     -0.06,
+     -0.03
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.125,
+     4.13
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.556,
+     -1.37
+    ],
+    "other ordinary days": [
+     0.371,
+     0.36
+    ]
+   },
+   "trees on the robust scale | GARCH-t, the rule and one pooled quantile": {
+    "all days": [
+     1.115,
+     6.25
+    ],
+    "reaction days": [
+     -0.11,
+     -4.45
+    ],
+    "day after": [
+     0.076,
+     4.28
+    ],
+    "ordinary days": [
+     1.149,
+     6.76
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.356,
+     10.59
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.1,
+     -0.36
+    ],
+    "other ordinary days": [
+     0.893,
+     7.85
+    ]
+   },
+   "trees on the robust scale | GARCH-t, the rule and an extreme-value tail by stock": {
+    "all days": [
+     1.098,
+     5.22
+    ],
+    "reaction days": [
+     -0.083,
+     -2.84
+    ],
+    "day after": [
+     0.075,
+     4.37
+    ],
+    "ordinary days": [
+     1.105,
+     5.52
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.348,
+     10.11
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.115,
+     -0.4
+    ],
+    "other ordinary days": [
+     0.873,
+     7.13
+    ]
+   },
+   "trees on the robust scale | GJR with a skewed t, no date": {
+    "all days": [
+     1.809,
+     4.77
+    ],
+    "reaction days": [
+     -0.111,
+     -4.15
+    ],
+    "day after": [
+     0.053,
+     2.73
+    ],
+    "ordinary days": [
+     1.867,
+     5.07
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.518,
+     13.93
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.262,
+     -0.91
+    ],
+    "other ordinary days": [
+     1.611,
+     9.59
+    ]
+   },
+   "trees on the robust scale | GJR with a skewed t, no date, the rule and one pooled quantile": {
+    "all days": [
+     0.63,
+     1.33
+    ],
+    "reaction days": [
+     -0.114,
+     -4.14
+    ],
+    "day after": [
+     0.063,
+     3.05
+    ],
+    "ordinary days": [
+     0.681,
+     1.51
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.278,
+     7.76
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.374,
+     -1.19
+    ],
+    "other ordinary days": [
+     0.778,
+     3.64
+    ]
+   },
+   "trees on the robust scale | GJR with a skewed t, no date, the rule and an extreme-value tail by stock": {
+    "all days": [
+     0.615,
+     1.24
+    ],
+    "reaction days": [
+     -0.097,
+     -3.01
+    ],
+    "day after": [
+     0.061,
+     3.13
+    ],
+    "ordinary days": [
+     0.651,
+     1.38
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.273,
+     7.45
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.381,
+     -1.13
+    ],
+    "other ordinary days": [
+     0.76,
+     3.27
+    ]
+   }
+  },
+  "the ceiling and what the trees do": {
+   "GARCH-t": {
+    "kappa, mean over stocks": 2.113,
+    "share of the variance of log|z| explained out of sample, pct: the rule, boosted trees": [
+     1.074,
+     2.134
+    ],
+    "ceiling, pct of the loss with one pooled quantile: from the rule (covariance), from boosted trees (covariance), from boosted trees (explained variance, lower)": [
+     1.241,
+     2.447,
+     2.913
+    ],
+    "realized, pct of the loss with one pooled quantile: the rule, the quantile trees": [
+     1.776,
+     2.163
+    ],
+    "correlation over scored ordinary days of the log of the trees' standardized quantile with the rule's x'b": 0.716
+   },
+   "the model": {
+    "kappa, mean over stocks": 2.374,
+    "share of the variance of log|z| explained out of sample, pct: the rule, boosted trees": [
+     0.682,
+     1.648
+    ],
+    "ceiling, pct of the loss with one pooled quantile: from the rule (covariance), from boosted trees (covariance), from boosted trees (explained variance, lower)": [
+     0.912,
+     2.076,
+     2.473
+    ],
+    "realized, pct of the loss with one pooled quantile: the rule, the quantile trees": [
+     1.4,
+     1.62
+    ],
+    "correlation over scored ordinary days of the log of the trees' standardized quantile with the rule's x'b": 0.695
+   },
+   "the model with a leverage term": {
+    "kappa, mean over stocks": 2.415,
+    "share of the variance of log|z| explained out of sample, pct: the rule, boosted trees": [
+     0.526,
+     1.357
+    ],
+    "ceiling, pct of the loss with one pooled quantile: from the rule (covariance), from boosted trees (covariance), from boosted trees (explained variance, lower)": [
+     0.671,
+     1.653,
+     2.067
+    ],
+    "realized, pct of the loss with one pooled quantile: the rule, the quantile trees": [
+     0.985,
+     1.01
+    ],
+    "correlation over scored ordinary days of the log of the trees' standardized quantile with the rule's x'b": 0.601
+   }
+  }
+ },
+ "level 1%": {
+  "pooled quantiles of z before 2016: plain, after the rule": {
+   "GARCH-t": [
+    -2.4983,
+    -2.4838
+   ],
+   "the model": [
+    -2.4884,
+    -2.4821
+   ],
+   "the model with a leverage term": [
+    -2.482,
+    -2.4806
+   ],
+   "GJR with a skewed t, no date": [
+    -2.4966,
+    -2.489
+   ]
+  },
+  "gain over GARCH-t, pct of its loss (Diebold-Mariano)": {
+   "GARCH-t, extreme-value tail by stock": [
+    0.33,
+    1.85
+   ],
+   "GARCH-t, one pooled quantile": [
+    0.13,
+    0.37
+   ],
+   "GARCH-t, the rule and one pooled quantile": [
+    2.3,
+    6.37
+   ],
+   "GARCH-t, the rule and an extreme-value tail by stock": [
+    2.21,
+    4.53
+   ],
+   "trees on GARCH-t's scale": [
+    2.44,
+    5.77
+   ],
+   "the model": [
+    13.36,
+    14.75
+   ],
+   "the model, extreme-value tail by stock": [
+    13.83,
+    14.98
+   ],
+   "the model, one pooled quantile": [
+    13.56,
+    14.09
+   ],
+   "the model, the rule and one pooled quantile": [
+    15.14,
+    16.89
+   ],
+   "the model, the rule and an extreme-value tail by stock": [
+    15.11,
+    16.4
+   ],
+   "trees on the model's scale": [
+    15.15,
+    16.59
+   ],
+   "the model with a leverage term": [
+    14.51,
+    13.6
+   ],
+   "the model with a leverage term, extreme-value tail by stock": [
+    14.97,
+    14.84
+   ],
+   "the model with a leverage term, one pooled quantile": [
+    14.8,
+    15.21
+   ],
+   "the model with a leverage term, the rule and one pooled quantile": [
+    15.85,
+    14.46
+   ],
+   "the model with a leverage term, the rule and an extreme-value tail by stock": [
+    15.81,
+    13.71
+   ],
+   "trees on the scale of the model with a leverage term": [
+    15.71,
+    17.19
+   ],
+   "GJR with a skewed t, no date": [
+    1.37,
+    2.03
+   ],
+   "GJR with a skewed t, no date, extreme-value tail by stock": [
+    1.48,
+    2.35
+   ],
+   "GJR with a skewed t, no date, one pooled quantile": [
+    1.33,
+    2.72
+   ],
+   "GJR with a skewed t, no date, the rule and one pooled quantile": [
+    2.95,
+    3.6
+   ],
+   "GJR with a skewed t, no date, the rule and an extreme-value tail by stock": [
+    2.86,
+    3.01
+   ],
+   "trees on the robust scale": [
+    3.38,
+    11.54
+   ],
+   "trees on the robust scale, calendar inputs": [
+    14.7,
+    16.97
+   ],
+   "trees on the robust scale with the model's announcement variance, calendar inputs": [
+    15.59,
+    17.05
+   ]
+  },
+  "breach, pct": {
+   "GARCH-t": {
+    "all days": 1.05,
+    "reaction days": 17.03,
+    "day after": 1.86,
+    "ordinary days": 0.78,
+    "ordinary days after a firm-specific shock": 0.75,
+    "ordinary days after a market-wide shock": 2.03,
+    "other ordinary days": 0.75
+   },
+   "GARCH-t, extreme-value tail by stock": {
+    "all days": 1.11,
+    "reaction days": 17.5,
+    "day after": 2.03,
+    "ordinary days": 0.84,
+    "ordinary days after a firm-specific shock": 0.8,
+    "ordinary days after a market-wide shock": 2.1,
+    "other ordinary days": 0.81
+   },
+   "GARCH-t, one pooled quantile": {
+    "all days": 1.19,
+    "reaction days": 17.85,
+    "day after": 2.19,
+    "ordinary days": 0.91,
+    "ordinary days after a firm-specific shock": 0.87,
+    "ordinary days after a market-wide shock": 2.29,
+    "other ordinary days": 0.89
+   },
+   "GARCH-t, the rule and one pooled quantile": {
+    "all days": 1.15,
+    "reaction days": 17.71,
+    "day after": 1.76,
+    "ordinary days": 0.88,
+    "ordinary days after a firm-specific shock": 0.79,
+    "ordinary days after a market-wide shock": 1.81,
+    "other ordinary days": 0.87
+   },
+   "GARCH-t, the rule and an extreme-value tail by stock": {
+    "all days": 1.08,
+    "reaction days": 17.31,
+    "day after": 1.62,
+    "ordinary days": 0.82,
+    "ordinary days after a firm-specific shock": 0.72,
+    "ordinary days after a market-wide shock": 1.66,
+    "other ordinary days": 0.8
+   },
+   "trees on GARCH-t's scale": {
+    "all days": 1.18,
+    "reaction days": 17.81,
+    "day after": 2.02,
+    "ordinary days": 0.9,
+    "ordinary days after a firm-specific shock": 0.92,
+    "ordinary days after a market-wide shock": 2.36,
+    "other ordinary days": 0.86
+   },
+   "the model": {
+    "all days": 1.06,
+    "reaction days": 1.0,
+    "day after": 1.53,
+    "ordinary days": 1.05,
+    "ordinary days after a firm-specific shock": 0.87,
+    "ordinary days after a market-wide shock": 2.09,
+    "other ordinary days": 1.04
+   },
+   "the model, extreme-value tail by stock": {
+    "all days": 1.11,
+    "reaction days": 1.09,
+    "day after": 1.61,
+    "ordinary days": 1.11,
+    "ordinary days after a firm-specific shock": 0.92,
+    "ordinary days after a market-wide shock": 2.1,
+    "other ordinary days": 1.1
+   },
+   "the model, one pooled quantile": {
+    "all days": 1.18,
+    "reaction days": 1.16,
+    "day after": 1.72,
+    "ordinary days": 1.18,
+    "ordinary days after a firm-specific shock": 0.99,
+    "ordinary days after a market-wide shock": 2.25,
+    "other ordinary days": 1.17
+   },
+   "the model, the rule and one pooled quantile": {
+    "all days": 1.14,
+    "reaction days": 1.49,
+    "day after": 1.79,
+    "ordinary days": 1.12,
+    "ordinary days after a firm-specific shock": 0.9,
+    "ordinary days after a market-wide shock": 1.81,
+    "other ordinary days": 1.13
+   },
+   "the model, the rule and an extreme-value tail by stock": {
+    "all days": 1.08,
+    "reaction days": 1.44,
+    "day after": 1.66,
+    "ordinary days": 1.07,
+    "ordinary days after a firm-specific shock": 0.85,
+    "ordinary days after a market-wide shock": 1.75,
+    "other ordinary days": 1.07
+   },
+   "trees on the model's scale": {
+    "all days": 1.16,
+    "reaction days": 1.52,
+    "day after": 1.8,
+    "ordinary days": 1.14,
+    "ordinary days after a firm-specific shock": 1.02,
+    "ordinary days after a market-wide shock": 2.24,
+    "other ordinary days": 1.13
+   },
+   "the model with a leverage term": {
+    "all days": 1.03,
+    "reaction days": 1.02,
+    "day after": 1.48,
+    "ordinary days": 1.02,
+    "ordinary days after a firm-specific shock": 0.94,
+    "ordinary days after a market-wide shock": 1.64,
+    "other ordinary days": 1.02
+   },
+   "the model with a leverage term, extreme-value tail by stock": {
+    "all days": 1.09,
+    "reaction days": 1.11,
+    "day after": 1.58,
+    "ordinary days": 1.08,
+    "ordinary days after a firm-specific shock": 0.99,
+    "ordinary days after a market-wide shock": 1.68,
+    "other ordinary days": 1.08
+   },
+   "the model with a leverage term, one pooled quantile": {
+    "all days": 1.16,
+    "reaction days": 1.16,
+    "day after": 1.69,
+    "ordinary days": 1.15,
+    "ordinary days after a firm-specific shock": 1.06,
+    "ordinary days after a market-wide shock": 1.8,
+    "other ordinary days": 1.14
+   },
+   "the model with a leverage term, the rule and one pooled quantile": {
+    "all days": 1.12,
+    "reaction days": 1.42,
+    "day after": 1.71,
+    "ordinary days": 1.11,
+    "ordinary days after a firm-specific shock": 0.97,
+    "ordinary days after a market-wide shock": 1.52,
+    "other ordinary days": 1.11
+   },
+   "the model with a leverage term, the rule and an extreme-value tail by stock": {
+    "all days": 1.07,
+    "reaction days": 1.36,
+    "day after": 1.58,
+    "ordinary days": 1.06,
+    "ordinary days after a firm-specific shock": 0.92,
+    "ordinary days after a market-wide shock": 1.45,
+    "other ordinary days": 1.06
+   },
+   "trees on the scale of the model with a leverage term": {
+    "all days": 1.15,
+    "reaction days": 1.47,
+    "day after": 1.77,
+    "ordinary days": 1.13,
+    "ordinary days after a firm-specific shock": 1.1,
+    "ordinary days after a market-wide shock": 1.91,
+    "other ordinary days": 1.12
+   },
+   "GJR with a skewed t, no date": {
+    "all days": 1.07,
+    "reaction days": 17.37,
+    "day after": 2.04,
+    "ordinary days": 0.79,
+    "ordinary days after a firm-specific shock": 0.79,
+    "ordinary days after a market-wide shock": 1.53,
+    "other ordinary days": 0.78
+   },
+   "GJR with a skewed t, no date, extreme-value tail by stock": {
+    "all days": 1.09,
+    "reaction days": 17.52,
+    "day after": 2.08,
+    "ordinary days": 0.82,
+    "ordinary days after a firm-specific shock": 0.8,
+    "ordinary days after a market-wide shock": 1.56,
+    "other ordinary days": 0.8
+   },
+   "GJR with a skewed t, no date, one pooled quantile": {
+    "all days": 1.18,
+    "reaction days": 17.97,
+    "day after": 2.26,
+    "ordinary days": 0.89,
+    "ordinary days after a firm-specific shock": 0.88,
+    "ordinary days after a market-wide shock": 1.7,
+    "other ordinary days": 0.87
+   },
+   "GJR with a skewed t, no date, the rule and one pooled quantile": {
+    "all days": 1.14,
+    "reaction days": 17.68,
+    "day after": 1.75,
+    "ordinary days": 0.87,
+    "ordinary days after a firm-specific shock": 0.8,
+    "ordinary days after a market-wide shock": 1.42,
+    "other ordinary days": 0.86
+   },
+   "GJR with a skewed t, no date, the rule and an extreme-value tail by stock": {
+    "all days": 1.07,
+    "reaction days": 17.23,
+    "day after": 1.61,
+    "ordinary days": 0.8,
+    "ordinary days after a firm-specific shock": 0.73,
+    "ordinary days after a market-wide shock": 1.31,
+    "other ordinary days": 0.8
+   },
+   "trees on the robust scale": {
+    "all days": 1.18,
+    "reaction days": 17.82,
+    "day after": 2.0,
+    "ordinary days": 0.9,
+    "ordinary days after a firm-specific shock": 1.04,
+    "ordinary days after a market-wide shock": 2.17,
+    "other ordinary days": 0.86
+   },
+   "trees on the robust scale, calendar inputs": {
+    "all days": 1.14,
+    "reaction days": 2.26,
+    "day after": 1.31,
+    "ordinary days": 1.12,
+    "ordinary days after a firm-specific shock": 1.21,
+    "ordinary days after a market-wide shock": 2.32,
+    "other ordinary days": 1.09
+   },
+   "trees on the robust scale with the model's announcement variance, calendar inputs": {
+    "all days": 1.13,
+    "reaction days": 1.07,
+    "day after": 1.33,
+    "ordinary days": 1.13,
+    "ordinary days after a firm-specific shock": 1.17,
+    "ordinary days after a market-wide shock": 2.2,
+    "other ordinary days": 1.1
+   }
+  },
+  "the ladder on each scale: points of GARCH-t's loss (Diebold-Mariano), by kind of day": {
+   "GARCH-t": {
+    "an extreme-value tail by stock in place of the scale's own quantile": {
+     "all days": [
+      0.329,
+      1.85
+     ],
+     "reaction days": [
+      -0.403,
+      -14.41
+     ],
+     "day after": [
+      -0.021,
+      -1.7
+     ],
+     "ordinary days": [
+      0.752,
+      4.59
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.153,
+      13.03
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.048,
+      -0.47
+     ],
+     "other ordinary days": [
+      0.646,
+      2.58
+     ]
+    },
+    "one pooled quantile in place of the scale's own quantile": {
+     "all days": [
+      0.128,
+      0.37
+     ],
+     "reaction days": [
+      -0.722,
+      -27.82
+     ],
+     "day after": [
+      -0.037,
+      -3.45
+     ],
+     "ordinary days": [
+      0.886,
+      2.6
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.143,
+      7.63
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.133,
+      -0.75
+     ],
+     "other ordinary days": [
+      0.877,
+      2.17
+     ]
+    },
+    "the rule, one pooled quantile on both sides": {
+     "all days": [
+      2.177,
+      3.32
+     ],
+     "reaction days": [
+      0.073,
+      0.83
+     ],
+     "day after": [
+      0.0,
+      -0.87
+     ],
+     "ordinary days": [
+      2.103,
+      3.33
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.418,
+      6.68
+     ],
+     "ordinary days after a market-wide shock": [
+      0.379,
+      1.52
+     ],
+     "other ordinary days": [
+      1.306,
+      3.27
+     ]
+    },
+    "the rule, an extreme-value tail by stock on both sides": {
+     "all days": [
+      1.883,
+      2.96
+     ],
+     "reaction days": [
+      0.156,
+      2.88
+     ],
+     "day after": [
+      -0.01,
+      -1.21
+     ],
+     "ordinary days": [
+      1.737,
+      2.83
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.33,
+      5.59
+     ],
+     "ordinary days after a market-wide shock": [
+      0.352,
+      1.5
+     ],
+     "other ordinary days": [
+      1.055,
+      2.66
+     ]
+    },
+    "trees ahead of the scale's own quantile": {
+     "all days": [
+      2.439,
+      5.77
+     ],
+     "reaction days": [
+      -0.795,
+      -16.12
+     ],
+     "day after": [
+      0.014,
+      -0.51
+     ],
+     "ordinary days": [
+      3.22,
+      7.89
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.74,
+      14.93
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.17,
+      0.21
+     ],
+     "other ordinary days": [
+      2.649,
+      10.42
+     ]
+    },
+    "trees ahead of one pooled quantile": {
+     "all days": [
+      2.312,
+      8.2
+     ],
+     "reaction days": [
+      -0.073,
+      -3.66
+     ],
+     "day after": [
+      0.051,
+      0.81
+     ],
+     "ordinary days": [
+      2.334,
+      8.57
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.597,
+      13.38
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.036,
+      1.22
+     ],
+     "other ordinary days": [
+      1.773,
+      7.14
+     ]
+    },
+    "trees ahead of the rule with one pooled quantile": {
+     "all days": [
+      0.135,
+      0.26
+     ],
+     "reaction days": [
+      -0.146,
+      -5.25
+     ],
+     "day after": [
+      0.051,
+      1.1
+     ],
+     "ordinary days": [
+      0.231,
+      0.47
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.18,
+      5.03
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.416,
+      -1.04
+     ],
+     "other ordinary days": [
+      0.467,
+      1.14
+     ]
+    },
+    "trees ahead of the rule with an extreme-value tail by stock": {
+     "all days": [
+      0.228,
+      0.34
+     ],
+     "reaction days": [
+      -0.548,
+      -13.04
+     ],
+     "day after": [
+      0.044,
+      0.7
+     ],
+     "ordinary days": [
+      0.731,
+      1.07
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.257,
+      5.71
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.474,
+      -0.97
+     ],
+     "other ordinary days": [
+      0.949,
+      1.75
+     ]
+    },
+    "share of the trees' gain over one pooled quantile that the rule reproduces, pct": 94.2
+   },
+   "the model": {
+    "an extreme-value tail by stock in place of the scale's own quantile": {
+     "all days": [
+      0.471,
+      3.22
+     ],
+     "reaction days": [
+      0.005,
+      -0.67
+     ],
+     "day after": [
+      -0.011,
+      -1.27
+     ],
+     "ordinary days": [
+      0.477,
+      3.39
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.145,
+      12.42
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.03,
+      -0.12
+     ],
+     "other ordinary days": [
+      0.363,
+      1.21
+     ]
+    },
+    "one pooled quantile in place of the scale's own quantile": {
+     "all days": [
+      0.208,
+      0.78
+     ],
+     "reaction days": [
+      0.009,
+      -0.53
+     ],
+     "day after": [
+      -0.023,
+      -2.73
+     ],
+     "ordinary days": [
+      0.222,
+      0.86
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.099,
+      6.76
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.088,
+      -0.71
+     ],
+     "other ordinary days": [
+      0.21,
+      0.2
+     ]
+    },
+    "the rule, one pooled quantile on both sides": {
+     "all days": [
+      1.576,
+      2.92
+     ],
+     "reaction days": [
+      -0.038,
+      -1.5
+     ],
+     "day after": [
+      0.015,
+      -0.35
+     ],
+     "ordinary days": [
+      1.599,
+      2.99
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.37,
+      6.93
+     ],
+     "ordinary days after a market-wide shock": [
+      0.29,
+      1.65
+     ],
+     "other ordinary days": [
+      0.939,
+      2.64
+     ]
+    },
+    "the rule, an extreme-value tail by stock on both sides": {
+     "all days": [
+      1.286,
+      2.45
+     ],
+     "reaction days": [
+      -0.028,
+      -1.38
+     ],
+     "day after": [
+      0.017,
+      -0.36
+     ],
+     "ordinary days": [
+      1.297,
+      2.49
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.3,
+      5.9
+     ],
+     "ordinary days after a market-wide shock": [
+      0.271,
+      1.65
+     ],
+     "other ordinary days": [
+      0.726,
+      2.12
+     ]
+    },
+    "trees ahead of the scale's own quantile": {
+     "all days": [
+      1.796,
+      6.03
+     ],
+     "reaction days": [
+      -0.009,
+      -1.17
+     ],
+     "day after": [
+      -0.01,
+      -1.08
+     ],
+     "ordinary days": [
+      1.815,
+      6.38
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.582,
+      12.85
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.079,
+      0.76
+     ],
+     "other ordinary days": [
+      1.312,
+      6.56
+     ]
+    },
+    "trees ahead of one pooled quantile": {
+     "all days": [
+      1.588,
+      5.77
+     ],
+     "reaction days": [
+      -0.018,
+      -1.24
+     ],
+     "day after": [
+      0.012,
+      -0.18
+     ],
+     "ordinary days": [
+      1.593,
+      5.88
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.483,
+      11.2
+     ],
+     "ordinary days after a market-wide shock": [
+      0.009,
+      1.64
+     ],
+     "other ordinary days": [
+      1.102,
+      3.92
+     ]
+    },
+    "trees ahead of the rule with one pooled quantile": {
+     "all days": [
+      0.012,
+      0.08
+     ],
+     "reaction days": [
+      0.02,
+      -0.28
+     ],
+     "day after": [
+      -0.003,
+      0.13
+     ],
+     "ordinary days": [
+      -0.006,
+      0.04
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.112,
+      4.44
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.281,
+      -1.12
+     ],
+     "other ordinary days": [
+      0.163,
+      0.56
+     ]
+    },
+    "trees ahead of the rule with an extreme-value tail by stock": {
+     "all days": [
+      0.039,
+      0.12
+     ],
+     "reaction days": [
+      0.014,
+      -0.18
+     ],
+     "day after": [
+      -0.016,
+      -0.37
+     ],
+     "ordinary days": [
+      0.041,
+      0.14
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.137,
+      4.52
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.319,
+      -1.03
+     ],
+     "other ordinary days": [
+      0.224,
+      0.41
+     ]
+    },
+    "share of the trees' gain over one pooled quantile that the rule reproduces, pct": 99.3
+   },
+   "the model with a leverage term": {
+    "an extreme-value tail by stock in place of the scale's own quantile": {
+     "all days": [
+      0.455,
+      3.5
+     ],
+     "reaction days": [
+      0.004,
+      -0.81
+     ],
+     "day after": [
+      -0.009,
+      -1.22
+     ],
+     "ordinary days": [
+      0.459,
+      3.64
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.116,
+      10.96
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.024,
+      -0.24
+     ],
+     "other ordinary days": [
+      0.367,
+      1.5
+     ]
+    },
+    "one pooled quantile in place of the scale's own quantile": {
+     "all days": [
+      0.282,
+      1.16
+     ],
+     "reaction days": [
+      0.007,
+      -0.52
+     ],
+     "day after": [
+      -0.019,
+      -2.53
+     ],
+     "ordinary days": [
+      0.293,
+      1.25
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.081,
+      5.92
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.069,
+      -0.53
+     ],
+     "other ordinary days": [
+      0.282,
+      0.59
+     ]
+    },
+    "the rule, one pooled quantile on both sides": {
+     "all days": [
+      1.05,
+      3.16
+     ],
+     "reaction days": [
+      -0.027,
+      -1.58
+     ],
+     "day after": [
+      0.007,
+      -0.84
+     ],
+     "ordinary days": [
+      1.07,
+      3.25
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.266,
+      7.64
+     ],
+     "ordinary days after a market-wide shock": [
+      0.173,
+      1.43
+     ],
+     "other ordinary days": [
+      0.631,
+      2.91
+     ]
+    },
+    "the rule, an extreme-value tail by stock on both sides": {
+     "all days": [
+      0.841,
+      2.59
+     ],
+     "reaction days": [
+      -0.018,
+      -1.3
+     ],
+     "day after": [
+      0.009,
+      -0.61
+     ],
+     "ordinary days": [
+      0.851,
+      2.64
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.211,
+      6.64
+     ],
+     "ordinary days after a market-wide shock": [
+      0.159,
+      1.45
+     ],
+     "other ordinary days": [
+      0.481,
+      2.23
+     ]
+    },
+    "trees ahead of the scale's own quantile": {
+     "all days": [
+      1.199,
+      2.72
+     ],
+     "reaction days": [
+      0.003,
+      -0.87
+     ],
+     "day after": [
+      -0.019,
+      -1.15
+     ],
+     "ordinary days": [
+      1.216,
+      2.86
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.412,
+      10.23
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.152,
+      -0.54
+     ],
+     "other ordinary days": [
+      0.956,
+      2.11
+     ]
+    },
+    "trees ahead of one pooled quantile": {
+     "all days": [
+      0.918,
+      4.04
+     ],
+     "reaction days": [
+      -0.004,
+      -0.87
+     ],
+     "day after": [
+      -0.0,
+      -0.47
+     ],
+     "ordinary days": [
+      0.923,
+      4.25
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.331,
+      10.8
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.083,
+      -0.54
+     ],
+     "other ordinary days": [
+      0.675,
+      4.02
+     ]
+    },
+    "trees ahead of the rule with one pooled quantile": {
+     "all days": [
+      -0.132,
+      -0.25
+     ],
+     "reaction days": [
+      0.022,
+      0.35
+     ],
+     "day after": [
+      -0.007,
+      0.18
+     ],
+     "ordinary days": [
+      -0.147,
+      -0.28
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.065,
+      3.13
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.256,
+      -1.11
+     ],
+     "other ordinary days": [
+      0.043,
+      -0.44
+     ]
+    },
+    "trees ahead of the rule with an extreme-value tail by stock": {
+     "all days": [
+      -0.097,
+      -0.14
+     ],
+     "reaction days": [
+      0.017,
+      0.31
+     ],
+     "day after": [
+      -0.019,
+      -0.33
+     ],
+     "ordinary days": [
+      -0.094,
+      -0.13
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.085,
+      3.27
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.288,
+      -1.02
+     ],
+     "other ordinary days": [
+      0.109,
+      -0.32
+     ]
+    },
+    "share of the trees' gain over one pooled quantile that the rule reproduces, pct": 114.4
+   },
+   "GJR with a skewed t, no date": {
+    "an extreme-value tail by stock in place of the scale's own quantile": {
+     "all days": [
+      0.107,
+      1.94
+     ],
+     "reaction days": [
+      -0.119,
+      -8.3
+     ],
+     "day after": [
+      -0.006,
+      -0.97
+     ],
+     "ordinary days": [
+      0.232,
+      4.59
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.048,
+      9.64
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.01,
+      -0.14
+     ],
+     "other ordinary days": [
+      0.194,
+      2.34
+     ]
+    },
+    "one pooled quantile in place of the scale's own quantile": {
+     "all days": [
+      -0.044,
+      -0.18
+     ],
+     "reaction days": [
+      -0.459,
+      -23.59
+     ],
+     "day after": [
+      -0.027,
+      -3.24
+     ],
+     "ordinary days": [
+      0.442,
+      2.1
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.057,
+      5.07
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.072,
+      -0.54
+     ],
+     "other ordinary days": [
+      0.457,
+      1.92
+     ]
+    },
+    "the rule, one pooled quantile on both sides": {
+     "all days": [
+      1.621,
+      4.51
+     ],
+     "reaction days": [
+      0.107,
+      2.82
+     ],
+     "day after": [
+      0.003,
+      -0.4
+     ],
+     "ordinary days": [
+      1.511,
+      4.35
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.31,
+      8.1
+     ],
+     "ordinary days after a market-wide shock": [
+      0.196,
+      1.35
+     ],
+     "other ordinary days": [
+      1.004,
+      4.4
+     ]
+    },
+    "the rule, an extreme-value tail by stock on both sides": {
+     "all days": [
+      1.385,
+      4.01
+     ],
+     "reaction days": [
+      0.182,
+      5.04
+     ],
+     "day after": [
+      -0.009,
+      -1.27
+     ],
+     "ordinary days": [
+      1.212,
+      3.63
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.238,
+      7.12
+     ],
+     "ordinary days after a market-wide shock": [
+      0.179,
+      1.38
+     ],
+     "other ordinary days": [
+      0.795,
+      3.39
+     ]
+    }
+   }
+  },
+  "the top: a forecast with trees ahead of a conventional one, points (Diebold-Mariano), by period and kind of day": {
+   "trees on the robust scale with the model's announcement variance, calendar inputs | the model with a leverage term, extreme-value tail by stock": {
+    "all years": {
+     "all days": [
+      0.616,
+      1.22
+     ],
+     "reaction days": [
+      0.037,
+      -0.31
+     ],
+     "day after": [
+      0.056,
+      1.2
+     ],
+     "ordinary days": [
+      0.523,
+      1.09
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.267,
+      6.04
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.327,
+      -0.85
+     ],
+     "other ordinary days": [
+      0.583,
+      1.81
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.001,
+      0.0
+     ],
+     "reaction days": [
+      0.008,
+      1.72
+     ],
+     "day after": [
+      0.013,
+      -0.42
+     ],
+     "ordinary days": [
+      -0.022,
+      -0.02
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.02,
+      1.16
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.333,
+      -1.07
+     ],
+     "other ordinary days": [
+      0.331,
+      0.92
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.617,
+      5.26
+     ],
+     "reaction days": [
+      0.029,
+      -0.55
+     ],
+     "day after": [
+      0.043,
+      2.02
+     ],
+     "ordinary days": [
+      0.545,
+      4.76
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.288,
+      6.71
+     ],
+     "ordinary days after a market-wide shock": [
+      0.006,
+      0.97
+     ],
+     "other ordinary days": [
+      0.251,
+      2.79
+     ]
+    }
+   },
+   "trees on the robust scale with the model's announcement variance, calendar inputs | the model with a leverage term, the rule and one pooled quantile": {
+    "all years": {
+     "all days": [
+      -0.261,
+      -0.36
+     ],
+     "reaction days": [
+      0.06,
+      0.45
+     ],
+     "day after": [
+      0.06,
+      2.03
+     ],
+     "ordinary days": [
+      -0.381,
+      -0.53
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.037,
+      2.11
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.454,
+      -1.11
+     ],
+     "other ordinary days": [
+      0.036,
+      -0.43
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.549,
+      -0.83
+     ],
+     "reaction days": [
+      -0.005,
+      -1.02
+     ],
+     "day after": [
+      0.008,
+      -0.55
+     ],
+     "ordinary days": [
+      -0.552,
+      -0.84
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.089,
+      -0.28
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.448,
+      -1.34
+     ],
+     "other ordinary days": [
+      -0.015,
+      -0.62
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.288,
+      2.32
+     ],
+     "reaction days": [
+      0.065,
+      0.67
+     ],
+     "day after": [
+      0.052,
+      3.18
+     ],
+     "ordinary days": [
+      0.172,
+      1.47
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.126,
+      3.11
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.006,
+      0.51
+     ],
+     "other ordinary days": [
+      0.052,
+      0.69
+     ]
+    }
+   },
+   "trees on the robust scale with the model's announcement variance, calendar inputs | the model with a leverage term, the rule and an extreme-value tail by stock": {
+    "all years": {
+     "all days": [
+      -0.225,
+      -0.26
+     ],
+     "reaction days": [
+      0.055,
+      0.41
+     ],
+     "day after": [
+      0.047,
+      1.78
+     ],
+     "ordinary days": [
+      -0.328,
+      -0.39
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.057,
+      2.38
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.486,
+      -1.06
+     ],
+     "other ordinary days": [
+      0.102,
+      -0.32
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.615,
+      -0.81
+     ],
+     "reaction days": [
+      -0.001,
+      -0.2
+     ],
+     "day after": [
+      0.008,
+      -0.5
+     ],
+     "ordinary days": [
+      -0.622,
+      -0.82
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.104,
+      -0.3
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.49,
+      -1.33
+     ],
+     "other ordinary days": [
+      -0.028,
+      -0.64
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.389,
+      2.74
+     ],
+     "reaction days": [
+      0.056,
+      0.45
+     ],
+     "day after": [
+      0.039,
+      2.79
+     ],
+     "ordinary days": [
+      0.294,
+      2.15
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.161,
+      3.73
+     ],
+     "ordinary days after a market-wide shock": [
+      0.004,
+      1.16
+     ],
+     "other ordinary days": [
+      0.129,
+      1.34
+     ]
+    }
+   },
+   "trees on the scale of the model with a leverage term | the model with a leverage term, extreme-value tail by stock": {
+    "all years": {
+     "all days": [
+      0.745,
+      2.32
+     ],
+     "reaction days": [
+      -0.001,
+      -0.6
+     ],
+     "day after": [
+      -0.011,
+      -0.72
+     ],
+     "ordinary days": [
+      0.757,
+      2.45
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.296,
+      8.81
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.128,
+      -0.6
+     ],
+     "other ordinary days": [
+      0.589,
+      2.43
+     ]
+    },
+    "2020": {
+     "all days": [
+      0.061,
+      0.2
+     ],
+     "reaction days": [
+      0.015,
+      1.21
+     ],
+     "day after": [
+      -0.0,
+      -0.9
+     ],
+     "ordinary days": [
+      0.046,
+      0.17
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.001,
+      1.53
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.146,
+      -0.9
+     ],
+     "other ordinary days": [
+      0.192,
+      0.56
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.684,
+      9.5
+     ],
+     "reaction days": [
+      -0.016,
+      -1.11
+     ],
+     "day after": [
+      -0.01,
+      -0.07
+     ],
+     "ordinary days": [
+      0.711,
+      10.78
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.296,
+      11.92
+     ],
+     "ordinary days after a market-wide shock": [
+      0.017,
+      2.76
+     ],
+     "other ordinary days": [
+      0.397,
+      7.54
+     ]
+    }
+   },
+   "trees on the scale of the model with a leverage term | the model with a leverage term, the rule and one pooled quantile": {
+    "all years": {
+     "all days": [
+      -0.132,
+      -0.25
+     ],
+     "reaction days": [
+      0.022,
+      0.35
+     ],
+     "day after": [
+      -0.007,
+      0.18
+     ],
+     "ordinary days": [
+      -0.147,
+      -0.28
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.065,
+      3.13
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.256,
+      -1.11
+     ],
+     "other ordinary days": [
+      0.043,
+      -0.44
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.487,
+      -1.04
+     ],
+     "reaction days": [
+      0.003,
+      -0.24
+     ],
+     "day after": [
+      -0.005,
+      -1.22
+     ],
+     "ordinary days": [
+      -0.485,
+      -1.05
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.069,
+      -0.15
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.261,
+      -1.39
+     ],
+     "other ordinary days": [
+      -0.154,
+      -1.05
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.355,
+      5.87
+     ],
+     "reaction days": [
+      0.019,
+      0.5
+     ],
+     "day after": [
+      -0.002,
+      1.68
+     ],
+     "ordinary days": [
+      0.337,
+      5.96
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.134,
+      6.71
+     ],
+     "ordinary days after a market-wide shock": [
+      0.005,
+      1.53
+     ],
+     "other ordinary days": [
+      0.198,
+      4.46
+     ]
+    }
+   },
+   "trees on the scale of the model with a leverage term | the model with a leverage term, the rule and an extreme-value tail by stock": {
+    "all years": {
+     "all days": [
+      -0.097,
+      -0.14
+     ],
+     "reaction days": [
+      0.017,
+      0.31
+     ],
+     "day after": [
+      -0.019,
+      -0.33
+     ],
+     "ordinary days": [
+      -0.094,
+      -0.13
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.085,
+      3.27
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.288,
+      -1.02
+     ],
+     "other ordinary days": [
+      0.109,
+      -0.32
+     ]
+    },
+    "2020": {
+     "all days": [
+      -0.553,
+      -0.98
+     ],
+     "reaction days": [
+      0.007,
+      0.37
+     ],
+     "day after": [
+      -0.005,
+      -0.88
+     ],
+     "ordinary days": [
+      -0.554,
+      -0.99
+     ],
+     "ordinary days after a firm-specific shock": [
+      -0.084,
+      -0.19
+     ],
+     "ordinary days after a market-wide shock": [
+      -0.303,
+      -1.37
+     ],
+     "other ordinary days": [
+      -0.167,
+      -1.0
+     ]
+    },
+    "other years": {
+     "all days": [
+      0.456,
+      5.6
+     ],
+     "reaction days": [
+      0.011,
+      0.17
+     ],
+     "day after": [
+      -0.014,
+      0.62
+     ],
+     "ordinary days": [
+      0.46,
+      5.97
+     ],
+     "ordinary days after a firm-specific shock": [
+      0.169,
+      7.55
+     ],
+     "ordinary days after a market-wide shock": [
+      0.015,
+      3.22
+     ],
+     "other ordinary days": [
+      0.275,
+      4.35
+     ]
+    }
+   }
+  },
+  "the top: the best trees so far ahead of the trees on the scale of the model with a leverage term": {
+   "all years": [
+    -0.129,
+    -0.52
+   ],
+   "2020": [
+    -0.062,
+    -0.29
+   ],
+   "other years": [
+    -0.067,
+    -0.57
+   ]
+  },
+  "the top: share of the best trees' gain over GARCH-t that each conventional form reproduces, pct": {
+   "the model with a leverage term, extreme-value tail by stock": 96.0,
+   "the model with a leverage term, the rule and one pooled quantile": 101.7,
+   "the model with a leverage term, the rule and an extreme-value tail by stock": 101.4
+  },
+  "without the date: trees ahead of a conventional forecast, points (Diebold-Mariano), by kind of day": {
+   "trees on GARCH-t's scale | GARCH-t, the rule and one pooled quantile": {
+    "all days": [
+     0.135,
+     0.26
+    ],
+    "reaction days": [
+     -0.146,
+     -5.25
+    ],
+    "day after": [
+     0.051,
+     1.1
+    ],
+    "ordinary days": [
+     0.231,
+     0.47
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.18,
+     5.03
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.416,
+     -1.04
+    ],
+    "other ordinary days": [
+     0.467,
+     1.14
+    ]
+   },
+   "trees on GARCH-t's scale | GARCH-t, the rule and an extreme-value tail by stock": {
+    "all days": [
+     0.228,
+     0.34
+    ],
+    "reaction days": [
+     -0.548,
+     -13.04
+    ],
+    "day after": [
+     0.044,
+     0.7
+    ],
+    "ordinary days": [
+     0.731,
+     1.07
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.257,
+     5.71
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.474,
+     -0.97
+    ],
+    "other ordinary days": [
+     0.949,
+     1.75
+    ]
+   },
+   "trees on GARCH-t's scale | GJR with a skewed t, no date": {
+    "all days": [
+     1.07,
+     1.11
+    ],
+    "reaction days": [
+     -0.5,
+     -10.86
+    ],
+    "day after": [
+     0.007,
+     -0.57
+    ],
+    "ordinary days": [
+     1.562,
+     1.68
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.423,
+     8.37
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.648,
+     -1.06
+    ],
+    "other ordinary days": [
+     1.787,
+     2.38
+    ]
+   },
+   "trees on GARCH-t's scale | GJR with a skewed t, no date, the rule and one pooled quantile": {
+    "all days": [
+     -0.507,
+     -0.44
+    ],
+    "reaction days": [
+     -0.147,
+     -3.99
+    ],
+    "day after": [
+     0.03,
+     0.23
+    ],
+    "ordinary days": [
+     -0.39,
+     -0.33
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.056,
+     2.26
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.772,
+     -1.23
+    ],
+    "other ordinary days": [
+     0.327,
+     -0.09
+    ]
+   },
+   "trees on GARCH-t's scale | GJR with a skewed t, no date, the rule and an extreme-value tail by stock": {
+    "all days": [
+     -0.422,
+     -0.32
+    ],
+    "reaction days": [
+     -0.562,
+     -11.09
+    ],
+    "day after": [
+     0.022,
+     0.07
+    ],
+    "ordinary days": [
+     0.118,
+     0.14
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.137,
+     3.27
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.817,
+     -1.15
+    ],
+    "other ordinary days": [
+     0.799,
+     0.44
+    ]
+   },
+   "trees on the robust scale | GARCH-t, the rule and one pooled quantile": {
+    "all days": [
+     1.076,
+     4.63
+    ],
+    "reaction days": [
+     -0.178,
+     -4.3
+    ],
+    "day after": [
+     0.088,
+     4.34
+    ],
+    "ordinary days": [
+     1.167,
+     5.3
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.352,
+     8.15
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.122,
+     -0.08
+    ],
+    "other ordinary days": [
+     0.937,
+     8.5
+    ]
+   },
+   "trees on the robust scale | GARCH-t, the rule and an extreme-value tail by stock": {
+    "all days": [
+     1.169,
+     3.06
+    ],
+    "reaction days": [
+     -0.58,
+     -10.42
+    ],
+    "day after": [
+     0.082,
+     3.62
+    ],
+    "ordinary days": [
+     1.667,
+     4.55
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.429,
+     8.57
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.181,
+     -0.29
+    ],
+    "other ordinary days": [
+     1.419,
+     9.89
+    ]
+   },
+   "trees on the robust scale | GJR with a skewed t, no date": {
+    "all days": [
+     2.011,
+     3.28
+    ],
+    "reaction days": [
+     -0.531,
+     -9.93
+    ],
+    "day after": [
+     0.044,
+     1.95
+    ],
+    "ordinary days": [
+     2.498,
+     4.22
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.595,
+     11.36
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.355,
+     -0.69
+    ],
+    "other ordinary days": [
+     2.258,
+     6.7
+    ]
+   },
+   "trees on the robust scale | GJR with a skewed t, no date, the rule and one pooled quantile": {
+    "all days": [
+     0.435,
+     0.67
+    ],
+    "reaction days": [
+     -0.179,
+     -4.04
+    ],
+    "day after": [
+     0.068,
+     2.71
+    ],
+    "ordinary days": [
+     0.546,
+     0.87
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.228,
+     5.07
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.479,
+     -0.99
+    ],
+    "other ordinary days": [
+     0.797,
+     1.99
+    ]
+   },
+   "trees on the robust scale | GJR with a skewed t, no date, the rule and an extreme-value tail by stock": {
+    "all days": [
+     0.519,
+     0.66
+    ],
+    "reaction days": [
+     -0.594,
+     -10.09
+    ],
+    "day after": [
+     0.059,
+     2.35
+    ],
+    "ordinary days": [
+     1.054,
+     1.34
+    ],
+    "ordinary days after a firm-specific shock": [
+     0.309,
+     5.8
+    ],
+    "ordinary days after a market-wide shock": [
+     -0.524,
+     -0.92
+    ],
+    "other ordinary days": [
+     1.269,
+     2.3
+    ]
+   }
+  },
+  "the ceiling and what the trees do": {
+   "GARCH-t": {
+    "kappa, mean over stocks": 2.547,
+    "share of the variance of log|z| explained out of sample, pct: the rule, boosted trees": [
+     1.074,
+     2.134
+    ],
+    "ceiling, pct of the loss with one pooled quantile: from the rule (covariance), from boosted trees (covariance), from boosted trees (explained variance, lower)": [
+     1.496,
+     2.95,
+     3.512
+    ],
+    "realized, pct of the loss with one pooled quantile: the rule, the quantile trees": [
+     2.18,
+     2.314
+    ],
+    "correlation over scored ordinary days of the log of the trees' standardized quantile with the rule's x'b": 0.738
+   },
+   "the model": {
+    "kappa, mean over stocks": 2.938,
+    "share of the variance of log|z| explained out of sample, pct: the rule, boosted trees": [
+     0.682,
+     1.648
+    ],
+    "ceiling, pct of the loss with one pooled quantile: from the rule (covariance), from boosted trees (covariance), from boosted trees (explained variance, lower)": [
+     1.128,
+     2.568,
+     3.06
+    ],
+    "realized, pct of the loss with one pooled quantile: the rule, the quantile trees": [
+     1.823,
+     1.837
+    ],
+    "correlation over scored ordinary days of the log of the trees' standardized quantile with the rule's x'b": 0.712
+   },
+   "the model with a leverage term": {
+    "kappa, mean over stocks": 3.0,
+    "share of the variance of log|z| explained out of sample, pct: the rule, boosted trees": [
+     0.526,
+     1.357
+    ],
+    "ceiling, pct of the loss with one pooled quantile: from the rule (covariance), from boosted trees (covariance), from boosted trees (explained variance, lower)": [
+     0.833,
+     2.054,
+     2.568
+    ],
+    "realized, pct of the loss with one pooled quantile: the rule, the quantile trees": [
+     1.232,
+     1.077
+    ],
+    "correlation over scored ordinary days of the log of the trees' standardized quantile with the rule's x'b": 0.608
+   }
+  }
+ }
+}
