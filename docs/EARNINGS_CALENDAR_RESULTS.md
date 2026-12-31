@@ -7541,3 +7541,262 @@ ordinary times, which the learner pays back in the three months of the 2020 cras
 on the like-for-like pair, be stated at both levels with its statistic and its standard error, and carry three
 things with it: the remainder in ordinary times, the crash, and the reaction-day fault that the rule and the
 trees share. It is a statement about one learner with five inputs until r173 and r174 say otherwise.
+
+## 90. Equal loss is not the same forecast: what the trees hold that the rule lacks, and four days of March 2020 (`tools/r175_the_pair_from_the_stored_rows.py`, `tools/r175_after_the_run.py`)
+
+**Why.** Section 89 left the like-for-like pair in an awkward state. Over the nine years the pooled trees and the
+rule with one pooled quantile have the same loss on the best scale (0.02 points apart), and yet the trees are
+ahead in eight years of nine. Equal loss with a standard error of a third of a point does not say whether one
+forecast contains the other, whether the equality is a fact about how the crash of 2020 is weighted, why the
+trees fail in the crash, or whether the first step of the ladder (what the trees gain on GARCH-t's scale and not
+on the model's) is the after-effect of a report in GARCH-t's variance, as I had supposed. All four can be asked
+of the rows Section 89 stored, with no new fit. Five predictions (R1 to R5) were committed and pushed before the
+run. Between that commit and the run the code and the design were read again, and an addendum was pushed, also
+before the run: it leaves the predictions as they were, corrects one computation (a standard error), and says
+which of the predictions can decide what. Its main point is that R1 was partly arithmetic. The quantile loss is
+convex, so the average of two forecasts is never behind the mean of their losses, and beating both members shows
+only that they differ. Whether one forecast contains the other is decided by the slope of the loss of
+w T + (1 - w) R at each end: at w = 0 it is the sum of (1{y <= R} - a)(T - R), which has mean zero if the rule's
+quantile is right given both forecasts. The slopes were added to the output before the run. After the run the
+result file was recomputed from the stored rows by separate code (1,608 numbers on the six combinations of scale
+and level; every figure in points, percent, weights and shares agrees to the printed digit, and 46 statistics
+differ by one to three units in the second decimal through a difference of convention in the lag weights), and a
+second, descriptive script (`r175_after_the_run.py`, written after the results, with no predictions) adds four
+things the result file does not print and this section needs.
+
+**The two slopes.** Scale with a leverage term unless another is named; points of GARCH-t's loss; the statistic
+is on daily sums; the crash is February to April 2020 (62 days).
+
+| | All days | Outside the crash | The crash |
+|---|---|---|---|
+| Trees less the rule, 2.5% | 0.02 (0.1) | 0.41 (5.7) | -0.39 (-1.2) |
+| Equal-weight average less the rule | 0.17 (1.2) | 0.32 (10.3) | -0.15 (-1.1) |
+| Equal-weight average less the trees | 0.15 (0.8) | -0.09 (-2.1) | 0.24 (1.2) |
+| Slope at w = 0 (negative: weight on the trees lowers the rule's loss) | -0.60 (-2.3) | -0.83 (-14.8) | 0.24 (1.0) |
+| Slope at w = 1 (positive: weight on the rule lowers the trees' loss) | 0.72 (1.6) | 0.13 (1.3) | 0.59 (1.3) |
+| Weight on the trees that minimises the loss (grid of 0.02) | 0.56 | 0.92 | |
+| Its 90% interval, blocks of 63 days | 0.06 to 0.98 | 0.80 to 1.00 | |
+
+The rule does not contain the trees. Over the nine years the slope at the rule's end is -0.60 with a statistic
+of -2.3, and on GARCH-t's scale and the model's the statistic is -4.4 and -4.5 (-2.5 and -3.0 at the 1% level).
+On the scale with a leverage term at 1%, which is the scale the pair stands on, it is -1.4 and the question is
+not decided over nine years. Outside the crash the trees add to the rule on every scale at both levels
+(statistics -13.7 to -21.7).
+
+In the other direction nothing is established, and the reason is variance and not a slope near zero. The slope
+at the trees' end is positive on all three scales at both levels (0.57 to 1.10 points per unit weight, larger in
+size than the slope at the rule's end) and its statistic is never above 1.6, because most of it lies in one
+episode: of the 0.72 on the scale with a leverage term, 0.46 is four days of March 2020, 0.13 the other 58 days
+of the crash, 0.07 the single day of 11 June 2020, and 0.06 the other 2,201 days. So the paper may say that the
+trees are not shown to lack anything the rule has, and it may not say that the trees contain the rule: outside
+the crash the best weight on the trees is 0.92 and not 1, its interval excludes 1 with blocks of 252 days (0.82
+to 0.98) and on the model's scale at 1% with every kind of block (0.78 to 0.98 or 0.96), and outside the crash the
+trees' breach rate rises with the size of yesterday's return while the rule's does not (below).
+
+**Four days.** The crash deficit of the trees is four days. On the scale with a leverage term at 2.5%:
+
+| | 9 March 2020 | 12 March | 16 March | 18 March | The four together | February to April 2020 |
+|---|---|---|---|---|---|---|
+| Trees less the rule, points | -0.059 | -0.098 | -0.110 | -0.115 | -0.383 | -0.388 |
+| Stocks that breached the trees' quantile, % | 73.9 | 61.5 | 55.9 | 34.4 | | |
+| Stocks that breached the rule's, % | 72.0 | 56.3 | 50.2 | 27.6 | | |
+
+On those days more than half of all stocks fell through both quantiles, and the trees' quantile was a little the
+narrower. Every nine-year figure of this section is a statement about those four days. With them set to zero
+(which is post hoc, and is done to show what they carry and not to remove them) the trees lead the rule by 0.41
+points with a statistic of 4.6; the equal-weight average is behind the trees by 0.06 (-1.3) where over nine
+years it is ahead by 0.15; and the slope at the trees' end is 0.26 with a statistic of 2.0. The weight that
+minimises the nine-year loss is likewise a statement about how often such a day occurs: among bootstrap draws
+that do not contain 16 March 2020 its median is 0.90, among those that contain it once 0.56, and among those
+that contain it more than once 0.24.
+
+The average of the two forecasts has the lowest nine-year loss of the three, 10.22% over GARCH-t at 2.5% against
+10.05% for the rule and 10.08% for the trees, and it is ahead of the rule in eight years of nine; of its lead of
+0.17 points over the rule, 0.16 is the convexity term. Its lead is not significant against either member
+(statistics 1.2 and 0.8), it is ahead of the trees in two years of nine (one of them by 0.001), and outside the
+four days it is behind them. It is the lowest of three compared on years already seen, and what it shows is that
+the two forecasts differ. A weight chosen each year from the scored years before it does worse than the equal
+weight by 0.19 points over 2019 to 2024, because the weight learned in calm years (0.9) is the wrong one for
+2020 and the weight learned from 2020 (0.3 to 0.5) is the wrong one afterwards.
+
+**The weighting.** The loss is in units of return, so the crash counts for more than its 62 days. Trees less the
+rule in percent of the rule's nine-year loss in the same units (statistic on daily means, as predicted):
+
+| Loss | All days | Outside the crash | The crash |
+|---|---|---|---|
+| Units of return, 2.5% | 0.03 (0.1) | 0.46 (5.7) | -0.43 (-1.3) |
+| Each row's loss over the scale both forecasts stand on | 0.07 (0.5) | 0.29 (4.6) | -0.22 (-1.6) |
+| Each row's loss over the day's median scale across stocks | 0.29 (1.6) | 0.50 (7.1) | -0.21 (-1.5) |
+| Each row's loss over the scale times exp(x'b) | 0.10 (0.7) | 0.30 (5.0) | -0.21 (-1.6) |
+
+I expected that dividing each row's loss by its scale would leave the trees detectably ahead over nine years. It
+leaves a tie (0.07%, statistic 0.5). On this scale
+the equality is therefore not an accident of the units: the crash costs the trees about as much as eight years
+earn them under every weighting tried. It is a property of this scale all the same. With days reweighted by
+their median scale the trees lead on GARCH-t's scale by 0.66% (statistic 3.8) and on the model's by 0.42% (2.9).
+Stock by stock the trees have the lower nine-year loss for 52.5% of the 1,830 stocks, and for 72.3% outside the
+crash.
+
+**Where the trees lose in the crash: not where I predicted, and the cause is not known.** I predicted that the
+crash deficit would sit on rows where the rule's x'b is beyond what the estimation years made common, because
+trees are constant beyond their last split and exp(x'b) is not. It does not. Rows by the place of x'b in its
+distribution over the estimation rows:
+
+| x'b | Share of rows, % | Share of crash rows, % | Trees less the rule in the crash, points | outside it | Breach outside the crash, trees and rule, % | in the crash |
+|---|---|---|---|---|---|---|
+| Below the 1st percentile | 1.0 | 2.8 | -0.00 | 0.08 | 1.8, 1.8 | 3.1, 1.9 |
+| 1st to 10th | 8.8 | 20.3 | 0.00 | 0.08 | 2.15, 2.54 | 1.8, 1.6 |
+| 10th to 50th | 39.9 | 35.9 | -0.07 | 0.14 | 2.37, 2.53 | 4.8, 4.4 |
+| 50th to 90th | 40.3 | 26.8 | -0.23 | 0.11 | 2.59, 2.43 | 13.7, 12.3 |
+| 90th to 99th | 8.9 | 11.0 | -0.08 | 0.02 | 2.80, 2.38 | 14.0, 12.4 |
+| Above the 99th | 1.1 | 3.1 | -0.01 | -0.01 | 3.2, 2.4 | 9.5, 7.0 |
+
+(The lowest and the highest row each combine two bins of the result file. Breach rates along x'b flatter the rule,
+whose pooled quantile is fitted along that index.) Only 2.6% of the crash deficit falls on rows above the 99th
+percentile, where I predicted at least half, and 97% of it falls between the 10th and the 99th. The same table
+with rows binned by the size of yesterday's standardised return, which neither forecast owns, puts 95% of the
+deficit below the 99th percentile (-0.10, -0.18 and -0.09 points below the median, from there to the 90th
+percentile and from there to the 99th).
+
+That is not the same as saying the trees extrapolate well, and the tables do not license that sentence. A
+failure of the predicted kind is in the file; it is small. Along yesterday's standardised return the trees'
+mean log multiplier stops rising (0.03, 0.05 and 0.02 in the top three bins, where the rule's is 0.08, 0.15 and
+0.19), they lie below the line that relates their multiplier to the rule's in the middle of the data (by 0.02
+and 0.07 in the top two bins on this scale, by 0.07 and 0.27 on GARCH-t's), and they are breached too often
+there in ordinary times (3.0% and 3.9% of days against 2.2% and 2.5% for the rule). In points it is worth 5% of
+the crash deficit and nothing outside the crash, because those rows are one in a hundred. The larger fact
+along x'b is of another kind: the trees move the quantile half as far as the rule does everywhere (slope 0.49 of
+their log multiplier on the rule's between the 10th and 90th percentile), and in the crash the loss is on rows
+the rule marks as somewhat high, where the trees' quantile is narrower by 0.02 to 0.05 in logs and both
+forecasts are breached five times too often. The rule committed before the run names a cause only if the trees
+fall below their own line at the top and above it at the bottom, and they do not (at the bottom they are far
+below it, by 0.39 below the 0.1st percentile). So the reading that the trees lose in the crash because they do
+not extrapolate is withdrawn, no other cause is named, and one episode stands behind the rule's advantage.
+
+Two descriptions go further than the predicted table, and both are description after the fact. The first bins
+rows by the trees' own log multiplier (the log of their standardised quantile over the pooled quantile;
+percentiles over the scored rows):
+
+| Trees' log multiplier | Mean, trees and rule | Share of crash rows, % | Trees less the rule outside the crash, points | in the crash | Breach outside the crash, trees and rule, % | in the crash |
+|---|---|---|---|---|---|---|
+| Lowest 0.1% of rows | -0.88, -0.25 | 0.3 | 0.09 | -0.01 | 2.5, 0.3 | 9.1, 1.1 |
+| 0.1% to 1% | -0.40, -0.14 | 5.3 | 0.10 | -0.04 | 2.0, 0.9 | 5.3, 2.2 |
+| 1% to 10% | -0.11, -0.07 | 32.0 | 0.08 | -0.16 | 2.05, 1.87 | 4.6, 3.6 |
+| 10% to 50% | -0.03, -0.02 | 33.4 | 0.08 | -0.14 | 2.34, 2.32 | 8.0, 7.3 |
+| 50% to 90% | 0.02, 0.02 | 20.2 | 0.05 | -0.05 | 2.64, 2.67 | 11.0, 10.4 |
+| Highest 10% | 0.07 to 0.32, 0.07 to 0.18 | 8.9 | 0.01 | 0.01 | 2.0 to 2.9, 2.9 to 3.5 | 7.8 to 12.5, 9.2 to 12.1 |
+
+On the hundredth of rows where the trees narrow the quantile most, by a third to more than a half, the rule
+narrows it by an eighth to a fifth. Outside the crash that hundredth of rows carries 0.19 of the trees' 0.41
+points of lead (46%), and there the trees are breached on 2.0% to 2.5% of days and the rule on 0.3% to 0.9%. In
+the crash the tenth of rows on which the trees narrow most are 38% of rows and carry half of the deficit (-0.20
+of -0.39), and 89% of the deficit is on rows below the median of the trees' multiplier. The bins are the trees'
+own adjustment, so the levels along them are partly by construction and the comparison is selected on one side;
+the signs of the loss differences are not by construction.
+
+The second bins by the level of the scale, the trees' first input and the one on which the rows of the crash are
+extreme (percentiles over the estimation rows of all stocks together):
+
+| Scale | Share of rows, % | Share of crash rows, % | Mean log multiplier, trees and rule | Trees less the rule outside the crash, points (two statistics) | in the crash |
+|---|---|---|---|---|---|
+| Below the 50th percentile | 53.2 | 18.6 | 0.02, 0.01 | 0.05 | -0.02 |
+| 50th to 90th | 38.7 | 28.4 | -0.02, -0.01 | 0.13 (5.0, 3.6) | -0.10 |
+| 90th to 99th | 7.1 | 43.4 | -0.07, -0.04 | 0.10 (9.6, 4.1) | -0.22 |
+| 99th to 99.9th | 0.8 | 8.9 | -0.23, -0.08 | 0.05 (5.8, 3.8) | -0.06 |
+| Above the 99.9th | 0.1 | 0.7 | -0.44, -0.12 | 0.08 (4.3, 5.3) | 0.01 |
+
+Rows with a scale above the 90th percentile are 8% of scored rows, 53% of the rows of the crash, and hold 70%
+of the crash deficit. On them the trees discount the scale further than the rule does (they narrow the quantile
+by 7%, 21% and 35% where the rule narrows it by 4%, 8% and 11%), which is right in ordinary years, where those
+rows give the trees 0.23 of their 0.41 points, and was wrong in March 2020. Read that way the trees went further
+than the rule and not less far; but the table cannot separate a deeper discount of a high scale from a weaker
+response to the recent returns on the same rows, cannot say whether the difference is the form (trees against a
+log-linear index) or the target (the trees are fitted to the quantile loss and the rule to the mean of log
+absolute returns), and rests on one episode. What can be said is narrower and is enough for the paper: the rows
+on which the trees are ahead of the rule in ordinary times and the rows on which they lost in March 2020 are the
+same kind of row, those where the trees pull the quantile in more than a log-linear form does. Which inputs
+define them is a question for r172, with a prediction.
+
+**The echo: the location is established and the name is a reading.** The trees' lead over the scale's own
+quantile on ordinary days, by rows since the stock's last reaction day, in percent of the scale's own loss on
+the same rows (2.5%):
+
+| | Days 2 to 5 | 6 to 10 | 11 to 21 | 22 or more | Ratio, days 2 to 10 over 22 or more (90% interval) |
+|---|---|---|---|---|---|
+| Share of scored rows, % | 6.2 | 7.7 | 16.9 | 66.2 | |
+| On GARCH-t's scale | 3.7 | 5.4 | 3.2 | 2.0 | 2.33 (1.98 to 2.78) |
+| On the model's scale | 0.9 | 1.8 | 1.4 | 1.6 | 0.90 (0.71 to 1.08) |
+| With a leverage term | 0.5 | 1.1 | 0.6 | 1.1 | 0.75 (0.40 to 1.01) |
+| GARCH-t breached, % of days | 1.86 | 1.68 | 1.85 | 2.25 | |
+| Mean squared standardised return, GARCH-t | 0.83 | 0.81 | 0.83 | 0.96 | |
+| Mean squared standardised return, the model | 1.17 | 1.02 | 0.98 | 1.05 | |
+
+On GARCH-t's scale the trees gain more than twice as much in the fortnight after a report as far from one, and
+on the model's scale they gain about the same everywhere; the difference of the two ratios has an interval of
+1.11 to 1.86. The trees' lead over the own quantile on ordinary days falls by 0.95 points from GARCH-t's scale
+to the model's, and 0.72 of that (75%) is on days 2 to 21 after a report, which hold 31% of rows; at the 1%
+level 0.92 of 1.41 (65%). The committed rule keeps the name "echo" if at least half of the fall lies there, and
+it is kept at both levels.
+
+What the rule establishes is where the fall is. Five things stand between that and the sentence that the first
+step of the ladder is the report's after-effect in GARCH-t's variance. (1) The step of the ladder and the fall
+that was located are different amounts: over all days the step is 0.78 points at 2.5%, which is 0.95 on
+ordinary days less 0.19 on reaction days (where the trees on GARCH-t's scale are behind its own quantile) plus
+0.02 on the day after; at 1% the step is 0.64, made of 1.41, -0.79 and 0.02, so the fall on days 2 to 21 is
+larger than the whole step. (2) A quarter of the ordinary-day fall at 2.5% and a third at 1% is at 22 days or
+more, where an after-effect should be weakest. (3) The lead does not peak next to the report (it is largest on
+days 6 to 10), and GARCH-t's excess width does not decay over the three weeks (mean squared standardised return
+0.83, 0.81, 0.83) and has not gone at 22 days (0.96). (4) On days 2 to 5 the model's own scale is too narrow
+(1.17; its own quantile is breached on 3.2% of days), so the truth there lies between the two scales and part of
+the fall on those days is the trees not repairing the model. (5) Days 2 to 21 are also the days on which the
+trees' 21-day inputs contain the reaction-day return, so any pattern of the three weeks after a report that the
+model's scale carries and GARCH-t's does not would put the fall in the same place. The header's own account of
+the mechanism (that the reaction-day return enters GARCH-t's recursion and not the model's) was corrected in the
+addendum: it enters the model's clock deflated by the announcement variance.
+
+**Intervals** (description). The standard error of the nine-year pair from daily sums is 0.34 points at 2.5% on
+the scale with a leverage term (0.48 at 1%), so the nine-year comparison would detect a lead of 0.95 points with
+80% power; that is more than the trees' whole lead over the scale's own quantile on this scale (0.82), and the
+nine-year comparison cannot detect the 0.41 of ordinary times. Outside the crash the standard error is 0.07. The
+block interval of the pair is -0.75 to 0.49 over all days and 0.30 to 0.51 outside the crash, so "the same loss
+over nine years" means within about 0.7 points either way.
+
+**The predictions.** Graded as written, by a second reading as well as mine; where the two differed the stricter
+grade is given. Clauses that name a statistic are counted on their own.
+
+| | Prediction (scale with a leverage term, 2.5%, unless named) | Result | |
+|---|---|---|---|
+| R1 | The equal-weight average is ahead of the rule by 0.10 to 0.30 points (statistic above 2) and of the trees by 0.05 to 0.30; outside the crash behind the trees by under 0.15; at 1% ahead of the rule by 0.05 to 0.35; on the model's scale ahead of both at both levels; on GARCH-t's ahead of the rule and within 0.15 of the trees | 0.17 (**1.2**); 0.15; -0.09; 0.11; 0.27 and 0.07, 0.20 and 0.19; 0.39 and 0.005 | failed as written (the statistic); every size holds; four clauses were arithmetic and are not counted |
+| R2 | The best weight on the trees is 0.3 to 0.7 at both levels; its 90% interval at 2.5% excludes 0 and 1; a weight chosen from earlier years is within 0.05 points of the equal weight | 0.6 and 0.4; **0.1 to 1.0** on the committed grid (excludes 0, includes 1); **-0.19** | failed (two clauses of four) |
+| R3 | In units of scale the trees are ahead by 0.05% to 0.45% with a statistic above 1.5; at 1% between -0.1% and 0.4%; the trees are lower for 45% to 60% of stocks, and for more than 70% outside the crash | 0.07% (**0.5**); -0.02%; 52.5%; 72.3% | failed as written (the statistic); the sizes hold, the first narrowly |
+| R4 | At least half of the crash deficit is on rows above the 99th percentile of x'b; above the 99.9th the trees' log multiplier is more than 0.05 below the rule's; between the 50th and 90th the two differ by under 0.02; below the 90th the trees are ahead (statistic above 3); above the 99th the rule is ahead | **2.6%**; -0.099; **-0.022**; 0.11 points (**0.2**); -0.015 points | failed (three clauses of six) |
+| R5 | On GARCH-t's scale the trees' lead in days 2 to 10 after a report is 1.5 to 5 times the lead at 22 days or more; on the model's scale 0.7 to 2.0 times, and lower by at least 0.5 | 2.33; 0.90; lower by 1.43 | held |
+
+One prediction of five holds in full. Of the 26 clauses that were not arithmetic, 19 hold and 7 fail: all three
+that name a statistic (1.2 for 2, 0.5 for 1.5, 0.2 for 3), the interval of the weight (on the grid of 0.02 the
+same draws give 0.06 to 0.98, which excludes both ends, so that failure is the committed grid), the weight
+chosen in real time, the place of the crash deficit, and the middle bins by 0.002. Several of the passes are as
+narrow as that failure: 0.07% against a lower bound of 0.05%, 72.3% against 70%, and 4.6% of draws at a weight
+of exactly zero against the 5% that would have put zero in the interval. The failures have one pattern. I
+expected the nine-year differences to become detectable once the comparison was made finer (an average, a
+weight, a reweighted loss), and none does, because four days carry the variance. R4 is a plain error about the
+cause.
+
+The header's readings, as amended before the run. "The rule contains the trees" is rejected at 2.5% on all three
+scales and at 1% on two of them, so the paper may not say that the rule reproduces the trees, which Section 89
+had already withdrawn; at 1% on the scale with a leverage term it is not decided. "The trees contain the rule"
+is not rejected anywhere, and no sentence is written, in either direction, from a test that does not reject. The cause of the
+crash deficit is not named. The echo keeps its name as the name of a place.
+
+**What it means for the paper.** Section 89's two-part statement stands and can be said more exactly. (1) A
+log-linear rule on the trees' inputs has the trees' nine-year loss to within 0.7 points and does not contain
+them; outside the crash the trees add to the rule on every scale at both levels, and the rule is not shown to
+add anything to the trees. (2) The nine-year equality is four days of March 2020 against eight years; it holds
+on the scale with a leverage term under every weighting tried and is weaker on the other two scales. (3) The
+rows on which the trees lead in ordinary times and the rows on which they lost in March 2020 are the same kind
+of row, those where the trees pull the quantile in further than a log-linear form does; that is a description
+selected on the trees' own adjustment, the cause is not known, and it rests on one episode. Whether a crisis
+reverses the lead again cannot be known from this sample; 2025 (r171) and a sample that holds 2008 are the
+places to look. (4) Three quarters of what the trees stop gaining on ordinary days when the scale carries the
+date lies in the three weeks after a report. That places the first step of the ladder; it does not show that
+the step is the removal of an after-effect and nothing else.
