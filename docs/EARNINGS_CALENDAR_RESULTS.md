@@ -7961,3 +7961,175 @@ sits in 153 stocks, the pooled fit is on the bound of its routine, and the lead 
 on one scored period. The like-for-like runs that follow (the kinked rule, the other learners, the simulated
 worlds, the earlier samples) were committed on the per-stock clock before this result and are reported on it;
 the pair on the shrunk clock is in the table above.
+
+## 92. A year no form had seen, and expected shortfall: the trees and the rule in 2025 (`tools/r171_learners_in_2025_and_on_expected_shortfall.py`)
+
+**Why.** Every figure of Sections 89 to 91 is scored on 2016 to 2024, and those are years in which several of the
+forms were developed: the leverage term and the tail by stock entered the conventional side after their gains
+there had been seen, and the reading of the pair itself (a lead of the trees in ordinary times, a deficit in
+one market-wide episode, and a tie over the nine years that is the sum of the two) was reached by looking at
+those years. A reading of that kind can be tested only on a year that holds a market-wide episode and that
+nobody had seen, and 2025 is one: it holds the falls of early April. This section appends the trading days of
+2025 to the universe as Section 80 did, keeps every fit where Section 89 left it (nothing is estimated on a day
+after 2015; the trees, the rule's seven numbers and the pooled quantiles are those of Section 89, and the scales
+are filtered forward), and scores the pair on the 337,902 stock-days and 5,217 reaction days of the 1,382
+stocks that still have rows in 2025. A second block asks the question of Section 89 for expected shortfall:
+whether the trees, given a shortfall of their own, do in the joint loss of Value-at-Risk and expected shortfall
+anything they do not do in the quantile loss. Eight predictions (Q1 to Q8), two thresholds and the wording of
+every outcome were committed and pushed before the run. The run reproduced the stored forecasts and result
+files of Sections 76, 80 and 89 before it scored anything, and after it the result file was computed again from
+the stored rows by separate code: 38,814 of its 38,818 numbers were compared (the other four are settings and
+the run time) and all agree to the printed digit, with the rule, the pooled numbers, the regime and the shock
+dates rebuilt from the stored rows as well; the tree fits, the tails and the model's estimates were taken as
+stored.
+
+**How 2025 is read.** One year is 338 thousand stock-days against 3.7 million, and the standard error of the
+pair in one year is about as large as that of the nine years together, because the nine years' variance is
+mostly one episode. So 2025 can contradict the reading and cannot confirm it to any precision, and the header
+fixed in advance what it would be set against. Let x be the trees' lead over the rule with one pooled quantile
+on a set of rows, in percent of GARCH-t's loss on the same rows, on the scale with a leverage term. The
+reference is x for 2016 to 2024 on the 1,382 stocks that are present in 2025. A market-wide shock date is a
+date on which at least a tenth of the stocks with a row have a standardised return beyond 3 in absolute value;
+"the regime" is the rows of such dates together with the ordinary days within ten trading days after one, and
+"outside the regime" is every other row. Neither forecast of the pair enters that definition, which was fixed
+with the results of 2016 to 2024 by kind of day known. Comparison (ii), outside the regime in both periods, is
+read first because its rows are of one kind; comparison (i), all days in both periods, is read second; a
+third, all days of 2025 against 2016 to 2024 without February to April 2020, is not like for like and is kept
+as description. The thresholds are T = 0.30 at 2.5% and 0.40 at 1% for "x(2025) is within T of its reference",
+and a statistic of 2 on daily sums for "2025 on its own tells the two forecasts apart".
+
+**2025.** It has four market-wide shock dates: 3, 4 and 9 April and 22 August (46.9%, 16.8%, 21.4% and 14.5% of
+stocks beyond 3). The rows of those dates are 1.6% of the year's scored stock-days and the ordinary days within
+ten trading days after them 10.3% (1.1% and 8.9% in 2016 to 2024). The trees' lead over the rule, x, with its
+standard error from daily sums in brackets:
+
+| | 2025 | Statistic of 2025 on daily sums | 2016–2024, same stocks | 2025 less the reference |
+|---|---|---|---|---|
+| (ii) outside the regime, 2.5% | 0.557 (0.164) | 3.40 | 0.539 (0.057) | 0.017 (0.173) |
+| (ii) outside the regime, 1% | 0.450 (0.164) | 2.74 | 0.583 (0.062) | -0.133 (0.175) |
+| (i) all days, 2.5% | 0.188 (0.371) | 0.51 | 0.004 (0.345) | 0.184 (0.507) |
+| (i) all days, 1% | -0.000 (0.489) | -0.00 | -0.091 (0.485) | 0.091 (0.689) |
+| (iii) all days against 2016–2024 without February to April 2020, 2.5% (description) | 0.188 (0.371) | 0.51 | 0.437 (0.076) | -0.249 (0.379) |
+| (iii) the same, 1% (description) | -0.000 (0.489) | -0.00 | 0.482 (0.078) | -0.482 (0.495) |
+
+By the wording fixed before the run, in (ii) and in (i) and at both levels x(2025) is within T of its
+reference. (The statistic beside the reference of (ii) that goes with its standard error is the one on daily
+sums, 9.53 at 2.5% and 9.44 at 1%; on daily means over the rows outside the regime it is 0.78 and 2.20; I take the reason
+to be that a day on which nearly every stock is inside the regime counts there as much as any other day and has
+few rows behind its mean, and I have not shown it. For 2025 the two are 3.40 and 2.78 at 2.5%, and 2.74 and 2.53 at 1%.) Outside the regime the trees' lead over the rule in 2025 is 0.56% of GARCH-t's loss on those rows
+against 0.54% in 2016 to 2024, and 2025 on its own tells the two forecasts apart there (statistics 3.4 and 2.7
+at the two levels). Over all days of 2025 the pair is 0.19% at 2.5% and zero at 1%, and 2025 on its own does not
+tell the two forecasts apart (statistics 0.5 and 0.0), as the nine years do not. The nine single years of the
+reference, in the unit of (ii) at 2.5%, run from 0.29 to 0.86, so that 2025 lies in the middle of them; in the
+unit of (i) every year other than 2020 runs from 0.16 to 0.73 and 2020 is -2.00, so that 2025 is the second
+lowest of the years that are not 2020. The all-day figure of 2025 is below the reference of (iii) by 0.25
+(standard error 0.38), which is the comparison the header calls unlike: its reference leaves out the months
+that were worst for the trees and 2025 leaves out nothing.
+
+The regime is where the rest of the year went. In points of GARCH-t's loss over all scored days of 2025, with
+the statistic on daily means and on daily sums, and in the last column in percent of GARCH-t's loss on the
+cell's own rows:
+
+| Cell of 2025 | 2.5%: points (statistics) | % of own rows | 1%: points (statistics) | % of own rows |
+|---|---|---|---|---|
+| The market-wide shock dates themselves | -0.104 (none; -1.03) | -1.66 | -0.270 (none; -1.04) | -3.45 |
+| Ordinary days within ten trading days after one | -0.169 (-0.71; -0.68) | -1.56 | -0.099 (-0.44; -0.45) | -0.98 |
+| Outside the regime | 0.461 (2.78; 3.40) | 0.56 | 0.369 (2.53; 2.74) | 0.45 |
+| All days | 0.188 (0.52; 0.51) | 0.19 | -0.000 (0.01; -0.00) | -0.00 |
+
+The trees are behind the rule on the shock dates and on the days after them at both levels, as predicted, and
+neither deficit is detected in 2025 alone (no statistic beyond -1.1); four dates cannot carry a statistic on
+daily means. In the same two cells of 2016 to 2024 on the same stocks the trees are behind by 3.59% and 2.86%
+of GARCH-t's loss on the cells' rows at 2.5%, most of it the crash, so the deficit of 2025 has the sign of that
+of 2020 and about half its size in that unit. What 2025 shows is therefore the pattern of the nine years in a
+year no form had seen: a lead outside market-wide episodes of the size it had before, a deficit inside one, and
+a year that is near a tie. It does not show why, and one year with one episode does not make the deficit in
+market-wide episodes a regularity: the two cells of the regime in 2025 are a sign and not a measurement.
+
+**The composition of the sample does not carry it.** On the 1,382 stocks the pair over 2016 to 2024 is 0.004
+points at 2.5% (0.023 on all 1,830), 0.401 outside the crash (0.411) and -0.397 in it (-0.388); at 1% it is
+-0.091, 0.442 and -0.533 (-0.132, 0.397 and -0.529).
+
+**The combination, and the rows where the trees narrow most.** The two readings of Section 90 that the header
+named are seen again. In 2025 the equal-weight average of the two forecasts has the lowest loss of the three
+at both levels (ahead of the rule by 0.276 points at 2.5%, statistic 1.74, and of the trees by 0.089, 0.41).
+The slope of the loss of a weighted average at the rule's end is -0.726 points per unit of weight at 2.5%, with
+a statistic of -2.55 on daily sums, so that in 2025 too weight on the trees lowers the rule's loss and the rule
+does not contain the trees; on the scale of GARCH-t and on the model's scale the statistic is -5.69 and -3.21.
+At 1% on the scale with a leverage term it is -0.458 (-1.19), which decides nothing, as the nine years at that
+level did not (-1.39). The slope at the trees' end is positive and not detected (0.671, statistic 1.28; 0.619
+and 0.98 at 1%), as before. On the hundredth of rows on which the trees narrow the quantile most (the bin edges
+are those of 2016 to 2024, and 1.35% of the rows of 2025 fall below the first) the trees lead the rule by 0.178
+points at 2.5% (statistics 1.52 and 2.00), which is 5.3% of GARCH-t's loss on those rows against 4.9% on all stocks in
+2016 to 2024, and they are breached on 2.13% of those stock-days where the rule is breached on 0.79% (2.58% and
+1.04% in 2016 to 2024). The rule's quantile is too wide on those rows in the new year as in the old ones.
+
+**Not predicted, and description only.** On the scale of GARCH-t the pair in 2025 is 0.813 points at 2.5%
+(statistics 2.16 and 2.13) and 0.621 at 1% (1.58 and 1.56); on the model's scale, which this run estimated again (its variance differs from the
+stored one of Section 89 by more than 1% on 0.59% of rows, so its figures for 2016 to 2024 are not Section 89's
+to the digit; nothing on the other two scales is touched), 0.351 (0.90 and 0.88) and -0.014. Gains over GARCH-t in 2025, which contain numbers seen in Section 80: the model 10.17% and 15.38%, with
+a leverage term 10.93% and 16.42%, with the rule and one pooled quantile 11.71% and 17.19%, the trees on that
+scale 11.90% and 17.19%. The fault of Section 89 on reaction days is in 2025 as well: GARCH-t's 2.5%
+Value-at-Risk is breached on 24.92% of the 5,217 reaction days, the model's on 2.51%, the scale with a leverage
+term on 2.65%, the rule on 3.45% and the trees on 3.55% (at 1%: 19.47%, 1.11%, 1.11%, 1.73% and 1.65%).
+
+**Expected shortfall.** The trees give a quantile and no shortfall, so three were built on their one
+Value-at-Risk, each from days before 2016: (a) a second set of trees, fitted by squared loss on the same five
+inputs to the standardised returns of the 117,563 stock-days at or below the first set's quantile (47,018 at
+1%); (b) the mean of five more sets of quantile trees at levels below the first, which understates the
+shortfall by construction and is not part of the reading; (c) the trees' quantile times one pooled number. The
+loss is the joint loss of Fissler and Ziegel in its zero-degree form (FZ0), as in Section 76, in means over
+stock-days; every forecast's shortfall is negative on every scored day, so no day is left out.
+
+| 2016–2024, all stocks: difference in mean FZ0 (statistic on daily means; on daily sums) | 2.5% | 1% |
+|---|---|---|
+| (a) less (c): a shortfall from a second set of trees against one pooled ratio, same Value-at-Risk | -0.00054 (-3.28; -3.36) | -0.00131 (-3.26; -3.21) |
+| (b) less (c) (description) | -0.00196 (-2.63; -2.59) | -0.00337 (-3.10; -3.07) |
+| The trees with (c) ahead of the rule with one pooled quantile and the pooled mean below it | 0.00063 (0.28; 0.21) | -0.00043 (-0.04; -0.10) |
+| The trees with (a) ahead of the same | 0.00010 (0.11; 0.03) | -0.00174 (-0.32; -0.38) |
+| The trees with (c) ahead of the scale's own Student-t | 0.01024 (4.74; 4.75) | 0.01570 (4.54; 4.54) |
+| The rule with one pooled quantile ahead of the scale's own Student-t | 0.00961 (4.87; 4.96) | 0.01613 (6.25; 6.26) |
+
+By the wording fixed before the run the outcome of the control is the second of its three: the shortfall the
+trees learn is worse than one pooled number, at both levels, with a statistic beyond -3. I had predicted the
+third outcome at 2.5% (nothing measurable either way), and that clause failed; the sign I predicted at 1% is
+the sign found. In 2025 the same difference has the same sign at both levels (-0.00105 with statistics -2.40
+and -2.38 at 2.5%; -0.00143 with -2.12 and -2.11 at 1%). In the joint loss the pair reads as it does in the
+quantile loss: over the nine years the trees with either shortfall and the rule with its pooled shortfall are
+not told apart (no statistic beyond 0.4 in size), and in 2025 they are not either (0.00301 with statistic 0.57
+at 2.5% for (c), and -0.00003 at 1%). The shortfall ratio of (c), the mean return on its breach days over its
+mean forecast shortfall on those days, is 1.027 and 1.019 over the nine years, inside the range predicted. In
+2025 every forecast's shortfall is too shallow: the ratio is 1.108 for GARCH-t, 1.052 for the model and for the
+scale with a leverage term, 1.068 for the rule and 1.074 for the trees with (c) at 2.5%, and between 1.07 and 1.15 at 1%.
+The statement is narrow: the shortfall that this second set of trees learns is worse than one pooled number. It
+is not a statement that a flexible shortfall is harmful or unneeded. The second set is fitted on a fortieth of
+the rows (at 1% a hundredth), a learner that fits the quantile and the shortfall jointly was not tried, and no
+conventional form whose ratio of shortfall to Value-at-Risk depends on the inputs is in the comparison.
+
+**The predictions.** They were pushed 51 minutes before the run began. Of 28 clauses 27 hold and one fails, graded
+clause by clause against the result file. Q1 to Q7 hold in every clause: the number of
+market-wide shock dates in 2025 and their month; the pair outside the regime, in its range, its sign, its
+statistic and its distance from the reference at both levels; the pair over all days, with a statistic under 2
+and within T of a reference that is itself near zero; the deficit on the shock dates and in the regime as a
+whole; the composition of the sample; the average, and the two end slopes; and the rows where the trees narrow
+most. Q8 fails in one clause of five, the one named above: at 2.5% I predicted that the statistic of (a)
+against (c) would be under 2 in size, and it is -3.36. Two things about the wording are to be said against the
+count. Q4, Q6 and Q7 do not name a level, and are graded at 2.5%, the level of the predictions around them; at
+1% the range I gave in Q7 for the trees' breach rate on the rows where they narrow most (1.5% to 3.5%) could not
+hold and does not (0.81%), while its other clauses do. And several ranges were wide: a prediction that the
+all-day pair of one year lies between -0.25 and +0.35 with a statistic under 2 is not a demanding one, and the
+clauses with content are those of Q2 (a positive lead outside the regime of 0.15 to 0.65 with a statistic
+between 1 and 4.5, within 0.30 of the reference), Q4, Q6 and Q7.
+
+**What the paper takes from this section, and what it does not.** It takes three sentences. On a year that no
+form had seen, and that holds a market-wide fall, the trees lead the rule outside the market-wide regime by
+what they led by in 2016 to 2024 (0.56% against 0.54% of GARCH-t's loss on those rows at 2.5%, detected in 2025
+alone), trail it inside the regime, and tie with it over the year. In that year too weight on the trees lowers
+the rule's loss at 2.5%, so the rule does not contain the trees, and the average of the two has the lowest loss.
+And in the joint loss with expected shortfall the pair is where it is in the quantile loss, with the trees' own
+shortfall worse than one pooled ratio. It does not take from it a cause of the deficit in market-wide episodes;
+a claim that the deficit recurs (the two cells of the regime in 2025 have no statistic beyond -1.1); any
+statement at 1% about containment; or any statement about other learners, other designs of the trees or a
+jointly fitted shortfall. The thresholds were wide (0.30 and 0.40 against a standard error of the difference of
+0.17 outside the regime and 0.51 to 0.69 over all days), so "within T" over all days is a weak statement and
+the one outside the regime is the one with content.
