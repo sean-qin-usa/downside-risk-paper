@@ -7800,3 +7800,164 @@ reverses the lead again cannot be known from this sample; 2025 (r171) and a samp
 places to look. (4) Three quarters of what the trees stop gaining on ordinary days when the scale carries the
 date lies in the three weeks after a report. That places the first step of the ladder; it does not show that
 the step is the removal of an after-effect and nothing else.
+
+## 91. One daily clock for every stock: what estimating it stock by stock costs, and whether that is what the trees repair (`tools/r174_a_pooled_conventional_model.py`)
+
+**Why.** The published explanation of why a pooled learner beats a volatility model fitted stock by stock is the
+pooling itself: the learner is estimated once on millions of stock-days, and the conventional model 1,830 times
+on some 2,600 days each. In Sections 89 and 90 the two sides of the like-for-like pair stand on the same scale,
+but that scale is the conventional one and its daily clock has six numbers per stock, so a lead of the trees
+over the rule could be a repair of the noise in those 10,980 numbers and not of the model's form. This section
+gives the conventional side the pooling. The model with a leverage term is estimated three more ways: with one
+daily clock for all stocks, which is six numbers in place of 10,980 (a); with each stock's six numbers shrunk
+towards that pooled clock, the strength of the shrinkage k being chosen on the held-out likelihood of 2012 to
+2015 from fits that end in 2011 (b); and the limit of (b), the pooled daily clock run on the per-stock fit's
+announcement variance. The clock of Section 89, fitted stock by stock, is (c). On each clock the four forms of
+Section 89 are fitted again: the clock's own Student-t, one pooled quantile, the rule with one pooled quantile,
+and the trees. Everything is estimated on days before 2016 and scored on 2016 to 2024. Eight predictions (S1 to
+S8) and the thresholds of the reading were committed and pushed before the run; the run passed its 194 checks
+against the stored forecasts of Sections 65 and 89. After the run the result file was computed again from the
+stored rows by separate code: all 9,142 numbers of the two levels agree to the printed digit (with the pooled
+quantiles and the rule also rebuilt from the stored rows, three statistics differ by one unit in the last
+digit), and so do 101 of the estimates; the announcement clocks' numbers, the validation curve and the tree fits
+were taken as stored.
+
+**The estimates.** The rule for k chose 4,800, inside its grid, which leaves each stock between a quarter and a
+third of the weight on its own estimate. On the held-out years 2012 to 2015 the log-likelihood per 1,000
+stock-days was above the per-stock model's by 2.61 at that k and by 2.42 with full pooling. The pooled daily
+clock has alpha 0.037, a leverage term of 0.071, beta 0.928 and 5.3 degrees of freedom (the per-stock medians
+are 0.030, 0.076, 0.922 and 5.9). Its persistence, alpha plus half the leverage term plus beta, is 0.9999, and
+that is not an estimate: 0.9999 is the bound the estimation routine puts on persistence (the per-stock fits have
+the same bound), and the pooled fit stops on it, on the days before 2016 and on the days before 2012 alike. One
+set of dynamics for 1,830 stocks whose levels drift wants an integrated clock. Two things follow for everything
+below. The pooled clock is a constrained optimum, close to an exponentially weighted average of each stock's own
+squared returns, so that its level is hardly tied to the stock's long-run variance at all. And a comparison of
+the per-stock clocks (median persistence 0.995, and 0.999 or more for 506 of the 1,830 stocks) with the pooled
+one changes the dynamics as well as the number of estimated numbers; the shrunk clock lies between. In the sample it is
+fitted on, the pooled clock is below the per-stock clocks by 32,855 log-likelihood points for 10,974 fewer
+numbers, which is arithmetic and decides nothing.
+
+**What estimating the clock stock by stock costs.** Gain over GARCH-t in percent of its loss, 2.5% / 1%, and
+below it each clock against the per-stock clock in the same form, in points of GARCH-t's loss with the statistic
+on daily sums. The limit of (b) shares the pooled clock's six numbers and differs from (a) only in the
+announcement variance inside the filter; it is within 0.03 points of (a) in every cell, it is the same
+experiment and not a second one, and it is not shown.
+
+| | Own Student-t | One pooled quantile | The rule and one pooled quantile | The trees |
+|---|---|---|---|---|
+| (c) per stock | 9.26 / 14.51 | 9.16 / 14.80 | 10.05 / 15.85 | 10.08 / 15.71 |
+| (b) shrunk | 9.13 / 14.73 | 9.24 / 14.93 | 10.33 / 16.15 | 10.30 / 16.01 |
+| (a) pooled | 8.92 / 14.61 | 9.02 / 14.71 | 10.32 / 16.13 | 10.43 / 16.09 |
+| (b) less (c), 2.5%, all days | -0.13 (-1.0) | 0.08 (0.9) | 0.28 (5.3) | 0.22 (2.3) |
+| (b) less (c), 2.5%, outside the crash | -0.15 (-3.1) | 0.09 (2.2) | 0.26 (8.0) | 0.34 (7.2) |
+| (a) less (c), 2.5%, all days | -0.34 (-2.4) | -0.14 (-1.1) | 0.27 (3.3) | 0.35 (3.8) |
+| (a) less (c), 2.5%, outside the crash | -0.28 (-3.6) | -0.07 (-1.0) | 0.25 (4.4) | 0.39 (4.9) |
+| (b) less (c), 1%, all days | 0.21 (0.9) | 0.13 (0.9) | 0.30 (3.4) | 0.30 (4.4) |
+| (a) less (c), 1%, all days | 0.09 (0.4) | -0.08 (-0.4) | 0.28 (2.0) | 0.38 (2.6) |
+
+The answer depends on what stands on the clock, and I had not predicted that. With its own Student-t the pooled
+clock is the worse forecast at 2.5% (0.34 points behind the per-stock clock, statistic -2.4) and the shrunk
+clock is not distinguishable from the per-stock one over nine years. With the rule on top both are ahead of the
+per-stock clock, by 0.27 to 0.28 points over all days and 0.25 to 0.26 outside February to April 2020, in every
+year of the nine for the shrunk clock (0.015 to 0.043 points a year) and in eight for the pooled one, and at 1%
+as well (0.28 to 0.30). All of it is on ordinary days. The terms fixed before the run (0.15 points over all
+days and outside the crash, a statistic of 2 in both, in the rule's form at 2.5%) are met, and by them the
+per-stock clock costs the conventional forecast a quarter of a point. What the terms called "the cost of
+estimating the clock stock by stock" is, after the fact, too narrow a name for it: between the per-stock clock
+and the other two the noise in 10,980 numbers falls and the persistence rises towards one, and this design does
+not separate the two. Neither clock is behind the per-stock one at 1% in the rule's form, so the rule written
+before the run says that the conventional side of the paper moves to a clock that is pooled or shrunk. It does
+not say which, and the scored years cannot be asked: in the rule's form the shrunk clock is ahead of the pooled
+one by 0.01 points (statistic 0.4). The one choice that was made before 2016 is the validation's, which put the
+shrunk clock at k = 4,800 ahead of full pooling on the held-out likelihood (2.61 against 2.42), and the shrunk
+clock is also the only one of the three that is behind the per-stock clock in no form at 1%. The conventional
+forecast of Section 89 gained 10.05% and 15.85% over GARCH-t; on the shrunk clock the same seven-number rule
+gains 10.33% and 16.15%.
+
+Where the gain comes from is the rule and not the clock: on the pooled clock the rule is worth 1.30 points over
+one pooled quantile where on the per-stock clock it is worth 0.89, and that difference is more than the pooled
+clock gives up underneath it (9.02 against 9.16). The design does not say why a log-linear rule on five
+summaries of past returns does more on a clock that knows less about each stock. What it does show is that
+"pooling repairs the conventional model" is not a sentence the results allow without its condition: with the
+model's own tail, six numbers for all stocks are a worse forecast at 2.5% than six numbers per stock.
+
+The held-out years had pointed the same way only in part. On 2012 to 2015, with the clock's own Student-t, the
+quantile loss fell steadily as k rose, to 0.67% and 1.26% below the per-stock model's with full pooling; on 2016
+to 2024 the same form of the pooled clock is 0.34 points behind at 2.5% and 0.09 ahead at 1%. A clock's standing
+in its own Student-t form did not carry from the validation years to the test years.
+
+**The pair on each clock.** Trees less the rule with one pooled quantile, points of GARCH-t's loss (statistic
+on daily sums), and the same pair less the pair on the per-stock clock.
+
+| | All days | Outside the crash | The crash | Outside the crash, less the pair on (c) |
+|---|---|---|---|---|
+| (c) per stock, 2.5% | 0.02 (0.1) | 0.41 (5.7) | -0.39 (-1.2) | |
+| (b) shrunk | -0.04 (-0.1) | 0.49 (7.3) | -0.53 (-1.2) | 0.08 (3.6) |
+| the limit of (b) | 0.08 (0.2) | 0.56 (9.1) | -0.47 (-1.2) | 0.14 (4.1) |
+| (a) pooled | 0.10 (0.3) | 0.55 (9.1) | -0.45 (-1.2) | 0.14 (4.2) |
+| (c) per stock, 1% | -0.13 (-0.3) | 0.40 (5.2) | -0.53 (-1.1) | |
+| (b) shrunk | -0.14 (-0.3) | 0.47 (6.9) | -0.61 (-1.1) | 0.08 (3.3) |
+| the limit of (b) | -0.06 (-0.1) | 0.54 (8.3) | -0.60 (-1.2) | 0.14 (3.8) |
+| (a) pooled | -0.03 (-0.1) | 0.53 (8.3) | -0.57 (-1.2) | 0.14 (3.6) |
+
+Giving the conventional side the pooling does not take the trees' lead away. Outside the crash the trees are
+ahead of the rule by 0.49 to 0.56 points on the three pooled or shrunk clocks where they are ahead by 0.41 on
+the per-stock clock, and the figure the reading was fixed on, the pair on the limit less the pair on (c), is
+0.14 points with a statistic of 4.1: a rise by the pre-set terms, where a fall of 0.10 with a statistic of -2
+would have said that part of the trees' lead was a repair of noisy per-stock clocks. The rise is there in eight
+years of nine and is given no reading, as the header said it would not be. So the trees' lead over the rule in
+ordinary times is not a repair of the noise in six numbers per stock. The limit of that sentence is the one
+the design has: pooling was never taken from the trees, so nothing here says that their lead owes nothing to
+their being pooled. The other half of Section 90 is on every clock as well: in the crash the trees are behind
+the rule by 0.45 to 0.53 points at 2.5% and 0.57 to 0.61 at 1%, and over the nine years the pair is between
+-0.04 and 0.10 points at 2.5% with no statistic above 0.3.
+
+**A stock-level input.** Both forms were also given the stock's mean log variance before 2016 as a sixth input,
+which is the simplest thing a pooled form could use to tell stocks apart. It lowers the rule's loss nowhere: the
+rule with it is behind the rule without it by 0.07 points on the pooled clock and 0.10 on the per-stock clock
+(statistics -0.9 and -0.8; outside the crash -0.07 and -0.08, statistics -2.5 and -1.6). The trees gain 0.02
+points from it on the pooled clock (0.9) and 0.11 on the per-stock clock (2.0). I had predicted the opposite
+order, nothing on the per-stock clock and something on the pooled one. One thing it does do is remove the
+rule's fault on reaction days: with it the rule is breached on 2.52% of reaction days on the per-stock clock and
+2.98% on the pooled one, against 3.21% and 3.35% without it.
+
+**The reaction-day fault is on every clock.** At 2.5% the own Student-t of the three pooled or shrunk clocks is
+breached on 2.51% to 2.52% of reaction days (2.57% on the per-stock clock), the rule on 3.27% to 3.35% (3.21%)
+and the trees on 3.35% to 3.40% (3.36%). Both forms narrow the quantile on scheduled days on whatever clock
+they stand, for the reason Section 89 gave.
+
+**The predictions.** They were graded clause by clause, by me and independently, and the two gradings agree:
+of 41 clauses 30 hold and 11 fail, and four of the eight predictions hold in every clause. S1 holds (k is inside
+the grid, at the upper end of the range I gave; the held-out likelihood gains are 2.61 and 2.42 per 1,000
+stock-days where I had said 0.3 to 3 and within 3). S2 fails on one clause of five: the persistence of the
+pooled clock is 0.9999, on the routine's bound, where I had said 0.985 to 0.997. The header had said that S1 and
+S2 could have been informed by a test on 40 stocks, so what holds in them is not a clean prediction. S3 fails,
+and it was the prediction that mattered: I had said that the shrunk clock would be within 0.15 points of the
+per-stock clock in the own form and in the rule's form, with a statistic under 2 in at least three of four
+cells, and that the per-stock clock is not a fault that pooling repairs. In the rule's form the figures are 0.28
+and 0.26 with statistics of 5.3 and 8.0, the statistic is under 2 in one cell of four, and at 1% the signs in
+the own form are not those at 2.5%. Its ranges for the own form hold (-0.13, -0.34 and -0.34 for the shrunk
+clock, the pooled clock and the limit). S4 holds in all nine clauses: the trees ahead of the rule outside the
+crash by 0.55 and 0.56 on the pooled clock and the limit (predicted 0.30 to 0.65), behind in the crash on every
+clock, and no fall of the lead on the limit or on (a) (0.14 on each, predicted -0.10 to 0.15 and -0.10 to 0.25).
+S5 fails in three clauses of six and had the matter the wrong way round: the stock-level input moves both forms
+on the per-stock clock by more than the 0.08 points I allowed and hurts the rule on the pooled clock, where I
+had said it would help. S6 holds (the reaction-day breach rates above). S7 fails by 0.001: the rule's
+coefficients on the pooled clocks have the per-stock clock's signs and are within a factor of two of them, but
+the rule's gain over one pooled quantile on (a) is 1.301 points against a range that ended at 1.3. S8 holds (the
+rank correlation of a stock's gain from the shrunk clock with the length of its sample is -0.01).
+
+**What the paper takes from this.** Three sentences, each with its limit. First, the trees' lead over the rule
+in ordinary times is not a repair of noisy per-stock clocks: give the conventional side a pooled or shrunk
+clock and the lead is 0.49 to 0.56 points where it was 0.41, the deficit in the crash is 0.45 to 0.53 where it
+was 0.39, and the nine-year pair is still within 0.1 points of zero. The trees themselves were pooled
+throughout, so this does not say that their lead owes nothing to pooling. Second, the conventional forecast is
+better on a shrunk clock than on the per-stock one when the rule stands on it, by 0.28 points at 2.5% and 0.30
+at 1%, and the paper's conventional side moves there by the rule written before the run; its best conventional
+forecast is then 10.33% and 16.15% above GARCH-t. Third, what the paper may not say: that pooling repairs the
+conventional model, or that a pooled clock is the better clock. With the model's own tail the pooled clock is
+behind at 2.5%, the 1% level and the held-out years do not agree with that in sign, a third of that deficit
+sits in 153 stocks, the pooled fit is on the bound of its routine, and the lead in the rule's form has been seen
+on one scored period. The like-for-like runs that follow (the kinked rule, the other learners, the simulated
+worlds, the earlier samples) were committed on the per-stock clock before this result and are reported on it;
+the pair on the shrunk clock is in the table above.
