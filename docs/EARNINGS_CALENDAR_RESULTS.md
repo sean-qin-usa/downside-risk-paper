@@ -8359,7 +8359,7 @@ last five days once that is above its median, where the rule goes on widening at
 when the 21-day standard deviation of standardised returns is above its 90th percentile, which is what one large
 standardised return inside the window produces. And it narrows at the highest hundredth of the scale. Block G
 finds the same states from the trees' side, as predicted (U6, all five clauses): on the hundredth of scored rows
-outside the crash where the trees narrow the quantile most, the median of the log scale (0.81 above its pooled
+where the trees narrow the quantile most, taken outside the crash, the median of the log scale (0.81 above its pooled
 mean) is above the 90th percentile of all rows (0.55), the median 21-day standard deviation of z is 2.10 against
 a 90th percentile of 1.23, the median five-day mean |z| is 0.35 against a median of 0.68, the share of down days
 is the same (0.48), and ordinary days after a firm-specific shock are 37.5% of those rows against 7.8% of all
@@ -8473,8 +8473,9 @@ pairwise results were known, so a set describes joint uncertainty over a chosen 
 test; and the set over all days is never given without the set outside February to April 2020 beside it, a
 window that was itself chosen after the results were seen.
 
-**The fifteen forecasts on the scale with a leverage term.** Gains are in percent of GARCH-t's loss on the
-cell's rows; "in" counts the variants, of eight, in which the forecast is in the 90% set; the range of its eight
+**The fifteen forecasts on the scale with a leverage term.** Gains are in points of GARCH-t's loss over all
+scored days, in both columns, so that the column outside the crash and the gain in the crash add up to the column
+for all days; "in" counts the variants, of eight, in which the forecast is in the 90% set; the range of its eight
 p-values is beside it.
 
 | Forecast, 2.5% | Gain, all days | In | p-values | Gain, outside the crash | In | p-values |
