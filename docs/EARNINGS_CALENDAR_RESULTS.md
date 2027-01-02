@@ -8446,6 +8446,13 @@ were fixed before any scored figure of it was seen, it was written after Section
 trees narrow the quantile in the scored years, and the one interaction was chosen from those tables; the test of
 it on a year nobody had seen is the 2025 of Section 92, on which it has not been scored.
 
+*Added after Section 97.* For the kinked rule fitted by least squares the closing of the lead is an average over
+two kinds of stock. Outside February to April 2020 the trees lead it by 0.184 points (statistic 2.49) on the
+1,382 stocks that still have rows in 2025 and are behind it by 0.543 (-5.31) on the 448 that left earlier, most
+of them acquired. The kinked rule fitted by the quantile loss does not have this split: the trees' lead over it
+is 0.019 (0.60) and -0.115 (-1.46). What this section says of the least-squares form holds for the 1,830 stocks
+taken together and not for the stocks that stayed.
+
 ## 95. The ladder compared all at once: confidence sets over twenty-three and over fifteen forecasts (`tools/r178_a_confidence_set_over_the_ladder.py`)
 
 **Why.** Every statement of Sections 89 to 94 compares two forecasts. A reader who is shown twenty-three of them
@@ -8570,10 +8577,10 @@ predictions (X1 to X9), the bounds and the reading of each question were committ
 before the run. The run found the fixed pair of Section 89 again, and an experiment showed that changing the
 returns of a scored year leaves 54 pooled fits and 18 fits of the trees bit for bit what they were. The result
 file was afterwards computed again by separate code from the stored forecasts: 21,355 of its 21,553 numbers were
-compared (the rest are the counts of iterations and the check of the fixed arm) and all agree to every printed
-digit. The coefficients of the rule and every pooled quantile were rebuilt for each scored year from the rows
-dated before it; windows that reached into the scored year or stopped a year early, tried on purpose, gave other
-numbers. The fits of the trees were taken as stored.
+compared (the rest are counts of iterations, the check of the fixed arm and three settings) and all agree to
+every printed digit. The coefficients of the rule and every pooled quantile were rebuilt for each scored year
+from the rows dated before it; windows that reached into the scored year or stopped a year early, tried on
+purpose, gave other numbers. The fits of the trees were taken as stored.
 
 **The pair in each arm.** Scale of the model with a leverage term, 2.5%; points of GARCH-t's loss with the
 statistic on daily sums; positive means that the trees have the lower loss. The broad falls are 25 days of 2021
@@ -8630,3 +8637,88 @@ year old. What it does not show is what a fit that has seen one crash does in th
 no day like those of March 2020; what refitting each month or each day would do; what happens when the scales
 are estimated again as well; or whether the expanding window is better than the rolling one, which were not
 tested against each other. The kinked rule of Section 94 was not among the forms refitted.
+
+## 97. The kinked rule in 2025, and on which stocks it had led (`tools/r179_the_kinked_rule_in_2025.py`)
+
+**Why.** Section 94's kinked rule was written after Sections 89 and 90 had shown where the trees narrow the
+quantile, so 2016 to 2024 could not test it. Its forms were committed before any score of the trees and the rule
+on 2025 existed, and 2025 had no part in their design. Everything is estimated on the stock-days before 2016 and
+scored in the units and cells of Section 92: a lead is in percent of GARCH-t's loss on the rows compared, and
+"the regime" is the four market-wide shock dates of 2025 and the ordinary days within ten trading days after
+one. Eleven groups of predictions, the thresholds and the wording of each outcome were pushed eleven minutes
+before the run. The run found the figures of Sections 92 and 94 again within their tolerances. The result file
+was afterwards computed again by separate code from the stored forecasts: 149,629 of its 149,827 numbers were
+compared (the rest are its own checks and counts) and all agree to every printed digit, the market-wide dates of
+2025 were found again from the returns, and the rule and the kinked rule were rebuilt from the rows before 2016.
+Letting the rows of 2016 into the fits, exchanging two forecasts and moving a date, tried on purpose, each
+changed the numbers.
+
+**2025.** Scale of the model with a leverage term, 2.5%, with the statistic on daily sums. The last column is
+2016 to 2024 outside the regime on the 1,382 stocks with rows in 2025, which was fixed as the reference.
+
+| | 2025, outside the regime | 2025, all days | 2025, the regime (points) | 2016-2024, outside the regime |
+|---|---|---|---|---|
+| The kinked rule ahead of the rule | 0.567 (4.30) | 0.541 (4.32) | 0.071 | 0.202 (4.40) |
+| The kinked rule by the quantile loss ahead of the rule | 0.567 (3.23) | 0.214 (0.60) | -0.256 | 0.492 (9.17) |
+| The trees ahead of the rule | 0.557 (3.40) | 0.188 (0.51) | -0.273 | 0.539 (9.53) |
+| The trees ahead of the kinked rule | -0.010 (-0.08) | -0.353 (-1.05) | -0.345 | 0.338 (5.11) |
+
+In 2025 the kinked rule is ahead of the rule in ordinary times by as much as the trees are, and the trees have
+no lead over it. It is not behind the rule in the regime, where I had put the chance that it would be at three
+in four. The same kinks fitted by the quantile loss have the same lead in ordinary times and are behind the rule
+in the regime by as much as the trees. In the four dates of 2025, then, the loss went with the way of fitting
+and not with the kinks; in 2020 it had gone with both, and neither is more than one episode.
+
+**How it reads by the rule fixed in advance.** At 2.5% the lead is positive with a statistic above 2, but it is
+0.365 above its reference, where "found again" asked for a distance of at most 0.30 in either direction. So the
+outcome is the third one: one year does not settle it. At 1% the lead is 0.342 (2.01), within its bound of the
+reference, and is found again, by a hundredth of the statistic. The bound was meant to catch a lead that had
+faded and has caught one that had grown; it is left as it was written. The trees' lead over the kinked rule is
+closed in 2025 at 2.5% and, by a hair, at 1% (0.109 against a bound of 0.113). The slope of the combined loss at
+the kinked rule's end has a statistic of -0.43, and nothing is written about containment from it.
+
+**The reference, and what it says about Section 94.** The reference was the surprise. I had expected the kinked
+rule to lead the rule there by 0.36 to 0.60 and the trees to be level with it. It leads by 0.202, and the trees
+lead it by 0.338 with a statistic of 5.11. The days are not the reason. On all 1,830 stocks the same cell is
+0.379; on the 1,382 that still have rows in 2025 it is 0.202; and outside February to April 2020 the kinked
+rule's 0.363 points of Section 94 are 0.217 on those 1,382. Section 94's finding that the least-squares kinked
+rule closes the trees' lead is therefore an average over two kinds of stock on which the answer differs. The
+split below was made after the results were seen, from the forecasts stored by Section 94's run; it uses what
+nobody could have known at the time, and it is description.
+
+| Outside February to April 2020, 2016-2024 | All 1,830 | The 1,382 with rows in 2025 | The 448 that left before |
+|---|---|---|---|
+| 2.5%: the trees ahead of the rule | 0.411 (5.68) | 0.401 (5.77) | 0.459 (3.81) |
+| the trees ahead of the kinked rule, least squares | 0.048 (0.66) | 0.184 (2.49) | -0.543 (-5.31) |
+| the trees ahead of the kinked rule, quantile loss | -0.006 (-0.18) | 0.019 (0.60) | -0.115 (-1.46) |
+| 1%: the trees ahead of the rule | 0.397 (5.21) | 0.442 (6.18) | 0.206 (1.40) |
+| the trees ahead of the kinked rule, least squares | 0.144 (1.82) | 0.309 (3.93) | -0.552 (-4.14) |
+| the trees ahead of the kinked rule, quantile loss | 0.014 (0.35) | 0.017 (0.45) | 0.000 (0.00) |
+
+Each column is in points of GARCH-t's loss on its own stocks, with the statistic on daily sums. The
+least-squares form is behind the trees on the stocks that stayed and ahead of them on the stocks that left, by
+amounts that nearly cancel at 2.5%. Fitted by the quantile loss, which is the trees' own criterion, the same
+kinks have the trees' loss on both kinds of stock and at both levels. So the version of Section 94's finding
+that does not rest on a cancellation is the one in which both sides have the same inputs and the same criterion:
+an additive form of thirty numbers then has the trees' loss in ordinary times. That holds on the scale with a
+leverage term and nearly so on the model's scale (0.051 and 0.052 on the stocks that stayed, statistics 1.61 and
+1.38); on GARCH-t's scale the trees keep a lead over it there (0.123 and 0.169, statistics 3.72 and 4.57).
+
+The split also means that the reference, chosen so that its stocks would be the same, was not like for like in
+one respect: 2025 holds stocks that will leave, and the reference has had them removed. Most of the 448 were
+acquired. Whether the days after a takeover is announced, when one large return is followed by a price that
+hardly moves, are what the kinks and the trees have found is a question for a run of its own.
+
+**The predictions.** Of forty-five clauses thirty-seven hold and eight fail. Both clauses on the reference fail,
+as above, and with them the distance of 2025 from it (V1, V2). Over all days the kinked rule's lead has a
+statistic of 4.32 where I gave less than 2, and the trees are behind it by 0.353 where I gave at most 0.35 (V3).
+In the regime the sign for the kinked rule is the other one, and the trees are further behind it than I gave
+(V4: 0.071 and -0.345). The slope at the kinked rule's end is flatter than I gave (V5). The interaction, the two
+fits by the quantile loss, the breach rates, the bins and the 1% level (V6 to V11) hold in every clause.
+
+**What this section does and does not show.** A form of thirty numbers estimated before 2016 had, in a year that
+no part of its design had seen, the trees' lead in ordinary times and not their loss in the market-wide episode.
+That is one year and four dates. It does not show that the kinked rule avoids that loss, since in 2020 it had
+most of it; nor that it holds what the trees hold, since in 2016 to 2024 the trees lead it on the stocks that
+stayed. The form that has the trees' loss throughout is the one fitted by their own criterion, and in 2025 it
+had their loss in the regime as well.
