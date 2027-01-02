@@ -8239,3 +8239,319 @@ April 2020 and the market-wide dates of 2025 with the days after them, and is de
 alone; in 2008 it is on other stocks, in another decade and with trees fitted on a twelfth of the rows. That is
 three signs and not a law, and the sample with the 2008 crisis is small: 199 large stocks, a fit on 370 thousand
 rows, and a window whose standard error is two thirds of the deficit found in it.
+
+## 94. A conventional form with kinks: what closes the trees' lead in ordinary times, and what comes with it (`tools/r172_the_rule_and_the_trees_like_for_like.py`)
+
+**Why.** Sections 89 and 90 left the like-for-like pair in this state. On the scale of the model with a leverage
+term, the trees and the rule with one pooled quantile are given the same five inputs and nothing per stock, and
+over the nine scored years they have the same loss (the trees ahead by 0.023 points, standard error 0.341).
+Outside February to April 2020 the trees are ahead by 0.411 points (statistic on daily sums 5.68), in those
+three months they are behind by 0.388, and the rule does not contain the trees. Six things were left open. Four
+are about how the pair was built: the first input of both forms is the log of a scale that includes the
+announcement variance on the scheduled days (block B); the rule is a regression of log|z| with |z| floored at
+0.02 (C); the trees hold out a tenth of the estimation rows to decide when to stop (D); and the rule is fitted
+to the mean of log|z| and not to the quantile (E). Two are about what the trees hold that the rule lacks: which
+inputs define the states in which the trees narrow the quantile (G), and whether a conventional form with kinks
+closes the trees' lead in ordinary times (H). Thirteen predictions (U1 to U13), four thresholds (T1 to T4) and
+the wording of each outcome were committed and pushed before the run, with the conjecture behind them: that the
+trees' lead in ordinary times and their deficit in the crash are one thing, a deeper narrowing of the quantile
+in certain states, which pays in ordinary times and costs when a crisis builds, so that a conventional form
+acquires both halves to the extent that it is able to fit that narrowing. The run reproduced 914 figures of
+Sections 89 and 90 within their printed digits before anything else was read. The result file was afterwards
+computed again by separate code from the stored forecasts: 71,285 of its 71,392 numbers were compared (the other
+107 are settings, tolerances and counts of iterations and of evaluations), and all agree to every printed digit
+except one statistic in its last digit and twenty statistics of one entry that this section does not use, the
+trees fitted again against the stored trees of Section 89, where the difference in loss is 0.0 points and the
+statistic printed beside it is one of rounding between single and double precision. Three errors put into that
+recomputation on purpose (the trees and the rule exchanged, the crash moved by one day, the other convention for
+the lagged products) each changed more than two thousand numbers, and every coefficient, knot and pooled
+quantile of the rule and of the kinked rule was rebuilt from the 4,699,094 rows before 2016 alone. The fitted
+trees and the searches by the quantile loss were taken as stored and were not run again.
+
+**The forms.** Every form here is pooled: one set of numbers for 1,830 stocks, estimated on the stock-days
+before 2016, with nothing per stock on either side. "The rule" is Section 89's: one least-squares regression of
+log|z| on seven terms of the five inputs, then one pooled quantile of z over the exponential of the fit. "The
+kinked rule" is the same regression with each of the five inputs entered as a linear spline, the knots at the
+input's 1st, 10th, 50th, 90th and 99th percentile over the estimation rows (and at zero for yesterday's z); on
+the scale with a leverage term that is 29 coefficients and one pooled quantile, and the rule is a special case
+of it. "With the interaction" adds one number, the product of the log scale and the log of the five-day mean
+|z|. Each of the two kinked forms is also fitted by the quantile loss itself (the quantile of z is minus the
+exponential of the same splines, chosen to minimise the quantile loss before 2016), and so is the rule's own
+log-linear form; a linear quantile regression of z on the rule's seven terms stands beside it. No knot is chosen
+from the scored years.
+
+**A form with kinks closes the lead, and the deficit comes with it.** On the scale with a leverage term at 2.5%,
+in points of GARCH-t's loss over all scored days, with the statistic on daily sums in brackets ("outside" is
+every scored day other than February to April 2020):
+
+| Form | Ahead of the rule: outside | in the crash | all days | Trees ahead of it: outside | in the crash | all days |
+|---|---|---|---|---|---|---|
+| log-linear, quantile loss | 0.171 (3.39) | -0.346 (-1.16) | -0.176 (-0.58) | 0.241 (6.21) | -0.042 (-1.03) | 0.199 (3.48) |
+| linear quantile regression | 0.191 (3.80) | -0.343 (-1.14) | -0.152 (-0.49) | 0.220 (5.77) | -0.045 (-1.17) | 0.175 (3.16) |
+| kinked, least squares | 0.363 (9.35) | -0.327 (-1.17) | 0.036 (0.13) | 0.048 (0.66) | -0.061 (-0.88) | -0.013 (-0.13) |
+| kinked with the interaction, least squares | 0.362 (9.24) | -0.291 (-1.17) | 0.072 (0.28) | 0.049 (0.67) | -0.098 (-1.07) | -0.048 (-0.41) |
+| kinked, quantile loss | 0.418 (7.03) | -0.275 (-1.09) | 0.143 (0.55) | -0.006 (-0.18) | -0.113 (-1.25) | -0.120 (-1.23) |
+| kinked with the interaction, quantile loss | 0.418 (6.99) | -0.267 (-1.08) | 0.151 (0.59) | -0.007 (-0.18) | -0.121 (-1.26) | -0.128 (-1.24) |
+| the trees | 0.411 (5.68) | -0.388 (-1.17) | 0.023 (0.07) | | | |
+
+The threshold fixed before the run (T1) calls the lead closed when the trees are ahead of a form outside the
+crash by at most 0.10 points, a quarter of their lead over the rule, with a statistic of at most 2. The kinked
+rule fitted by least squares meets it: the trees are ahead of it by 0.048 points (standard error 0.073,
+statistic 0.66), against 0.411 for the rule, so that it closes 88% of the lead; fitted by the quantile loss it
+closes all of it (-0.006, statistic -0.18). The one interaction adds nothing outside the crash (-0.001 points)
+and 0.037 inside it. And the deficit comes with the lead: in the crash the kinked rule is behind the rule by
+0.327 points, which is 84% of the trees' deficit of 0.388, and over the nine years it ties with the rule (0.036
+points, standard error 0.283) as the trees do. Its breach rate in the crash is 7.50%, between the rule's 6.86%
+and the trees' 7.69%, and 2.49% on all other days (2.47% and 2.48%).
+
+The same holds for every conventional form in the table and on the other two scales and at 1%. Each of the six
+forms is ahead of the rule outside the crash, with statistics from 3.4 to 13.8 over the three scales and two
+levels, and each is behind it in the crash, by 0.21 to 1.09 points. The crash is one episode and none of those
+deficits is distinguishable from zero on its own (statistics from -0.94 to -1.20, as the trees' own), so what
+the run shows is a sign that does not once fail in thirty-six comparisons that share the same 62 days, and not
+thirty-six confirmations. By the same threshold the kinked rule fitted by least squares closes the lead on the
+model's scale at 2.5% (the trees ahead by 0.023 points, statistic 0.31; 95% of the lead) and at 1% (0.061,
+statistic 0.76; 86%), and does not close it on GARCH-t's scale (0.146 points, statistic 1.91, 82% at 2.5%;
+0.268, statistic 3.20, 66% at 1%) or at 1% on the scale with a leverage term (0.144, statistic 1.82; 64%);
+fitted by the quantile loss it closes it at 1% on the scale with a leverage term (0.014, statistic 0.35) and on
+the model's scale at both levels (0.041 and 0.067 points, statistics 1.19 and 1.59); on GARCH-t's scale at 2.5%
+it narrows the lead to under the threshold with a small lead remaining (0.083 of 0.812 points, statistic 2.35),
+and at 1% it does not close it (0.131 of 0.790 points, statistic 3.41; 83%).
+
+**Equal loss is again not the same forecast.** Section 90's slopes, for the trees and the kinked rule fitted by
+least squares, outside the crash: at the kinked rule's end the slope of the combined loss is -0.567 points per
+unit of weight (statistic -7.37), so that weight on the trees lowers the kinked rule's loss and the kinked rule
+does not contain the trees; at the trees' end it is 0.362 (statistic 4.22), so that the trees do not contain the
+kinked rule either. For the rule the second slope had been 0.128 (statistic 1.27) and decided nothing. With the
+kinked rule fitted by the quantile loss the two slopes are -0.276 (-4.55) and 0.181 (4.44). So in ordinary times
+the trees and the kinked rule have the same loss and each holds something the other lacks; the run does not name
+what.
+
+**The target, the estimation rows and the form.** The thresholds (T3) read each of the three outside the crash,
+on all stocks, and call it material at 0.05 points with a statistic of 2 in size. The estimation rows are not:
+the trees fitted on every estimation row with no early stopping are 0.003 points behind the same trees with it
+(statistic -0.56). Every fit with early stopping on this scale at 2.5% ran all of its 250 iterations, so the
+comparison is of the held-out tenth alone and not of where the fit stops. Two other draws of the hold-out move
+the trees by 0.005 and 0.014 points outside the crash and by 0.027 and 0.043 inside it. The target is material
+for the log-linear form and not for the kinked one at 2.5%: the rule's form fitted by the quantile loss is ahead
+of the rule by 0.171 points outside the crash (statistic 3.39), while the kinked rule fitted by the quantile
+loss is ahead of its least-squares fit by 0.054 (statistic 0.96); at 1% the second is 0.130 (statistic 2.04) and
+material. The form: with the inputs, the estimation rows and the loss the same on both sides, the trees without
+early stopping are ahead of the kinked rule with the interaction fitted by the quantile loss by -0.010 points
+outside the crash (statistic -0.31) at 2.5% and 0.006 (0.15) at 1%, so that no remainder of form is shown. The
+quantile loss alone does not hand the log-linear form the trees' lead: it brings 0.171 of the 0.411 points
+outside the crash and 0.346 of the 0.388 points of deficit inside it, and the trees stay 0.241 points ahead of
+it in ordinary times (statistic 6.21). The kinks alone, fitted to the mean of log|z| and to no quantile, bring
+0.363 and 0.327.
+
+**What the kinks are.** The slopes of the kinked rule's fit of log|z| on the scale with a leverage term, segment
+by segment from the lowest to the highest (a positive slope widens the quantile as the input rises), beside the
+rule's one slope:
+
+| Input | Below the 1st percentile | 1st to 10th | 10th to 50th | 50th to 90th | 90th to 99th | Above the 99th | The rule |
+|---|---|---|---|---|---|---|---|
+| log scale | 0.120 | -0.101 | -0.064 | -0.007 | -0.003 | -0.292 | -0.048 |
+| log of the five-day mean of abs(z) | 0.355 | 0.178 | 0.093 | -0.015 | 0.061 | -0.001 | 0.098 |
+| log of the 21-day standard deviation of z | 0.564 | 0.289 | -0.012 | -0.116 | -0.419 | -0.467 | -0.087 |
+
+Three kinks carry most of the difference from the rule. The quantile stops widening with the turbulence of the
+last five days once that is above its median, where the rule goes on widening at one rate. It narrows steeply
+when the 21-day standard deviation of standardised returns is above its 90th percentile, which is what one large
+standardised return inside the window produces. And it narrows at the highest hundredth of the scale. Block G
+finds the same states from the trees' side, as predicted (U6, all five clauses): on the hundredth of scored rows
+outside the crash where the trees narrow the quantile most, the median of the log scale (0.81 above its pooled
+mean) is above the 90th percentile of all rows (0.55), the median 21-day standard deviation of z is 2.10 against
+a 90th percentile of 1.23, the median five-day mean |z| is 0.35 against a median of 0.68, the share of down days
+is the same (0.48), and ordinary days after a firm-specific shock are 37.5% of those rows against 7.8% of all
+rows. That is a scale that one large return drove up some days ago and that has not come down, while the returns
+since have been small. On those rows the kinked rule narrows as far as the trees do: on the lowest thousandth of
+scored rows by the trees' own log multiplier the mean log multiplier is -0.88 for the trees, -0.82 for the
+kinked rule and -0.25 for the rule, and on the next nine thousandths -0.40, -0.42 and -0.14. I had predicted
+that the kinked rule would stop about halfway (U4), and that was wrong. On the Beta-t-EGARCH scale of block F,
+whose response to a large return is bounded, the rule's coefficient on the 21-day standard deviation is 0.051
+where on the other three scales it is between -0.086 and -0.098; I read that as the same thing seen from the
+other side, and the run has no test of it.
+
+**Where the lead and the deficit sit.** With the scored rows cut at the terciles of the log scale and of the
+five-day mean |z| (block G, the trees less the rule), one cell of the nine, the scale in its high third with the
+five-day mean |z| in its high third, holds 11.7% of scored rows and 36.1% of the rows of the crash. In that cell
+the trees' mean log multiplier is -0.028 and the rule's 0.026; outside the crash the trees are ahead there by
+0.181 points, the largest lead of the nine cells, and in the crash they are behind there by 0.344 points, which
+is 89% of their deficit. Rows whose five-day mean |z| is above its 90th percentile hold 89% of the deficit as
+well (0.347 points). So the same narrowing in the same state is what pays in ordinary times and what costs in
+the crash. I had predicted the largest lead in a different cell (the scale high and the last five days quiet,
+0.126 points), and that rows after a large fall the day before would hold half of the deficit (they hold 36%);
+both were wrong.
+
+**How the pair was built.** With the ordinary variance in the first input (B) the breach rate on reaction days
+falls from 3.21% to 2.66% for the rule and from 3.36% to 2.69% for the trees, both forms gain a little (0.032
+and 0.055 points over all days, statistics 2.40 and 1.60), and the pair outside the crash moves by 0.038 points
+(statistic 4.22) on all stocks and by 0.038 (3.92) on the 1,530 stocks outside the earlier check, which is under
+the 0.05 that T4 requires: it does not move the pair. (Blocks B to E had been tried on the scored years of 300
+stocks before the predictions were written, as the header says, which is why a movement is read on the other
+1,530. The kinked forms were run with Section 89's inputs only, and on reaction days they are breached on 3.05%
+of rows fitted by least squares and 3.50% fitted by the quantile loss.) The floor (C): the rule's gain over the
+pooled quantile falls as the floor rises (0.894, 0.785 and 0.602 points at floors of 0.02, 0.1 and 0.3), so that
+0.02 is the best of the three for the rule, and the pair outside the crash is 0.411, 0.448 and 0.523; on the
+1,530 stocks the movement at a floor of 0.1 is 0.037 points (not a movement by T4) and at 0.3 it is 0.113
+(statistic 3.44, a movement, against the rule). On the Beta-t-EGARCH scale with the model's announcement
+variance (F) the rule is 0.051 points behind the rule on the scale with a leverage term outside the crash
+(statistic -0.52) and 0.627 behind it in the crash (-0.98).
+
+**The predictions.** They were public 62 minutes before the run started. Read clause by clause there are
+forty-eight: thirty hold, sixteen fail, and two are not decided by their wording (one of U4 on where the slope
+turns, and the clause of U10 on other draws of the hold-out, which names no period: it holds outside the crash
+and fails over all days and in the crash for one of the two draws). U2, U6, U8, U12 and U13 hold in every
+clause: the interaction adds under 0.05 points, the states where the trees narrow the quantile are the ones
+described, the ordinary variance in the first input brings the breach rates on reaction days to between 2.3% and
+2.9% without moving the pair, the rule on the Beta-t-EGARCH scale is within the range given, and the trees
+fitted again reproduce Section 89's. The failures are nearly all of one kind, and it is the kind that matters. I
+predicted that the kinked rule would close between a fifth and seven tenths of the lead and would not close it
+by T1 (U1: the trees ahead of it by 0.12 to 0.33 points with a statistic above 3; found 0.048 and 0.66), that it
+would be behind the rule in the crash by 0.03 to 0.20 points (found 0.327), that fitted by the quantile loss it
+would leave the trees 0.03 to 0.25 points ahead and be further behind the rule in the crash than its
+least-squares fit (U3: found -0.006, and 0.275 against 0.327), that the trees without early stopping would stay
+0.00 to 0.22 points ahead of the kinked rule with the interaction fitted by the quantile loss (found -0.010),
+that on the rows where the trees narrow most the kinked rule's multiplier would lie about halfway between the
+rule's and the trees' (U4: found -0.82 and -0.42 against ranges of -0.30 to -0.60 and -0.16 to -0.30), and that
+on the other two scales and at 1% the trees would stay well ahead of it (U5: found 0.146 on GARCH-t's scale
+against 0.35 to 0.65, 0.023 on the model's against 0.20 to 0.42, and 0.144 at 1% against 0.15 to 0.35). In each
+the conventional form did more than I had predicted, in ordinary times and in the crash. The others: the two
+clauses of U7 given above; the pair at a floor of 0.3 (U9: 0.523 against 0.55 to 0.90); and the rule's form
+fitted by the quantile loss, ahead of the rule by 0.171 points outside the crash where I had given at most 0.15
+(U11). The header ended with a conditional: if U1 and U3 held with U11, the paper would say that the two halves
+of Section 90 come together in the conventional forms as well, and if the kinked rule closed the lead without
+taking on the deficit, the conjecture would be reported as failed. Neither branch obtains. U1 and U3 failed, so
+the first sentence is not written; and the kinked rule did take on the deficit, so the second is not written
+either. What is reported is what was found.
+
+**What this section does and does not show.** Given the same five inputs and no number per stock, the loss that
+the trees have over a seven-number log-linear rule in ordinary times is matched by an additive form of thirty
+numbers with kinks in single inputs, fitted by least squares to the mean of log|z|; no product of two inputs is
+needed, and once the target and the estimation rows are also the same no remainder of form is shown. The kinks
+have names, and the largest says that the scale overstates risk while one large standardised return is still
+inside the last 21 days. The same form is behind the rule in February to April 2020 by nearly as much as the
+trees are, and so is every other conventional refinement of the rule tried here, by kinks or by the target: of
+the eight forms, the one that narrows the quantile least in those states is the one with the lowest loss in the
+crash and the highest outside it. Four things are not shown. The crash is one episode, the deficits are about
+one standard error each, and the comparisons are not independent of one another, so that nothing about the crash
+is established beyond a sign. Matching a loss is not being the same forecast: the trees and the kinked rule each
+lower the other's loss in ordinary times, neither contains the other, and nothing here says that the trees have
+learned these kinks. The lead is not divided between the form and the target, because the two changes are not
+additive (the kinks bring 0.363 points and the target 0.171, and the two together 0.418). And by the threshold
+fixed in advance the least-squares form closes the lead in three of the six cells of scale and level (the scale
+with a leverage term and the model's at 2.5%, the model's at 1%); on GARCH-t's scale neither fit closes it at
+either level. And although the additive form leaves nothing to choose but the percentiles of its knots, which
+were fixed before any scored figure of it was seen, it was written after Sections 89 and 90 had shown where the
+trees narrow the quantile in the scored years, and the one interaction was chosen from those tables; the test of
+it on a year nobody had seen is the 2025 of Section 92, on which it has not been scored.
+
+## 95. The ladder compared all at once: confidence sets over twenty-three and over fifteen forecasts (`tools/r178_a_confidence_set_over_the_ladder.py`)
+
+**Why.** Every statement of Sections 89 to 94 compares two forecasts. A reader who is shown twenty-three of them
+is entitled to ask what is left standing when they are compared together, and a list of pairwise statistics does
+not say. This section applies the model confidence set to two lists. Set A is the ladder of Section 89:
+twenty-three forecasts on four scales (GARCH-t; a GJR model with a skewed t and no date; the model; the model
+with a leverage term), each with its own quantile, one pooled quantile, a tail by stock, the rule with either
+tail and, on three of the four, the trees. Set B is fifteen forecasts on the scale with a leverage term: the six
+of the ladder, the equal-weight average of the trees and the rule, and the own quantile, the pooled quantile,
+the rule and the trees on the shrunk and on the pooled daily clock of Section 91. Nothing is estimated here but
+the tails by stock; every forecast is rebuilt from stored rows and checked against the result files of Sections
+89 to 91 (142 binding checks, all passing). Six predictions (P1 to P6) and the words in which membership would
+be read were committed and pushed 29 minutes before the run. After it every candidate was rebuilt and all 112
+sets were computed again by separate code: the order of elimination and the 90% and 75% sets are the same in all
+112, and 2,174 of the 2,192 p-values agree to four decimals. The 18 that differ, by at most 0.008, are in the
+sets of the crash alone on daily sums with a mean block of 63 days, where about an eighth of the bootstrap draws
+hold no day of the crash and are ties; those sets are description and none of them changes.
+
+**How a set is read.** A set is computed in eight variants: on the daily means of the loss over a cell's rows
+and on the daily sums over all scored days, with a stationary bootstrap of mean block length 10 and 63 trading
+days (5,000 draws), and with the T-max and the range statistic. By the wording fixed in advance a forecast is
+"in" a cell's 90% set if it is in it in at least seven of the eight variants, "out" if it is out in at least
+seven, and "not settled" otherwise. Two cautions were also fixed in advance. The lists were chosen after the
+pairwise results were known, so a set describes joint uncertainty over a chosen list and no p-value here is a
+test; and the set over all days is never given without the set outside February to April 2020 beside it, a
+window that was itself chosen after the results were seen.
+
+**The fifteen forecasts on the scale with a leverage term.** Gains are in percent of GARCH-t's loss on the
+cell's rows; "in" counts the variants, of eight, in which the forecast is in the 90% set; the range of its eight
+p-values is beside it.
+
+| Forecast, 2.5% | Gain, all days | In | p-values | Gain, outside the crash | In | p-values |
+|---|---|---|---|---|---|---|
+| per-stock clock, own Student-t | 9.26 | 0 | 0.000–0.000 | 8.52 | 0 | 0.000–0.000 |
+| per-stock clock, tail by stock | 9.46 | 0 | 0.000–0.002 | 8.78 | 0 | 0.000–0.000 |
+| per-stock clock, one pooled quantile | 9.16 | 0 | 0.000–0.000 | 8.50 | 0 | 0.000–0.000 |
+| per-stock clock, the rule and one pooled quantile | 10.05 | 4 | 0.000–0.528 | 9.00 | 0 | 0.000–0.000 |
+| per-stock clock, the rule and a tail by stock | 10.16 | 4 | 0.000–0.589 | 9.09 | 0 | 0.000–0.000 |
+| per-stock clock, the trees | 10.08 | 4 | 0.001–0.542 | 9.41 | 0 | 0.000–0.001 |
+| per-stock clock, average of the trees and the rule | 10.22 | 8 | 0.493–0.791 | 9.32 | 0 | 0.000–0.000 |
+| shrunk clock, own Student-t | 9.13 | 0 | 0.000–0.001 | 8.37 | 0 | 0.000–0.000 |
+| shrunk clock, one pooled quantile | 9.24 | 0 | 0.000–0.001 | 8.59 | 0 | 0.000–0.000 |
+| shrunk clock, the rule and one pooled quantile | 10.33 | 8 | 0.798–0.945 | 9.26 | 0 | 0.000–0.000 |
+| shrunk clock, the trees | 10.29 | 8 | 0.171–0.903 | 9.75 | 4 | 0.039–0.135 |
+| pooled clock, own Student-t | 8.92 | 0 | 0.000–0.001 | 8.24 | 0 | 0.000–0.000 |
+| pooled clock, one pooled quantile | 9.02 | 0 | 0.000–0.002 | 8.43 | 0 | 0.000–0.000 |
+| pooled clock, the rule and one pooled quantile | 10.32 | 8 | 0.798–0.945 | 9.25 | 0 | 0.000–0.001 |
+| pooled clock, the trees | 10.43 | 8 | 1.000–1.000 | 9.80 | 8 | 1.000–1.000 |
+
+Over all days at 2.5% the set holds five forecasts: the rule and the trees on the shrunk and on the pooled
+clock, and the average of the trees and the rule on the per-stock clock. The seven forecasts that make no use of
+the five inputs are out in every variant, with no p-value above 0.002; so, in the words fixed in advance, the
+nine years tell every conventional forecast that makes no use of the five inputs from the best of the fifteen.
+The rule and the trees on the per-stock clock are not settled: each is in the set under the T-max statistic and
+out of it under the range statistic, in both series and at both block lengths. At 1% the same five are in (every
+p-value above 0.53), the same seven are out (no p-value above 0.010), and the same three are not settled.
+
+Outside February to April 2020 the set at 2.5% is one forecast, the trees on the pooled clock, in every variant.
+The trees on the shrunk clock are not settled (in with a mean block of 10 days, p-values 0.12 and 0.14, and out
+with one of 63, 0.04 and 0.05), and everything else is out with no p-value above 0.001, including every form of
+the rule on every clock and the average. At 1% the set is the trees on the pooled and on the shrunk clock, in
+every variant, and everything else is out. So outside those three months, and among these fifteen, the forecasts
+left standing are trees. The kinked rule of Section 94 is not among the fifteen: the list was fixed before that
+section's result was known, and Section 94 finds that on the per-stock clock a conventional form with kinks has
+the trees' loss in ordinary times. "The forecasts left standing are trees" is therefore a statement about the
+seven-number rule and not about conventional forms.
+
+**The twenty-three forecasts of the ladder.** No forecast on GARCH-t's scale or on the scale of the GJR model,
+which have no date, is in any variant of any set over all days, outside the crash or on reaction days, at either
+level; all eleven have p-values of 0.000 throughout. Over all days at 2.5% the set holds the trees on the
+model's scale and, on the scale with a leverage term, the trees and the rule with a tail by stock; the rule with
+one pooled quantile on that scale is not settled; the model's own quantile is out (no p-value above 0.034) and
+so is the own quantile on the scale with a leverage term (none above 0.052, in the set in no variant). At 1% the
+set is the trees on both scales and the rule on the scale with a leverage term with either tail; the model's own
+quantile is out (no p-value above 0.015), and seven forecasts on the two scales with the date are not settled,
+being in the set in the two variants with the T-max statistic and a mean block of 63 days (p-values of 0.16) and
+out of it in the other six. Outside the crash the set is two forecasts at both levels, the trees on the scale
+with a leverage term and the trees on the model's scale. On reaction days the set cannot tell the forecasts with
+the date from one another: at 2.5% it holds every forecast on the scale with a leverage term other than the rule
+with a tail by stock (in the set in six variants of eight, and so not settled) and, on the model's scale, the
+three forecasts without the five inputs and the trees, while the rule on the model's scale is not settled; at 1%
+it holds all six on the scale with a leverage term and the same four on the model's scale. Reaction days are
+1.5% of the rows, and what they separate is the date from no date.
+
+**The predictions.** Read clause by clause there are twenty; eighteen hold and two fail. The two failures are
+one fact, in P3 at 2.5%: I had predicted that outside the crash the trees on the shrunk clock would be in the
+set in all eight variants beside the trees on the pooled clock, so that the set would be two forecasts or three,
+and with a mean block of 63 days they are out and the set is one forecast. P1, P2, P4, P5 and P6 hold in every
+clause: the seven forms without the five inputs out over all days, the rule and the trees on the shrunk and
+pooled clocks in, every forecast on the two scales without the date at a p-value under 0.05 in every variant,
+the model's own quantile under 0.10, the trees on the scale with a leverage term in every set outside the crash
+with at most two companions, and over all days the sets of the fifteen no smaller with the longer block. P6's
+second clause (the sets on daily sums and on daily means differ by at most two members) is written for Set B,
+where they do not differ at all; read over Set A it would fail in one variant, where they differ by four. Two of
+the sentences fixed in advance turned out to have no branch for what was found. The sentence on the clocks
+provides for the rule and the trees on the per-stock clock being out or being in, and they are not settled, so
+neither of its branches is written here. The sentence on the trees outside the crash provides for "the pooled
+and shrunk clocks" or "all three", and at 2.5% the set is the pooled clock alone with the shrunk clock not
+settled; the table says so. One statement in the script's header is loose: the rows per day that it gives for
+the start and the end of the scored period, 1,829 and 1,403, are the means of 2016 and of 2024.
+
+**What this section adds.** Compared together, the forecasts sort as the pairwise statistics had them, and three
+statements of the earlier sections survive a joint comparison: no forecast without the date stands beside one
+with it, in any cell; on a scale with the date, no forecast that ignores the five inputs stands beside the best
+of those that use them over the nine years; and over all days the trees and the rule cannot be told apart, on
+the shrunk clock and on the pooled one. Two things the sets do not settle. On the per-stock clock, whether the
+rule and the trees belong to the set over all days depends on the statistic, and I draw nothing from it about
+the clocks beyond what Section 91 shows pair by pair. And a set says nothing about whether one forecast holds
+what another lacks, which is the slope test of Sections 90 and 94.
