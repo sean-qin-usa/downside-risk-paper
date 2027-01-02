@@ -8556,3 +8556,77 @@ the shrunk clock and on the pooled one. Two things the sets do not settle. On th
 rule and the trees belong to the set over all days depends on the statistic, and I draw nothing from it about
 the clocks beyond what Section 91 shows pair by pair. And a set says nothing about whether one forecast holds
 what another lacks, which is the slope test of Sections 90 and 94.
+
+## 96. Both sides refitted each year: whether the trees' lead belongs to a fit frozen in 2015 (`tools/r177_both_sides_refitted_each_year.py`)
+
+**Why.** Every pooled form compared since Section 89 was estimated once, on the stock-days before 2016, and
+applied unchanged for nine years. A forecaster would estimate again, and the two sides need not gain the same
+from it: the trees are the more flexible form, and their lead in ordinary times or their deficit in the crash
+might belong to the age of the fit. Here the trees, the rule and the pooled quantiles are fitted again for each
+scored year on the rows that end with the year before, once on a window that grows from 2005 (the expanding arm)
+and once on the last ten calendar years (the rolling arm), and each arm is set against the fixed one on the same
+rows. The scales under both sides are the stored ones, whose numbers stay those of 2015. Nine groups of
+predictions (X1 to X9), the bounds and the reading of each question were committed and pushed an hour and a half
+before the run. The run found the fixed pair of Section 89 again, and an experiment showed that changing the
+returns of a scored year leaves 54 pooled fits and 18 fits of the trees bit for bit what they were. The result
+file was afterwards computed again by separate code from the stored forecasts: 21,355 of its 21,553 numbers were
+compared (the rest are the counts of iterations and the check of the fixed arm) and all agree to every printed
+digit. The coefficients of the rule and every pooled quantile were rebuilt for each scored year from the rows
+dated before it; windows that reached into the scored year or stopped a year early, tried on purpose, gave other
+numbers. The fits of the trees were taken as stored.
+
+**The pair in each arm.** Scale of the model with a leverage term, 2.5%; points of GARCH-t's loss with the
+statistic on daily sums; positive means that the trees have the lower loss. The broad falls are 25 days of 2021
+to 2024 with a large median absolute return on which most stocks fell.
+
+| | Fixed in 2015 | Expanding | Rolling | Expanding less fixed | Rolling less fixed |
+|---|---|---|---|---|---|
+| All days | 0.023 (0.07) | -0.003 (-0.01) | -0.490 (-0.65) | -0.026 (-0.17) | -0.513 (-1.22) |
+| February to April 2020 | -0.388 (-1.17) | -0.558 (-1.17) | -0.909 (-1.22) | -0.170 (-1.15) | -0.521 (-1.24) |
+| Outside those months | 0.411 (5.68) | 0.556 (7.83) | 0.419 (4.93) | 0.144 (5.99) | 0.007 (0.17) |
+| 2021 to 2024 | 0.201 (4.77) | 0.314 (7.41) | 0.231 (4.44) | 0.113 (5.54) | 0.030 (0.82) |
+| Broad falls after 2020 | -0.055 (-2.06) | -0.063 (-2.40) | -0.113 (-2.74) | -0.009 (-0.75) | -0.058 (-2.09) |
+
+**Ordinary times.** The lead survives refitting in both arms, by the bound fixed in advance (0.20 points with a
+statistic of 2), and it is the one finding that is decided the same way in both. What refitting does to its size
+depends on the window. On the expanding window the lead is larger by 0.144 points, which passes the bound for
+"depends on the freeze" in the direction that favours the trees; the block interval is 0.094 to 0.196, and the
+sign and the rough size (0.105 to 0.200) are the same on all three scales and at both levels. On the rolling
+window the change is 0.007 points with an interval of -0.082 to 0.091, and the lead is said not to depend on the
+freeze. In neither arm is there a sign that the lead of the earlier sections was made by keeping a fit of 2015.
+Measured against one pooled quantile refitted in the same way, it is the trees that moved on the expanding
+window (0.106 points, statistic 4.85); the rule lost 0.038 (-2.25), which is under the bound but is not nothing,
+and in 2021 to 2024 it lost 0.048 and 0.047 points in the two arms (-3.76 and -2.15).
+
+**The crash and the broad falls.** Refitting does not take the deficit of February to April 2020 away. It is
+larger in both arms, and largest in the rolling one, whose forms for 2020 were fitted on 2010 to 2019; but these
+are 62 days, no change has a statistic of 2, and the window of that arm differs from the fixed one both in the
+years it has lost and in those it has gained, so that no cause is named. The nine-year pair is not decided in
+either arm. After 2020 the forms have the crash in their window, and I expected trees that had seen it to be the
+wider ones on a broad fall. They are not: relative to the rule's, their quantile on those days is narrower in
+both arms than in the fixed one. The trees are behind the rule on the 25 broad falls in every arm, by 2.8%, 3.2%
+and 5.7% of GARCH-t's loss on those rows. On the rolling window the change, -2.9% with statistics of -2.14 and
+-2.09, passes the bound; on the expanding window, -0.4%, it is not decided. The first rests on 25 days and
+statistics just past 2, and at 2.5% it does not pass on the other two scales.
+
+**The predictions.** Read clause by clause there are forty-seven: thirty-one hold and sixteen fail. X8 (where
+the pair moved, the trees' own figure moved more than the rule's) and X9 (a second seed moves the trees by 0.005
+points outside the crash and 0.027 in it) hold in full. I had expected more rows to change little. On the
+expanding window the lead outside the crash moved by 0.144 points where I gave at most 0.10 (X3), and in 2021 to
+2024 by 0.113 where I gave at most 0.05 (X6). In the crash both arms moved further down than I gave (X4: -0.170
+against -0.10, -0.521 against -0.30), and with them the rolling arm over all days (X5). The rule's coefficient
+on the log scale, which I expected to stay between -0.065 and -0.035, reached -0.066 on the expanding window and
+-0.097 on the rolling one (X1). Not every fit of the trees ran to its cap of 250 iterations (13 of 18 and 11 of
+18 did; X2). X7, on the broad falls, failed in five of its seven clauses: the sign was wrong in both arms, the
+change in the rolling arm passed the bound, and the trees did better on broad rallies than on broad falls and
+not worse. The header offered two sentences for the paper, one if the lead stayed where it was and one if it
+fell by 0.10 points in both windows. Neither applies.
+
+**What this section does and does not show.** A frozen fit did not make the trees' lead in ordinary times; with
+a growing window the lead is larger than the one reported in Sections 89 to 95, so that the frozen design was,
+if anything, unkind to the trees there. Nor did it make their deficit on days of market-wide falls. That is the
+same division as before, a gain on ordinary days and a loss when the market falls, now with fits no more than a
+year old. What it does not show is what a fit that has seen one crash does in the next, since 2021 to 2024 holds
+no day like those of March 2020; what refitting each month or each day would do; what happens when the scales
+are estimated again as well; or whether the expanding window is better than the rolling one, which were not
+tested against each other. The kinked rule of Section 94 was not among the forms refitted.
