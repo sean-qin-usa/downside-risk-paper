@@ -8000,7 +8000,9 @@ and a statistic of 2 on daily sums for "2025 on its own tells the two forecasts 
 
 **2025.** It has four market-wide shock dates: 3, 4 and 9 April and 22 August (46.9%, 16.8%, 21.4% and 14.5% of
 stocks beyond 3). The rows of those dates are 1.6% of the year's scored stock-days and the ordinary days within
-ten trading days after them 10.3% (1.1% and 8.9% in 2016 to 2024). The trees' lead over the rule, x, with its
+ten trading days after them 10.3% (1.1% and 8.9% in 2016 to 2024); the two overlap where one date follows
+another within ten days, and the three cells scored below (the rows of a date not already among the days after
+another, the days after, and all other rows) are 0.8%, 10.3% and 88.9% of the year's rows. The trees' lead over the rule, x, with its
 standard error from daily sums in brackets:
 
 | | 2025 | Statistic of 2025 on daily sums | 2016–2024, same stocks | 2025 less the reference |
@@ -8020,7 +8022,7 @@ few rows behind its mean, and I have not shown it. For 2025 the two are 3.40 and
 against 0.54% in 2016 to 2024, and 2025 on its own tells the two forecasts apart there (statistics 3.4 and 2.7
 at the two levels). Over all days of 2025 the pair is 0.19% at 2.5% and zero at 1%, and 2025 on its own does not
 tell the two forecasts apart (statistics 0.5 and 0.0), as the nine years do not. The nine single years of the
-reference, in the unit of (ii) at 2.5%, run from 0.29 to 0.86, so that 2025 lies in the middle of them; in the
+reference, in the unit of (ii) at 2.5%, run from 0.29 to 0.86, six of them below 2025 and three above; in the
 unit of (i) every year other than 2020 runs from 0.16 to 0.73 and 2020 is -2.00, so that 2025 is the second
 lowest of the years that are not 2020. The all-day figure of 2025 is below the reference of (iii) by 0.25
 (standard error 0.38), which is the comparison the header calls unlike: its reference leaves out the months
@@ -8040,8 +8042,9 @@ cell's own rows:
 The trees are behind the rule on the shock dates and on the days after them at both levels, as predicted, and
 neither deficit is detected in 2025 alone (no statistic beyond -1.1); four dates cannot carry a statistic on
 daily means. In the same two cells of 2016 to 2024 on the same stocks the trees are behind by 3.59% and 2.86%
-of GARCH-t's loss on the cells' rows at 2.5%, most of it the crash, so the deficit of 2025 has the sign of that
-of 2020 and about half its size in that unit. What 2025 shows is therefore the pattern of the nine years in a
+of GARCH-t's loss on the cells' rows at 2.5%. The crash is all of the second (-0.409 of its -0.364 points) and
+little of the first (-0.008 of -0.089), so the deficit of 2025 has the sign of those of 2016 to 2024 and about
+half their size in that unit. What 2025 shows is therefore the pattern of the nine years in a
 year no form had seen: a lead outside market-wide episodes of the size it had before, a deficit inside one, and
 a year that is near a tie. It does not show why, and one year with one episode does not make the deficit in
 market-wide episodes a regularity: the two cells of the regime in 2025 are a sign and not a measurement.
@@ -8100,7 +8103,7 @@ not told apart (no statistic beyond 0.4 in size), and in 2025 they are not eithe
 at 2.5% for (c), and -0.00003 at 1%). The shortfall ratio of (c), the mean return on its breach days over its
 mean forecast shortfall on those days, is 1.027 and 1.019 over the nine years, inside the range predicted. In
 2025 every forecast's shortfall is too shallow: the ratio is 1.108 for GARCH-t, 1.052 for the model and for the
-scale with a leverage term, 1.068 for the rule and 1.074 for the trees with (c) at 2.5%, and between 1.07 and 1.15 at 1%.
+scale with a leverage term, 1.068 for the rule and 1.074 for the trees with (c) at 2.5%, and between 1.08 and 1.15 at 1%.
 The statement is narrow: the shortfall that this second set of trees learns is worse than one pooled number. It
 is not a statement that a flexible shortfall is harmful or unneeded. The second set is fitted on a fortieth of
 the rows (at 1% a hundredth), a learner that fits the quantile and the shortfall jointly was not tried, and no
@@ -8133,3 +8136,106 @@ statement at 1% about containment; or any statement about other learners, other 
 jointly fitted shortfall. The thresholds were wide (0.30 and 0.40 against a standard error of the difference of
 0.17 outside the regime and 0.51 to 0.69 over all days), so "within T" over all days is a weak statement and
 the one outside the regime is the one with content.
+
+## 93. Another crisis and four calm years: the trees and the rule in 2008 to 2013 and in 2012 to 2015 (`tools/r176_a_sample_that_holds_another_crisis.py`)
+
+**Why.** The reading of Sections 89 and 90 has two halves: the trees are ahead of the rule in ordinary times,
+and behind it in February to April 2020. The second half rests on one market-wide crash, and whether the trees
+give their lead back whenever the market breaks cannot be learned from the sample that raised the question. This
+section scores the same pair, with every form and setting taken from Section 89's code and nothing chosen on the
+new samples, on a period that holds a different crisis and on a period that holds none. Design A, the primary
+one, is the 199-stock panel of 2000 to 2013 used in Sections 14 and 21: every form is estimated on the rows
+before 2008 (371,467 stock-days, against the 4.7 million of Section 89) and scored on 2008 to 2013 (300,382
+stock-days on 1,511 days); the crisis window, September 2008 to April 2009, was fixed in the script before any
+forecast was scored and holds 11.1% of the scored rows. Design B is 1,749 stocks of the universe, estimated
+before 2012 (2.8 million stock-days) and scored on 2012 to 2015 (1,756,371 stock-days on 1,006 days). The trees
+are run in two arms fixed in advance, with the library's early stopping as in Section 89 and with all 250
+iterations on every estimation row. Nine predictions (V1 to V9) and the wording of each verdict were committed
+and pushed two hours before the run. The scoring code was first run on Section 89's stored rows and reproduced
+118 figures of Section 90. After the run the result file was computed again from the stored rows by separate
+code: 20,437 of its 20,503 numbers were compared and all agree to the printed digit (the others are settings,
+counts taken before the rows were built, medians of per-stock estimates and the run time); the rule's
+coefficients and the pooled quantiles, fitted again on the rows before each split alone, agree as well, and the
+tree fits and the per-stock estimates were taken as stored.
+
+**The crisis of 2008.** The pair is the trees less the rule with one pooled quantile; positive means that the
+trees have the lower loss. On the scale with a leverage term at 2.5%, with early stopping:
+
+| 199 stocks, 2008 to 2013 | Points of GARCH-t's loss | Statistic on daily sums | 5th to 95th percentile, block bootstrap | Percent of GARCH-t's loss on the cell's rows |
+|---|---|---|---|---|
+| the crisis window | -0.555 | -1.52 | -1.498 to 0.038 | -2.19 |
+| outside the window | 0.041 | 0.29 | -0.219 to 0.238 | 0.06 |
+| all days | -0.514 | -1.31 | -1.459 to 0.172 | -0.51 |
+
+The figure that 2020 is set beside is the pair of Section 89 in the crash in the same unit, -4.68% of GARCH-t's
+loss on the rows of the crash. The wording fixed before the run has three outcomes. "Again" needs a statistic of
+-2 or lower with early stopping and a negative pair without it: the statistic is -1.52. "Not again" needs the
+5th percentile of the window's contribution to be above half the 2020 figure, that is above -2.34%: it is
+-5.90%. (That percentile is taken over block-bootstrap draws of all scored days, which hold from 33 to 324 of
+the window's 167 days at their 5th and 95th percentile, so it is wide by construction; the wording was fixed
+with that bootstrap and is applied as written.) So the third applies, and in its words: A does not settle it.
+What stands beside that verdict is this. The pair in the window is negative on each of the three scales, at both
+levels and in both arms (twelve cells, from -1.9% to -4.2% of the window's GARCH-t loss, statistics from -1.24
+to -1.81); on the cell above it is 47% of the 2020 figure with early stopping and 58% without; and the interval
+runs from a deficit larger than 2020's to a small lead, so the sample cannot tell either from the other. As in
+March 2020 the deficit is a few days: September and October 2008 hold -0.537 of the window's -0.555 points, and
+the five days worst for the trees (15 October, 29 September and 9 October 2008, 8 August 2011 and 20 January
+2009) hold -0.505 of the six years' -0.514, which is a description selected on the scored loss. The fit with
+early stopping ran 62 iterations on this cell, above the 50 under which the wording would have called it a
+learner stopped early, and the two arms agree in sign, so neither of the special wordings for the arms applies.
+Outside the window the two forecasts are not told apart (0.041 points, statistic 0.29), and the third worst
+month for the trees, August 2011 (-0.138), is outside the window, as the header said it would be.
+
+**Four calm years.** On the 1,749 stocks in 2012 to 2015, the scale with a leverage term, with early stopping:
+
+| 1,749 stocks, 2012 to 2015 | 2.5% | 1% |
+|---|---|---|
+| the trees less the rule, points (statistic on daily sums) | 0.486 (5.39) | 0.373 (4.29) |
+| 5th to 95th percentile | 0.343 to 0.636 | 0.228 to 0.529 |
+| by year, 2012 to 2015 | 0.192, 0.105, 0.080, 0.109 | 0.157, 0.086, 0.047, 0.084 |
+| slope of the combined loss at the rule's end (statistic) | -0.830 (-8.87) | -0.730 (-7.72) |
+| slope at the trees' end (statistic) | -0.078 (-0.82) | 0.005 (0.06) |
+| the rule less one pooled quantile | 0.121 (1.40) | 0.099 (1.00) |
+| the trees less one pooled quantile | 0.608 (10.68) | 0.473 (6.21) |
+
+By the wording fixed in advance: the trees' lead over the rule in ordinary times is not special to 2016 to 2024.
+It is 0.49 points of GARCH-t's loss on years that Section 89 used for estimation, with forms estimated on six
+and a half years that end in 2011, against 0.41 points outside the crash in 2016 to 2024; the trees are ahead in
+each of the four years on each of the three scales at both levels (0.447 points on the model's scale and 0.982
+on GARCH-t's at 2.5%, statistics 4.57 and 11.16). The rule does not contain the trees (slope at the rule's end
+-0.830, statistic -8.87), and nothing is written from the slope at the trees' end. Without early stopping the
+pair is 0.514 (5.76). One thing is different from Section 89: on this sample the rule adds little to one pooled
+quantile (0.121 points, statistic 1.40, a fifth of the trees' gain, where in 2016 to 2024 it was 0.894 points
+and nearly all of it over the nine years).
+
+**The predictions, and a conjecture that failed.** Read clause by clause there are thirty-five: twenty-five
+hold, eight fail, and two are not gradable because they name no threshold. Of six statements of chance two came
+out on the side I had called likelier. The predictions for B held in the main (the pair within its range with a
+statistic above 2, all four years, the slope at the rule's end) and failed in three clauses: the sign of the
+slope at the trees' end, the rule's gain over the pooled quantile (0.121 against 0.30 to 1.00) and its share of
+the trees' gain (20% against 50% to 90%). Two clauses on the number of iterations failed (62 on A where I had
+said under 60; 250 and 240 on two fits of B where I had said at most 220). The failures that matter are on A.
+Above the predictions I had written an idea of why the trees lost in 2020: both sides narrow the quantile when
+the scale is high, the side that narrows more loses more when a crisis builds, and on A the trees, fitted on 370
+thousand rows, would stop early, stay near the pooled quantile and so narrow less than the rule. From it I
+predicted that the pair in the window would lie between -1.5% and +2.5% and more likely be positive, that the
+rule would be breached more often than the trees there, and that the trees would be ahead in 2008 and behind in
+2009. The pair is -2.19%; the rule is breached on 4.58% of the window's rows and the trees on 5.25%; the pair is
+negative in 2008 (-0.518) and positive in 2009 (0.034); and the trees are behind one pooled quantile over the
+six years by 0.356 points where I had given at most 0.20. The part of the idea that was about A is wrong: the
+trees did not stay near the pooled quantile (the three bins in which they narrow the quantile most hold 43% of
+the window's rows against 11% of all scored rows), and the rule as fitted on A does not narrow with the scale at
+all (its coefficient on the log scale is 0.014, where it is -0.048 in Section 89 and -0.038 on B). The general
+part, that the side which narrows more in a crisis loses more, is not contradicted: the arm fitted further is
+breached more often in the window (5.37% against 5.25%) and loses more there (-0.685 points against -0.555), as
+predicted (V7, every clause). By the rule fixed in advance the conjecture is reported as failed in what it said
+of this sample, and no cause is named in its place.
+
+**What this section adds.** The first half of the reading now stands on three samples that share no scored day:
+2012 to 2015 (0.49 points, statistic 5.4), 2016 to 2024 outside the crash (0.41, statistic 5.7) and 2025 outside
+its market-wide regime (Section 92: 0.56% of GARCH-t's loss on those rows, statistic 3.4). The second half has
+the same sign in each of the three episodes that have been scored, September 2008 to April 2009, February to
+April 2020 and the market-wide dates of 2025 with the days after them, and is detected in none of them taken
+alone; in 2008 it is on other stocks, in another decade and with trees fitted on a twelfth of the rows. That is
+three signs and not a law, and the sample with the 2008 crisis is small: 199 large stocks, a fit on 370 thousand
+rows, and a window whose standard error is two thirds of the deficit found in it.
